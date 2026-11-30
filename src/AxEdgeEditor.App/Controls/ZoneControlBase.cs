@@ -112,7 +112,7 @@ public abstract class ZoneControlBase : Control
             ctx.DrawRectangle(HandleBrush, null, new Rect(bar.Right - HandleWidth, bar.Y, HandleWidth, bar.Height), 4, 4);
 
             var (low, high) = GetRange(part);
-            var label = $"{part.Number} · {part.ToneName}{(active ? "" : "  (vypnuto)")}";
+            var label = $"{part.Number} · {part.ToneName}{(active ? "" : "  " + AxEdgeEditor.App.Resources.Strings.ZoneOff)}";
             var text = new FormattedText(label, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, Ui, 11,
                 active ? TextOnBar : Brushes.White) { MaxTextWidth = Math.Max(bar.Width - 2 * HandleWidth - 24, 1), MaxLineCount = 1, Trimming = TextTrimming.CharacterEllipsis };
             var textX = bar.X + HandleWidth + 6 + (low < min ? 14 : 0);

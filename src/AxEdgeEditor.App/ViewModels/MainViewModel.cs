@@ -3,6 +3,7 @@ using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using AxEdgeEditor.App.Resources;
 using AxEdgeEditor.App.Services;
 using AxEdgeEditor.Core.Backup;
 using AxEdgeEditor.Core.Device;
@@ -41,11 +42,24 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
     [ObservableProperty]
     public partial ProgramEditorViewModel? Editor { get; set; }
 
+    partial void OnEditorChanged(ProgramEditorViewModel? value) => OnPropertyChanged(nameof(SaveLabel));
+
+    public string SaveLabel => Editor is null ? Strings.Save : Localization.Format(Strings.SaveTo, Editor.NumberLabel);
+
     [ObservableProperty]
     public partial string Page { get; set; } = "program";
 
     [ObservableProperty]
-    public partial string ConnectionLabel { get; set; } = "Nepřipojeno";
+    public partial string ConnectionLabel { get; set; } = Strings.NotConnected;
+
+    /// <summary>Builds <see cref="ConnectionLabel"/> in the current language (re-run when the language changes).</summary>
+    private Func<string> _connectionText = () => Strings.NotConnected;
+
+    private void SetConnectionText(Func<string> text)
+    {
+        _connectionText = text;
+        ConnectionLabel = text();
+    }
 
     [ObservableProperty]
     public partial bool IsConnected { get; set; }
@@ -67,7 +81,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         {
             "library" => _libraryPage ??= _library is null ? null : new LibraryViewModel(_library, n => _ = OpenProgramAsync(n)),
             "program" => Editor,
-            _ => new PlaceholderViewModel(value == "backups" ? "Zálohy" : "Systém"),
+            _ => new PlaceholderViewModel(value == "backups" ? Strings.NavBackups : Strings.NavSystem),
         };
     }
 
@@ -119,16 +133,16 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
                 _session = new AxEdgeSession(transport, writesEnabled: true);
                 var id = await Task.Run(() => _session.Identify());
                 var kind = device.Kind == MidiConnectionKind.Bluetooth ? "Bluetooth" : "USB";
-                ConnectionLabel = id is null
-                    ? $"{device.Name} · {kind} · neodpovídá"
-                    : $"{device.Name} · {kind} · fw {FormatFirmware(id.SoftwareRevision)}";
+                SetConnectionText(() => id is null
+                    ? $"{device.Name} · {kind} · {Strings.ConnNoResponse}"
+                    : $"{device.Name} · {kind} · fw {FormatFirmware(id.SoftwareRevision)}");
                 if (id is null)
-                    Message = $"{device.Name} neodpověděl na Identity Request. Je to AX-Edge a je zapnutý příjem SysEx (SYSTEM: MIDI RX → Receive Exclusive)?";
+                    Message = Localization.Format(Strings.ConnNoIdentity, device.Name);
             }
             else if (option.BackupFolder is { } folder)
             {
                 _session = new AxEdgeSession(VirtualAxEdge.FromBackup(folder), writesEnabled: true);
-                ConnectionLabel = $"Virtuální AX-Edge · záloha {Path.GetFileName(folder)}";
+                SetConnectionText(() => Localization.Format(Strings.ConnVirtualLabel, Path.GetFileName(folder)));
             }
 
             IsConnected = _session is not null;
@@ -140,8 +154,8 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         }
         catch (Exception ex)
         {
-            ConnectionLabel = "Nepřipojeno";
-            Message = $"Připojení k „{option.Name}“ selhalo: {ex.Message}";
+            SetConnectionText(() => Strings.NotConnected);
+            Message = Localization.Format(Strings.ConnFailed, option.Name, ex.Message);
             Log.Error("App", $"connect to {option.Name} failed", ex);
         }
         finally
@@ -188,7 +202,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
 
             if (_library is null)
             {
-                Message = "Nenašel jsem AX-Edge ani zálohu. Připoj nástroj, nebo nastav AXEDGE_BACKUP na složku se zálohou.";
+                Message = Strings.NoUnitNoBackup;
                 return;
             }
 
@@ -198,7 +212,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         }
         catch (Exception ex)
         {
-            Message = $"Spuštění selhalo: {ex.Message}";
+            Message = Localization.Format(Strings.StartupFailed, ex.Message);
         }
         finally
         {
@@ -244,7 +258,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         }
         catch (Exception ex)
         {
-            Message = $"Program {number} se nepodařilo načíst: {ex.Message}";
+            Message = Localization.Format(Strings.ProgramLoadFailed, number, ex.Message);
         }
         finally
         {
@@ -260,6 +274,36 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         _libraryPage = null; // rebuilt on next visit
     }
 
+    // ---------------- language ----------------
+
+    public Localization.Language Language
+    {
+        get => Localization.Languages.First(l => l.Code == Localization.Current);
+        set
+        {
+            if (value is null || value.Code == Localization.Current) return;
+            Localization.Apply(value.Code);
+            _settings.Language = value.Code;
+            _settings.Save();
+            Relocalize();
+            LanguageChanged?.Invoke();
+        }
+    }
+
+    /// <summary>Raised after the language changed; the app then rebuilds the window (texts in XAML are read once).</summary>
+    public event Action? LanguageChanged;
+
+    /// <summary>Re-creates every text built in code; edits, live edit and the connection stay as they are.</summary>
+    private void Relocalize()
+    {
+        ConnectionLabel = _connectionText();
+        Message = null;
+        _libraryPage = null;
+        Editor?.Relocalize();
+        OnPageChanged(Page);
+        OnPropertyChanged(string.Empty);
+    }
+
     public void Dispose() => _session?.Dispose();
 }
 
@@ -267,10 +311,14 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
 public sealed partial class ConnectionOption : ObservableObject
 {
     public required string Key { get; init; }
-    public required string Name { get; init; }
-    public required string Kind { get; init; }
-    public string Detail { get; init; } = "";
     public MidiDeviceInfo? Device { get; init; }
+
+    // texts are computed on read, so they follow the UI language
+    public string Name => Device?.Name ?? Strings.VirtualName;
+    public string Kind => Device is null ? "Offline" : Device.Kind == MidiConnectionKind.Bluetooth ? "Bluetooth" : "USB";
+    public string Detail => Device is { } d
+        ? d.Kind == MidiConnectionKind.Bluetooth ? Strings.ConnBluetoothDetail : d.LooksLikeAxEdge ? "AX-Edge" : Strings.ConnOtherDevice
+        : Localization.Format(Strings.VirtualDetail, Path.GetFileName(BackupFolder));
     public string? BackupFolder { get; init; }
     public bool IsVirtual => BackupFolder is not null;
 
@@ -280,20 +328,12 @@ public sealed partial class ConnectionOption : ObservableObject
     public static ConnectionOption ForDevice(MidiDeviceInfo d) => new()
     {
         Key = d.Key,
-        Name = d.Name,
-        Kind = d.Kind == MidiConnectionKind.Bluetooth ? "Bluetooth" : "USB",
-        Detail = d.Kind == MidiConnectionKind.Bluetooth
-            ? "Bluetooth LE MIDI · při připojení se spáruje (cca 5 s)"
-            : d.LooksLikeAxEdge ? "AX-Edge" : "jiné MIDI zařízení",
         Device = d,
     };
 
     public static ConnectionOption ForVirtual(string folder) => new()
     {
         Key = "Virtual",
-        Name = "Virtuální AX-Edge",
-        Kind = "Offline",
-        Detail = $"záloha {Path.GetFileName(folder)} · změny jen v paměti",
         BackupFolder = folder,
     };
 }

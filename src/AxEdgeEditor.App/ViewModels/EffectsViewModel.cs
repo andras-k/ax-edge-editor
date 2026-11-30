@@ -3,13 +3,15 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using Avalonia.Media;
+using AxEdgeEditor.App.Resources;
+using AxEdgeEditor.App.Services;
 using AxEdgeEditor.Core.Model;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
 namespace AxEdgeEditor.App.ViewModels;
 
-/// <summary>Tab "Efekty": signal flow per part and an editor for the selected effect.</summary>
+/// <summary>Tab "Effects": signal flow per part and an editor for the selected effect.</summary>
 public sealed partial class EffectsViewModel : ViewModelBase
 {
     private readonly ProgramData _program;
@@ -20,8 +22,8 @@ public sealed partial class EffectsViewModel : ViewModelBase
         _program = program;
         _catalog = catalog;
 
-        Mfx = program.Mfx.Select((m, i) => EffectEditorViewModel.ForMfx($"MFX partu {i + 1}", m, catalog, parts[i].Brush)).ToList();
-        Ifx = EffectEditorViewModel.ForMfx("IFX (společný insert)", program.Ifx, catalog, null);
+        Mfx = program.Mfx.Select((m, i) => EffectEditorViewModel.ForMfx(Localization.Format(Strings.EffPartMfx, i + 1), m, catalog, parts[i].Brush)).ToList();
+        Ifx = EffectEditorViewModel.ForMfx(Strings.EffIfxTitle, program.Ifx, catalog, null);
         Chorus = EffectEditorViewModel.ForChorus(program.Chorus, catalog);
         Reverb = EffectEditorViewModel.ForReverb(program.Reverb, catalog);
         Rows = parts.Select((p, i) => new EffectFlowRow(p, Mfx[i], Ifx)).ToList();
@@ -33,6 +35,9 @@ public sealed partial class EffectsViewModel : ViewModelBase
     public EffectEditorViewModel Ifx { get; }
     public EffectEditorViewModel Chorus { get; }
     public EffectEditorViewModel Reverb { get; }
+
+    /// <summary>Every editor in a fixed order (MFX 1–4, IFX, Chorus, Reverb).</summary>
+    public List<EffectEditorViewModel> All => [.. Mfx, Ifx, Chorus, Reverb];
 
     public bool HasCatalog => _catalog.Mfx.Count > 0;
 
@@ -119,7 +124,7 @@ public sealed partial class EffectParameterViewModel(string name, Func<int> get,
 
 public sealed partial class EffectControlViewModel(MfxBlock mfx, int n) : ViewModelBase
 {
-    public string Name { get; } = $"Ovládání {n}";
+    public string Name { get; } = Localization.Format(Strings.EffControlN, n);
 
     public int Source { get => mfx.ControlSource(n); set { mfx.SetControlSource(n, value); OnPropertyChanged(); } }
     public int Sens { get => mfx.ControlSens(n); set { mfx.SetControlSens(n, value); OnPropertyChanged(); } }
@@ -132,8 +137,8 @@ public sealed partial class EffectControlViewModel(MfxBlock mfx, int n) : ViewMo
         .Concat(["BEND", "AFTERTOUCH", "SYS-CTRL1", "SYS-CTRL2", "SYS-CTRL3", "SYS-CTRL4"])
         .ToList();
 
-    public static IReadOnlyList<string> AssignOptions { get; } =
-        new[] { "OFF" }.Concat(Enumerable.Range(1, 11).Select(i => $"Cíl {i}")).ToList();
+    public static IReadOnlyList<string> AssignOptions =>
+        new[] { "OFF" }.Concat(Enumerable.Range(1, 11).Select(i => Localization.Format(Strings.EffTarget, i))).ToList();
 
     public void Refresh() => OnPropertyChanged(string.Empty);
 }
@@ -206,7 +211,7 @@ public sealed partial class EffectEditorViewModel : ViewModelBase
     }
 
     public string TypeName => _typeName(Type);
-    public string Summary => Switch ? TypeName : $"{TypeName} (vyp.)";
+    public string Summary => Switch ? TypeName : Localization.Format(Strings.EffOffSuffix, TypeName);
 
     // ---- optional parts (MFX: sends + controls, chorus/reverb: level) ----
     public bool HasSends => GetChorusSend is not null;

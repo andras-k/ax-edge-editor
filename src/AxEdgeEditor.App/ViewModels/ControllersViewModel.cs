@@ -2,12 +2,14 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using Avalonia.Media;
+using AxEdgeEditor.App.Resources;
+using AxEdgeEditor.App.Services;
 using AxEdgeEditor.Core.Model;
 using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace AxEdgeEditor.App.ViewModels;
 
-/// <summary>Tab "Ovladače": controller functions and the controller × part matrix.</summary>
+/// <summary>Tab "Controllers": controller functions and the controller × part matrix.</summary>
 public sealed partial class ControllersViewModel : ViewModelBase
 {
     private readonly ProgramData _program;
@@ -17,8 +19,13 @@ public sealed partial class ControllersViewModel : ViewModelBase
         _program = program;
         Parts = parts;
         Rows = new ObservableCollection<ControllerRowViewModel>(
-            ProgramPart.ControllerNames.Select((name, i) => new ControllerRowViewModel(name, i, parts)));
+            RowNames().Select((name, i) => new ControllerRowViewModel(name, i, parts)));
     }
+
+    /// <summary>Zone controller switches in map order (<see cref="ProgramPart.ControllerNames"/>), in the UI language.</summary>
+    private static IEnumerable<string> RowNames() =>
+        new[] { Strings.CtrlRibbonPosition, Strings.CtrlRibbonPressure, "Mod bar", Strings.CtrlPedal, "Knob", "Aftertouch", "Volume knob" }
+            .Concat(Enumerable.Range(1, 7).Select(b => Localization.Format(Strings.CtrlButton, b)));
 
     public IReadOnlyList<PartViewModel> Parts { get; }
     public ObservableCollection<ControllerRowViewModel> Rows { get; }
@@ -34,16 +41,16 @@ public sealed partial class ControllersViewModel : ViewModelBase
         var c = _program.Common;
         var list = new List<ControllerFunctionViewModel>
         {
-            new("Ribbon – pozice", () => c.RibbonPositionFunction, v => c.RibbonPositionFunction = v, ControllerFunctions.Continuous, () => c.RibbonSource, v => c.RibbonSource = v, null),
-            new("Ribbon – tlak", () => c.RibbonPressureFunction, v => c.RibbonPressureFunction = v, ControllerFunctions.Continuous, () => c.RibbonSource, v => c.RibbonSource = v, null),
+            new(Strings.CtrlRibbonPosition, () => c.RibbonPositionFunction, v => c.RibbonPositionFunction = v, ControllerFunctions.Continuous, () => c.RibbonSource, v => c.RibbonSource = v, null),
+            new(Strings.CtrlRibbonPressure, () => c.RibbonPressureFunction, v => c.RibbonPressureFunction = v, ControllerFunctions.Continuous, () => c.RibbonSource, v => c.RibbonSource = v, null),
             new("Mod bar", () => c.ModBarFunction, v => c.ModBarFunction = v, ControllerFunctions.Continuous, () => c.ModBarSource, v => c.ModBarSource = v, null),
             new("Knob", () => c.KnobFunction, v => c.KnobFunction = v, ControllerFunctions.Continuous, () => c.KnobSource, v => c.KnobSource = v, null),
-            new("Pedál", () => c.PedalFunction, v => c.PedalFunction = v, ControllerFunctions.Continuous, () => c.PedalSource, v => c.PedalSource = v, null),
+            new(Strings.CtrlPedal, () => c.PedalFunction, v => c.PedalFunction = v, ControllerFunctions.Continuous, () => c.PedalSource, v => c.PedalSource = v, null),
         };
         for (var b = 1; b <= 7; b++)
         {
             var button = b;
-            list.Add(new($"Tlačítko {b}", () => c.ButtonFunction(button), v => c.SetButtonFunction(button, v),
+            list.Add(new(Localization.Format(Strings.CtrlButton, b), () => c.ButtonFunction(button), v => c.SetButtonFunction(button, v),
                 ControllerFunctions.Button, () => c.ButtonSource, v => c.ButtonSource = v,
                 () => c.ButtonMode(button)));
         }
@@ -104,7 +111,7 @@ public sealed partial class ControllerFunctionViewModel(
         set { setSource(value ? 1 : 0); OnPropertyChanged(string.Empty); }
     }
 
-    public string SourceLabel => IsSystem ? "Systém" : "Program";
+    public string SourceLabel => IsSystem ? Strings.NavSystem : "Program";
 
     public string Mode => getMode is null ? "" : getMode() == 0 ? "Latch" : "Momentary";
 
@@ -138,8 +145,8 @@ public static class ControllerFunctions
         "UNISON SW", "BEND MODE", "START/STOP", "TAP TEMPO",
     ]).ToList();
 
-    public static IReadOnlyList<string> Continuous { get; } = new[] { "OFF" }.Concat(CcList()).Concat(
+    public static IReadOnlyList<string> Continuous => new[] { "OFF" }.Concat(CcList()).Concat(
     [
-        "BEND", "AFTERTOUCH", "FUNC 98 (ověřit)", "FUNC 99 (ověřit)", "FUNC 100 (ověřit)",
+        "BEND", "AFTERTOUCH", $"FUNC 98 ({Strings.CtrlVerify})", $"FUNC 99 ({Strings.CtrlVerify})", $"FUNC 100 ({Strings.CtrlVerify})",
     ]).ToList();
 }

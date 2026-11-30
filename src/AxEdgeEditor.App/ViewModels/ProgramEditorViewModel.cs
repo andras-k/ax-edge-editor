@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
+using AxEdgeEditor.App.Resources;
 using AxEdgeEditor.App.Services;
 using AxEdgeEditor.Core.Diagnostics;
 using System.Threading.Tasks;
@@ -19,6 +20,7 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
     private readonly Library _library;
     private readonly AxEdgeSession? _session;
     private ProgramData _original;
+    private readonly EffectCatalog _catalog;
 
     public ProgramEditorViewModel(int number, ProgramData program, Library library, AxEdgeSession? session, EffectCatalog? catalog = null)
     {
@@ -27,11 +29,12 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
         _original = program.Clone();
         _library = library;
         _session = session;
+        _catalog = catalog ?? EffectCatalog.Empty;
 
         var toneOptions = BuildToneOptions(library, program);
         Parts = new ObservableCollection<PartViewModel>(program.Parts.Select(p => new PartViewModel(p, library, toneOptions)));
         Controllers = new ControllersViewModel(program, Parts);
-        Effects = new EffectsViewModel(program, Parts, catalog ?? EffectCatalog.Empty);
+        Effects = new EffectsViewModel(program, Parts, _catalog);
         Eq = new EqViewModel(program, Parts);
         SelectedPart = Parts[0];
 
@@ -41,9 +44,23 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
     public int Number { get; }
     public ProgramData Program { get; }
     public ObservableCollection<PartViewModel> Parts { get; }
-    public ControllersViewModel Controllers { get; }
-    public EffectsViewModel Effects { get; }
-    public EqViewModel Eq { get; }
+    public ControllersViewModel Controllers { get; private set; }
+    public EffectsViewModel Effects { get; private set; }
+    public EqViewModel Eq { get; private set; }
+
+    /// <summary>After a language change: rebuilds the tab view-models whose texts are built in code. The program data is untouched.</summary>
+    public void Relocalize()
+    {
+        var selectedEffect = Effects.Selected;
+        Controllers = new ControllersViewModel(Program, Parts);
+        var effects = new EffectsViewModel(Program, Parts, _catalog);
+        var index = Effects.All.IndexOf(selectedEffect);
+        if (index >= 0) effects.Selected = effects.All[index];
+        Effects = effects;
+        Eq = new EqViewModel(Program, Parts);
+        Status = null;
+        OnPropertyChanged(string.Empty);
+    }
 
     public string NumberLabel => $"P{Number:000}";
 
@@ -109,7 +126,8 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
     });
 
     public bool IsDirty => ChangeCount > 0;
-    public string DirtyLabel => ChangeCount == 1 ? "Neuloženo · 1 změna" : ChangeCount is >= 2 and <= 4 ? $"Neuloženo · {ChangeCount} změny" : $"Neuloženo · {ChangeCount} změn";
+    public string DirtyLabel => ChangeCount == 1 ? Strings.DirtyOne
+        : Localization.Format(ChangeCount is >= 2 and <= 4 ? Strings.DirtyFew : Strings.DirtyMany, ChangeCount);
 
     /// <summary>Sends every edit to the unit's Temporary Program, so you hear it immediately.</summary>
     [ObservableProperty]
@@ -139,7 +157,7 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
         var session = _session!;
         var number = Number;
         var sender = new LiveEditSender(session, Program);
-        sender.Failed += ex => Status = $"Živá editace: odeslání selhalo ({ex.Message}). Podrobnosti v logu.";
+        sender.Failed += ex => Status = Localization.Format(Strings.LiveSendFailed, ex.Message);
         _live = sender;
         Log.Info("LiveEdit", $"on for P{number:000}");
         Task.Run(() =>
@@ -153,7 +171,7 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
             catch (Exception ex)
             {
                 Log.Error("LiveEdit", "switching the unit to the program failed", ex);
-                Status = $"Živá editace se nezapnula: {ex.Message}";
+                Status = Localization.Format(Strings.LiveStartFailed, ex.Message);
             }
         });
     }
@@ -180,7 +198,7 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
         Effects.Refresh();
         Eq.Refresh();
         OnPropertyChanged(string.Empty);
-        Status = "Změny vráceny.";
+        Status = Strings.Reverted;
     }
 
     /// <summary>Raised after a successful save so the library and sidebar can refresh.</summary>
@@ -191,7 +209,7 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
     {
         if (!CanWrite)
         {
-            Status = "Zápis do nástroje je vypnutý.";
+            Status = Strings.WritesDisabled;
             return;
         }
         var snapshot = Program.Clone();
@@ -199,7 +217,7 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
         var number = Number;
         try
         {
-            Status = $"Ukládám do {NumberLabel}…";
+            Status = Localization.Format(Strings.Saving, NumberLabel);
             var backupFile = await Task.Run(() =>
             {
                 // 1) safety copy of what is in the slot right now (real unit only; the virtual one never touches files)
@@ -214,19 +232,19 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
                 var check = session.ReadProgram(number);
                 foreach (var block in snapshot.Blocks)
                     if (!block.Data.AsSpan().SequenceEqual(check.Block(block.Def.Name).Data))
-                        throw new IOException($"kontrola po zápisu nesedí v bloku {block.Def.Name}");
+                        throw new IOException(Localization.Format(Strings.VerifyMismatch, block.Def.Name));
                 return file;
             });
             _original = snapshot;
             OnPropertyChanged(string.Empty);
             Status = backupFile is null
-                ? $"Uloženo do {NumberLabel}."
-                : $"Uloženo do {NumberLabel} a ověřeno. Původní obsah slotu je v {backupFile}";
+                ? Localization.Format(Strings.Saved, NumberLabel)
+                : Localization.Format(Strings.SavedWithBackup, NumberLabel, backupFile);
             Saved?.Invoke(number, snapshot.Clone());
         }
         catch (Exception ex)
         {
-            Status = $"Uložení selhalo: {ex.Message}";
+            Status = Localization.Format(Strings.SaveFailed, ex.Message);
         }
     }
 

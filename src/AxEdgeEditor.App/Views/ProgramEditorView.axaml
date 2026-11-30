@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:AxEdgeEditor.App.ViewModels"
+             xmlns:res="using:AxEdgeEditor.App.Resources"
              xmlns:c="using:AxEdgeEditor.App.Controls"
              x:Class="AxEdgeEditor.App.Views.ProgramEditorView"
              x:DataType="vm:ProgramEditorViewModel">
@@ -13,9 +14,9 @@
             <!-- Tabs -->
             <Border DockPanel.Dock="Top" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" Margin="0,0,0,16">
                 <StackPanel Orientation="Horizontal" Spacing="4">
-                    <Button Classes="tab" Classes.selected="{Binding IsPartsTab}" Command="{Binding ShowTabCommand}" CommandParameter="parts">Party a zóny</Button>
-                    <Button Classes="tab" Classes.selected="{Binding IsControllersTab}" Command="{Binding ShowTabCommand}" CommandParameter="controllers">Ovladače</Button>
-                    <Button Classes="tab" Classes.selected="{Binding IsEffectsTab}" Command="{Binding ShowTabCommand}" CommandParameter="effects">Efekty</Button>
+                    <Button Classes="tab" Classes.selected="{Binding IsPartsTab}" Command="{Binding ShowTabCommand}" CommandParameter="parts" Content="{x:Static res:Strings.TabParts}" />
+                    <Button Classes="tab" Classes.selected="{Binding IsControllersTab}" Command="{Binding ShowTabCommand}" CommandParameter="controllers" Content="{x:Static res:Strings.TabControllers}" />
+                    <Button Classes="tab" Classes.selected="{Binding IsEffectsTab}" Command="{Binding ShowTabCommand}" CommandParameter="effects" Content="{x:Static res:Strings.TabEffects}" />
                     <Button Classes="tab" Classes.selected="{Binding IsEqTab}" Command="{Binding ShowTabCommand}" CommandParameter="eq">EQ</Button>
                     <Button Classes="tab" Command="{Binding ShowTabCommand}" CommandParameter="arp">Arpeggio</Button>
                     <Button Classes="tab" Command="{Binding ShowTabCommand}" CommandParameter="vocoder">Vocoder</Button>
@@ -77,8 +78,8 @@
                         <Border Classes="panel">
                             <StackPanel Spacing="12">
                                 <DockPanel>
-                                    <TextBlock Classes="h2" Text="Rozsah kláves" VerticalAlignment="Center" />
-                                    <TextBlock Classes="muted" Text="Táhni konce pruhů nebo celý pruh · klik vybere part" Margin="12,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Classes="h2" Text="{x:Static res:Strings.KeyRange}" VerticalAlignment="Center" />
+                                    <TextBlock Classes="muted" Text="{x:Static res:Strings.KeyRangeHint}" Margin="12,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                                 </DockPanel>
                                 <c:KeyZoneControl Parts="{Binding Parts}" SelectedPart="{Binding SelectedPart}" LowNote="24" HighNote="96" />
                             </StackPanel>
@@ -88,8 +89,8 @@
                         <Border Classes="panel">
                             <StackPanel Spacing="12">
                                 <DockPanel>
-                                    <TextBlock Classes="h2" Text="Síla úhozu (velocity)" VerticalAlignment="Center" />
-                                    <TextBlock Classes="muted" Text="Vrstvení podle síly úhozu, 1–127" Margin="12,0,0,0" VerticalAlignment="Center" />
+                                    <TextBlock Classes="h2" Text="{x:Static res:Strings.Velocity}" VerticalAlignment="Center" />
+                                    <TextBlock Classes="muted" Text="{x:Static res:Strings.VelocityHint}" Margin="12,0,0,0" VerticalAlignment="Center" />
                                 </DockPanel>
                                 <c:VelocityZoneControl Parts="{Binding Parts}" SelectedPart="{Binding SelectedPart}" />
                             </StackPanel>
@@ -104,7 +105,7 @@
 
                 <!-- ===== Not yet ===== -->
                 <Border IsVisible="{Binding IsOtherTab}" Classes="panel" VerticalAlignment="Top">
-                    <TextBlock Classes="muted" Text="Tahle sekce zatím není hotová. Data se čtou i ukládají celá, jen pro ně ještě není editor." TextWrapping="Wrap" />
+                    <TextBlock Classes="muted" Text="{x:Static res:Strings.SectionNotReady}" TextWrapping="Wrap" />
                 </Border>
             </Panel>
         </DockPanel>
@@ -122,7 +123,7 @@
                     </Grid>
 
                     <StackPanel Spacing="6">
-                        <TextBlock Classes="caption" Text="ZVUK" />
+                        <TextBlock Classes="caption" Text="{x:Static res:Strings.CaptionTone}" />
                         <ComboBox ItemsSource="{Binding ToneOptions}" SelectedItem="{Binding SelectedTone}" HorizontalAlignment="Stretch" MaxDropDownHeight="420" />
                         <TextBlock Classes="mono" FontSize="11" Foreground="{StaticResource FaintBrush}">
                             <Run Text="{Binding ToneId}" /><Run Text=" · " /><Run Text="{Binding ToneKind}" />
@@ -130,28 +131,28 @@
                     </StackPanel>
 
                     <StackPanel Spacing="8">
-                        <TextBlock Classes="caption" Text="KLAVIATURA" />
+                        <TextBlock Classes="caption" Text="{x:Static res:Strings.CaptionKeyboard}" />
                         <Grid ColumnDefinitions="*,8,*" RowDefinitions="Auto,Auto,8,Auto,Auto">
-                            <TextBlock Text="Od" Classes="muted" FontSize="11" />
-                            <TextBox Grid.Row="1" Classes="mono" Text="{Binding KeyLowText}" ToolTip.Tip="Nejnižší nota, např. C2 nebo F#3" />
-                            <TextBlock Grid.Column="2" Text="Do" Classes="muted" FontSize="11" />
-                            <TextBox Grid.Column="2" Grid.Row="1" Classes="mono" Text="{Binding KeyHighText}" ToolTip.Tip="Nejvyšší nota, např. B3 nebo G9" />
-                            <TextBlock Grid.Row="3" Text="Fade dole" Classes="muted" FontSize="11" />
+                            <TextBlock Text="{x:Static res:Strings.From}" Classes="muted" FontSize="11" />
+                            <TextBox Grid.Row="1" Classes="mono" Text="{Binding KeyLowText}" ToolTip.Tip="{x:Static res:Strings.KeyLowTip}" />
+                            <TextBlock Grid.Column="2" Text="{x:Static res:Strings.To}" Classes="muted" FontSize="11" />
+                            <TextBox Grid.Column="2" Grid.Row="1" Classes="mono" Text="{Binding KeyHighText}" ToolTip.Tip="{x:Static res:Strings.KeyHighTip}" />
+                            <TextBlock Grid.Row="3" Text="{x:Static res:Strings.FadeLow}" Classes="muted" FontSize="11" />
                             <NumericUpDown Grid.Row="4" Value="{Binding KeyFadeLow}" Minimum="0" Maximum="127" FormatString="0" />
-                            <TextBlock Grid.Column="2" Grid.Row="3" Text="Fade nahoře" Classes="muted" FontSize="11" />
+                            <TextBlock Grid.Column="2" Grid.Row="3" Text="{x:Static res:Strings.FadeHigh}" Classes="muted" FontSize="11" />
                             <NumericUpDown Grid.Column="2" Grid.Row="4" Value="{Binding KeyFadeHigh}" Minimum="0" Maximum="127" FormatString="0" />
                         </Grid>
                         <Grid ColumnDefinitions="*,8,*" RowDefinitions="Auto,Auto">
-                            <TextBlock Text="Velocity od" Classes="muted" FontSize="11" />
+                            <TextBlock Text="{x:Static res:Strings.VelocityFrom}" Classes="muted" FontSize="11" />
                             <NumericUpDown Grid.Row="1" Value="{Binding VelocityLow}" Minimum="1" Maximum="127" FormatString="0" />
-                            <TextBlock Grid.Column="2" Text="Velocity do" Classes="muted" FontSize="11" />
+                            <TextBlock Grid.Column="2" Text="{x:Static res:Strings.VelocityTo}" Classes="muted" FontSize="11" />
                             <NumericUpDown Grid.Column="2" Grid.Row="1" Value="{Binding VelocityHigh}" Minimum="1" Maximum="127" FormatString="0" />
                         </Grid>
-                        <CheckBox IsChecked="{Binding ArpeggioSwitch}" Content="Arpeggio v této zóně" />
+                        <CheckBox IsChecked="{Binding ArpeggioSwitch}" Content="{x:Static res:Strings.ArpInZone}" />
                     </StackPanel>
 
                     <StackPanel Spacing="4">
-                        <TextBlock Classes="caption" Text="MIX A LADĚNÍ" Margin="0,0,0,4" />
+                        <TextBlock Classes="caption" Text="{x:Static res:Strings.CaptionMix}" Margin="0,0,0,4" />
                         <Grid ColumnDefinitions="92,*,40">
                             <TextBlock Text="Level" Classes="muted" VerticalAlignment="Center" />
                             <Slider Grid.Column="1" Minimum="0" Maximum="127" Value="{Binding Level}" />
@@ -190,7 +191,7 @@
                     </StackPanel>
 
                     <StackPanel Spacing="8">
-                        <TextBlock Classes="caption" Text="HRANÍ" />
+                        <TextBlock Classes="caption" Text="{x:Static res:Strings.CaptionPlaying}" />
                         <Grid ColumnDefinitions="*,8,*" RowDefinitions="Auto,Auto,8,Auto,Auto,8,Auto,Auto">
                             <TextBlock Text="Mono / Poly" Classes="muted" FontSize="11" />
                             <ComboBox Grid.Row="1" ItemsSource="{x:Static vm:PartViewModel.MonoPolyOptions}" SelectedIndex="{Binding MonoPoly}" HorizontalAlignment="Stretch" />

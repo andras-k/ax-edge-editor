@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Avalonia.Media;
+using AxEdgeEditor.App.Resources;
 using AxEdgeEditor.App.Services;
 using AxEdgeEditor.Core.Model;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -23,7 +24,7 @@ public sealed record ToneRow(int Number, string Name, int Category, IReadOnlyLis
     public IReadOnlyList<string> UsedInLabels => UsedIn.Select(n => $"P{n:000}").ToList();
     public bool Unused => UsedIn.Count == 0;
     public bool IsDuplicate => SameNameCount > 1;
-    public string DuplicateLabel => $"{SameNameCount}× jméno";
+    public string DuplicateLabel => Localization.Format(Strings.LibDuplicateLabel, SameNameCount);
 }
 
 public sealed record LibraryFilter(string Key, string Label, int Count);
@@ -57,16 +58,16 @@ public sealed partial class LibraryViewModel : ViewModelBase
         var initTones = library.Tones.Where(t => t.IsInit).Select(t => t.Number).ToHashSet();
         Filters =
         [
-            new("all", "Všechny", _allTones.Count),
-            new("unused", "Nepoužité", _allTones.Count(t => t.Unused && !initTones.Contains(t.Number))),
-            new("dup", "Duplicity jmen", _allTones.Count(t => t.IsDuplicate)),
-            new("init", "Prázdné (INIT)", initTones.Count),
+            new("all", Strings.FilterAll, _allTones.Count),
+            new("unused", Strings.FilterUnused, _allTones.Count(t => t.Unused && !initTones.Contains(t.Number))),
+            new("dup", Strings.FilterDup, _allTones.Count(t => t.IsDuplicate)),
+            new("init", Strings.FilterInit, initTones.Count),
         ];
         _initTones = initTones;
 
-        ProgramsSummary = $"{_allPrograms.Count} slotů · {_allPrograms.Count(p => !p.PresetOnly)} s tvými zvuky";
-        TonesSummary = $"{_allTones.Count} slotů · {_allTones.Count - initTones.Count} pojmenovaných · " +
-                       $"{_allTones.Count(t => !t.Unused)} v programech";
+        ProgramsSummary = Localization.Format(Strings.LibProgramsSummary, _allPrograms.Count, _allPrograms.Count(p => !p.PresetOnly));
+        TonesSummary = Localization.Format(Strings.LibTonesSummary, _allTones.Count, _allTones.Count - initTones.Count,
+            _allTones.Count(t => !t.Unused));
         SelectedFilter = Filters[0];
     }
 

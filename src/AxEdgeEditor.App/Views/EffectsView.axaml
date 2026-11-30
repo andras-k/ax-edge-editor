@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:AxEdgeEditor.App.ViewModels"
+             xmlns:res="using:AxEdgeEditor.App.Resources"
              x:Class="AxEdgeEditor.App.Views.EffectsView"
              x:DataType="vm:EffectsViewModel">
 
@@ -9,15 +10,15 @@
 
             <Border Background="{StaticResource InfoBgBrush}" CornerRadius="8" Padding="14,10" IsVisible="{Binding !HasCatalog}">
                 <TextBlock Foreground="{StaticResource InfoTextBrush}" FontSize="12" TextWrapping="Wrap"
-                           Text="Nenašel jsem docs/effects.json s názvy efektů (z Roland Parameter Guide) – typy a parametry ukazuju čísly." />
+                           Text="{x:Static res:Strings.EffNoCatalog}" />
             </Border>
 
             <!-- ===== Signal flow ===== -->
             <Border Classes="panel">
                 <StackPanel Spacing="10">
                     <DockPanel>
-                        <TextBlock Classes="h2" Text="Signálová cesta" VerticalAlignment="Center" />
-                        <TextBlock Classes="muted" Text="Klikni na efekt pro úpravu" Margin="12,0,0,0" VerticalAlignment="Center" />
+                        <TextBlock Classes="h2" Text="{x:Static res:Strings.EffSignalPath}" VerticalAlignment="Center" />
+                        <TextBlock Classes="muted" Text="{x:Static res:Strings.EffClickToEdit}" Margin="12,0,0,0" VerticalAlignment="Center" />
                     </DockPanel>
                     <Grid ColumnDefinitions="*,16,200">
                         <!-- per part -->
@@ -40,11 +41,11 @@
                                                 <TextBlock Text="{Binding Mfx.Summary}" FontWeight="Medium" TextTrimming="CharacterEllipsis" />
                                             </StackPanel>
                                         </Button>
-                                        <CheckBox Grid.Column="4" IsChecked="{Binding FollowToneMfx}" Content="MFX ze zvuku" FontSize="11"
-                                                  ToolTip.Tip="Follow Tone MFX: part použije efekt uložený přímo ve zvuku místo efektu programu." />
+                                        <CheckBox Grid.Column="4" IsChecked="{Binding FollowToneMfx}" Content="{x:Static res:Strings.EffToneMfx}" FontSize="11"
+                                                  ToolTip.Tip="{x:Static res:Strings.EffToneMfxTip}" />
                                         <TextBlock Grid.Column="5" Text="→" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource FaintBrush}" />
                                         <ToggleButton Grid.Column="6" Classes="source" IsChecked="{Binding ToIfx}" Content="{Binding OutputLabel}"
-                                                      ToolTip.Tip="Output Assign: rovnou na výstup (DRY), nebo přes společný IFX." />
+                                                      ToolTip.Tip="{x:Static res:Strings.EffOutputTip}" />
                                     </Grid>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
@@ -90,7 +91,7 @@
                             <TextBlock Classes="h2" Text="{Binding Title}" />
                         </StackPanel>
                         <ComboBox Grid.Column="2" ItemsSource="{Binding TypeOptions}" SelectedIndex="{Binding Type}" Width="300" MaxDropDownHeight="420" Margin="0,0,12,0" />
-                        <ToggleSwitch Grid.Column="3" IsChecked="{Binding Switch}" OnContent="Zapnuto" OffContent="Vypnuto" />
+                        <ToggleSwitch Grid.Column="3" IsChecked="{Binding Switch}" OnContent="{x:Static res:Strings.On}" OffContent="{x:Static res:Strings.Off}" />
                     </Grid>
 
                     <Grid ColumnDefinitions="*,24,*" IsVisible="{Binding HasSends}">
@@ -114,8 +115,8 @@
                     </Grid>
 
                     <StackPanel Spacing="8">
-                        <TextBlock Classes="caption" Text="PARAMETRY" />
-                        <TextBlock Classes="muted" Text="Tento typ nemá žádné parametry." IsVisible="{Binding HasNoParameters}" />
+                        <TextBlock Classes="caption" Text="{x:Static res:Strings.EffParameters}" />
+                        <TextBlock Classes="muted" Text="{x:Static res:Strings.EffNoParameters}" IsVisible="{Binding HasNoParameters}" />
                         <ItemsControl ItemsSource="{Binding Parameters}">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate><UniformGrid Columns="4" ColumnSpacing="10" RowSpacing="8" /></ItemsPanelTemplate>
@@ -139,16 +140,16 @@
                     </StackPanel>
 
                     <StackPanel Spacing="8" IsVisible="{Binding HasControls}">
-                        <TextBlock Classes="caption" Text="OVLÁDÁNÍ EFEKTU (MFX CTRL)" />
+                        <TextBlock Classes="caption" Text="{x:Static res:Strings.EffControls}" />
                         <ItemsControl ItemsSource="{Binding Controls}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="vm:EffectControlViewModel">
                                     <Border Classes="tile" Margin="0,0,0,4" Padding="10,4">
                                         <Grid ColumnDefinitions="110,*,16,140,16,140">
                                             <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
-                                            <ComboBox Grid.Column="1" ItemsSource="{x:Static vm:EffectControlViewModel.SourceOptions}" SelectedIndex="{Binding Source}" HorizontalAlignment="Stretch" MaxDropDownHeight="360" ToolTip.Tip="Zdroj (ovladač nebo CC)" />
-                                            <NumericUpDown Grid.Column="3" Value="{Binding Sens}" Minimum="-63" Maximum="63" FormatString="+0;-0;0" ToolTip.Tip="Citlivost −63…+63" />
-                                            <ComboBox Grid.Column="5" ItemsSource="{x:Static vm:EffectControlViewModel.AssignOptions}" SelectedIndex="{Binding Assign}" HorizontalAlignment="Stretch" ToolTip.Tip="Cílový parametr (závisí na typu efektu)" />
+                                            <ComboBox Grid.Column="1" ItemsSource="{x:Static vm:EffectControlViewModel.SourceOptions}" SelectedIndex="{Binding Source}" HorizontalAlignment="Stretch" MaxDropDownHeight="360" ToolTip.Tip="{x:Static res:Strings.EffSourceTip}" />
+                                            <NumericUpDown Grid.Column="3" Value="{Binding Sens}" Minimum="-63" Maximum="63" FormatString="+0;-0;0" ToolTip.Tip="{x:Static res:Strings.EffSensTip}" />
+                                            <ComboBox Grid.Column="5" ItemsSource="{x:Static vm:EffectControlViewModel.AssignOptions}" SelectedIndex="{Binding Assign}" HorizontalAlignment="Stretch" ToolTip.Tip="{x:Static res:Strings.EffAssignTip}" />
                                         </Grid>
                                     </Border>
                                 </DataTemplate>

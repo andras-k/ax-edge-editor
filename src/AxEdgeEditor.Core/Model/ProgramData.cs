@@ -190,8 +190,8 @@ public sealed class ProgramPart(int number, BlockData tone, BlockData zone)
     /// <summary>Zone controller switches 00 0A–00 17, in map order.</summary>
     public static readonly string[] ControllerNames =
     [
-        "Ribbon pozice", "Ribbon tlak", "Mod bar", "Pedál", "Knob", "Aftertouch", "Volume knob",
-        "Tlačítko 1", "Tlačítko 2", "Tlačítko 3", "Tlačítko 4", "Tlačítko 5", "Tlačítko 6", "Tlačítko 7",
+        "Ribbon position", "Ribbon pressure", "Mod bar", "Pedal", "Knob", "Aftertouch", "Volume knob",
+        "Button 1", "Button 2", "Button 3", "Button 4", "Button 5", "Button 6", "Button 7",
     ];
 
     public bool ControllerEnabled(int index) => ZoneBlock.Get(0x0A + index) != 0;

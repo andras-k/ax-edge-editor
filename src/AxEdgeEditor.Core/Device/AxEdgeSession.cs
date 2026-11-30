@@ -64,7 +64,7 @@ public sealed class AxEdgeSession : IDisposable
             ct.ThrowIfCancellationRequested();
             var data = ReadProgram(n);
             programs.Add(new ProgramSlot(n, data));
-            progress?.Report(new BackupProgress("Programy", n, AxEdgeMap.UserProgramCount, data.Name));
+            progress?.Report(new BackupProgress("Programs", n, AxEdgeMap.UserProgramCount, data.Name));
         }
 
         var tones = new List<ToneInfo>(AxEdgeMap.UserToneCount);
@@ -73,7 +73,7 @@ public sealed class AxEdgeSession : IDisposable
             ct.ThrowIfCancellationRequested();
             var info = ReadToneInfo(n);
             tones.Add(info);
-            progress?.Report(new BackupProgress("Zvuky", n, AxEdgeMap.UserToneCount, info.Name));
+            progress?.Report(new BackupProgress("Tones", n, AxEdgeMap.UserToneCount, info.Name));
         }
 
         var id = Identify();
@@ -123,7 +123,7 @@ public sealed class AxEdgeSession : IDisposable
     private void Write(RolandAddress address, byte[] data)
     {
         if (!WritesEnabled)
-            throw new WriteBlockedException("Zápis do nástroje je vypnutý (režim jen pro čtení).");
+            throw new WriteBlockedException("Writing to the unit is disabled (read-only mode).");
         var waited = Environment.TickCount64;
         lock (_gate)
         {

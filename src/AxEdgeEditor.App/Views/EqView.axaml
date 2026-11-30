@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:AxEdgeEditor.App.ViewModels"
+             xmlns:res="using:AxEdgeEditor.App.Resources"
              xmlns:c="using:AxEdgeEditor.App.Controls"
              x:Class="AxEdgeEditor.App.Views.EqView"
              x:DataType="vm:EqViewModel">
@@ -19,13 +20,13 @@
                                     <Border Width="10" Height="10" CornerRadius="3" Background="{Binding Brush}" />
                                     <TextBlock Classes="h2" Text="{Binding Title}" TextTrimming="CharacterEllipsis" MaxWidth="260" />
                                 </StackPanel>
-                                <ToggleSwitch Grid.Column="2" IsChecked="{Binding Switch}" OnContent="EQ zap." OffContent="EQ vyp." Margin="0,-6" />
+                                <ToggleSwitch Grid.Column="2" IsChecked="{Binding Switch}" OnContent="{x:Static res:Strings.EqOn}" OffContent="{x:Static res:Strings.EqOff}" Margin="0,-6" />
                             </Grid>
 
                             <c:EqCurveControl Eq="{Binding Eq}" Stroke="{Binding Brush}" Version="{Binding Version}" />
 
                             <Grid ColumnDefinitions="64,*,64" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="2">
-                                <TextBlock Text="Vstup" Classes="muted" VerticalAlignment="Center" />
+                                <TextBlock Text="{x:Static res:Strings.EqInput}" Classes="muted" VerticalAlignment="Center" />
                                 <Slider Grid.Column="1" Minimum="-24" Maximum="24" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding InputGain}" />
                                 <TextBlock Grid.Column="2" Classes="mono" Text="{Binding InputGainLabel}" HorizontalAlignment="Right" VerticalAlignment="Center" />
 

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="PrevProgram" xml:space="preserve"><value>Předchozí program</value></data>
+  <data name="NextProgram" xml:space="preserve"><value>Další program</value></data>
+  <data name="ProgramNameTip" xml:space="preserve"><value>Jméno programu (max. 16 znaků, bez diakritiky)</value></data>
+  <data name="ProgramTempoTip" xml:space="preserve"><value>Tempo programu (BPM)</value></data>
+  <data name="Live" xml:space="preserve"><value>Živě</value></data>
+  <data name="LiveTip" xml:space="preserve"><value>Živá editace: nástroj přepne na tento program a každou změnu hned pošle do jeho dočasné paměti, takže ji slyšíš. Do slotu se nic neuloží, dokud nedáš Uložit.</value></data>
+  <data name="ConnectionTip" xml:space="preserve"><value>Vybrat, k čemu se editor připojí</value></data>
+  <data name="Connection" xml:space="preserve"><value>Připojení</value></data>
+  <data name="SearchAgain" xml:space="preserve"><value>Hledat znovu</value></data>
+  <data name="ConnectedMark" xml:space="preserve"><value>● připojeno</value></data>
+  <data name="ConnectionHelp" xml:space="preserve"><value>Bluetooth: zapni Bluetooth na AX-Edge a klikni na „Hledat znovu“. Ve Windows ho ručně nepáruj – editor ho při připojení spáruje sám (AX-Edge mluví MIDI jen na spojení, na kterém se spároval). Uložení do nástroje si vždy nejdřív zazálohuje původní obsah slotu.</value></data>
+  <data name="Revert" xml:space="preserve"><value>Vrátit změny</value></data>
+  <data name="Save" xml:space="preserve"><value>Uložit</value></data>
+  <data name="SaveTo" xml:space="preserve"><value>Uložit do {0}…</value></data>
+  <data name="NavProgram" xml:space="preserve"><value>Program</value></data>
+  <data name="NavLibrary" xml:space="preserve"><value>Knihovna</value></data>
+  <data name="NavBackups" xml:space="preserve"><value>Zálohy</value></data>
+  <data name="NavSystem" xml:space="preserve"><value>Systém</value></data>
+  <data name="MyPrograms" xml:space="preserve"><value>MOJE PROGRAMY</value></data>
+  <data name="Language" xml:space="preserve"><value>JAZYK</value></data>
+  <data name="ScreenNotReady" xml:space="preserve"><value>Tahle obrazovka zatím není hotová.</value></data>
+  <data name="TabParts" xml:space="preserve"><value>Party a zóny</value></data>
+  <data name="TabControllers" xml:space="preserve"><value>Ovladače</value></data>
+  <data name="TabEffects" xml:space="preserve"><value>Efekty</value></data>
+  <data name="KeyRange" xml:space="preserve"><value>Rozsah kláves</value></data>
+  <data name="KeyRangeHint" xml:space="preserve"><value>Táhni konce pruhů nebo celý pruh · klik vybere part</value></data>
+  <data name="Velocity" xml:space="preserve"><value>Síla úhozu (velocity)</value></data>
+  <data name="VelocityHint" xml:space="preserve"><value>Vrstvení podle síly úhozu, 1–127</value></data>
+  <data name="SectionNotReady" xml:space="preserve"><value>Tahle sekce zatím není hotová. Data se čtou i ukládají celá, jen pro ně ještě není editor.</value></data>
+  <data name="CaptionTone" xml:space="preserve"><value>ZVUK</value></data>
+  <data name="CaptionKeyboard" xml:space="preserve"><value>KLAVIATURA</value></data>
+  <data name="From" xml:space="preserve"><value>Od</value></data>
+  <data name="To" xml:space="preserve"><value>Do</value></data>
+  <data name="KeyLowTip" xml:space="preserve"><value>Nejnižší nota, např. C2 nebo F#3</value></data>
+  <data name="KeyHighTip" xml:space="preserve"><value>Nejvyšší nota, např. B3 nebo G9</value></data>
+  <data name="FadeLow" xml:space="preserve"><value>Fade dole</value></data>
+  <data name="FadeHigh" xml:space="preserve"><value>Fade nahoře</value></data>
+  <data name="VelocityFrom" xml:space="preserve"><value>Velocity od</value></data>
+  <data name="VelocityTo" xml:space="preserve"><value>Velocity do</value></data>
+  <data name="ArpInZone" xml:space="preserve"><value>Arpeggio v této zóně</value></data>
+  <data name="CaptionMix" xml:space="preserve"><value>MIX A LADĚNÍ</value></data>
+  <data name="CaptionPlaying" xml:space="preserve"><value>HRANÍ</value></data>
+  <data name="BendSemitones" xml:space="preserve"><value>{0} půlt.</value></data>
+  <data name="ZoneOff" xml:space="preserve"><value>(vypnuto)</value></data>
+  <data name="CtrlSystemInfo" xml:space="preserve"><value>Tento program bere funkce ovladačů ze systémových nastavení. Přepni zdroj na „Program“, pokud chceš pro tenhle program vlastní přiřazení.</value></data>
+  <data name="CtrlOnUnit" xml:space="preserve"><value>Ovladače na nástroji</value></data>
+  <data name="CtrlSourceTip" xml:space="preserve"><value>Odkud se funkce bere: z programu, nebo ze systémových nastavení. Kliknutím přepneš.</value></data>
+  <data name="CtrlMatrixTitle" xml:space="preserve"><value>Na který part ovladač působí</value></data>
+  <data name="CtrlMatrixHint" xml:space="preserve"><value>Zaškrtnutý part reaguje na daný ovladač.</value></data>
+  <data name="CtrlController" xml:space="preserve"><value>OVLADAČ</value></data>
+  <data name="CtrlRibbonPosition" xml:space="preserve"><value>Ribbon – pozice</value></data>
+  <data name="CtrlRibbonPressure" xml:space="preserve"><value>Ribbon – tlak</value></data>
+  <data name="CtrlPedal" xml:space="preserve"><value>Pedál</value></data>
+  <data name="CtrlButton" xml:space="preserve"><value>Tlačítko {0}</value></data>
+  <data name="CtrlVerify" xml:space="preserve"><value>ověřit</value></data>
+  <data name="EffNoCatalog" xml:space="preserve"><value>Nenašel jsem docs/effects.json s názvy efektů (z Roland Parameter Guide) – typy a parametry ukazuju čísly.</value></data>
+  <data name="EffSignalPath" xml:space="preserve"><value>Signálová cesta</value></data>
+  <data name="EffClickToEdit" xml:space="preserve"><value>Klikni na efekt pro úpravu</value></data>
+  <data name="EffToneMfx" xml:space="preserve"><value>MFX ze zvuku</value></data>
+  <data name="EffToneMfxTip" xml:space="preserve"><value>Follow Tone MFX: part použije efekt uložený přímo ve zvuku místo efektu programu.</value></data>
+  <data name="EffOutputTip" xml:space="preserve"><value>Output Assign: rovnou na výstup (DRY), nebo přes společný IFX.</value></data>
+  <data name="On" xml:space="preserve"><value>Zapnuto</value></data>
+  <data name="Off" xml:space="preserve"><value>Vypnuto</value></data>
+  <data name="EffParameters" xml:space="preserve"><value>PARAMETRY</value></data>
+  <data name="EffNoParameters" xml:space="preserve"><value>Tento typ nemá žádné parametry.</value></data>
+  <data name="EffControls" xml:space="preserve"><value>OVLÁDÁNÍ EFEKTU (MFX CTRL)</value></data>
+  <data name="EffSourceTip" xml:space="preserve"><value>Zdroj (ovladač nebo CC)</value></data>
+  <data name="EffSensTip" xml:space="preserve"><value>Citlivost −63…+63</value></data>
+  <data name="EffAssignTip" xml:space="preserve"><value>Cílový parametr (závisí na typu efektu)</value></data>
+  <data name="EffPartMfx" xml:space="preserve"><value>MFX partu {0}</value></data>
+  <data name="EffIfxTitle" xml:space="preserve"><value>IFX (společný insert)</value></data>
+  <data name="EffOffSuffix" xml:space="preserve"><value>{0} (vyp.)</value></data>
+  <data name="EffControlN" xml:space="preserve"><value>Ovládání {0}</value></data>
+  <data name="EffTarget" xml:space="preserve"><value>Cíl {0}</value></data>
+  <data name="EqOn" xml:space="preserve"><value>EQ zap.</value></data>
+  <data name="EqOff" xml:space="preserve"><value>EQ vyp.</value></data>
+  <data name="EqInput" xml:space="preserve"><value>Vstup</value></data>
+  <data name="LibSearch" xml:space="preserve"><value>Hledat program nebo zvuk…</value></data>
+  <data name="LibPrograms" xml:space="preserve"><value>Programy</value></data>
+  <data name="LibName" xml:space="preserve"><value>NÁZEV</value></data>
+  <data name="LibTonesInParts" xml:space="preserve"><value>ZVUKY V PARTECH</value></data>
+  <data name="LibPresetsOnly" xml:space="preserve"><value>jen presety</value></data>
+  <data name="LibTones" xml:space="preserve"><value>Zvuky</value></data>
+  <data name="LibUsedIn" xml:space="preserve"><value>POUŽITO V</value></data>
+  <data name="LibDuplicateTip" xml:space="preserve"><value>Stejné jméno má víc zvuků</value></data>
+  <data name="LibUnused" xml:space="preserve"><value>nepoužitý</value></data>
+  <data name="LibDuplicateLabel" xml:space="preserve"><value>{0}× jméno</value></data>
+  <data name="FilterAll" xml:space="preserve"><value>Všechny</value></data>
+  <data name="FilterUnused" xml:space="preserve"><value>Nepoužité</value></data>
+  <data name="FilterDup" xml:space="preserve"><value>Duplicity jmen</value></data>
+  <data name="FilterInit" xml:space="preserve"><value>Prázdné (INIT)</value></data>
+  <data name="LibProgramsSummary" xml:space="preserve"><value>{0} slotů · {1} s tvými zvuky</value></data>
+  <data name="LibTonesSummary" xml:space="preserve"><value>{0} slotů · {1} pojmenovaných · {2} v programech</value></data>
+  <data name="NotConnected" xml:space="preserve"><value>Nepřipojeno</value></data>
+  <data name="ConnNoResponse" xml:space="preserve"><value>neodpovídá</value></data>
+  <data name="ConnNoIdentity" xml:space="preserve"><value>{0} neodpověděl na Identity Request. Je to AX-Edge a je zapnutý příjem SysEx (SYSTEM: MIDI RX → Receive Exclusive)?</value></data>
+  <data name="ConnVirtualLabel" xml:space="preserve"><value>Virtuální AX-Edge · záloha {0}</value></data>
+  <data name="ConnFailed" xml:space="preserve"><value>Připojení k „{0}“ selhalo: {1}</value></data>
+  <data name="NoUnitNoBackup" xml:space="preserve"><value>Nenašel jsem AX-Edge ani zálohu. Připoj nástroj, nebo nastav AXEDGE_BACKUP na složku se zálohou.</value></data>
+  <data name="StartupFailed" xml:space="preserve"><value>Spuštění selhalo: {0}</value></data>
+  <data name="ProgramLoadFailed" xml:space="preserve"><value>Program {0} se nepodařilo načíst: {1}</value></data>
+  <data name="ConnBluetoothDetail" xml:space="preserve"><value>Bluetooth LE MIDI · při připojení se spáruje (cca 5 s)</value></data>
+  <data name="ConnOtherDevice" xml:space="preserve"><value>jiné MIDI zařízení</value></data>
+  <data name="VirtualName" xml:space="preserve"><value>Virtuální AX-Edge</value></data>
+  <data name="VirtualDetail" xml:space="preserve"><value>záloha {0} · změny jen v paměti</value></data>
+  <data name="DirtyOne" xml:space="preserve"><value>Neuloženo · 1 změna</value></data>
+  <data name="DirtyFew" xml:space="preserve"><value>Neuloženo · {0} změny</value></data>
+  <data name="DirtyMany" xml:space="preserve"><value>Neuloženo · {0} změn</value></data>
+  <data name="LiveSendFailed" xml:space="preserve"><value>Živá editace: odeslání selhalo ({0}). Podrobnosti v logu.</value></data>
+  <data name="LiveStartFailed" xml:space="preserve"><value>Živá editace se nezapnula: {0}</value></data>
+  <data name="Reverted" xml:space="preserve"><value>Změny vráceny.</value></data>
+  <data name="WritesDisabled" xml:space="preserve"><value>Zápis do nástroje je vypnutý.</value></data>
+  <data name="Saving" xml:space="preserve"><value>Ukládám do {0}…</value></data>
+  <data name="VerifyMismatch" xml:space="preserve"><value>kontrola po zápisu nesedí v bloku {0}</value></data>
+  <data name="Saved" xml:space="preserve"><value>Uloženo do {0}.</value></data>
+  <data name="SavedWithBackup" xml:space="preserve"><value>Uloženo do {0} a ověřeno. Původní obsah slotu je v {1}</value></data>
+  <data name="SaveFailed" xml:space="preserve"><value>Uložení selhalo: {0}</value></data>
+</root>

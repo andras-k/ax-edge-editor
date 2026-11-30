@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:AxEdgeEditor.App.ViewModels"
+             xmlns:res="using:AxEdgeEditor.App.Resources"
              x:Class="AxEdgeEditor.App.Views.ControllersView"
              x:DataType="vm:ControllersViewModel">
 
@@ -8,7 +9,7 @@
         <Border DockPanel.Dock="Top" Background="{StaticResource InfoBgBrush}" CornerRadius="8" Padding="14,10" Margin="0,0,0,16"
                 IsVisible="{Binding UsesSystemControllers}">
             <TextBlock Foreground="{StaticResource InfoTextBrush}" FontSize="12" TextWrapping="Wrap"
-                       Text="Tento program bere funkce ovladačů ze systémových nastavení. Přepni zdroj na „Program“, pokud chceš pro tenhle program vlastní přiřazení." />
+                       Text="{x:Static res:Strings.CtrlSystemInfo}" />
         </Border>
 
         <Grid ColumnDefinitions="1.25*,16,*">
@@ -16,7 +17,7 @@
             <!-- Functions -->
             <Border Classes="panel">
                 <DockPanel>
-                    <TextBlock DockPanel.Dock="Top" Classes="h2" Text="Ovladače na nástroji" Margin="0,0,0,12" />
+                    <TextBlock DockPanel.Dock="Top" Classes="h2" Text="{x:Static res:Strings.CtrlOnUnit}" Margin="0,0,0,12" />
                     <ScrollViewer HorizontalScrollBarVisibility="Disabled">
                         <ItemsControl ItemsSource="{Binding Functions}">
                             <ItemsControl.ItemTemplate>
@@ -27,7 +28,7 @@
                                             <ComboBox Grid.Column="1" ItemsSource="{Binding Options}" SelectedIndex="{Binding Function}" HorizontalAlignment="Stretch" MaxDropDownHeight="360" Margin="0,0,10,0" />
                                             <TextBlock Grid.Column="2" Text="{Binding Mode}" Classes="muted" VerticalAlignment="Center" />
                                             <ToggleButton Grid.Column="3" Classes="source" IsChecked="{Binding IsSystem}" Content="{Binding SourceLabel}"
-                                                          ToolTip.Tip="Odkud se funkce bere: z programu, nebo ze systémových nastavení. Kliknutím přepneš." />
+                                                          ToolTip.Tip="{x:Static res:Strings.CtrlSourceTip}" />
                                         </Grid>
                                     </Border>
                                 </DataTemplate>
@@ -41,11 +42,11 @@
             <Border Grid.Column="2" Classes="panel">
                 <DockPanel>
                     <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,12">
-                        <TextBlock Classes="h2" Text="Na který part ovladač působí" />
-                        <TextBlock Classes="muted" Text="Zaškrtnutý part reaguje na daný ovladač." />
+                        <TextBlock Classes="h2" Text="{x:Static res:Strings.CtrlMatrixTitle}" />
+                        <TextBlock Classes="muted" Text="{x:Static res:Strings.CtrlMatrixHint}" />
                     </StackPanel>
                     <Grid DockPanel.Dock="Top" ColumnDefinitions="*,44,44,44,44" Margin="10,0,10,6">
-                        <TextBlock Text="Ovladač" Classes="caption" VerticalAlignment="Center" />
+                        <TextBlock Text="{x:Static res:Strings.CtrlController}" Classes="caption" VerticalAlignment="Center" />
                         <ItemsControl Grid.Column="1" Grid.ColumnSpan="4" ItemsSource="{Binding Parts}">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate><UniformGrid Columns="4" /></ItemsPanelTemplate>

@@ -10,6 +10,9 @@ public sealed class AppSettings
     /// <summary>Key of the last connection ("Usb:AX-Edge", "Bluetooth:AX-Edge", "Virtual").</summary>
     public string? LastConnection { get; set; }
 
+    /// <summary>UI language ("en", "cs"); null = follow Windows.</summary>
+    public string? Language { get; set; }
+
     private static string FilePath =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "AxEdgeEditor", "settings.json");
 

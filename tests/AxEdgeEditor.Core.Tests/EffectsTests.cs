@@ -79,9 +79,9 @@ public class EffectsTests
         var cat = new EffectCatalog();
         cat.Mfx[1] = new EffectCatalog.TypeInfo { Name = "Equalizer", Parameters = ["Low Freq"] };
         Assert.Equal("Equalizer", cat.MfxName(1));
-        Assert.Equal("MFX typ 40", cat.MfxName(40));
+        Assert.Equal("MFX type 40", cat.MfxName(40));
         Assert.Equal("Low Freq", EffectCatalog.ParameterName(cat.Mfx, 1, 1));
-        Assert.Equal("Parametr 2", EffectCatalog.ParameterName(cat.Mfx, 1, 2));
+        Assert.Equal("Parameter 2", EffectCatalog.ParameterName(cat.Mfx, 1, 2));
     }
 
     [Fact]

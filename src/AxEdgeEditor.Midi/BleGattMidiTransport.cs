@@ -31,7 +31,7 @@ public sealed class BleGattMidiTransport : IMidiTransport
     public static async Task<string> PairAsync(ulong address)
     {
         using var device = await BluetoothLEDevice.FromBluetoothAddressAsync(address)
-                           ?? throw new IOException("Bluetooth zařízení nenalezeno.");
+                           ?? throw new IOException("Bluetooth device not found.");
         var info = device.DeviceInformation;
         if (info.Pairing.IsPaired) return "AlreadyPaired";
         var custom = info.Pairing.Custom;
@@ -158,14 +158,14 @@ public sealed class BleGattMidiTransport : IMidiTransport
     public static async Task<BleGattMidiTransport> OpenByAddressAsync(ulong address, string name)
     {
         var device = await BluetoothLEDevice.FromBluetoothAddressAsync(address)
-                     ?? throw new IOException($"Bluetooth zařízení „{name}“ nenalezeno (je zapnuté a v dosahu?).");
+                     ?? throw new IOException($"Bluetooth device \"{name}\" not found (is it on and in range?).");
         return await OpenDeviceAsync(device, name);
     }
 
     public static async Task<BleGattMidiTransport> OpenAsync(string deviceId, string name)
     {
         var device = await BluetoothLEDevice.FromIdAsync(deviceId)
-                     ?? throw new IOException($"Bluetooth zařízení „{name}“ se nepodařilo otevřít (je spárované a zapnuté?).");
+                     ?? throw new IOException($"Could not open Bluetooth device \"{name}\" (is it paired and on?).");
         return await OpenDeviceAsync(device, name);
     }
 
@@ -180,7 +180,7 @@ public sealed class BleGattMidiTransport : IMidiTransport
         var userLog = log;
         log = s => { userLog?.Invoke(s); Log.Info("BLE", s); };
         var device = await BluetoothLEDevice.FromBluetoothAddressAsync(address)
-                     ?? throw new IOException($"Bluetooth zařízení „{name}“ nenalezeno (je zapnuté a v dosahu?).");
+                     ?? throw new IOException($"Bluetooth device \"{name}\" not found (is it on and in range?).");
 
         // A connection that re-uses an old bond is encrypted, but the AX-Edge never starts MIDI on it.
         // So drop any existing Windows pairing and pair again on the new connection.
@@ -191,7 +191,7 @@ public sealed class BleGattMidiTransport : IMidiTransport
             device.Dispose();
             await Task.Delay(1500);
             device = await BluetoothLEDevice.FromBluetoothAddressAsync(address)
-                     ?? throw new IOException($"Bluetooth zařízení „{name}“ nenalezeno (je zapnuté a v dosahu?).");
+                     ?? throw new IOException($"Bluetooth device \"{name}\" not found (is it on and in range?).");
         }
         var session = await GattSession.FromDeviceIdAsync(device.BluetoothDeviceId);
         session.MaintainConnection = true; // keep the link so Windows can't drop it after pairing
@@ -207,7 +207,7 @@ public sealed class BleGattMidiTransport : IMidiTransport
             var result = await pairing.Custom.PairAsync(DevicePairingKinds.ConfirmOnly, DevicePairingProtectionLevel.Encryption);
             log?.Invoke($"pairing on the open link: {result.Status}, link {device.ConnectionStatus}");
             if (result.Status is not (DevicePairingResultStatus.Paired or DevicePairingResultStatus.AlreadyPaired))
-                throw new IOException($"Párování s „{name}“ selhalo ({result.Status}).");
+                throw new IOException($"Pairing with \"{name}\" failed ({result.Status}).");
         }
         else
         {
@@ -219,7 +219,7 @@ public sealed class BleGattMidiTransport : IMidiTransport
         // wait for the install to settle, then fetch everything again on a fresh device object.
         await Task.Delay(2500);
         var fresh = await BluetoothLEDevice.FromBluetoothAddressAsync(address)
-                    ?? throw new IOException($"„{name}“ po spárování nenalezeno.");
+                    ?? throw new IOException($"\"{name}\" not found after pairing.");
         log?.Invoke($"re-opened after pairing: link {fresh.ConnectionStatus}");
         var transport = await OpenDeviceAsync(fresh, name);
         Log.Info("BLE", $"connected to {name} {address:X12}: {Diagnostics}");
@@ -247,7 +247,7 @@ public sealed class BleGattMidiTransport : IMidiTransport
 
         var services = await device.GetGattServicesForUuidAsync(MidiService, BluetoothCacheMode.Uncached);
         if (services.Status != GattCommunicationStatus.Success || services.Services.Count == 0)
-            throw new IOException($"„{name}“ nenabízí Bluetooth MIDI službu (stav {services.Status}). Je nástroj zapnutý a není připojený k jinému zařízení?");
+            throw new IOException($"\"{name}\" does not offer the Bluetooth MIDI service (status {services.Status}). Is the unit on and not connected to another device?");
 
         var service = services.Services[0];
         try
@@ -266,10 +266,10 @@ public sealed class BleGattMidiTransport : IMidiTransport
 
         var chars = await service.GetCharacteristicsForUuidAsync(MidiCharacteristic, BluetoothCacheMode.Uncached);
         if (chars.Status == GattCommunicationStatus.AccessDenied)
-            throw new IOException($"Windows drží MIDI službu „{name}“ pro svůj vlastní ovladač (zařízení je spárované ve Windows). " +
-                                  "Odeber AX-Edge v Nastavení → Bluetooth a zařízení a připoj se znovu – editor ho najde sám.");
+            throw new IOException($"Windows holds the MIDI service of \"{name}\" for its own driver (the device is paired in Windows). " +
+                                  "Remove the AX-Edge in Settings → Bluetooth & devices and connect again – the editor finds it by itself.");
         if (chars.Status != GattCommunicationStatus.Success || chars.Characteristics.Count == 0)
-            throw new IOException($"MIDI charakteristika na „{name}“ není dostupná (stav {chars.Status}).");
+            throw new IOException($"The MIDI characteristic on \"{name}\" is not available (status {chars.Status}).");
         var characteristic = chars.Characteristics[0];
 
         var transport = new BleGattMidiTransport(device, session, characteristic, name);
@@ -278,7 +278,7 @@ public sealed class BleGattMidiTransport : IMidiTransport
         if (notify.Status != GattCommunicationStatus.Success)
         {
             transport.Dispose();
-            throw new IOException($"Přihlášení k MIDI notifikacím na „{name}“ selhalo (stav {notify.Status}).");
+            throw new IOException($"Subscribing to MIDI notifications on \"{name}\" failed (status {notify.Status}).");
         }
         try
         {
@@ -361,13 +361,13 @@ public sealed class BleGattMidiTransport : IMidiTransport
                     continue;
                 }
                 if (await Task.WhenAny(write, Task.Delay(15000)) != write)
-                    throw new IOException("Zápis přes Bluetooth nedoběhl do 15 s (spojení se nejspíš přerušilo).");
+                    throw new IOException("A Bluetooth write did not finish within 15 s (the connection probably dropped).");
                 var result = await write;
                 WriteTimed?.Invoke(Environment.TickCount64 - started);
                 if (result.Status != GattCommunicationStatus.Success)
                     throw new IOException(result.ProtocolError is { } pe
-                        ? $"Zápis přes Bluetooth selhal (ATT chyba 0x{pe:X2}{(pe is 0x05 or 0x0F ? " – zařízení vyžaduje šifrované/spárované spojení" : "")})."
-                        : $"Zápis přes Bluetooth selhal (stav {result.Status}).");
+                        ? $"Bluetooth write failed (ATT error 0x{pe:X2}{(pe is 0x05 or 0x0F ? " – the device requires an encrypted/paired connection" : "")})."
+                        : $"Bluetooth write failed (status {result.Status}).");
             }
         }
         finally

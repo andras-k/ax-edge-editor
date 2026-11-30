@@ -1,11 +1,12 @@
-﻿using Avalonia;
+using Avalonia;
 using Avalonia.Headless;
 using Avalonia.Threading;
+using AxEdgeEditor.App.Services;
 using AxEdgeEditor.App.ViewModels;
 using AxEdgeEditor.App.Views;
 
 // Renders the editor's screens headlessly (virtual AX-Edge over a backup) and saves PNGs.
-// Usage: AxEdgeEditor.Screenshots <output folder> [backup folder]
+// Usage: AxEdgeEditor.Screenshots <output folder> [backup folder]   (AXEDGE_LANG=en|cs, default en)
 
 var outDir = args.Length > 0 ? args[0] : "screenshots";
 var backup = args.Length > 1 ? args[1] : null;
@@ -30,13 +31,15 @@ void Pump(Task task, int seconds = 60)
     task.GetAwaiter().GetResult();
 }
 
+var lang = Environment.GetEnvironmentVariable("AXEDGE_LANG") is "cs" ? "cs" : "en";
+Localization.Apply(lang);
 var vm = new MainViewModel();
 var window = new MainWindow { DataContext = vm, Width = 1440, Height = 900 };
 window.Show();
 // virtual unit only, unless the Bluetooth end-to-end test was asked for explicitly
 var btTest = Environment.GetEnvironmentVariable("AXEDGE_TEST_BT") == "1";
 Pump(vm.InitializeAsync(backup, virtualOnly: !btTest));
-if (!btTest && vm.ConnectionLabel.StartsWith("Virtuální") is false)
+if (!btTest && vm.CurrentConnection?.IsVirtual != true)
 {
     Console.Error.WriteLine($"refusing to continue: not on the virtual unit ({vm.ConnectionLabel})");
     return;
@@ -111,6 +114,16 @@ Shot("05-program-edited");
 Pump(vm.Editor.SaveCommand.ExecuteAsync(null));
 Console.WriteLine($"save status: {vm.Editor.Status}; dirty after save: {vm.Editor.IsDirty}");
 Shot("11-program-saved");
+
+// switch the language at runtime: same view-model, rebuilt window, unsaved edits kept
+vm.Editor.Parts[0].Level = 80;
+vm.Language = Localization.Languages.First(l => l.Code != lang);
+var old = window;
+window = new MainWindow { DataContext = vm, Width = 1440, Height = 900 };
+window.Show();
+old.CloseKeepingViewModel();
+Console.WriteLine($"language {Localization.Current}: dirty {vm.Editor.IsDirty}, label {vm.Editor.DirtyLabel}, connection {vm.ConnectionLabel}");
+Shot("12-language-switched");
 
 window.Close();
 Dispatcher.UIThread.RunJobs();

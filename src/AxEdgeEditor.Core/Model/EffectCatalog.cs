@@ -5,7 +5,7 @@ namespace AxEdgeEditor.Core.Model;
 /// <summary>
 /// Names for effect types and their parameters. The MIDI Implementation only gives numbers;
 /// names come from Roland's Parameter Guide and are loaded from effects.json when present.
-/// Without it everything is shown by number ("MFX typ 40", "Parametr 3").
+/// Without it everything is shown by number ("MFX type 40", "Parameter 3").
 /// </summary>
 public sealed class EffectCatalog
 {
@@ -33,14 +33,14 @@ public sealed class EffectCatalog
             ? JsonSerializer.Deserialize<EffectCatalog>(File.ReadAllText(path), new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? new()
             : new();
 
-    public string MfxName(int type) => Mfx.TryGetValue(type, out var t) && t.Name.Length > 0 ? t.Name : $"MFX typ {type}";
-    public string ChorusName(int type) => Chorus.TryGetValue(type, out var t) && t.Name.Length > 0 ? t.Name : $"Chorus typ {type}";
-    public string ReverbName(int type) => Reverb.TryGetValue(type, out var t) && t.Name.Length > 0 ? t.Name : $"Reverb typ {type}";
+    public string MfxName(int type) => Mfx.TryGetValue(type, out var t) && t.Name.Length > 0 ? t.Name : $"MFX type {type}";
+    public string ChorusName(int type) => Chorus.TryGetValue(type, out var t) && t.Name.Length > 0 ? t.Name : $"Chorus type {type}";
+    public string ReverbName(int type) => Reverb.TryGetValue(type, out var t) && t.Name.Length > 0 ? t.Name : $"Reverb type {type}";
 
     public static string ParameterName(Dictionary<int, TypeInfo> table, int type, int n) =>
         table.TryGetValue(type, out var t) && n - 1 < t.Parameters.Count && t.Parameters[n - 1].Length > 0
             ? t.Parameters[n - 1]
-            : $"Parametr {n}";
+            : $"Parameter {n}";
 
     /// <summary>Number of parameters the type actually uses, when the catalog knows the type (null otherwise).</summary>
     public static int? KnownParameterCount(Dictionary<int, TypeInfo> table, int type) =>

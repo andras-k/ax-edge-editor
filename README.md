@@ -1,25 +1,61 @@
 # AX Edge Editor
 
-Desktopová aplikace (C#, .NET 10, Avalonia) pro správu knihovny a úpravu programů v AX Edge.
-Primárně Windows; Avalonia nechává otevřenou cestu na macOS.
+A desktop app (C#, .NET 10, Avalonia) for managing the library and editing programs on a Roland AX-Edge keytar.
+Windows first; Avalonia keeps the door open for macOS. The UI is available in English and Czech.
 
-## Struktura
+## Structure
 
-- `src/AxEdgeEditor.App` – UI (Avalonia, MVVM přes CommunityToolkit.Mvvm)
-- `src/AxEdgeEditor.Core` – doménová logika: protokol, model programu (`ProgramData`), knihovna, zálohy, virtuální AX-Edge (bez závislosti na UI)
-- `src/AxEdgeEditor.Midi` – USB MIDI přes DryWetMIDI
-- `tools/AxEdgeEditor.Screenshots` – headless vykreslení obrazovek do PNG
-- `tests/AxEdgeEditor.Core.Tests` – xUnit testy pro Core
-- `tools/AxEdgeEditor.Probe` – konzolový prototyp komunikace s AX-Edge (jen čtení)
-- `docs/` – Roland AX-Edge MIDI Implementation (PDF + textová verze)
+- `src/AxEdgeEditor.App` – UI (Avalonia, MVVM with CommunityToolkit.Mvvm), localized texts in `Resources/Strings*.resx`
+- `src/AxEdgeEditor.Core` – domain logic: protocol, program model (`ProgramData`), library, backups, virtual AX-Edge, live edit (no UI dependency)
+- `src/AxEdgeEditor.Midi` – USB MIDI via DryWetMIDI, Bluetooth LE MIDI via WinRT GATT
+- `tools/AxEdgeEditor.Probe` – console tool for talking to the AX-Edge (read-only by default)
+- `tools/AxEdgeEditor.Screenshots` – headless rendering of the screens to PNG (virtual unit only)
+- `tools/catalog` – Python scripts that build the effects catalog from the Parameter Guide
+- `tests/AxEdgeEditor.Core.Tests` – xUnit tests for Core
+- `docs/` – feature list and effects catalog (the Roland PDFs are not part of the repository)
 
-## Probe (jen čtení)
+## Running the app
 
-Vše odchozí jde přes `ReadOnlyTransport`, který pustí pouze Identity Request a RQ1 (žádost o data).
-Zápis (DT1), Program Change ani jiné zprávy odejít nemůžou.
+```bash
+dotnet run --project src/AxEdgeEditor.App
+```
+
+**Connection** is chosen in the top bar (the button showing the connection state → *Connection* menu):
+- **USB** – AX-Edge connected with a cable.
+- **Bluetooth** – turn on Bluetooth on the AX-Edge and click *Search again*. **Don't pair it manually in Windows**: the AX-Edge starts MIDI only on the connection on which it was paired, and after its own pairing Windows closes the idle connection within ~3 s ("MIDI Offline"). So when connecting, the editor removes the old pairing, connects, pairs **on that same connection** and subscribes to MIDI right away (its own BLE-MIDI over GATT, not the Windows MIDI driver). Ready in ~6 s; a whole program is read in ~2.3 s.
+- **Virtual AX-Edge** – offline, on top of the newest backup in `backups/` (or `AXEDGE_BACKUP`, or the first argument). Writes go to memory only; backup files are never changed.
+
+On startup a connected AX-Edge wins; the last choice (USB / Bluetooth / virtual) is remembered in `%APPDATA%\AxEdgeEditor\settings.json`, together with the UI language.
+
+### Editing and saving
+
+- Edits are made on a copy of the program. The top bar shows the number of unsaved changes; **Revert** throws them away.
+- **Live** sends every edit to the unit's Temporary Program, so you hear it immediately – nothing is stored, just like the mobile editor. Live edit stays on when you switch programs.
+- **Save** first reads the slot and stores a safety copy in `%LOCALAPPDATA%\AxEdgeEditor\slot-backups`, then writes all blocks and reads them back to verify.
+- Logs (every message sent to the unit, errors) are in `%LOCALAPPDATA%\AxEdgeEditor\logs\editor-yyyyMMdd.log`.
+
+### Language
+
+The language button in the sidebar switches between English and Czech. The default follows the Windows UI language (Czech for `cs`, otherwise English).
+
+### Finished screens
+
+- **Program → Parts & zones** – part cards, keyboard with key and velocity zones (drag with the mouse), part inspector
+- **Program → Controllers** – controller functions, controller × part matrix
+- **Program → Effects** – signal path part → MFX → DRY/IFX, editor for MFX 1–4, IFX, Chorus, Reverb
+- **Program → EQ** – 3-band EQ of each part with a response curve
+- **Library** – programs with the tones they use, tones with "used in", filters for unused / duplicates / empty
+
+Arpeggio, Vocoder, Backups and System are still missing.
+
+## Probe
+
+By default everything outgoing goes through `ReadOnlyTransport`, which lets only Identity Request and RQ1 (data request) through.
+Writes (DT1), Program Change or other messages cannot leave. The only exception is `rename-program`, which writes just the 16-byte name.
 
 ```bash
 dotnet run --project tools/AxEdgeEditor.Probe -- ports
+dotnet run --project tools/AxEdgeEditor.Probe -- devices
 dotnet run --project tools/AxEdgeEditor.Probe -- identity
 dotnet run --project tools/AxEdgeEditor.Probe -- current
 dotnet run --project tools/AxEdgeEditor.Probe -- programs 1 10
@@ -27,56 +63,46 @@ dotnet run --project tools/AxEdgeEditor.Probe -- tones 1 10
 dotnet run --project tools/AxEdgeEditor.Probe -- read "10 00 00 00" 37
 dotnet run --project tools/AxEdgeEditor.Probe -- dump
 dotnet run --project tools/AxEdgeEditor.Probe -- check 1 1
-dotnet run --project tools/AxEdgeEditor.Probe -- backup
+dotnet run --project tools/AxEdgeEditor.Probe -- backup --dir backups
+dotnet run --project tools/AxEdgeEditor.Probe -- rename-program 72 "My Bass" --dry-run
 ```
 
-`backup` uloží do `backups/AX-Edge <datum>/`:
-- `system.syx` – systémová nastavení
-- `programs/P001 <jméno>.syx` – všech 25 bloků programu (Common, Tone 1–5, EQ, MFX, Zones, IFX, Chorus, Reverb, Arpeggio, Vocoder)
-- `tones/T0001 <jméno>.syx` – všech 33 bloků zvuku (Common, MFX, PMT, 4× Partial, obálky, LFO, EQ, Synth)
-- `manifest.json` – jména, kategorie, které zvuky program používá, chyby
+`--device <name>` / `--bt` chooses what to talk through. Bluetooth diagnostics: `scan`, `gatt`, `pair`, `unpair`, `pairconnect`, `ble`, `sniff`.
 
-Každý blok je jedna DT1 zpráva se svou adresou, takže `.syx` přečte i jiný SysEx nástroj.
+`backup` saves into `backups/AX-Edge <date>/`:
+- `system.syx` – system settings
+- `programs/P001 <name>.syx` – all 25 blocks of a program (Common, Tone 1–5, EQ, MFX, Zones, IFX, Chorus, Reverb, Arpeggio, Vocoder)
+- `tones/T0001 <name>.syx` – all 33 blocks of a tone (Common, MFX, PMT, 4× Partial, envelopes, LFO, EQ, Synth)
+- `manifest.json` – names, categories, which tones each program uses, errors
 
-## Odchylky od PDF (ověřeno na nástroji)
+Each block is one DT1 message with its own address, so any other SysEx tool can read the `.syx` files.
 
-- Model ID je `00 00 00 52` (PDF jednou uvádí `00 00 77`).
-- Program MFX (04) je na `00 36 00`, ne `00 37 00`.
-- Partial Pitch Env má velikost `2D` a Filter Env `2C` (text PDF je má prohozené).
-- Identity Reply vrací device ID `7F`; skutečné device ID je `10`.
+## Deviations from the MIDI Implementation PDF (verified on the unit)
 
-## Spuštění
+- The model ID is `00 00 00 52` (the PDF once says `00 00 77`).
+- Program MFX (04) is at `00 36 00`, not `00 37 00`.
+- Partial Pitch Env has size `2D` and Filter Env `2C` (the PDF text has them swapped).
+- Identity Reply returns device ID `7F`; the actual device ID is `10`.
 
-```bash
-dotnet run --project src/AxEdgeEditor.App
-```
+## Effects catalog
 
-**Připojení** se vybírá v horní liště (tlačítko se stavem připojení → menu *Připojení*):
-- **USB** – AX-Edge připojený kabelem,
-- **Bluetooth** – zapni Bluetooth na AX-Edge a dej *Hledat znovu*. Ve Windows ho **ručně nepáruj**: AX-Edge spustí MIDI jen na spojení, na kterém se spároval, a Windows po vlastním párování nečinné spojení za ~3 s zavře („MIDI Offline“). Editor proto při připojení odebere staré párování, připojí se, spáruje **na tom samém spojení** a hned se přihlásí k MIDI (vlastní BLE-MIDI přes GATT, ne Windows MIDI ovladač). Připravené za ~6 s, celý program se načte za ~2,3 s,
-- **Virtuální AX-Edge** – offline nad nejnovější zálohou ve `backups/` (nebo `AXEDGE_BACKUP`, případně první argument). Zápisy jdou jen do paměti, soubory zálohy se nikdy nemění.
-
-Skutečný nástroj je zatím **jen pro čtení** (zápis vypnutý, dokud ho neověříme). Při startu má připojený AX-Edge přednost; poslední volba (USB/Bluetooth/virtuální) se pamatuje v `%APPDATA%\AxEdgeEditor\settings.json`.
-
-Probe umí totéž z příkazové řádky: `devices` vypíše zařízení, `--device <jméno>` / `--bt` vybere, přes co komunikovat.
-
-Hotové obrazovky: **Program → Party a zóny** (karty partů, klaviatura se zónami a velocity – tažení myší, inspektor partu), **Program → Ovladače** (funkce ovladačů, matice ovladač × part), **Program → Efekty** (signálová cesta part → MFX → DRY/IFX, editor MFX 1–4, IFX, Chorus, Reverb), **Program → EQ** (3pásmový EQ každého partu s křivkou), **Knihovna** (programy s použitými zvuky, zvuky s „použito v“, filtry nepoužité / duplicity / prázdné). Arpeggio, Vocoder, Zálohy a Systém zatím chybí.
-
-Názvy typů efektů a jejich parametrů MIDI Implementation neobsahuje. Jsou v `docs/effects.json`, vytaženém z Roland AX-Edge Parameter Guide (`docs/AX-Edge_ParameterGuide_eng03_W.pdf`, MFX/IFX s. 40–77, Chorus s. 32–33, Reverb s. 34–35); aplikace ho má zkopírovaný vedle sebe. U 1091 z 1195 parametrů obsahuje i formát hodnoty (seznamy, noty 1/64T…2/1, dB, %, Hz, pan, balance); 326 z nich je ověřeno proti reálným datům z nástroje. Generují ho skripty v `tools/catalog/` (pdfplumber):
+The MIDI Implementation doesn't contain the names of effect types or their parameters. They are in `docs/effects.json`, extracted from the Roland AX-Edge Parameter Guide (`AX-Edge_ParameterGuide_eng03_W.pdf`, MFX/IFX pp. 40–77, Chorus pp. 32–33, Reverb pp. 34–35); the app has a copy next to it. For 1091 of 1195 parameters it also contains the value format (lists, notes 1/64T…2/1, dB, %, Hz, pan, balance); 326 of them are verified against real data from the unit. It is generated by the scripts in `tools/catalog/` (pdfplumber):
 
 ```bash
 python tools/catalog/extract_values.py docs/AX-Edge_ParameterGuide_eng03_W.pdf 41 77 "^(\d\d) (.+)$" <scratch>/mfx_vals.json
-python tools/catalog/build_catalog.py <scratch> "backups/<záloha>" docs/effects.json
+python tools/catalog/build_catalog.py <scratch> "backups/<backup>" docs/effects.json
 ```
 
-Formát (zjednodušeně):
+Format (simplified):
 
 ```json
 { "mfx": { "1": { "name": "Equalizer", "parameters": ["Low Freq", "Low Gain"] } },
   "chorus": { "1": { "name": "Chorus" } }, "reverb": { "1": { "name": "Room" } } }
 ```
 
-Screenshoty bez otevírání okna (headless, virtuální nástroj):
+## Screenshots and tests
+
+Screenshots without opening a window (headless, virtual unit, both languages):
 
 ```bash
 dotnet run --project tools/AxEdgeEditor.Screenshots -- screenshots

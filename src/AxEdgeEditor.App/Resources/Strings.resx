@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="PrevProgram" xml:space="preserve"><value>Previous program</value></data>
+  <data name="NextProgram" xml:space="preserve"><value>Next program</value></data>
+  <data name="ProgramNameTip" xml:space="preserve"><value>Program name (max. 16 characters, no accents)</value></data>
+  <data name="ProgramTempoTip" xml:space="preserve"><value>Program tempo (BPM)</value></data>
+  <data name="Live" xml:space="preserve"><value>Live</value></data>
+  <data name="LiveTip" xml:space="preserve"><value>Live edit: the unit switches to this program and every change is sent to its temporary memory right away, so you hear it. Nothing is stored in the slot until you click Save.</value></data>
+  <data name="ConnectionTip" xml:space="preserve"><value>Choose what the editor connects to</value></data>
+  <data name="Connection" xml:space="preserve"><value>Connection</value></data>
+  <data name="SearchAgain" xml:space="preserve"><value>Search again</value></data>
+  <data name="ConnectedMark" xml:space="preserve"><value>● connected</value></data>
+  <data name="ConnectionHelp" xml:space="preserve"><value>Bluetooth: turn on Bluetooth on the AX-Edge and click “Search again”. Don't pair it manually in Windows – the editor pairs it by itself when connecting (the AX-Edge talks MIDI only on the connection it was paired on). Saving to the unit always backs up the slot's previous contents first.</value></data>
+  <data name="Revert" xml:space="preserve"><value>Revert</value></data>
+  <data name="Save" xml:space="preserve"><value>Save</value></data>
+  <data name="SaveTo" xml:space="preserve"><value>Save to {0}…</value></data>
+  <data name="NavProgram" xml:space="preserve"><value>Program</value></data>
+  <data name="NavLibrary" xml:space="preserve"><value>Library</value></data>
+  <data name="NavBackups" xml:space="preserve"><value>Backups</value></data>
+  <data name="NavSystem" xml:space="preserve"><value>System</value></data>
+  <data name="MyPrograms" xml:space="preserve"><value>MY PROGRAMS</value></data>
+  <data name="Language" xml:space="preserve"><value>LANGUAGE</value></data>
+  <data name="ScreenNotReady" xml:space="preserve"><value>This screen isn't finished yet.</value></data>
+  <data name="TabParts" xml:space="preserve"><value>Parts &amp; zones</value></data>
+  <data name="TabControllers" xml:space="preserve"><value>Controllers</value></data>
+  <data name="TabEffects" xml:space="preserve"><value>Effects</value></data>
+  <data name="KeyRange" xml:space="preserve"><value>Key range</value></data>
+  <data name="KeyRangeHint" xml:space="preserve"><value>Drag the ends of a bar or the whole bar · click selects the part</value></data>
+  <data name="Velocity" xml:space="preserve"><value>Velocity</value></data>
+  <data name="VelocityHint" xml:space="preserve"><value>Layering by velocity, 1–127</value></data>
+  <data name="SectionNotReady" xml:space="preserve"><value>This section isn't finished yet. Its data is read and saved in full, there's just no editor for it yet.</value></data>
+  <data name="CaptionTone" xml:space="preserve"><value>TONE</value></data>
+  <data name="CaptionKeyboard" xml:space="preserve"><value>KEYBOARD</value></data>
+  <data name="From" xml:space="preserve"><value>From</value></data>
+  <data name="To" xml:space="preserve"><value>To</value></data>
+  <data name="KeyLowTip" xml:space="preserve"><value>Lowest note, e.g. C2 or F#3</value></data>
+  <data name="KeyHighTip" xml:space="preserve"><value>Highest note, e.g. B3 or G9</value></data>
+  <data name="FadeLow" xml:space="preserve"><value>Fade low</value></data>
+  <data name="FadeHigh" xml:space="preserve"><value>Fade high</value></data>
+  <data name="VelocityFrom" xml:space="preserve"><value>Velocity from</value></data>
+  <data name="VelocityTo" xml:space="preserve"><value>Velocity to</value></data>
+  <data name="ArpInZone" xml:space="preserve"><value>Arpeggio in this zone</value></data>
+  <data name="CaptionMix" xml:space="preserve"><value>MIX &amp; TUNING</value></data>
+  <data name="CaptionPlaying" xml:space="preserve"><value>PLAYING</value></data>
+  <data name="BendSemitones" xml:space="preserve"><value>{0} semi</value></data>
+  <data name="ZoneOff" xml:space="preserve"><value>(off)</value></data>
+  <data name="CtrlSystemInfo" xml:space="preserve"><value>This program takes its controller functions from the system settings. Switch the source to “Program” if you want this program to have its own assignments.</value></data>
+  <data name="CtrlOnUnit" xml:space="preserve"><value>Controllers on the unit</value></data>
+  <data name="CtrlSourceTip" xml:space="preserve"><value>Where the function comes from: the program or the system settings. Click to switch.</value></data>
+  <data name="CtrlMatrixTitle" xml:space="preserve"><value>Which parts a controller affects</value></data>
+  <data name="CtrlMatrixHint" xml:space="preserve"><value>A checked part responds to the controller.</value></data>
+  <data name="CtrlController" xml:space="preserve"><value>CONTROLLER</value></data>
+  <data name="CtrlRibbonPosition" xml:space="preserve"><value>Ribbon – position</value></data>
+  <data name="CtrlRibbonPressure" xml:space="preserve"><value>Ribbon – pressure</value></data>
+  <data name="CtrlPedal" xml:space="preserve"><value>Pedal</value></data>
+  <data name="CtrlButton" xml:space="preserve"><value>Button {0}</value></data>
+  <data name="CtrlVerify" xml:space="preserve"><value>verify</value></data>
+  <data name="EffNoCatalog" xml:space="preserve"><value>docs/effects.json with the effect names (from the Roland Parameter Guide) was not found – types and parameters are shown as numbers.</value></data>
+  <data name="EffSignalPath" xml:space="preserve"><value>Signal path</value></data>
+  <data name="EffClickToEdit" xml:space="preserve"><value>Click an effect to edit it</value></data>
+  <data name="EffToneMfx" xml:space="preserve"><value>MFX from tone</value></data>
+  <data name="EffToneMfxTip" xml:space="preserve"><value>Follow Tone MFX: the part uses the effect stored in the tone instead of the program's effect.</value></data>
+  <data name="EffOutputTip" xml:space="preserve"><value>Output Assign: straight to the output (DRY), or through the shared IFX.</value></data>
+  <data name="On" xml:space="preserve"><value>On</value></data>
+  <data name="Off" xml:space="preserve"><value>Off</value></data>
+  <data name="EffParameters" xml:space="preserve"><value>PARAMETERS</value></data>
+  <data name="EffNoParameters" xml:space="preserve"><value>This type has no parameters.</value></data>
+  <data name="EffControls" xml:space="preserve"><value>EFFECT CONTROL (MFX CTRL)</value></data>
+  <data name="EffSourceTip" xml:space="preserve"><value>Source (controller or CC)</value></data>
+  <data name="EffSensTip" xml:space="preserve"><value>Sensitivity −63…+63</value></data>
+  <data name="EffAssignTip" xml:space="preserve"><value>Target parameter (depends on the effect type)</value></data>
+  <data name="EffPartMfx" xml:space="preserve"><value>Part {0} MFX</value></data>
+  <data name="EffIfxTitle" xml:space="preserve"><value>IFX (shared insert)</value></data>
+  <data name="EffOffSuffix" xml:space="preserve"><value>{0} (off)</value></data>
+  <data name="EffControlN" xml:space="preserve"><value>Control {0}</value></data>
+  <data name="EffTarget" xml:space="preserve"><value>Target {0}</value></data>
+  <data name="EqOn" xml:space="preserve"><value>EQ on</value></data>
+  <data name="EqOff" xml:space="preserve"><value>EQ off</value></data>
+  <data name="EqInput" xml:space="preserve"><value>Input</value></data>
+  <data name="LibSearch" xml:space="preserve"><value>Search programs or tones…</value></data>
+  <data name="LibPrograms" xml:space="preserve"><value>Programs</value></data>
+  <data name="LibName" xml:space="preserve"><value>NAME</value></data>
+  <data name="LibTonesInParts" xml:space="preserve"><value>TONES IN PARTS</value></data>
+  <data name="LibPresetsOnly" xml:space="preserve"><value>presets only</value></data>
+  <data name="LibTones" xml:space="preserve"><value>Tones</value></data>
+  <data name="LibUsedIn" xml:space="preserve"><value>USED IN</value></data>
+  <data name="LibDuplicateTip" xml:space="preserve"><value>Several tones have this name</value></data>
+  <data name="LibUnused" xml:space="preserve"><value>unused</value></data>
+  <data name="LibDuplicateLabel" xml:space="preserve"><value>{0}× name</value></data>
+  <data name="FilterAll" xml:space="preserve"><value>All</value></data>
+  <data name="FilterUnused" xml:space="preserve"><value>Unused</value></data>
+  <data name="FilterDup" xml:space="preserve"><value>Duplicate names</value></data>
+  <data name="FilterInit" xml:space="preserve"><value>Empty (INIT)</value></data>
+  <data name="LibProgramsSummary" xml:space="preserve"><value>{0} slots · {1} with your tones</value></data>
+  <data name="LibTonesSummary" xml:space="preserve"><value>{0} slots · {1} named · {2} in programs</value></data>
+  <data name="NotConnected" xml:space="preserve"><value>Not connected</value></data>
+  <data name="ConnNoResponse" xml:space="preserve"><value>not responding</value></data>
+  <data name="ConnNoIdentity" xml:space="preserve"><value>{0} did not answer the Identity Request. Is it an AX-Edge with SysEx reception on (SYSTEM: MIDI RX → Receive Exclusive)?</value></data>
+  <data name="ConnVirtualLabel" xml:space="preserve"><value>Virtual AX-Edge · backup {0}</value></data>
+  <data name="ConnFailed" xml:space="preserve"><value>Connecting to “{0}” failed: {1}</value></data>
+  <data name="NoUnitNoBackup" xml:space="preserve"><value>No AX-Edge or backup found. Connect the unit, or set AXEDGE_BACKUP to a backup folder.</value></data>
+  <data name="StartupFailed" xml:space="preserve"><value>Startup failed: {0}</value></data>
+  <data name="ProgramLoadFailed" xml:space="preserve"><value>Program {0} could not be loaded: {1}</value></data>
+  <data name="ConnBluetoothDetail" xml:space="preserve"><value>Bluetooth LE MIDI · pairs when connecting (about 5 s)</value></data>
+  <data name="ConnOtherDevice" xml:space="preserve"><value>other MIDI device</value></data>
+  <data name="VirtualName" xml:space="preserve"><value>Virtual AX-Edge</value></data>
+  <data name="VirtualDetail" xml:space="preserve"><value>backup {0} · changes in memory only</value></data>
+  <data name="DirtyOne" xml:space="preserve"><value>Unsaved · 1 change</value></data>
+  <data name="DirtyFew" xml:space="preserve"><value>Unsaved · {0} changes</value></data>
+  <data name="DirtyMany" xml:space="preserve"><value>Unsaved · {0} changes</value></data>
+  <data name="LiveSendFailed" xml:space="preserve"><value>Live edit: sending failed ({0}). Details are in the log.</value></data>
+  <data name="LiveStartFailed" xml:space="preserve"><value>Live edit could not start: {0}</value></data>
+  <data name="Reverted" xml:space="preserve"><value>Changes reverted.</value></data>
+  <data name="WritesDisabled" xml:space="preserve"><value>Writing to the unit is disabled.</value></data>
+  <data name="Saving" xml:space="preserve"><value>Saving to {0}…</value></data>
+  <data name="VerifyMismatch" xml:space="preserve"><value>verification after writing failed in block {0}</value></data>
+  <data name="Saved" xml:space="preserve"><value>Saved to {0}.</value></data>
+  <data name="SavedWithBackup" xml:space="preserve"><value>Saved to {0} and verified. The previous slot contents are in {1}</value></data>
+  <data name="SaveFailed" xml:space="preserve"><value>Saving failed: {0}</value></data>
+</root>

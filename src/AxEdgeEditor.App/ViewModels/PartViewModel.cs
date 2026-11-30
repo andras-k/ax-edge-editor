@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Avalonia.Media;
+using AxEdgeEditor.App.Resources;
 using AxEdgeEditor.App.Services;
 using AxEdgeEditor.Core.Model;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -123,8 +124,8 @@ public sealed partial class PartViewModel : ViewModelBase
     // ---- playing ----
     public static IReadOnlyList<string> MonoPolyOptions { get; } = ["Mono", "Poly", "Tone"];
     public static IReadOnlyList<string> OffOnToneOptions { get; } = ["Off", "On", "Tone"];
-    public static IReadOnlyList<string> BendRangeOptions { get; } =
-        Enumerable.Range(0, 25).Select(i => $"{i} půlt.").Append("Tone").ToList();
+    public static IReadOnlyList<string> BendRangeOptions =>
+        Enumerable.Range(0, 25).Select(i => Localization.Format(Strings.BendSemitones, i)).Append("Tone").ToList();
 
     public int MonoPoly { get => Part.MonoPoly; set { Part.MonoPoly = value; Refresh(); } }
     public int Legato { get => Part.Legato; set { Part.Legato = value; Refresh(); } }

@@ -35,7 +35,7 @@ public sealed record MidiDeviceInfo(string Name, MidiConnectionKind Kind, string
 #endif
             default:
                 await Task.CompletedTask;
-                throw new PlatformNotSupportedException("Bluetooth MIDI je zatím jen pro Windows.");
+                throw new PlatformNotSupportedException("Bluetooth MIDI is only supported on Windows for now.");
         }
     }
 }

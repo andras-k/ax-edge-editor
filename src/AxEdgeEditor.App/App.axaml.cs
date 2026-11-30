@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using AxEdgeEditor.App.Services;
 using AxEdgeEditor.App.ViewModels;
 using AxEdgeEditor.App.Views;
 
@@ -17,8 +18,26 @@ public partial class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
+            Localization.Apply(Localization.DefaultFor(AppSettings.Load().Language));
             var vm = new MainViewModel();
             desktop.MainWindow = new MainWindow { DataContext = vm };
+            // XAML texts are read when the window is built, so a language change rebuilds the window (same view-model)
+            vm.LanguageChanged += () =>
+            {
+                var old = desktop.MainWindow;
+                var window = new MainWindow { DataContext = vm };
+                if (old is not null)
+                {
+                    window.WindowStartupLocation = Avalonia.Controls.WindowStartupLocation.Manual;
+                    window.Position = old.Position;
+                    window.Width = old.Width;
+                    window.Height = old.Height;
+                    window.WindowState = old.WindowState;
+                }
+                desktop.MainWindow = window;
+                window.Show();
+                if (old is MainWindow oldMain) oldMain.CloseKeepingViewModel();
+            };
             var backup = desktop.Args is { Length: > 0 } args ? args[0] : null;
             _ = vm.InitializeAsync(backup);
         }

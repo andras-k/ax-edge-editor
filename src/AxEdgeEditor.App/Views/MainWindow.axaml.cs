@@ -24,9 +24,18 @@ public partial class MainWindow : Window
         };
     }
 
+    private bool _keepViewModel;
+
+    /// <summary>Closes this window without disposing the view-model (used when the window is rebuilt for another language).</summary>
+    public void CloseKeepingViewModel()
+    {
+        _keepViewModel = true;
+        Close();
+    }
+
     protected override void OnClosed(EventArgs e)
     {
         base.OnClosed(e);
-        (DataContext as IDisposable)?.Dispose();
+        if (!_keepViewModel) (DataContext as IDisposable)?.Dispose();
     }
 }

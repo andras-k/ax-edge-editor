@@ -24,7 +24,7 @@ public sealed class VirtualAxEdge : IMidiTransport
     /// <summary>Simulated reply latency per packet.</summary>
     public TimeSpan Latency { get; set; } = TimeSpan.FromMilliseconds(2);
 
-    public VirtualAxEdge(IEnumerable<Dt1Message> image, string name = "Virtuální AX-Edge")
+    public VirtualAxEdge(IEnumerable<Dt1Message> image, string name = "Virtual AX-Edge")
     {
         Name = name;
         foreach (var m in image) Store(m.Address, m.Data);
@@ -34,7 +34,7 @@ public sealed class VirtualAxEdge : IMidiTransport
     }
 
     public static VirtualAxEdge FromBackup(string folder) =>
-        new(BackupReader.ReadAllMessages(folder), $"Virtuální AX-Edge ({Path.GetFileName(folder)})");
+        new(BackupReader.ReadAllMessages(folder), $"Virtual AX-Edge ({Path.GetFileName(folder)})");
 
     public void SendSysEx(byte[] message)
     {

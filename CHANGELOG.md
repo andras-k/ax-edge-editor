@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/andras-k/ax-edge-editor/compare/v0.2.0...v0.2.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* build effects.json and preset-tones.json into the exe ([#5](https://github.com/andras-k/ax-edge-editor/issues/5)) ([06b16ba](https://github.com/andras-k/ax-edge-editor/commit/06b16ba1f4589cbf9df91241b4e45cd2d51d81aa))
+
 ## [0.2.0](https://github.com/andras-k/ax-edge-editor/compare/v0.1.0...v0.2.0) (2026-11-30)
 
 

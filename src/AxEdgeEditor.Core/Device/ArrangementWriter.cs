@@ -16,7 +16,9 @@ public static class ArrangementWriter
         Action<int, ProgramData> backupSlot, IProgress<BackupProgress>? progress = null, CancellationToken ct = default)
     {
         var changes = plan.Changes;
-        var involved = changes.SelectMany(c => new[] { c.Slot, c.Source }).Distinct().Order().ToList();
+        // every slot that is overwritten, and every slot whose current program moves somewhere else
+        var involved = changes.SelectMany(c => c.Entry.FromSlot is { } from ? new[] { c.Slot, from } : [c.Slot])
+            .Distinct().Order().ToList();
 
         // 1) read everything that is moved or overwritten, as it is on the unit right now
         var current = new Dictionary<int, ProgramData>();
@@ -36,8 +38,8 @@ public static class ArrangementWriter
         for (var i = 0; i < changes.Count; i++)
         {
             ct.ThrowIfCancellationRequested();
-            var (slot, source) = changes[i];
-            var data = current[source].Clone();
+            var (slot, entry) = changes[i];
+            var data = entry.External?.Data.Clone() ?? current[entry.FromSlot!.Value].Clone();
             result[slot] = data;
             if (!SameContent(data, current[slot]))
             {

@@ -1,0 +1,314 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AxEdgeEditor.App.ViewModels"
+             xmlns:res="using:AxEdgeEditor.App.Resources"
+             x:Class="AxEdgeEditor.App.Views.LibraryProgramsView"
+             x:DataType="vm:LibraryProgramsViewModel">
+
+    <UserControl.Styles>
+        <!-- program rows: planned change, empty (INIT) slot, row being dragged -->
+        <Style Selector="Border.row.changed">
+            <Setter Property="Background" Value="#241C14" />
+        </Style>
+        <Style Selector="Border.row.dragged">
+            <Setter Property="Opacity" Value="0.35" />
+        </Style>
+        <Style Selector="TextBlock.empty">
+            <Setter Property="Foreground" Value="{StaticResource FaintBrush}" />
+            <Setter Property="FontStyle" Value="Italic" />
+        </Style>
+        <Style Selector="Button.lib">
+            <Setter Property="Background" Value="{StaticResource TileBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="10,8" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        </Style>
+        <Style Selector="Button.lib.open">
+            <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+            <Setter Property="Background" Value="{StaticResource CardSelectedBrush}" />
+        </Style>
+    </UserControl.Styles>
+
+    <Panel>
+        <DockPanel>
+
+            <!-- ===== plan bar ===== -->
+            <Border DockPanel.Dock="Bottom" Classes="panel" Padding="14,10" Margin="0,14,0,0">
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                    <Ellipse Width="8" Height="8" Fill="{StaticResource AccentBrush}" VerticalAlignment="Center" Margin="0,0,10,0" IsVisible="{Binding HasPlanChanges}" />
+                    <TextBlock Grid.Column="1" Text="{Binding PlanSummary}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                    <Button Grid.Column="2" Classes="ghost" Margin="12,0,8,0" Command="{Binding RevertAllCommand}" IsEnabled="{Binding HasPlanChanges}"
+                            Content="{x:Static res:Strings.ArrReset}" />
+                    <Button Grid.Column="3" Classes="primary" Command="{Binding ApplyCommand}" Content="{x:Static res:Strings.ArrApply}">
+                        <Button.IsEnabled>
+                            <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                <Binding Path="HasPlanChanges" />
+                                <Binding Path="!IsWriting" />
+                            </MultiBinding>
+                        </Button.IsEnabled>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <Grid ColumnDefinitions="250,14,*,14,*">
+
+                <!-- ===== libraries on the PC ===== -->
+                <Border Classes="panel" Padding="14">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Bottom" Spacing="6" Margin="0,10,0,0">
+                            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Margin="0,0,0,4" />
+                            <Button Classes="ghost" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Command="{Binding SaveUnitCommand}"
+                                    IsVisible="{Binding !IsSavingUnit}">
+                                <TextBlock Text="{x:Static res:Strings.LbSaveUnit}" TextWrapping="Wrap" />
+                            </Button>
+                            <StackPanel Spacing="6" IsVisible="{Binding IsSavingUnit}">
+                                <ProgressBar Minimum="0" Maximum="100" Value="{Binding SaveUnitProgress}" Height="4" MinHeight="4" MinWidth="0" />
+                                <Button Classes="ghost" HorizontalAlignment="Left" Command="{Binding CancelSaveUnitCommand}" Content="{x:Static res:Strings.Cancel}" />
+                            </StackPanel>
+                            <TextBlock Classes="muted" FontSize="11" TextWrapping="Wrap" Text="{x:Static res:Strings.LbSaveUnitHint}" />
+                        </StackPanel>
+                        <StackPanel Spacing="8">
+                            <TextBlock Classes="caption" Text="{x:Static res:Strings.LbPcLibraries}" />
+                            <ItemsControl ItemsSource="{Binding PcLibraries}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:PcLibraryItem">
+                                        <Button Classes="lib" Classes.open="{Binding IsOpen}" Margin="0,0,0,6"
+                                                Command="{Binding $parent[UserControl].((vm:LibraryProgramsViewModel)DataContext).OpenPcLibraryCommand}" CommandParameter="{Binding}">
+                                            <StackPanel Spacing="2">
+                                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Text="{Binding Meta}" Classes="muted" FontSize="11" />
+                                            </StackPanel>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <Button Classes="ghost" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Command="{Binding NewLibraryCommand}"
+                                    Content="{x:Static res:Strings.LbNew}" />
+                            <Button Classes="ghost" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" x:Name="ImportButton"
+                                    Content="{x:Static res:Strings.LbImportButton}" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <!-- ===== the unit ===== -->
+                <Border Grid.Column="2" Classes="panel" Padding="0">
+                    <DockPanel>
+                        <Border DockPanel.Dock="Top" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" Padding="14,10">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <Border Classes="badge" Background="{StaticResource OkBrush}" VerticalAlignment="Center">
+                                    <TextBlock Text="{x:Static res:Strings.LbUnitBadge}" FontSize="10" FontWeight="Bold" Foreground="#0F1114" />
+                                </Border>
+                                <TextBlock Classes="h2" Text="AX-Edge" VerticalAlignment="Center" />
+                                <TextBlock Classes="muted" Text="{x:Static res:Strings.LbUnitHint}" VerticalAlignment="Center" FontSize="12" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                        </Border>
+                        <ListBox x:Name="DeviceList" ItemsSource="{Binding DeviceRows}" SelectedItem="{Binding SelectedDevice}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate x:DataType="vm:DeviceRow">
+                                    <Panel>
+                                        <Border Classes="row" Classes.changed="{Binding IsChanged}" Classes.dragged="{Binding IsDragged}"
+                                                Padding="10,5" BorderBrush="#1E2228" BorderThickness="0,0,0,1" Background="Transparent">
+                                            <Grid ColumnDefinitions="16,46,*,1.2*">
+                                                <TextBlock Text="⋮⋮" Foreground="#4A505A" FontSize="12" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="1" Classes="mono" FontSize="11" Foreground="{StaticResource FaintBrush}" Text="{Binding SlotLabel}" VerticalAlignment="Center" />
+                                                <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="0,0,8,0">
+                                                    <TextBlock Text="{Binding Name}" FontWeight="Medium" TextTrimming="CharacterEllipsis" Classes.empty="{Binding IsEmpty}" />
+                                                    <TextBlock Text="{Binding Origin}" Classes="mono" FontSize="10" Foreground="{StaticResource WarnTextBrush}"
+                                                               IsVisible="{Binding IsChanged}" TextTrimming="CharacterEllipsis" />
+                                                </StackPanel>
+                                                <ItemsControl Grid.Column="3" ItemsSource="{Binding Chips}" VerticalAlignment="Center" ClipToBounds="True">
+                                                    <ItemsControl.ItemsPanel>
+                                                        <ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="4" /></ItemsPanelTemplate>
+                                                    </ItemsControl.ItemsPanel>
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate x:DataType="vm:ToneChip">
+                                                            <Border Background="{Binding Background}" CornerRadius="4" Padding="6,1">
+                                                                <TextBlock Text="{Binding Name}" FontSize="11" FontWeight="SemiBold" Foreground="{Binding Foreground}" />
+                                                            </Border>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </Grid>
+                                        </Border>
+                                        <Border Height="3" VerticalAlignment="Top" Background="{StaticResource AccentBrush}" CornerRadius="2" Margin="4,0" IsVisible="{Binding DropBefore}" />
+                                        <Border BorderBrush="{StaticResource AccentBrush}" BorderThickness="2" CornerRadius="4" IsVisible="{Binding DropOnto}" />
+                                    </Panel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </DockPanel>
+                </Border>
+
+                <!-- ===== second library: empty state ===== -->
+                <Border Grid.Column="4" BorderBrush="#3A404A" BorderThickness="1" CornerRadius="12" Padding="24" IsVisible="{Binding IsSideEmpty}">
+                    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalAlignment="Center">
+                        <StackPanel Spacing="12" HorizontalAlignment="Center" MaxWidth="340">
+                            <TextBlock Classes="h2" Text="{x:Static res:Strings.LbOpenSecond}" TextAlignment="Center" TextWrapping="Wrap" />
+                            <TextBlock Classes="muted" Text="{x:Static res:Strings.LbOpenSecondHint}" TextAlignment="Center" TextWrapping="Wrap" />
+                            <TextBlock Classes="caption" Text="{x:Static res:Strings.LbBackupsCaption}" Margin="0,8,0,0" IsVisible="{Binding HasBackups}" />
+                            <ItemsControl ItemsSource="{Binding Backups}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:BackupChoice">
+                                        <Button Classes="lib" Margin="0,0,0,6"
+                                                Command="{Binding $parent[UserControl].((vm:LibraryProgramsViewModel)DataContext).OpenBackupCommand}" CommandParameter="{Binding}">
+                                            <StackPanel Spacing="2">
+                                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Text="{x:Static res:Strings.LbBackupReadOnly}" Classes="muted" FontSize="11" />
+                                            </StackPanel>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <Button Classes="ghost" HorizontalAlignment="Stretch" Command="{Binding NewLibraryCommand}" Content="{x:Static res:Strings.LbNew}" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+
+                <!-- ===== second library: PC library or backup ===== -->
+                <Border Grid.Column="4" Classes="panel" Padding="0" IsVisible="{Binding HasSide}">
+                    <DockPanel>
+                        <Border DockPanel.Dock="Top" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" Padding="14,8">
+                            <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto">
+                                <Border Classes="badge" Background="#7FB6FF" VerticalAlignment="Center" Margin="0,0,10,0" IsVisible="{Binding IsSidePc}">
+                                    <TextBlock Text="PC" FontSize="10" FontWeight="Bold" Foreground="#0F1114" />
+                                </Border>
+                                <Border Classes="badge" Background="#C9A3FF" VerticalAlignment="Center" Margin="0,0,10,0" IsVisible="{Binding IsSideBackup}">
+                                    <TextBlock Text="{x:Static res:Strings.LbBackupBadge}" FontSize="10" FontWeight="Bold" Foreground="#0F1114" />
+                                </Border>
+                                <TextBox Grid.Column="1" Text="{Binding SideName}" FontWeight="SemiBold" FontSize="15" Background="Transparent" BorderThickness="0"
+                                         Padding="0" VerticalContentAlignment="Center" IsReadOnly="{Binding IsSideBackup}" ToolTip.Tip="{x:Static res:Strings.LbRenameTip}" />
+                                <TextBlock Grid.Column="2" Classes="muted" Text="{Binding SideMeta}" FontSize="12" VerticalAlignment="Center" Margin="8,0" />
+                                <Button Grid.Column="3" Classes="ghost" Padding="8,4" FontSize="11" x:Name="ExportButton" IsVisible="{Binding IsSidePc}"
+                                        Content="{x:Static res:Strings.LbExportButton}" />
+                                <Button Grid.Column="4" Classes="ghost" Padding="8,2" Margin="6,0,0,0" Command="{Binding CloseSideCommand}" Content="×"
+                                        ToolTip.Tip="{x:Static res:Strings.LbClose}" />
+                            </Grid>
+                        </Border>
+                        <StackPanel DockPanel.Dock="Bottom">
+                            <Border Height="3" Background="{StaticResource AccentBrush}" CornerRadius="2" Margin="8,2" IsVisible="{Binding SideDropEnd}" />
+                            <TextBlock Classes="muted" FontSize="11" TextWrapping="Wrap" Margin="14,8,14,10" Text="{x:Static res:Strings.LbSideHint}" />
+                        </StackPanel>
+                        <ListBox x:Name="SideList" ItemsSource="{Binding SideRows}" SelectedItem="{Binding SelectedSide}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate x:DataType="vm:SideRow">
+                                    <Panel>
+                                        <Border Classes="row" Classes.dragged="{Binding IsDragged}" Padding="10,5" BorderBrush="#1E2228" BorderThickness="0,0,0,1" Background="Transparent">
+                                            <Grid ColumnDefinitions="16,34,*,1.2*,Auto">
+                                                <TextBlock Text="⋮⋮" Foreground="#4A505A" FontSize="12" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="1" Classes="mono" FontSize="11" Foreground="{StaticResource FaintBrush}" Text="{Binding IndexLabel}" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="2" Text="{Binding Name}" FontWeight="Medium" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                                <ItemsControl Grid.Column="3" ItemsSource="{Binding Chips}" VerticalAlignment="Center" ClipToBounds="True">
+                                                    <ItemsControl.ItemsPanel>
+                                                        <ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="4" /></ItemsPanelTemplate>
+                                                    </ItemsControl.ItemsPanel>
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate x:DataType="vm:ToneChip">
+                                                            <Border Background="{Binding Background}" CornerRadius="4" Padding="6,1">
+                                                                <TextBlock Text="{Binding Name}" FontSize="11" FontWeight="SemiBold" Foreground="{Binding Foreground}" />
+                                                            </Border>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                                <Button Grid.Column="4" Classes="ghost" Padding="6,0" Margin="6,0,0,0" Content="×" FontSize="12"
+                                                        IsVisible="{Binding $parent[UserControl].((vm:LibraryProgramsViewModel)DataContext).IsSidePc}"
+                                                        Command="{Binding $parent[UserControl].((vm:LibraryProgramsViewModel)DataContext).RemoveSideRowCommand}" CommandParameter="{Binding}"
+                                                        ToolTip.Tip="{x:Static res:Strings.LbRemoveTip}" />
+                                            </Grid>
+                                        </Border>
+                                        <Border Height="3" VerticalAlignment="Top" Background="{StaticResource AccentBrush}" CornerRadius="2" Margin="4,0" IsVisible="{Binding DropBefore}" />
+                                        <Border BorderBrush="{StaticResource AccentBrush}" BorderThickness="2" CornerRadius="4" IsVisible="{Binding DropOnto}" />
+                                    </Panel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </DockPanel>
+                </Border>
+            </Grid>
+        </DockPanel>
+
+        <!-- ===== drag ghost and what the drop will do (never hit-tested) ===== -->
+        <Canvas x:Name="DragLayer" IsHitTestVisible="False" IsVisible="False">
+            <StackPanel x:Name="DragGhost" Spacing="6">
+                <Border Background="#22262D" BorderBrush="{StaticResource AccentBrush}" BorderThickness="1" CornerRadius="8" Padding="10,6" MaxWidth="340">
+                    <TextBlock x:Name="DragName" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                </Border>
+                <Border x:Name="DragBubble" Background="{StaticResource WarnBgBrush}" CornerRadius="8" Padding="10,7" MaxWidth="340">
+                    <StackPanel Spacing="3">
+                        <TextBlock x:Name="DragText" Foreground="{StaticResource WarnTextBrush}" TextWrapping="Wrap" FontSize="12" />
+                        <TextBlock Foreground="#C9A36A" FontSize="11" TextWrapping="Wrap" Text="{x:Static res:Strings.DdKeys}" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Canvas>
+
+        <!-- ===== write confirmation ===== -->
+        <Border Background="#C0080A0C" IsVisible="{Binding IsConfirming}">
+            <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource FieldBorderBrush}" BorderThickness="1" CornerRadius="14"
+                    Width="640" VerticalAlignment="Center" HorizontalAlignment="Center" MaxHeight="760">
+                <DockPanel>
+                    <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="24,14">
+                        <Grid ColumnDefinitions="*,Auto,Auto">
+                            <TextBlock Classes="muted" FontSize="12" VerticalAlignment="Center" Text="{x:Static res:Strings.LbChecking}" IsVisible="{Binding IsCheckingTones}" />
+                            <Button Grid.Column="1" Classes="ghost" Margin="0,0,10,0" Command="{Binding CancelApplyCommand}" Content="{x:Static res:Strings.Cancel}" />
+                            <Button Grid.Column="2" Classes="primary" Command="{Binding ConfirmApplyCommand}" Content="{Binding ConfirmButton}" />
+                        </Grid>
+                    </Border>
+                    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel Margin="24,20,24,10" Spacing="12">
+                            <TextBlock Classes="h2" FontSize="18" Text="{x:Static res:Strings.LbConfirmTitle}" />
+                            <TextBlock Classes="muted" Text="{Binding ConfirmTitle}" TextWrapping="Wrap" />
+                            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="10">
+                                <StackPanel>
+                                    <Border Background="{StaticResource TileBrush}" Padding="12,8" CornerRadius="10,10,0,0">
+                                        <Grid ColumnDefinitions="56,*,20,*">
+                                            <TextBlock Classes="caption" Text="SLOT" />
+                                            <TextBlock Grid.Column="1" Classes="caption" Text="{x:Static res:Strings.LbNow}" />
+                                            <TextBlock Grid.Column="3" Classes="caption" Text="{x:Static res:Strings.LbAfter}" />
+                                        </Grid>
+                                    </Border>
+                                    <ItemsControl ItemsSource="{Binding ConfirmRows}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:ConfirmRow">
+                                                <Border BorderBrush="#1E2228" BorderThickness="0,1,0,0" Padding="12,6">
+                                                    <Grid ColumnDefinitions="56,*,20,*">
+                                                        <TextBlock Classes="mono" FontSize="11" Foreground="{StaticResource FaintBrush}" Text="{Binding Slot}" VerticalAlignment="Center" />
+                                                        <TextBlock Grid.Column="1" Classes="muted" Text="{Binding Before}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                                        <TextBlock Grid.Column="2" Text="→" Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center" />
+                                                        <StackPanel Grid.Column="3">
+                                                            <TextBlock Text="{Binding After}" FontWeight="Medium" TextTrimming="CharacterEllipsis" />
+                                                            <TextBlock Text="{Binding Origin}" Classes="mono" FontSize="10" Foreground="{StaticResource WarnTextBrush}" TextTrimming="CharacterEllipsis" />
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+                            <StackPanel Spacing="6">
+                                <TextBlock FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" Text="{x:Static res:Strings.LbCheck1}" />
+                                <TextBlock FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" Text="{x:Static res:Strings.LbCheck2}" />
+                            </StackPanel>
+                            <Border Background="{StaticResource WarnBgBrush}" CornerRadius="8" Padding="12,10" IsVisible="{Binding HasToneWarnings}">
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="{x:Static res:Strings.LbToneWarnTitle}" FontWeight="SemiBold" Foreground="{StaticResource WarnTextBrush}" TextWrapping="Wrap" />
+                                    <ItemsControl ItemsSource="{Binding ToneWarnings}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="x:String">
+                                                <TextBlock Text="{Binding}" Foreground="{StaticResource WarnTextBrush}" FontSize="12" TextWrapping="Wrap" />
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+                            <CheckBox IsChecked="{Binding SaveUnitFirst}" Content="{x:Static res:Strings.LbSaveUnitFirst}" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+        </Border>
+    </Panel>
+</UserControl>

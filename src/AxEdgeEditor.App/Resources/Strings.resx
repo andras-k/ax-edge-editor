@@ -164,6 +164,12 @@
   <data name="DdSideReplace" xml:space="preserve"><value>Replace “{0}” in the library with a copy.</value></data>
   <data name="DdSideCopy" xml:space="preserve"><value>Copy into {0}.</value></data>
   <data name="DdKeys" xml:space="preserve"><value>Between rows = insert · on a row = replace / swap · Ctrl = copy · Esc = cancel</value></data>
+  <data name="StSyncing" xml:space="preserve"><value>Updating the library from the unit</value></data>
+  <data name="StSyncNames" xml:space="preserve"><value>program names {0}/{1}</value></data>
+  <data name="StSyncTones" xml:space="preserve"><value>tone names {0}/{1}</value></data>
+  <data name="StSyncParts" xml:space="preserve"><value>parts of the programs {0}/{1}</value></data>
+  <data name="StSynced" xml:space="preserve"><value>Library up to date – changes: {0} ({1:0.0} min)</value></data>
+  <data name="StSyncFailed" xml:space="preserve"><value>Updating the library failed: {0}</value></data>
   <data name="CaptionKeyboard" xml:space="preserve"><value>KEYBOARD</value></data>
   <data name="From" xml:space="preserve"><value>From</value></data>
   <data name="To" xml:space="preserve"><value>To</value></data>

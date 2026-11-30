@@ -37,6 +37,22 @@ public sealed class AxEdgeSession : IDisposable
     public ProgramData ReadProgram(int number, Action<int, int>? progress = null) =>
         ReadProgramAt(AxEdgeMap.UserProgram(number), progress);
 
+    /// <summary>
+    /// Only the given blocks of User Program <paramref name="number"/> (e.g. <see cref="AxEdgeLayout.ProgramSummaryBlocks"/>);
+    /// the others are zeros. One request per block, the MIDI line is held per block.
+    /// </summary>
+    public ProgramData ReadProgramBlocks(int number, IReadOnlyCollection<string> names, CancellationToken ct = default)
+    {
+        var baseAddress = AxEdgeMap.UserProgram(number);
+        var blocks = new List<BlockData>(names.Count);
+        foreach (var def in AxEdgeLayout.Program.Where(d => names.Contains(d.Name)))
+        {
+            ct.ThrowIfCancellationRequested();
+            lock (_gate) blocks.Add(new BlockData(def, _reader.Read(baseAddress + def.Offset, def.Size)));
+        }
+        return ProgramData.Partial(blocks);
+    }
+
     public ProgramData ReadTemporaryProgram() => ReadProgramAt(AxEdgeMap.TemporaryProgram, null);
 
     private ProgramData ReadProgramAt(RolandAddress baseAddress, Action<int, int>? progress)

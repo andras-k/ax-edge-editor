@@ -14,10 +14,19 @@ Windows first; Avalonia keeps the door open for macOS. The UI is available in En
 - `tests/AxEdgeEditor.Core.Tests` – xUnit tests for Core
 - `docs/` – feature list and effects catalog (the Roland PDFs are not part of the repository)
 
+## Download
+
+Windows builds are on the [Releases](https://github.com/andras-k/ax-edge-editor/releases) page: unzip and run `AX Edge Editor.exe` (no .NET installation needed). The exe is not code-signed, so Windows SmartScreen may warn the first time – click *More info → Run anyway*.
+
+## Releases
+
+Commits on `master` follow [Conventional Commits](https://www.conventionalcommits.org/): `feat: …` for new features, `fix: …` for bug fixes (`chore:`, `docs:`, `refactor:`, `test:`, `ci:` don't make a release). [release-please](https://github.com/googleapis/release-please) keeps a release pull request with the next version and the changelog up to date; merging it creates the tag (`v0.2.0`), the GitHub release and `CHANGELOG.md`, and `.github/workflows/release.yml` builds the self-contained Windows app and attaches the zip. Before 1.0 a `feat` bumps the minor version and a `fix` the patch. `ci.yml` builds and tests every push and pull request.
+
 ## Running the app
 
 ```bash
 dotnet run --project src/AxEdgeEditor.App
+dotnet run --project src/AxEdgeEditor.App -- --offline   # virtual unit only, never touches the hardware
 ```
 
 **Connection** is chosen in the top bar (the button showing the connection state → *Connection* menu):

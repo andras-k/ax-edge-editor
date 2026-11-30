@@ -1,0 +1,58 @@
+name: Release
+
+# release-please keeps a "chore(master): release x.y.z" pull request up to date from the Conventional Commits on master
+# (feat: → minor, fix: → patch; before 1.0 a feat only bumps the minor). Merging that PR creates the tag and the
+# GitHub release; the job below then builds the Windows app and attaches it to the release.
+on:
+  push:
+    branches: [master]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+      version: ${{ steps.release.outputs.version }}
+    steps:
+      - uses: googleapis/release-please-action@v4
+        id: release
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  windows-app:
+    needs: release-please
+    if: ${{ needs.release-please.outputs.release_created == 'true' }}
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.release-please.outputs.tag_name }}
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Test
+        run: dotnet test tests/AxEdgeEditor.Core.Tests -c Release
+      - name: Publish (self-contained, single file)
+        run: >
+          dotnet publish src/AxEdgeEditor.App -c Release -r win-x64 --self-contained
+          -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true -p:DebugType=none
+          -p:Version=${{ needs.release-please.outputs.version }}
+          -o publish
+      - name: Zip
+        shell: pwsh
+        run: |
+          # native debug symbols and the macOS MIDI library are not needed on Windows
+          Remove-Item publish/*.pdb, publish/*.dylib -ErrorAction SilentlyContinue
+          Rename-Item publish/AxEdgeEditor.App.exe "AX Edge Editor.exe"
+          Compress-Archive -Path publish/* -DestinationPath "AX-Edge-Editor-${{ needs.release-please.outputs.version }}-win-x64.zip"
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload ${{ needs.release-please.outputs.tag_name }} "AX-Edge-Editor-${{ needs.release-please.outputs.version }}-win-x64.zip" --clobber

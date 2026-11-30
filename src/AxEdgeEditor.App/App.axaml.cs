@@ -1,3 +1,4 @@
+using System.Linq;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
@@ -38,8 +39,11 @@ public partial class App : Application
                 window.Show();
                 if (old is MainWindow oldMain) oldMain.CloseKeepingViewModel();
             };
-            var backup = desktop.Args is { Length: > 0 } args ? args[0] : null;
-            _ = vm.InitializeAsync(backup);
+            // arguments: [backup folder] [--offline]   (--offline = virtual unit only, never touches hardware)
+            var args = desktop.Args ?? [];
+            var offline = args.Contains("--offline");
+            var backup = args.FirstOrDefault(a => !a.StartsWith("--"));
+            _ = vm.InitializeAsync(backup, virtualOnly: offline);
         }
 
         base.OnFrameworkInitializationCompleted();

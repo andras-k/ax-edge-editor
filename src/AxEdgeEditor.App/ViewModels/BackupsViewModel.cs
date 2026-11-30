@@ -43,11 +43,14 @@ public sealed partial class BackupsViewModel : ViewModelBase
     private readonly Action<int, ProgramData> _programWritten;
     private readonly Action<string> _backupCreated;
     private readonly Func<IReadOnlyList<ToneInfo>> _presetTones;
+    private readonly StatusBarViewModel _statusBar;
     private CancellationTokenSource? _backupCts;
 
     public BackupsViewModel(Func<AxEdgeSession?> session, Func<int, string?> currentName,
-        Action<int, ProgramData> programWritten, Action<string> backupCreated, Func<IReadOnlyList<ToneInfo>>? presetTones = null)
+        Action<int, ProgramData> programWritten, Action<string> backupCreated, Func<IReadOnlyList<ToneInfo>>? presetTones = null,
+        StatusBarViewModel? statusBar = null)
     {
+        _statusBar = statusBar ?? new StatusBarViewModel();
         _presetTones = presetTones ?? (() => []);
         _session = session;
         _currentName = currentName;
@@ -197,21 +200,24 @@ public sealed partial class BackupsViewModel : ViewModelBase
         if (SelectedEntry is not { } entry || _session() is not { } session) return;
         var slot = (int)TargetSlot;
         IsWorking = true;
+        using var op = _statusBar.Begin(Localization.Format(Strings.StRestoring, entry.NumberLabel, $"P{slot:000}"));
         try
         {
             Status = Localization.Format(Strings.Saving, $"P{slot:000}");
             var data = entry.Load();
-            var backup = await Task.Run(() => ProgramSaver.Save(session, slot, data));
+            var backup = await Task.Run(() => ProgramSaver.Save(session, slot, data, (done, total) => op.Report(done, total)));
             _programWritten(slot, data);
             Status = backup is null
                 ? Localization.Format(Strings.BkRestored, entry.Name, $"P{slot:000}")
                 : Localization.Format(Strings.BkRestoredWithBackup, entry.Name, $"P{slot:000}", backup);
             if (backup is not null) Reload();
+            op.Complete(Localization.Format(Strings.BkRestored, entry.Name, $"P{slot:000}"));
         }
         catch (Exception ex)
         {
             Log.Error("Backups", $"restoring {entry.NumberLabel} to P{slot:000} failed", ex);
             Status = Localization.Format(Strings.SaveFailed, ex.Message);
+            op.Fail(Status);
         }
         finally
         {
@@ -245,11 +251,13 @@ public sealed partial class BackupsViewModel : ViewModelBase
         Progress = 0;
         Status = null;
         const int total = AxEdgeMap.UserProgramCount + AxEdgeMap.UserToneCount + 1;
+        using var op = _statusBar.Begin(Strings.StBackup);
         var progress = new Progress<BackupProgress>(p =>
         {
             var done = p.Phase switch { "System" => p.Done, "Programs" => 1 + p.Done, _ => 1 + AxEdgeMap.UserProgramCount + p.Done };
             Progress = 100.0 * done / total;
             ProgressText = Localization.Format(Strings.BkProgress, done, total, p.Item);
+            op.Report(done, total, ProgressText);
         });
         try
         {
@@ -259,6 +267,7 @@ public sealed partial class BackupsViewModel : ViewModelBase
             Status = manifest.Errors.Count == 0
                 ? Localization.Format(Strings.BkDone, Path.GetFileName(folder))
                 : Localization.Format(Strings.BkDoneWithErrors, Path.GetFileName(folder), manifest.Errors.Count);
+            op.Complete(Status);
             Reload();
             SelectedSource = Sources.FirstOrDefault(s => s.Key == folder) ?? SelectedSource;
             _backupCreated(folder);
@@ -266,12 +275,14 @@ public sealed partial class BackupsViewModel : ViewModelBase
         catch (OperationCanceledException)
         {
             Status = Strings.BkCancelled;
+            op.Complete(Status);
             TryDelete(folder);
         }
         catch (Exception ex)
         {
             Log.Error("Backups", "backup failed", ex);
             Status = Localization.Format(Strings.BkFailed, ex.Message);
+            op.Fail(Status);
             TryDelete(folder);
         }
         finally

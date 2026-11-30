@@ -42,6 +42,7 @@ On startup a connected AX-Edge wins; the last choice (USB / Bluetooth / virtual)
 - **Live** sends every edit to the unit's Temporary Program, so you hear it immediately – nothing is stored, just like the mobile editor. Live edit stays on when you switch programs.
 - **Save** (and restoring or rearranging) first reads the slot and stores a safety copy in `%LOCALAPPDATA%\AxEdgeEditor\slot-backups`, then writes all blocks and reads them back to verify.
 - Full backups made in the app go next to the newest existing backup (the repository's `backups/` when run from source), otherwise to `Documents\AX Edge Editor\Backups`.
+- The status bar at the bottom shows what the editor is doing right now (connecting step by step, loading or saving a program block by block, backups), with a progress bar when the amount of work is known; *History* lists the last finished operations.
 - Logs (every message sent to the unit, errors) are in `%LOCALAPPDATA%\AxEdgeEditor\logs\editor-yyyyMMdd.log`.
 
 ### Language

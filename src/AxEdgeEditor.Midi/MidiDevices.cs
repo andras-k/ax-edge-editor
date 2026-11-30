@@ -4,6 +4,9 @@ namespace AxEdgeEditor.Midi;
 
 public enum MidiConnectionKind { Usb, Bluetooth }
 
+/// <summary>Steps of opening a Bluetooth connection, for showing progress (USB opens at once).</summary>
+public enum ConnectStep { RemovingOldPairing, Connecting, Pairing, OpeningMidi }
+
 /// <summary>
 /// A device the editor can connect to. USB: an input + output port pair (DryWetMIDI).
 /// Bluetooth: a BLE MIDI device reached directly over GATT – by its Bluetooth address (found by scanning)
@@ -20,7 +23,7 @@ public sealed record MidiDeviceInfo(string Name, MidiConnectionKind Kind, string
     /// <summary>Stable key for remembering the last used device.</summary>
     public string Key => $"{Kind}:{Name}";
 
-    public async Task<IMidiTransport> OpenAsync()
+    public async Task<IMidiTransport> OpenAsync(Action<ConnectStep>? step = null)
     {
         switch (Kind)
         {
@@ -29,7 +32,7 @@ public sealed record MidiDeviceInfo(string Name, MidiConnectionKind Kind, string
 #if WINDOWS
             case MidiConnectionKind.Bluetooth when BleAddress is { } address:
                 // the AX-Edge only talks MIDI on the connection it was paired on
-                return await BleGattMidiTransport.OpenWithPairingAsync(address, Name);
+                return await BleGattMidiTransport.OpenWithPairingAsync(address, Name, step: step);
             case MidiConnectionKind.Bluetooth:
                 return await BleGattMidiTransport.OpenAsync(InputId, Name);
 #endif

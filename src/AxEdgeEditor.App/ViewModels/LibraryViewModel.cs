@@ -45,10 +45,13 @@ public sealed partial class LibraryViewModel : ViewModelBase
     private readonly Func<AxEdgeSession?> _session;
     private readonly Action<IReadOnlyDictionary<int, ProgramData>> _programsWritten;
     private readonly Library _library;
+    private readonly StatusBarViewModel _statusBar;
 
     public LibraryViewModel(Library library, Action<int> openProgram,
-        Func<AxEdgeSession?>? session = null, Action<IReadOnlyDictionary<int, ProgramData>>? programsWritten = null)
+        Func<AxEdgeSession?>? session = null, Action<IReadOnlyDictionary<int, ProgramData>>? programsWritten = null,
+        StatusBarViewModel? statusBar = null)
     {
+        _statusBar = statusBar ?? new StatusBarViewModel();
         _openProgram = openProgram;
         _library = library;
         _session = session ?? (() => null);
@@ -293,8 +296,11 @@ public sealed partial class LibraryViewModel : ViewModelBase
         if (_session() is not { } session || !_plan.HasChanges) return;
         IsWriting = true;
         WriteProgress = 0;
+        using var op = _statusBar.Begin(Strings.StArranging);
         var progress = new Progress<BackupProgress>(p =>
         {
+            op.Report((int)Math.Round(p.Phase == "Read" ? 20.0 * p.Done / p.Total : 20 + 80.0 * p.Done / p.Total), 100,
+                $"{p.Done}/{p.Total} {p.Item}");
             // reading is quick, writing (+ verify) is most of the time
             WriteProgress = p.Phase == "Read" ? 20.0 * p.Done / p.Total : 20 + 80.0 * p.Done / p.Total;
             ArrangeStatus = Localization.Format(p.Phase == "Read" ? Strings.ArrReading : Strings.ArrWriting, p.Done, p.Total, p.Item);
@@ -309,12 +315,14 @@ public sealed partial class LibraryViewModel : ViewModelBase
             _plan.Reset();
             ArrangeStatus = Localization.Format(session.IsVirtual ? Strings.ArrDoneVirtual : Strings.ArrDone,
                 result.Written.Count, SlotBackups.Folder);
+            op.Complete(ArrangeStatus);
             PlanChanged(null);
         }
         catch (Exception ex)
         {
             Log.Error("Library", "rearranging failed", ex);
             ArrangeStatus = Localization.Format(Strings.ArrFailed, ex.Message, SlotBackups.Folder);
+            op.Fail(ArrangeStatus);
         }
         finally
         {

@@ -10,7 +10,7 @@
         Width="1440" Height="900" MinWidth="1180" MinHeight="720"
         WindowStartupLocation="CenterScreen">
 
-    <Grid RowDefinitions="56,*">
+    <Grid RowDefinitions="56,*,Auto">
 
         <!-- ===== Top bar ===== -->
         <Border Grid.Row="0" Background="{StaticResource TopBarBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
@@ -136,8 +136,48 @@
                 <Border IsVisible="{Binding Message, Converter={x:Static ObjectConverters.IsNotNull}}" Classes="panel" Margin="24" VerticalAlignment="Bottom">
                     <TextBlock Text="{Binding Message}" TextWrapping="Wrap" />
                 </Border>
-                <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsBusy}" VerticalAlignment="Top" Height="2" MinHeight="2" />
             </Grid>
         </Grid>
+
+        <!-- ===== Status bar: what is happening right now ===== -->
+        <Border Grid.Row="2" Background="{StaticResource TopBarBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0"
+                Padding="16,0" Height="30" DataContext="{Binding StatusBar}" x:DataType="vm:StatusBarViewModel">
+            <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+                <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <Ellipse Width="7" Height="7" VerticalAlignment="Center" Fill="{StaticResource AccentBrush}" IsVisible="{Binding IsBusy}" />
+                    <Ellipse Width="7" Height="7" VerticalAlignment="Center" Fill="{StaticResource WarnTextBrush}" IsVisible="{Binding IsError}" />
+                    <TextBlock Text="{Binding Text, FallbackValue=''}" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                               Classes="status" Classes.busy="{Binding IsBusy}" Classes.error="{Binding IsError}"
+                               ToolTip.Tip="{Binding Text}" />
+                </StackPanel>
+                <Grid Grid.Column="1" Width="200" Margin="16,0,0,0" VerticalAlignment="Center" IsVisible="{Binding IsBusy}">
+                    <ProgressBar Minimum="0" Maximum="100" Value="{Binding Progress}" Height="4" MinHeight="4" MinWidth="0" IsVisible="{Binding HasProgress}" />
+                    <ProgressBar IsIndeterminate="True" Height="4" MinHeight="4" MinWidth="0" IsVisible="{Binding !HasProgress}" />
+                </Grid>
+                <Border Grid.Column="2" Classes="badge" Background="{StaticResource NavSelectedBrush}" Margin="8,0,0,0" VerticalAlignment="Center"
+                        IsVisible="{Binding MoreLabel, Converter={x:Static ObjectConverters.IsNotNull}}">
+                    <TextBlock Text="{Binding MoreLabel}" FontSize="11" />
+                </Border>
+                <Button Grid.Column="3" Classes="ghost" Padding="8,2" Margin="12,0,0,0" FontSize="11" VerticalAlignment="Center"
+                        IsVisible="{Binding HasHistory}" Content="{x:Static res:Strings.StHistory}">
+                    <Button.Flyout>
+                        <Flyout Placement="TopEdgeAlignedRight">
+                            <ScrollViewer MaxHeight="360" HorizontalScrollBarVisibility="Disabled">
+                                <ItemsControl ItemsSource="{Binding History}" Width="420">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:StatusEntry">
+                                            <Grid ColumnDefinitions="66,*" Margin="0,3">
+                                                <TextBlock Classes="mono" FontSize="11" Foreground="{StaticResource FaintBrush}" Text="{Binding TimeLabel}" />
+                                                <TextBlock Grid.Column="1" FontSize="12" TextWrapping="Wrap" Text="{Binding Text}" Classes.error="{Binding IsError}" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </Flyout>
+                    </Button.Flyout>
+                </Button>
+            </Grid>
+        </Border>
     </Grid>
 </Window>

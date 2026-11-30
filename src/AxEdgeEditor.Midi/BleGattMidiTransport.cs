@@ -175,7 +175,8 @@ public sealed class BleGattMidiTransport : IMidiTransport
     /// happened; if Windows pairs and then drops the idle link, a later reconnect is encrypted but stays "offline".
     /// The device must not be paired in Windows beforehand.
     /// </summary>
-    public static async Task<BleGattMidiTransport> OpenWithPairingAsync(ulong address, string name, Action<string>? log = null, bool rePair = true)
+    public static async Task<BleGattMidiTransport> OpenWithPairingAsync(ulong address, string name, Action<string>? log = null, bool rePair = true,
+        Action<ConnectStep>? step = null)
     {
         var userLog = log;
         log = s => { userLog?.Invoke(s); Log.Info("BLE", s); };
@@ -186,6 +187,7 @@ public sealed class BleGattMidiTransport : IMidiTransport
         // So drop any existing Windows pairing and pair again on the new connection.
         if (rePair && device.DeviceInformation.Pairing.IsPaired)
         {
+            step?.Invoke(ConnectStep.RemovingOldPairing);
             var unpair = await device.DeviceInformation.Pairing.UnpairAsync();
             log?.Invoke($"removed old pairing: {unpair.Status}");
             device.Dispose();
@@ -193,6 +195,7 @@ public sealed class BleGattMidiTransport : IMidiTransport
             device = await BluetoothLEDevice.FromBluetoothAddressAsync(address)
                      ?? throw new IOException($"Bluetooth device \"{name}\" not found (is it on and in range?).");
         }
+        step?.Invoke(ConnectStep.Connecting);
         var session = await GattSession.FromDeviceIdAsync(device.BluetoothDeviceId);
         session.MaintainConnection = true; // keep the link so Windows can't drop it after pairing
 
@@ -203,6 +206,7 @@ public sealed class BleGattMidiTransport : IMidiTransport
         var pairing = device.DeviceInformation.Pairing;
         if (!pairing.IsPaired)
         {
+            step?.Invoke(ConnectStep.Pairing);
             pairing.Custom.PairingRequested += (_, e) => e.Accept();
             var result = await pairing.Custom.PairAsync(DevicePairingKinds.ConfirmOnly, DevicePairingProtectionLevel.Encryption);
             log?.Invoke($"pairing on the open link: {result.Status}, link {device.ConnectionStatus}");
@@ -217,6 +221,7 @@ public sealed class BleGattMidiTransport : IMidiTransport
         // Pairing makes Windows (re)install the device nodes of the GATT services; GATT objects obtained before
         // that go stale (writes hang inside Windows and never reach the air). Keep the link via the first session,
         // wait for the install to settle, then fetch everything again on a fresh device object.
+        step?.Invoke(ConnectStep.OpeningMidi);
         await Task.Delay(2500);
         var fresh = await BluetoothLEDevice.FromBluetoothAddressAsync(address)
                     ?? throw new IOException($"\"{name}\" not found after pairing.");

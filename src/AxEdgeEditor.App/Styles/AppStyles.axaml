@@ -14,6 +14,16 @@
         <Setter Property="LetterSpacing" Value="0.6" />
         <Setter Property="Foreground" Value="{StaticResource FaintBrush}" />
     </Style>
+    <!-- status bar: running operation in normal text, failures in warning color -->
+    <Style Selector="TextBlock.status">
+        <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+    </Style>
+    <Style Selector="TextBlock.busy">
+        <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+    </Style>
+    <Style Selector="TextBlock.error">
+        <Setter Property="Foreground" Value="{StaticResource WarnTextBrush}" />
+    </Style>
     <Style Selector="TextBlock.muted">
         <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
         <Setter Property="FontSize" Value="12" />

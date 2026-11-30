@@ -86,6 +86,27 @@
   <data name="ArrDone" xml:space="preserve"><value>Hotovo: zapsáno a ověřeno slotů: {0}. Pojistné kopie jsou v {1}</value></data>
   <data name="ArrDoneVirtual" xml:space="preserve"><value>Hotovo: zapsáno slotů: {0} (virtuální nástroj, jen v paměti).</value></data>
   <data name="ArrFailed" xml:space="preserve"><value>Uspořádání se zastavilo: {0}. Už zapsané sloty zůstávají; pojistné kopie všech dotčených slotů jsou v {1}</value></data>
+  <data name="StSeconds" xml:space="preserve"><value>{0:0.0} s</value></data>
+  <data name="StSearching" xml:space="preserve"><value>Hledám zařízení (USB, Bluetooth)</value></data>
+  <data name="StFound" xml:space="preserve"><value>Nalezená zařízení: {0}</value></data>
+  <data name="StConnecting" xml:space="preserve"><value>Připojuji se k {0}</value></data>
+  <data name="StStepUnpair" xml:space="preserve"><value>odebírám staré párování Bluetooth</value></data>
+  <data name="StStepConnect" xml:space="preserve"><value>navazuji spojení</value></data>
+  <data name="StStepPair" xml:space="preserve"><value>páruji</value></data>
+  <data name="StStepMidi" xml:space="preserve"><value>otevírám MIDI</value></data>
+  <data name="StStepIdentify" xml:space="preserve"><value>ověřuji nástroj</value></data>
+  <data name="StConnected" xml:space="preserve"><value>Připojeno: {0} ({1})</value></data>
+  <data name="StLoadingLibrary" xml:space="preserve"><value>Načítám knihovnu ze zálohy {0}</value></data>
+  <data name="StLibraryLoaded" xml:space="preserve"><value>Knihovna načtena ze zálohy {0} ({1})</value></data>
+  <data name="StReadingLibrary" xml:space="preserve"><value>Čtu knihovnu z nástroje</value></data>
+  <data name="StLoadingProgram" xml:space="preserve"><value>Načítám {0}</value></data>
+  <data name="StProgramLoaded" xml:space="preserve"><value>Načteno {0} {1} ({2})</value></data>
+  <data name="StLiveStarting" xml:space="preserve"><value>Živá editace: přepínám nástroj na {0}</value></data>
+  <data name="StLiveOn" xml:space="preserve"><value>Živá editace zapnuta – nástroj hraje {0}</value></data>
+  <data name="StRestoring" xml:space="preserve"><value>Obnovuji {0} do {1}</value></data>
+  <data name="StBackup" xml:space="preserve"><value>Zálohuji nástroj</value></data>
+  <data name="StArranging" xml:space="preserve"><value>Zapisuji nové pořadí programů</value></data>
+  <data name="StHistory" xml:space="preserve"><value>Historie</value></data>
   <data name="CaptionKeyboard" xml:space="preserve"><value>KLAVIATURA</value></data>
   <data name="From" xml:space="preserve"><value>Od</value></data>
   <data name="To" xml:space="preserve"><value>Do</value></data>

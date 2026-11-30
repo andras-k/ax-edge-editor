@@ -86,6 +86,27 @@
   <data name="ArrDone" xml:space="preserve"><value>Done – slots written and verified: {0}. Safety copies are in {1}</value></data>
   <data name="ArrDoneVirtual" xml:space="preserve"><value>Done – slots written: {0} (virtual unit, memory only).</value></data>
   <data name="ArrFailed" xml:space="preserve"><value>Rearranging stopped: {0}. Slots written so far stay written; safety copies of all affected slots are in {1}</value></data>
+  <data name="StSeconds" xml:space="preserve"><value>{0:0.0} s</value></data>
+  <data name="StSearching" xml:space="preserve"><value>Searching for devices (USB, Bluetooth)</value></data>
+  <data name="StFound" xml:space="preserve"><value>Devices found: {0}</value></data>
+  <data name="StConnecting" xml:space="preserve"><value>Connecting to {0}</value></data>
+  <data name="StStepUnpair" xml:space="preserve"><value>removing the old Bluetooth pairing</value></data>
+  <data name="StStepConnect" xml:space="preserve"><value>connecting</value></data>
+  <data name="StStepPair" xml:space="preserve"><value>pairing</value></data>
+  <data name="StStepMidi" xml:space="preserve"><value>opening MIDI</value></data>
+  <data name="StStepIdentify" xml:space="preserve"><value>checking the unit</value></data>
+  <data name="StConnected" xml:space="preserve"><value>Connected: {0} ({1})</value></data>
+  <data name="StLoadingLibrary" xml:space="preserve"><value>Loading the library from backup {0}</value></data>
+  <data name="StLibraryLoaded" xml:space="preserve"><value>Library loaded from backup {0} ({1})</value></data>
+  <data name="StReadingLibrary" xml:space="preserve"><value>Reading the library from the unit</value></data>
+  <data name="StLoadingProgram" xml:space="preserve"><value>Loading {0}</value></data>
+  <data name="StProgramLoaded" xml:space="preserve"><value>Loaded {0} {1} ({2})</value></data>
+  <data name="StLiveStarting" xml:space="preserve"><value>Live edit: switching the unit to {0}</value></data>
+  <data name="StLiveOn" xml:space="preserve"><value>Live edit on – the unit plays {0}</value></data>
+  <data name="StRestoring" xml:space="preserve"><value>Restoring {0} to {1}</value></data>
+  <data name="StBackup" xml:space="preserve"><value>Backing up the unit</value></data>
+  <data name="StArranging" xml:space="preserve"><value>Writing the new program order</value></data>
+  <data name="StHistory" xml:space="preserve"><value>History</value></data>
   <data name="CaptionKeyboard" xml:space="preserve"><value>KEYBOARD</value></data>
   <data name="From" xml:space="preserve"><value>From</value></data>
   <data name="To" xml:space="preserve"><value>To</value></data>

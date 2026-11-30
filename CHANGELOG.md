@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/andras-k/ax-edge-editor/compare/v0.2.1...v0.3.0) (2026-11-30)
+
+
+### Features
+
+* instant start from a library cache, refreshed from the unit in the background ([#7](https://github.com/andras-k/ax-edge-editor/issues/7)) ([4f6aef5](https://github.com/andras-k/ax-edge-editor/commit/4f6aef55a742d2c0a6d326f3d4c868b2214a9f2f))
+
 ## [0.2.1](https://github.com/andras-k/ax-edge-editor/compare/v0.2.0...v0.2.1) (2026-11-30)
 
 

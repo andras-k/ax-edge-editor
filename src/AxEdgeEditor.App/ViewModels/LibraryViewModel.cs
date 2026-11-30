@@ -27,6 +27,13 @@ public sealed partial class LibraryViewModel : ViewModelBase
     public LibraryProgramsViewModel Programs { get; }
     public LibraryTonesViewModel Tones { get; }
 
+    /// <summary>The library changed underneath (background refresh): re-read rows, keep the plan and the open side.</summary>
+    public void Refresh()
+    {
+        Programs.RefreshFromLibrary();
+        Tones.Rebuild();
+    }
+
     [ObservableProperty]
     public partial string Tab { get; set; } = "programs";
 

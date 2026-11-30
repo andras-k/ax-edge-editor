@@ -2,6 +2,7 @@ using System;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using AxEdgeEditor.App.Resources;
 using AxEdgeEditor.App.Services;
@@ -9,6 +10,7 @@ using AxEdgeEditor.Core.Backup;
 using AxEdgeEditor.Core.Device;
 using AxEdgeEditor.Core.Diagnostics;
 using AxEdgeEditor.Core.Model;
+using AxEdgeEditor.Core.Protocol;
 using AxEdgeEditor.Midi;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -128,10 +130,12 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
     {
         await ConnectAsync(option);
         if (Editor is not null) await OpenProgramAsync(Editor.Number);
+        if (_session is { IsVirtual: false }) StartLibrarySync();
     }
 
     private async Task ConnectAsync(ConnectionOption option)
     {
+        _syncCts?.Cancel(); // the background refresh talks to the old connection
         IsBusy = true;
         using var op = StatusBar.Begin(Localization.Format(Strings.StConnecting, option.Name));
         try
@@ -219,20 +223,18 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
             if (choice is not null) await ConnectAsync(choice);
             IsBusy = true;
 
-            if (_backupFolder is not null)
+            // The real unit: the library it had last time (instant), refreshed from the unit in the background.
+            // The virtual unit: the backup it plays.
+            var real = _session is { IsVirtual: false };
+            if (real) _library = await Task.Run(LibraryCache.Load);
+            if (_library is null && _backupFolder is not null)
             {
                 var name = Path.GetFileName(_backupFolder);
                 using var op = StatusBar.Begin(Localization.Format(Strings.StLoadingLibrary, name));
                 _library = await Task.Run(() => BackupReader.LoadLibrary(_backupFolder));
                 op.Complete(Localization.Format(Strings.StLibraryLoaded, name, op.Seconds));
             }
-            else if (_session is not null)
-            {
-                using var op = StatusBar.Begin(Strings.StReadingLibrary);
-                var progress = new Progress<BackupProgress>(p => op.Report(p.Done, p.Total, $"{p.Done}/{p.Total} {p.Item}"));
-                _library = await Task.Run(() => _session.ReadLibrary(progress));
-                op.Complete();
-            }
+            if (_library is null && _session is not null) _library = EmptyLibrary(); // the sync fills it in
 
             if (_library is not null) _library.PresetTones = DataFiles.PresetTones();
 
@@ -243,8 +245,10 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
             }
 
             ProgramList.Clear();
-            foreach (var slot in _library.Programs) ProgramList.Add(new ProgramListItem(slot.Number, slot.Name));
+            foreach (var slot in _library.Programs)
+                ProgramList.Add(new ProgramListItem(slot.Number, slot.Name.Length > 0 ? slot.Name : "…"));
             await OpenProgramAsync(1);
+            if (real) StartLibrarySync();
         }
         catch (Exception ex)
         {
@@ -295,6 +299,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
             Page = "program";
             CurrentPage = editor;
             op.Complete(Localization.Format(Strings.StProgramLoaded, label, data.Name, op.Seconds));
+            if (session is { IsVirtual: false }) KnowWholeProgram(number, data);
         }
         catch (Exception ex)
         {
@@ -316,6 +321,8 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
             _library.Programs[number - 1].Data = data.Clone();
             ProgramList[number - 1].Name = data.Name;
         }
+        foreach (var number in written.Keys) _library.Programs[number - 1].IsComplete = true;
+        if (_session is { IsVirtual: false }) LibraryCache.Save(_library);
         if (Page != "library") _libraryPage = null; // the library page refreshes itself after a rearrangement
         if (Editor is { } editor && written.ContainsKey(editor.Number))
         {
@@ -353,8 +360,142 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
     {
         if (_library is null) return;
         _library.Programs[number - 1].Data = data;
+        _library.Programs[number - 1].IsComplete = true;
         ProgramList[number - 1].Name = data.Name;
         _libraryPage = null; // rebuilt on next visit
+        if (_session is { IsVirtual: false }) LibraryCache.Save(_library);
+    }
+
+    // ---------------- library: instant start, refreshed from the unit in the background ----------------
+
+    private CancellationTokenSource? _syncCts;
+    private readonly System.Collections.Generic.HashSet<int> _freshThisSession = [];
+
+    /// <summary>320 unknown programs and 256 unknown tones, filled in by the background refresh.</summary>
+    private static Library EmptyLibrary()
+    {
+        var programs = Enumerable.Range(1, AxEdgeMap.UserProgramCount).Select(n =>
+        {
+            var data = ProgramData.Partial([]);
+            data.Name = "";
+            return new ProgramSlot(n, data, isComplete: false);
+        }).ToList();
+        var tones = Enumerable.Range(1, AxEdgeMap.UserToneCount).Select(n => new ToneInfo(n, "", 0)).ToList();
+        return new Library { Programs = programs, Tones = tones, Source = "unit" };
+    }
+
+    /// <summary>A program just read whole from the unit: the library slot is now exact.</summary>
+    private void KnowWholeProgram(int number, ProgramData data)
+    {
+        if (_library is null) return;
+        _freshThisSession.Add(number);
+        var slot = _library.Programs[number - 1];
+        slot.Data = data.Clone();
+        slot.IsComplete = true;
+        ProgramList[number - 1].Name = data.Name;
+    }
+
+    private void StartLibrarySync()
+    {
+        if (_session is not { IsVirtual: false } session || _library is not { } library) return;
+        _syncCts?.Cancel();
+        var cts = _syncCts = new CancellationTokenSource();
+        _ = SyncLibraryAsync(session, library, cts.Token);
+    }
+
+    /// <summary>
+    /// Brings the library up to date with the unit in three passes, so it is usable right away and fills in as it goes:
+    /// 1) every program's name (one request each, ~30 s over Bluetooth), 2) the user tones' names, 3) which tones the
+    /// parts play and whether they are on (8 requests per program). Programs read whole this session are skipped in 3.
+    /// </summary>
+    private async Task SyncLibraryAsync(AxEdgeSession session, Library library, CancellationToken ct)
+    {
+        using var op = StatusBar.Begin(Strings.StSyncing);
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        var count = library.Programs.Count;
+        var changed = 0;
+        void Ui(Action a) => Avalonia.Threading.Dispatcher.UIThread.Post(a);
+        try
+        {
+            await Task.Run(() =>
+            {
+                // 1) names
+                for (var n = 1; n <= count; n++)
+                {
+                    ct.ThrowIfCancellationRequested();
+                    var common = session.ReadProgramBlocks(n, ["Program Common"], ct).Block("Program Common").Data;
+                    op.Report(n, count, Localization.Format(Strings.StSyncNames, n, count));
+                    var slot = library.Programs[n - 1];
+                    if (common.AsSpan().SequenceEqual(slot.Data.Block("Program Common").Data)) continue;
+                    changed++;
+                    var data = slot.Data.Clone();
+                    common.CopyTo(data.Block("Program Common").Data, 0);
+                    var number = n;
+                    Ui(() =>
+                    {
+                        slot.Data = data;
+                        slot.IsComplete = false; // the name changed, so the rest may have changed too
+                        ProgramList[number - 1].Name = data.Name;
+                    });
+                }
+
+                // 2) user tone names
+                var tones = new System.Collections.Generic.List<ToneInfo>(library.Tones.Count);
+                for (var t = 1; t <= AxEdgeMap.UserToneCount; t++)
+                {
+                    ct.ThrowIfCancellationRequested();
+                    tones.Add(session.ReadToneInfo(t));
+                    op.Report(t, AxEdgeMap.UserToneCount, Localization.Format(Strings.StSyncTones, t, AxEdgeMap.UserToneCount));
+                }
+                Ui(() =>
+                {
+                    library.Tones = tones;
+                    RefreshLibraryPage();
+                    LibraryCache.Save(library);
+                });
+
+                // 3) parts: which tones play, which parts are on
+                for (var n = 1; n <= count; n++)
+                {
+                    ct.ThrowIfCancellationRequested();
+                    if (_freshThisSession.Contains(n)) continue;
+                    var summary = session.ReadProgramBlocks(n, AxEdgeLayout.ProgramSummaryBlocks, ct);
+                    op.Report(n, count, Localization.Format(Strings.StSyncParts, n, count));
+                    var slot = library.Programs[n - 1];
+                    var same = AxEdgeLayout.ProgramSummaryBlocks.All(b => summary.Block(b).Data.AsSpan().SequenceEqual(slot.Data.Block(b).Data));
+                    if (!same)
+                    {
+                        changed++;
+                        Ui(() => { slot.Data = summary; slot.IsComplete = false; });
+                    }
+                    if (n % 32 == 0) Ui(RefreshLibraryPage);
+                }
+            }, ct);
+            RefreshLibraryPage();
+            LibraryCache.Save(library);
+            op.Complete(Localization.Format(Strings.StSynced, changed, sw.Elapsed.TotalMinutes));
+        }
+        catch (OperationCanceledException)
+        {
+            op.Complete();
+        }
+        catch (Exception ex)
+        {
+            Log.Error("App", "refreshing the library failed", ex);
+            op.Fail(Localization.Format(Strings.StSyncFailed, ex.Message));
+        }
+    }
+
+    /// <summary>The current library (for tools and tests).</summary>
+    public Library? Library => _library;
+
+    /// <summary>Runs the background refresh now and waits for it – on any connection (tests use the virtual unit).</summary>
+    public Task RefreshLibraryFromUnitAsync() =>
+        _session is { } session && _library is { } library ? SyncLibraryAsync(session, library, CancellationToken.None) : Task.CompletedTask;
+
+    private void RefreshLibraryPage()
+    {
+        if (_libraryPage is { } page) page.Refresh();
     }
 
     // ---------------- language ----------------
@@ -387,7 +528,11 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         OnPropertyChanged(string.Empty);
     }
 
-    public void Dispose() => _session?.Dispose();
+    public void Dispose()
+    {
+        _syncCts?.Cancel();
+        _session?.Dispose();
+    }
 }
 
 /// <summary>One entry of the connection menu.</summary>

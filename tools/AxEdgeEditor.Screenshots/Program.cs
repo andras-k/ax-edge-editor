@@ -32,6 +32,7 @@ void Pump(Task task, int seconds = 60)
     task.GetAwaiter().GetResult();
 }
 
+Environment.SetEnvironmentVariable("AXEDGE_CACHE", Path.Combine(Path.GetTempPath(), "axedge-screenshots-cache-" + Guid.NewGuid().ToString("N") + ".json"));
 Environment.SetEnvironmentVariable("AXEDGE_LIBRARIES", Path.Combine(Path.GetTempPath(), "axedge-screenshots-libraries-" + Guid.NewGuid().ToString("N")));
 var lang = Environment.GetEnvironmentVariable("AXEDGE_LANG") is "cs" ? "cs" : "en";
 Localization.Apply(lang);
@@ -137,6 +138,17 @@ backups.SelectedEntry = backups.Entries.Skip(4).FirstOrDefault();
 backups.TargetSlot = 7;
 backups.RestoreCommand.Execute(null);
 Shot("14-backups");
+
+// background library refresh: make one name in the library stale, the refresh must bring back the unit's name
+var staleSlot = vm.Library!.Programs[2];
+var realName = staleSlot.Name;
+staleSlot.Data.Name = "Stale name";
+vm.ProgramList[2].Name = "Stale name";
+var syncTime = System.Diagnostics.Stopwatch.StartNew();
+Pump(vm.RefreshLibraryFromUnitAsync(), 300);
+var cached = AxEdgeEditor.App.Services.LibraryCache.Load();
+Console.WriteLine($"cache: {cached?.Programs.Count} programs, P003 '{cached?.Programs[2].Name}', P001 parts on {cached?.Programs[0].Data.Parts.Count(p => p.KeyboardSwitch)}, tones {cached?.Tones.Count(t => t.Name.Length > 0)}");
+Console.WriteLine($"sync: {vm.StatusBar.Text}; P003 '{vm.ProgramList[2].Name}' (unit '{realName}') in {syncTime.Elapsed.TotalSeconds:0.0} s; cache {File.Exists(Environment.GetEnvironmentVariable("AXEDGE_CACHE"))}");
 
 // library: the unit next to a PC library (kept in a temporary folder), drag and drop through the view-model
 vm.NavigateCommand.Execute("library");

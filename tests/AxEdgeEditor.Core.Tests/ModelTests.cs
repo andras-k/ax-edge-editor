@@ -92,6 +92,22 @@ public class ModelTests
     }
 
     [Fact]
+    public void Summary_read_gets_name_and_parts_only()
+    {
+        var unit = new VirtualAxEdge(SyntheticImage()) { Latency = TimeSpan.Zero };
+        using var session = new AxEdgeSession(unit, writesEnabled: false);
+        var before = unit.Requests;
+
+        var summary = session.ReadProgramBlocks(2, AxEdgeLayout.ProgramSummaryBlocks);
+
+        Assert.Equal(9, unit.Requests - before); // 9 of the 25 blocks
+        Assert.Equal("Prog 2", summary.Name);
+        Assert.Equal(2, summary.Parts[0].Tone.UserToneNumber);
+        Assert.True(summary.Parts[0].KeyboardSwitch);
+        Assert.All(summary.Block("Program Reverb").Data, b => Assert.Equal(0, b)); // not read: zeros
+    }
+
+    [Fact]
     public void Part_setters_clamp_and_report_changes()
     {
         using var session = new AxEdgeSession(new VirtualAxEdge(SyntheticImage()) { Latency = TimeSpan.Zero }, false);

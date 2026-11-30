@@ -21,6 +21,10 @@ public sealed class VirtualAxEdge : IMidiTransport
     /// <summary>Every DT1 the editor sent, for diagnostics and tests.</summary>
     public ConcurrentQueue<Dt1Message> Writes { get; } = new();
 
+    /// <summary>Data requests (RQ1) answered so far – for tests that count round trips.</summary>
+    public int Requests => _requests;
+    private int _requests;
+
     /// <summary>Simulated reply latency per packet.</summary>
     public TimeSpan Latency { get; set; } = TimeSpan.FromMilliseconds(2);
 
@@ -48,6 +52,7 @@ public sealed class VirtualAxEdge : IMidiTransport
         switch (RolandSysEx.GetRolandCommand(message))
         {
             case RolandSysEx.CommandRq1 when message.Length == 18:
+                Interlocked.Increment(ref _requests);
                 AnswerRq1(RolandAddress.FromBytes(message.AsSpan(8, 4)), RolandAddress.FromBytes(message.AsSpan(12, 4)).Value);
                 break;
             case RolandSysEx.CommandDt1:

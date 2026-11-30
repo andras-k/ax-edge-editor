@@ -164,6 +164,12 @@
   <data name="DdSideReplace" xml:space="preserve"><value>Nahradit „{0}“ v knihovně kopií.</value></data>
   <data name="DdSideCopy" xml:space="preserve"><value>Zkopírovat do {0}.</value></data>
   <data name="DdKeys" xml:space="preserve"><value>Mezi řádky = vložit · na řádek = nahradit / prohodit · Ctrl = kopie · Esc = zrušit</value></data>
+  <data name="StSyncing" xml:space="preserve"><value>Aktualizuji knihovnu z nástroje</value></data>
+  <data name="StSyncNames" xml:space="preserve"><value>jména programů {0}/{1}</value></data>
+  <data name="StSyncTones" xml:space="preserve"><value>jména zvuků {0}/{1}</value></data>
+  <data name="StSyncParts" xml:space="preserve"><value>party programů {0}/{1}</value></data>
+  <data name="StSynced" xml:space="preserve"><value>Knihovna je aktuální – změn: {0} ({1:0.0} min)</value></data>
+  <data name="StSyncFailed" xml:space="preserve"><value>Aktualizace knihovny selhala: {0}</value></data>
   <data name="CaptionKeyboard" xml:space="preserve"><value>KLAVIATURA</value></data>
   <data name="From" xml:space="preserve"><value>Od</value></data>
   <data name="To" xml:space="preserve"><value>Do</value></data>

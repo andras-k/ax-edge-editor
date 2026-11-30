@@ -66,6 +66,13 @@ public sealed class ProgramData
     public IEnumerable<(RolandAddress Address, byte[] Data)> ToMessages(RolandAddress baseAddress) =>
         AxEdgeLayout.Program.Select(def => (baseAddress + def.Offset, (byte[])_blocks[def.Name].Data.Clone()));
 
+    /// <summary>A program from only some of its blocks; the missing ones are zeros (see <see cref="ProgramSlot.IsComplete"/>).</summary>
+    public static ProgramData Partial(IEnumerable<BlockData> blocks)
+    {
+        var known = blocks.ToDictionary(b => b.Def.Name);
+        return new ProgramData(AxEdgeLayout.Program.Select(def => known.TryGetValue(def.Name, out var b) ? b : new BlockData(def, new byte[def.Length])));
+    }
+
     public ProgramData Clone() => new(_blocks.Values.Select(b => b.Clone()));
 
     /// <summary>Absolute address of a changed byte range when this program lives at <paramref name="baseAddress"/>.</summary>

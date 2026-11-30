@@ -34,6 +34,8 @@ dotnet run --project src/AxEdgeEditor.App -- --offline   # virtual unit only, ne
 - **Bluetooth** – turn on Bluetooth on the AX-Edge and click *Search again*. **Don't pair it manually in Windows**: the AX-Edge starts MIDI only on the connection on which it was paired, and after its own pairing Windows closes the idle connection within ~3 s ("MIDI Offline"). So when connecting, the editor removes the old pairing, connects, pairs **on that same connection** and subscribes to MIDI right away (its own BLE-MIDI over GATT, not the Windows MIDI driver). Ready in ~6 s; a whole program is read in ~2.3 s.
 - **Virtual AX-Edge** – offline, on top of the newest backup in `backups/` (or `AXEDGE_BACKUP`, or the first argument). Writes go to memory only; backup files are never changed.
 
+**Starting fast:** the library of the real unit is kept in `%LOCALAPPDATA%\AxEdgeEditor\library-cache.json`, so the editor starts at once and then refreshes it from the unit in the background (status bar): first every program's name (one request each, ~30 s over Bluetooth), then the user tones' names, then which tones the parts play (9 of a program's 25 blocks). A program you open is always read whole and fresh. With no cache yet, the newest backup (next to the app, in the repository's `backups/` or in `Documents\AX Edge Editor\Backups`) is used; with none, the list fills in as the refresh goes.
+
 On startup a connected AX-Edge wins; the last choice (USB / Bluetooth / virtual) is remembered in `%APPDATA%\AxEdgeEditor\settings.json`, together with the UI language.
 
 ### Editing and saving

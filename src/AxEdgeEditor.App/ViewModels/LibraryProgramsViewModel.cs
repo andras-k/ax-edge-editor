@@ -368,6 +368,8 @@ public sealed partial class LibraryProgramsViewModel : ViewModelBase
         ? x.Name.StartsWith("INIT", StringComparison.OrdinalIgnoreCase)
         : IsEmptySlot(e.FromSlot!.Value);
 
+    public void RefreshFromLibrary() => RefreshDevice();
+
     private void RefreshDevice()
     {
         foreach (var row in DeviceRows)

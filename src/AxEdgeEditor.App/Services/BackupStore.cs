@@ -12,7 +12,7 @@ public static class BackupStore
     public static string Root =>
         BackupLocator.FindDefault() is { } latest && Path.GetDirectoryName(latest) is { } parent
             ? parent
-            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "AX Edge Editor", "Backups");
+            : BackupLocator.DocumentsBackups;
 
     public sealed record FullBackup(string Folder, DateTime CreatedAt, string? Firmware, int Programs, int Tones, int Errors)
     {

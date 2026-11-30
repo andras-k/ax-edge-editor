@@ -1,5 +1,6 @@
 #if WINDOWS
 using AxEdgeEditor.Core.Device;
+using AxEdgeEditor.Core.Diagnostics;
 using Windows.Devices.Bluetooth;
 using Windows.Devices.Bluetooth.GenericAttributeProfile;
 using Windows.Devices.Enumeration;
@@ -65,12 +66,14 @@ public sealed class BleGattMidiTransport : IMidiTransport
             ? GattWriteOption.WriteWithoutResponse
             : GattWriteOption.WriteWithResponse;
 
+        ConnectionChanged += s => Log.Info("BLE", $"link: {s}");
         _device.ConnectionStatusChanged += (d, _) => ConnectionChanged?.Invoke(d.ConnectionStatus.ToString());
         if (_session is not null)
         {
             _session.SessionStatusChanged += (_, e) => ConnectionChanged?.Invoke($"session {e.Status} ({e.Error})");
             _session.MaxPduSizeChanged += (s, _) => ConnectionChanged?.Invoke($"mtu {s.MaxPduSize}");
         }
+        _decoder.SysEx += m => Log.Info("BLE", $"<- {Log.Hex(m)}");
         _decoder.SysEx += m => SysExReceived?.Invoke(m);
         _decoder.OtherMessage += s => OtherMessage?.Invoke(s);
         _characteristic.ValueChanged += (_, e) =>
@@ -174,6 +177,8 @@ public sealed class BleGattMidiTransport : IMidiTransport
     /// </summary>
     public static async Task<BleGattMidiTransport> OpenWithPairingAsync(ulong address, string name, Action<string>? log = null, bool rePair = true)
     {
+        var userLog = log;
+        log = s => { userLog?.Invoke(s); Log.Info("BLE", s); };
         var device = await BluetoothLEDevice.FromBluetoothAddressAsync(address)
                      ?? throw new IOException($"Bluetooth zařízení „{name}“ nenalezeno (je zapnuté a v dosahu?).");
 
@@ -217,6 +222,7 @@ public sealed class BleGattMidiTransport : IMidiTransport
                     ?? throw new IOException($"„{name}“ po spárování nenalezeno.");
         log?.Invoke($"re-opened after pairing: link {fresh.ConnectionStatus}");
         var transport = await OpenDeviceAsync(fresh, name);
+        Log.Info("BLE", $"connected to {name} {address:X12}: {Diagnostics}");
         transport._keepAlive = (device, session);
         return transport;
     }
@@ -313,10 +319,18 @@ public sealed class BleGattMidiTransport : IMidiTransport
     /// </summary>
     public void SendSysEx(byte[] message) => Task.Run(() => SendSysExAsync(message)).GetAwaiter().GetResult();
 
+    private int _pendingWrites;
+    private long _sentMessages;
+
+    /// <summary>Write-Without-Response operations Windows has not reported as finished yet.</summary>
+    public int PendingWrites => Volatile.Read(ref _pendingWrites);
+
     public async Task SendSysExAsync(byte[] message)
     {
         var stamp = (ushort)(Environment.TickCount64 & 0x1FFF);
         var packets = BleMidiCodec.EncodeSysEx(message, _maxPacket, stamp);
+        var n = Interlocked.Increment(ref _sentMessages);
+        Log.Info("BLE", $"-> #{n} {Log.Hex(message)} in {packets.Count} packet(s), pending before {PendingWrites}");
         await _writeLock.WaitAsync();
         try
         {
@@ -329,9 +343,21 @@ public sealed class BleGattMidiTransport : IMidiTransport
                 {
                     // Windows sends Write-Without-Response packets right away but on some setups never completes
                     // the operation (seen on the AX-Edge after pairing). Don't wait for it: give it a moment, move on.
-                    _ = write.ContinueWith(t => _ = t.Exception, TaskContinuationOptions.OnlyOnFaulted);
+                    Interlocked.Increment(ref _pendingWrites);
+                    var msgNo = n;
+                    _ = write.ContinueWith(t =>
+                    {
+                        Interlocked.Decrement(ref _pendingWrites);
+                        if (t.IsFaulted) Log.Error("BLE", $"write #{msgNo} faulted", t.Exception?.GetBaseException());
+                        else if (t.Result.Status != GattCommunicationStatus.Success)
+                            Log.Warn("BLE", $"write #{msgNo} finished with {t.Result.Status} att={t.Result.ProtocolError}");
+                        else
+                            Log.Info("BLE", $"write #{msgNo} completed after {Environment.TickCount64 - started} ms");
+                    }, TaskScheduler.Default);
                     await Task.WhenAny(write, Task.Delay(15));
                     WriteTimed?.Invoke(Environment.TickCount64 - started);
+                    if (PendingWrites > 0 && PendingWrites % 25 == 0)
+                        Log.Warn("BLE", $"{PendingWrites} writes still pending in Windows");
                     continue;
                 }
                 if (await Task.WhenAny(write, Task.Delay(15000)) != write)

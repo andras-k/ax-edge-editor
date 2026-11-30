@@ -124,9 +124,20 @@ public sealed class AxEdgeSession : IDisposable
     {
         if (!WritesEnabled)
             throw new WriteBlockedException("Zápis do nástroje je vypnutý (režim jen pro čtení).");
+        var waited = Environment.TickCount64;
         lock (_gate)
         {
-            _transport.SendSysEx(SysExFile.BuildDt1(address, data));
+            var lockWait = Environment.TickCount64 - waited;
+            Diagnostics.Log.Info("Session", $"DT1 {address} {data.Length} B{(lockWait > 100 ? $" (waited {lockWait} ms for the line)" : "")}");
+            try
+            {
+                _transport.SendSysEx(SysExFile.BuildDt1(address, data));
+            }
+            catch (Exception ex)
+            {
+                Diagnostics.Log.Error("Session", $"DT1 {address} failed", ex);
+                throw;
+            }
             if (!IsVirtual) Thread.Sleep(20); // the unit's own pacing between packets
         }
     }

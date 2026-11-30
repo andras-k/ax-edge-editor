@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
 using AxEdgeEditor.App.Services;
+using AxEdgeEditor.Core.Diagnostics;
 using System.Threading.Tasks;
 using AxEdgeEditor.Core.Device;
 using AxEdgeEditor.Core.Model;
@@ -119,32 +120,49 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
     [ObservableProperty]
     public partial string? Status { get; set; }
 
+    private LiveEditSender? _live;
+
     private void OnProgramChanged(ByteChange change)
     {
         OnPropertyChanged(nameof(ChangeCount));
         OnPropertyChanged(nameof(IsDirty));
         OnPropertyChanged(nameof(DirtyLabel));
-        if (LiveEdit && CanWrite)
-        {
-            var session = _session!;
-            var program = Program;
-            Task.Run(() => session.WriteTemporary(program, change));
-        }
+        _live?.Enqueue(change);
     }
 
     partial void OnLiveEditChanged(bool value)
     {
+        _live?.Dispose();
+        _live = null;
         if (!value || !CanWrite) return;
+
         var session = _session!;
         var number = Number;
-        var program = Program;
+        var sender = new LiveEditSender(session, Program);
+        sender.Failed += ex => Status = $"Živá editace: odeslání selhalo ({ex.Message}). Podrobnosti v logu.";
+        _live = sender;
+        Log.Info("LiveEdit", $"on for P{number:000}");
         Task.Run(() =>
         {
-            session.SelectProgram(number);
-            // push the current (possibly edited) state so the unit plays what the editor shows
-            foreach (var block in program.Blocks)
-                session.WriteTemporary(program, new ByteChange(block.Def.Name, 0, block.Def.Length));
+            try
+            {
+                session.SelectProgram(number);
+                // push the current (possibly edited) state so the unit plays what the editor shows
+                sender.EnqueueAll();
+            }
+            catch (Exception ex)
+            {
+                Log.Error("LiveEdit", "switching the unit to the program failed", ex);
+                Status = $"Živá editace se nezapnula: {ex.Message}";
+            }
         });
+    }
+
+    /// <summary>Stops live edit (when another program is opened).</summary>
+    public void Close()
+    {
+        _live?.Dispose();
+        _live = null;
     }
 
     [RelayCommand]

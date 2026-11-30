@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using AxEdgeEditor.App.Services;
 using AxEdgeEditor.Core.Backup;
 using AxEdgeEditor.Core.Device;
+using AxEdgeEditor.Core.Diagnostics;
 using AxEdgeEditor.Core.Model;
 using AxEdgeEditor.Midi;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -131,6 +132,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
             }
 
             IsConnected = _session is not null;
+            Log.Info("App", $"connected: {ConnectionLabel}");
             CurrentConnection = option;
             foreach (var c in Connections) c.IsCurrent = c.Key == option.Key;
             _settings.LastConnection = option.Key;
@@ -140,6 +142,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         {
             ConnectionLabel = "Nepřipojeno";
             Message = $"Připojení k „{option.Name}“ selhalo: {ex.Message}";
+            Log.Error("App", $"connect to {option.Name} failed", ex);
         }
         finally
         {
@@ -231,7 +234,10 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
                 Tab = Editor?.Tab ?? "parts", // stay on the same tab when switching programs
             };
             editor.Saved += OnProgramSaved;
+            var wasLive = Editor?.LiveEdit == true;
+            Editor?.Close();
             Editor = editor;
+            if (wasLive) editor.LiveEdit = true; // live edit follows to the next program, like the mobile editor
             foreach (var item in ProgramList) item.IsCurrent = item.Number == number;
             Page = "program";
             CurrentPage = editor;

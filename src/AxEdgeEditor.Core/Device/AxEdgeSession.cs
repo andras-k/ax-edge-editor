@@ -33,17 +33,23 @@ public sealed class AxEdgeSession : IDisposable
         lock (_gate) return _reader.RequestIdentity();
     }
 
-    public ProgramData ReadProgram(int number) => ReadProgramAt(AxEdgeMap.UserProgram(number));
+    /// <param name="progress">Called after each block with (blocks done, blocks total).</param>
+    public ProgramData ReadProgram(int number, Action<int, int>? progress = null) =>
+        ReadProgramAt(AxEdgeMap.UserProgram(number), progress);
 
-    public ProgramData ReadTemporaryProgram() => ReadProgramAt(AxEdgeMap.TemporaryProgram);
+    public ProgramData ReadTemporaryProgram() => ReadProgramAt(AxEdgeMap.TemporaryProgram, null);
 
-    private ProgramData ReadProgramAt(RolandAddress baseAddress)
+    private ProgramData ReadProgramAt(RolandAddress baseAddress, Action<int, int>? progress)
     {
-        lock (_gate)
+        var layout = AxEdgeLayout.Program;
+        var blocks = new List<BlockData>(layout.Count);
+        foreach (var def in layout)
         {
-            var blocks = _reader.ReadBlocks(baseAddress, AxEdgeLayout.Program);
-            return new ProgramData(blocks.Select(b => new BlockData(b.Def, b.Data)));
+            // lock per block, so live edit can slip its messages in between
+            lock (_gate) blocks.Add(new BlockData(def, _reader.Read(baseAddress + def.Offset, def.Size)));
+            progress?.Invoke(blocks.Count, layout.Count);
         }
+        return new ProgramData(blocks);
     }
 
     public ToneInfo ReadToneInfo(int number)
@@ -169,10 +175,17 @@ public sealed class AxEdgeSession : IDisposable
     /// Stores a program and reads it back; throws <see cref="IOException"/> when a block differs.
     /// The caller is responsible for backing up the slot first.
     /// </summary>
-    public void SaveProgramVerified(int number, ProgramData program)
+    /// <param name="progress">(done, total) over writing and reading back all blocks.</param>
+    public void SaveProgramVerified(int number, ProgramData program, Action<int, int>? progress = null)
     {
-        SaveProgram(number, program);
-        var check = ReadProgram(number);
+        var count = program.Blocks.Count();
+        var written = 0;
+        foreach (var (address, data) in program.ToMessages(AxEdgeMap.UserProgram(number)))
+        {
+            Write(address, data);
+            progress?.Invoke(++written, count * 2);
+        }
+        var check = ReadProgram(number, (done, _) => progress?.Invoke(count + done, count * 2));
         foreach (var block in program.Blocks)
             if (!block.Data.AsSpan().SequenceEqual(check.Block(block.Def.Name).Data))
                 throw new IOException($"P{number:000}: verification after writing failed in block {block.Def.Name}");

@@ -22,8 +22,12 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
     private ProgramData _original;
     private readonly EffectCatalog _catalog;
 
-    public ProgramEditorViewModel(int number, ProgramData program, Library library, AxEdgeSession? session, EffectCatalog? catalog = null)
+    private readonly StatusBarViewModel _statusBar;
+
+    public ProgramEditorViewModel(int number, ProgramData program, Library library, AxEdgeSession? session,
+        EffectCatalog? catalog = null, StatusBarViewModel? statusBar = null)
     {
+        _statusBar = statusBar ?? new StatusBarViewModel();
         Number = number;
         Program = program;
         _original = program.Clone();
@@ -161,6 +165,8 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
         sender.Failed += ex => Status = Localization.Format(Strings.LiveSendFailed, ex.Message);
         _live = sender;
         Log.Info("LiveEdit", $"on for P{number:000}");
+        var op = _statusBar.Begin(Localization.Format(Strings.StLiveStarting, NumberLabel));
+        var label = NumberLabel;
         Task.Run(() =>
         {
             try
@@ -168,11 +174,13 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
                 session.SelectProgram(number);
                 // push the current (possibly edited) state so the unit plays what the editor shows
                 sender.EnqueueAll();
+                op.Complete(Localization.Format(Strings.StLiveOn, label));
             }
             catch (Exception ex)
             {
                 Log.Error("LiveEdit", "switching the unit to the program failed", ex);
                 Status = Localization.Format(Strings.LiveStartFailed, ex.Message);
+                op.Fail(Status);
             }
         });
     }
@@ -216,20 +224,23 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
         var snapshot = Program.Clone();
         var session = _session!;
         var number = Number;
+        using var op = _statusBar.Begin(Localization.Format(Strings.Saving, NumberLabel));
         try
         {
             Status = Localization.Format(Strings.Saving, NumberLabel);
-            var backupFile = await Task.Run(() => ProgramSaver.Save(session, number, snapshot));
+            var backupFile = await Task.Run(() => ProgramSaver.Save(session, number, snapshot, (done, total) => op.Report(done, total)));
             _original = snapshot;
             OnPropertyChanged(string.Empty);
             Status = backupFile is null
                 ? Localization.Format(Strings.Saved, NumberLabel)
                 : Localization.Format(Strings.SavedWithBackup, NumberLabel, backupFile);
+            op.Complete(Localization.Format(Strings.Saved, NumberLabel));
             Saved?.Invoke(number, snapshot.Clone());
         }
         catch (Exception ex)
         {
             Status = Localization.Format(Strings.SaveFailed, ex.Message);
+            op.Fail(Status);
         }
     }
 

@@ -155,6 +155,20 @@ Console.WriteLine($"arrange: {lib.ArrangeStatus}; P002 now '{vm.ProgramList[1].N
 Shot("16-library-arranged");
 vm.NavigateCommand.Execute("program");
 
+// status bar: an operation with known progress, then the history of finished ones
+var busy = vm.StatusBar.Begin(Localization.Format(AxEdgeEditor.App.Resources.Strings.StLoadingProgram, "P012"));
+busy.Report(14, 25);
+Pump(Task.Delay(100));
+Shot("17-status-busy");
+busy.Complete("done");
+Pump(Task.Delay(100));
+var historyButton = window.GetVisualDescendants().OfType<Avalonia.Controls.Button>()
+    .FirstOrDefault(b => b.Content as string == AxEdgeEditor.App.Resources.Strings.StHistory);
+historyButton?.Flyout?.ShowAt(historyButton);
+Pump(Task.Delay(300));
+Shot("18-status-history");
+historyButton?.Flyout?.Hide();
+
 // switch the language at runtime: same view-model, rebuilt window, unsaved edits kept
 vm.Editor.Parts[0].Level = 80;
 vm.Language = Localization.Languages.First(l => l.Code != lang);

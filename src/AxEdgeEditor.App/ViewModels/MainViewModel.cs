@@ -83,13 +83,13 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         CurrentPage = value switch
         {
             "library" => _libraryPage ??= _library is null ? null : new LibraryViewModel(_library, n => _ = OpenProgramAsync(n),
-                () => _session, OnProgramsWritten),
+                () => _session, OnProgramsWritten, StatusBar),
             "program" => Editor,
             "backups" => _backupsPage ??= new BackupsViewModel(() => _session,
                 n => _library is { } lib && n <= lib.Programs.Count ? lib.Programs[n - 1].Name : null,
                 (n, data) => OnProgramsWritten(new System.Collections.Generic.Dictionary<int, ProgramData> { [n] = data }),
                 folder => _ = ReloadLibraryAsync(folder),
-                () => _library?.PresetTones ?? []),
+                () => _library?.PresetTones ?? [], StatusBar),
             _ => new PlaceholderViewModel(Strings.NavSystem),
         };
     }
@@ -108,10 +108,15 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
     [ObservableProperty]
     public partial ConnectionOption? CurrentConnection { get; set; }
 
+    /// <summary>The bar at the bottom of the window: what is happening right now.</summary>
+    public StatusBarViewModel StatusBar { get; } = new();
+
     [RelayCommand]
     private async Task RefreshDevices()
     {
+        using var op = StatusBar.Begin(Strings.StSearching);
         var devices = await MidiDevices.FindAllAsync();
+        op.Complete(Localization.Format(Strings.StFound, devices.Count));
         Connections.Clear();
         foreach (var d in devices) Connections.Add(ConnectionOption.ForDevice(d));
         if (_backupFolder is not null) Connections.Add(ConnectionOption.ForVirtual(_backupFolder));
@@ -128,6 +133,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
     private async Task ConnectAsync(ConnectionOption option)
     {
         IsBusy = true;
+        using var op = StatusBar.Begin(Localization.Format(Strings.StConnecting, option.Name));
         try
         {
             _session?.Dispose();
@@ -138,8 +144,15 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
             {
                 // Writing verified on hardware (rename survives a power cycle). Saves back up the slot first.
                 // open on the thread pool: WinRT Bluetooth objects set up on the UI thread delivered data late
-                var transport = await Task.Run(() => device.OpenAsync());
+                var transport = await Task.Run(() => device.OpenAsync(step => op.Step(step switch
+                {
+                    ConnectStep.RemovingOldPairing => Strings.StStepUnpair,
+                    ConnectStep.Connecting => Strings.StStepConnect,
+                    ConnectStep.Pairing => Strings.StStepPair,
+                    _ => Strings.StStepMidi,
+                })));
                 _session = new AxEdgeSession(transport, writesEnabled: true);
+                op.Step(Strings.StStepIdentify);
                 var id = await Task.Run(() => _session.Identify());
                 var kind = device.Kind == MidiConnectionKind.Bluetooth ? "Bluetooth" : "USB";
                 SetConnectionText(() => id is null
@@ -160,9 +173,11 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
             foreach (var c in Connections) c.IsCurrent = c.Key == option.Key;
             _settings.LastConnection = option.Key;
             _settings.Save();
+            op.Complete(Localization.Format(Strings.StConnected, ConnectionLabel, op.Seconds));
         }
         catch (Exception ex)
         {
+            op.Fail(Localization.Format(Strings.ConnFailed, option.Name, ex.Message));
             SetConnectionText(() => Strings.NotConnected);
             Message = Localization.Format(Strings.ConnFailed, option.Name, ex.Message);
             Log.Error("App", $"connect to {option.Name} failed", ex);
@@ -205,9 +220,19 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
             IsBusy = true;
 
             if (_backupFolder is not null)
+            {
+                var name = Path.GetFileName(_backupFolder);
+                using var op = StatusBar.Begin(Localization.Format(Strings.StLoadingLibrary, name));
                 _library = await Task.Run(() => BackupReader.LoadLibrary(_backupFolder));
+                op.Complete(Localization.Format(Strings.StLibraryLoaded, name, op.Seconds));
+            }
             else if (_session is not null)
-                _library = await Task.Run(() => _session.ReadLibrary());
+            {
+                using var op = StatusBar.Begin(Strings.StReadingLibrary);
+                var progress = new Progress<BackupProgress>(p => op.Report(p.Done, p.Total, $"{p.Done}/{p.Total} {p.Item}"));
+                _library = await Task.Run(() => _session.ReadLibrary(progress));
+                op.Complete();
+            }
 
             if (_library is not null && BackupLocator.FindPresetTones() is { } presetFile)
             {
@@ -250,15 +275,18 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
     {
         if (_library is null) return;
         IsBusy = true;
+        var label = $"P{number:000}";
+        using var op = StatusBar.Begin(Localization.Format(Strings.StLoadingProgram, label));
         try
         {
             // Fresh from the unit when connected; otherwise from the library snapshot.
-            var data = _session is not null
-                ? await Task.Run(() => _session.ReadProgram(number))
+            var session = _session;
+            var data = session is not null
+                ? await Task.Run(() => session.ReadProgram(number, (done, total) => op.Report(done, total)))
                 : _library.Programs[number - 1].Data.Clone();
 
             _catalog ??= BackupLocator.FindEffectCatalog() is { } path ? EffectCatalog.Load(path) : EffectCatalog.Empty;
-            var editor = new ProgramEditorViewModel(number, data, _library, _session, _catalog)
+            var editor = new ProgramEditorViewModel(number, data, _library, _session, _catalog, StatusBar)
             {
                 Tab = Editor?.Tab ?? "parts", // stay on the same tab when switching programs
             };
@@ -270,9 +298,11 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
             foreach (var item in ProgramList) item.IsCurrent = item.Number == number;
             Page = "program";
             CurrentPage = editor;
+            op.Complete(Localization.Format(Strings.StProgramLoaded, label, data.Name, op.Seconds));
         }
         catch (Exception ex)
         {
+            op.Fail(Localization.Format(Strings.ProgramLoadFailed, number, ex.Message));
             Message = Localization.Format(Strings.ProgramLoadFailed, number, ex.Message);
         }
         finally

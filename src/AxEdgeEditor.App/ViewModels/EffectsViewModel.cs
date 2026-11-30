@@ -39,8 +39,9 @@ public sealed partial class EffectsViewModel : ViewModelBase
     [ObservableProperty]
     public partial EffectEditorViewModel Selected { get; set; }
 
-    partial void OnSelectedChanged(EffectEditorViewModel? oldValue, EffectEditorViewModel newValue)
+    partial void OnSelectedChanged(EffectEditorViewModel oldValue, EffectEditorViewModel newValue)
     {
+        // oldValue is null on the very first selection, despite the non-nullable signature
         if (oldValue is not null) oldValue.IsSelected = false;
         newValue.IsSelected = true;
     }

@@ -33,16 +33,22 @@
                     <Button Classes="ghost" Padding="10,6" Command="{Binding NextProgramCommand}" ToolTip.Tip="Další program">›</Button>
                 </StackPanel>
 
-                <Border Grid.Column="2" Classes="badge" Background="{StaticResource WarnBgBrush}" Margin="14,0,0,0" VerticalAlignment="Center" CornerRadius="13" Padding="10,4"
-                        IsVisible="{Binding Editor.IsDirty, FallbackValue=False}">
-                    <TextBlock Text="{Binding Editor.DirtyLabel}" Foreground="{StaticResource WarnTextBrush}" FontSize="12" FontWeight="Medium" />
-                </Border>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="12" Margin="14,0,0,0" VerticalAlignment="Center">
+                    <Border Classes="badge" Background="{StaticResource WarnBgBrush}" VerticalAlignment="Center" CornerRadius="13" Padding="10,4"
+                            IsVisible="{Binding Editor.IsDirty, FallbackValue=False}">
+                        <TextBlock Text="{Binding Editor.DirtyLabel}" Foreground="{StaticResource WarnTextBrush}" FontSize="12" FontWeight="Medium" />
+                    </Border>
+                    <CheckBox IsChecked="{Binding Editor.LiveEdit, FallbackValue=False}" IsEnabled="{Binding Editor.CanWrite, FallbackValue=False}"
+                              Content="Živě" FontSize="12"
+                              ToolTip.Tip="Živá editace: nástroj přepne na tento program a každou změnu hned pošle do jeho dočasné paměti, takže ji slyšíš. Do slotu se nic neuloží, dokud nedáš Uložit." />
+                </StackPanel>
 
                 <Button Grid.Column="4" x:Name="ConnectionButton" Classes="ghost" Margin="0,0,10,0" Padding="12,6" VerticalAlignment="Center"
                         ToolTip.Tip="Vybrat, k čemu se editor připojí">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <Ellipse Width="8" Height="8" Fill="{StaticResource OkBrush}" IsVisible="{Binding IsConnected}" VerticalAlignment="Center" />
-                        <TextBlock Text="{Binding ConnectionLabel}" FontSize="12" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding ConnectionLabel}" FontSize="12" VerticalAlignment="Center" MaxWidth="240" TextTrimming="CharacterEllipsis"
+                                   ToolTip.Tip="{Binding ConnectionLabel}" />
                         <TextBlock Text="▾" FontSize="11" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" />
                     </StackPanel>
                     <Button.Flyout>
@@ -77,7 +83,7 @@
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
                                 <TextBlock Classes="muted" FontSize="11" TextWrapping="Wrap"
-                                           Text="Bluetooth: zapni Bluetooth na AX-Edge a klikni na „Hledat znovu“. Ve Windows ho ručně nepáruj – editor ho při připojení spáruje sám (AX-Edge mluví MIDI jen na spojení, na kterém se spároval). Skutečný nástroj je zatím jen pro čtení." />
+                                           Text="Bluetooth: zapni Bluetooth na AX-Edge a klikni na „Hledat znovu“. Ve Windows ho ručně nepáruj – editor ho při připojení spáruje sám (AX-Edge mluví MIDI jen na spojení, na kterém se spároval). Uložení do nástroje si vždy nejdřív zazálohuje původní obsah slotu." />
                             </StackPanel>
                         </Flyout>
                     </Button.Flyout>

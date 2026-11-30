@@ -33,7 +33,14 @@ void Pump(Task task, int seconds = 60)
 var vm = new MainViewModel();
 var window = new MainWindow { DataContext = vm, Width = 1440, Height = 900 };
 window.Show();
-Pump(vm.InitializeAsync(backup));
+// virtual unit only, unless the Bluetooth end-to-end test was asked for explicitly
+var btTest = Environment.GetEnvironmentVariable("AXEDGE_TEST_BT") == "1";
+Pump(vm.InitializeAsync(backup, virtualOnly: !btTest));
+if (!btTest && vm.ConnectionLabel.StartsWith("Virtuální") is false)
+{
+    Console.Error.WriteLine($"refusing to continue: not on the virtual unit ({vm.ConnectionLabel})");
+    return;
+}
 if (vm.Message is not null) Console.WriteLine("Message: " + vm.Message);
 
 void Shot(string name)
@@ -49,7 +56,7 @@ void Shot(string name)
     Console.WriteLine(frame is null ? $"{name}: no frame" : $"saved {Path.GetFullPath(path)}");
 }
 
-if (Environment.GetEnvironmentVariable("AXEDGE_TEST_BT") == "1")
+if (btTest)
 {
     // End-to-end over Bluetooth through the real view-model: find devices, connect, reload program 1.
     Pump(vm.RefreshDevicesCommand.ExecuteAsync(null));
@@ -100,6 +107,10 @@ vm.Editor.ShowTabCommand.Execute("parts");
 vm.Editor.Parts[1].SetKeyRange(36, 62);
 vm.Editor.Parts[0].Level = 90;
 Shot("05-program-edited");
+
+Pump(vm.Editor.SaveCommand.ExecuteAsync(null));
+Console.WriteLine($"save status: {vm.Editor.Status}; dirty after save: {vm.Editor.IsDirty}");
+Shot("11-program-saved");
 
 window.Close();
 Dispatcher.UIThread.RunJobs();

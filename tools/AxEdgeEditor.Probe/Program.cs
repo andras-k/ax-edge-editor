@@ -90,6 +90,59 @@ if (command == "gatt")
     return 0;
 }
 
+if (command == "rename-program")
+{
+    // rename-program <n> <new name> [--dry-run]   – the FIRST write test: only the 16 name bytes
+    var dry = argList.Remove("--dry-run");
+    var args2 = argList.Skip(1).ToArray();
+    if (args2.Length < 1 || !int.TryParse(args2[0], out var num) || num is < 1 or > 320)
+    {
+        Console.Error.WriteLine("usage: rename-program <1-320> <new name> [--dry-run]");
+        return 1;
+    }
+    var newName = args2.Length > 1 ? string.Join(' ', args2.Skip(1)) : "";
+    var t0 = System.Diagnostics.Stopwatch.StartNew();
+    void Log(string s) => Console.WriteLine($"  [{t0.ElapsedMilliseconds,5} ms] {s}");
+
+    // USB if present, otherwise Bluetooth (pairs on the open link)
+    var all = await MidiDevices.FindAllAsync();
+    var dev = all.FirstOrDefault(d => d.LooksLikeAxEdge && d.Kind == MidiConnectionKind.Usb)
+              ?? all.FirstOrDefault(d => d.LooksLikeAxEdge);
+    if (dev is null) { Console.Error.WriteLine("AX-Edge not found (USB or Bluetooth)."); return 2; }
+    Log($"device: {dev.Name} ({dev.Kind})");
+    var renameTransport = await Task.Run(() => dev.OpenAsync());
+
+    using var session = new AxEdgeSession(renameTransport, writesEnabled: !dry);
+    var before = await Task.Run(() => session.ReadProgram(num));
+    Log($"P{num:000} now: '{before.Name}'");
+
+    // safety copy of the whole slot before touching it
+    Directory.CreateDirectory("backups");
+    var safety = Path.Combine("backups", $"before-rename-P{num:000}-{DateTime.Now:yyyyMMdd-HHmmss}.syx");
+    SysExFile.Write(safety, before.ToMessages(AxEdgeMap.UserProgram(num)));
+    Log($"saved slot copy: {Path.GetFullPath(safety)}");
+
+    if (dry || newName.Length == 0)
+    {
+        Log("dry run – nothing written");
+        return 0;
+    }
+    await Task.Run(() => session.RenameProgram(num, newName));
+    Log($"wrote name '{newName}'");
+    await Task.Delay(500);
+    var after = await Task.Run(() => session.ReadProgram(num));
+    Log($"P{num:000} read back: '{after.Name}'");
+
+    // only the name may differ
+    var changed = before.Blocks.Sum(b =>
+    {
+        var a = after.Block(b.Def.Name).Data;
+        return Enumerable.Range(0, a.Length).Count(i => a[i] != b.Data[i]);
+    });
+    Log($"bytes changed in the whole program: {changed} (name is 16 bytes)");
+    return 0;
+}
+
 if (command == "pairconnect")
 {
     // Pair on the open link and use it immediately (the AX-Edge must NOT be paired in Windows before).

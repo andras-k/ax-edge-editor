@@ -112,15 +112,15 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
 
             if (option.Device is { } device)
             {
-                // Real unit: read-only until writing has been tested on hardware.
+                // Writing verified on hardware (rename survives a power cycle). Saves back up the slot first.
                 // open on the thread pool: WinRT Bluetooth objects set up on the UI thread delivered data late
                 var transport = await Task.Run(() => device.OpenAsync());
-                _session = new AxEdgeSession(transport, writesEnabled: false);
+                _session = new AxEdgeSession(transport, writesEnabled: true);
                 var id = await Task.Run(() => _session.Identify());
                 var kind = device.Kind == MidiConnectionKind.Bluetooth ? "Bluetooth" : "USB";
                 ConnectionLabel = id is null
                     ? $"{device.Name} · {kind} · neodpovídá"
-                    : $"{device.Name} · {kind} · fw {FormatFirmware(id.SoftwareRevision)} · jen čtení";
+                    : $"{device.Name} · {kind} · fw {FormatFirmware(id.SoftwareRevision)}";
                 if (id is null)
                     Message = $"{device.Name} neodpověděl na Identity Request. Je to AX-Edge a je zapnutý příjem SysEx (SYSTEM: MIDI RX → Receive Exclusive)?";
             }
@@ -151,13 +151,22 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
     /// Startup: load the newest backup as the offline library, then connect to the last used connection,
     /// else to an AX-Edge found over USB/Bluetooth, else to the virtual unit.
     /// </summary>
-    public async Task InitializeAsync(string? backupFolder = null)
+    public async Task InitializeAsync(string? backupFolder = null, bool virtualOnly = false)
     {
         IsBusy = true;
         try
         {
             _backupFolder = backupFolder ?? BackupLocator.FindDefault();
-            await RefreshDevices();
+            if (virtualOnly)
+            {
+                // tests/screenshots: never touch real hardware
+                Connections.Clear();
+                if (_backupFolder is not null) Connections.Add(ConnectionOption.ForVirtual(_backupFolder));
+            }
+            else
+            {
+                await RefreshDevices();
+            }
 
             // A connected AX-Edge always wins (the last choice only decides USB vs. Bluetooth);
             // otherwise the last used connection, otherwise the virtual unit.
@@ -268,8 +277,8 @@ public sealed partial class ConnectionOption : ObservableObject
         Name = d.Name,
         Kind = d.Kind == MidiConnectionKind.Bluetooth ? "Bluetooth" : "USB",
         Detail = d.Kind == MidiConnectionKind.Bluetooth
-            ? "Bluetooth LE MIDI · při připojení se spáruje (cca 5 s) · jen čtení"
-            : d.LooksLikeAxEdge ? "AX-Edge · jen čtení" : "jiné MIDI zařízení",
+            ? "Bluetooth LE MIDI · při připojení se spáruje (cca 5 s)"
+            : d.LooksLikeAxEdge ? "AX-Edge" : "jiné MIDI zařízení",
         Device = d,
     };
 

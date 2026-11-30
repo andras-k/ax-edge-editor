@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.IO;
 using System.Linq;
+using AxEdgeEditor.App.Services;
 using System.Threading.Tasks;
 using AxEdgeEditor.Core.Device;
 using AxEdgeEditor.Core.Model;
@@ -171,17 +173,38 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
     {
         if (!CanWrite)
         {
-            Status = "Zápis do nástroje je vypnutý (jen čtení). Ukládání do skutečného AX-Edge ještě ověříme.";
+            Status = "Zápis do nástroje je vypnutý.";
             return;
         }
         var snapshot = Program.Clone();
+        var session = _session!;
+        var number = Number;
         try
         {
-            await Task.Run(() => _session!.SaveProgram(Number, snapshot));
+            Status = $"Ukládám do {NumberLabel}…";
+            var backupFile = await Task.Run(() =>
+            {
+                // 1) safety copy of what is in the slot right now (real unit only; the virtual one never touches files)
+                string? file = null;
+                if (!session.IsVirtual)
+                {
+                    var current = session.ReadProgram(number);
+                    file = SlotBackups.Save(number, current);
+                }
+                // 2) write all blocks, 3) read back and compare
+                session.SaveProgram(number, snapshot);
+                var check = session.ReadProgram(number);
+                foreach (var block in snapshot.Blocks)
+                    if (!block.Data.AsSpan().SequenceEqual(check.Block(block.Def.Name).Data))
+                        throw new IOException($"kontrola po zápisu nesedí v bloku {block.Def.Name}");
+                return file;
+            });
             _original = snapshot;
             OnPropertyChanged(string.Empty);
-            Status = $"Uloženo do {NumberLabel}.";
-            Saved?.Invoke(Number, snapshot.Clone());
+            Status = backupFile is null
+                ? $"Uloženo do {NumberLabel}."
+                : $"Uloženo do {NumberLabel} a ověřeno. Původní obsah slotu je v {backupFile}";
+            Saved?.Invoke(number, snapshot.Clone());
         }
         catch (Exception ex)
         {

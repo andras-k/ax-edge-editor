@@ -101,6 +101,18 @@ public sealed class AxEdgeSession : IDisposable
         Write(address, data);
     }
 
+    /// <summary>Writes only the 16-byte name of User Program <paramref name="number"/> (Program Common 00 00–00 0F).</summary>
+    public void RenameProgram(int number, string name)
+    {
+        var bytes = new byte[AxEdgeMap.NameLength];
+        for (var i = 0; i < bytes.Length; i++)
+        {
+            var c = i < name.Length ? name[i] : ' ';
+            bytes[i] = c is >= ' ' and <= '~' ? (byte)c : (byte)'?';
+        }
+        Write(AxEdgeMap.UserProgram(number), bytes);
+    }
+
     /// <summary>Stores a whole program into User Program <paramref name="number"/> (every block).</summary>
     public void SaveProgram(int number, ProgramData program)
     {

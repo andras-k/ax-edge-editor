@@ -11,8 +11,10 @@ public static class PresetTones
 {
     private sealed record Entry(int n, string name, int cat);
 
-    public static List<ToneInfo> Load(string path) =>
-        (JsonSerializer.Deserialize<List<Entry>>(File.ReadAllText(path)) ?? [])
+    public static List<ToneInfo> Load(string path) => Parse(File.ReadAllText(path));
+
+    public static List<ToneInfo> Parse(string json) =>
+        (JsonSerializer.Deserialize<List<Entry>>(json) ?? [])
             .Select(e => new ToneInfo(e.n, e.name, e.cat))
             .OrderBy(t => t.Number)
             .ToList();

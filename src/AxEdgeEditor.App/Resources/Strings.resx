@@ -286,4 +286,39 @@
   <data name="ArpPartsHint" xml:space="preserve"><value>Which parts the arpeggio plays (also in the part inspector).</value></data>
   <data name="ArpPartOn" xml:space="preserve"><value>arpeggio</value></data>
   <data name="ArpPartsCount" xml:space="preserve"><value>Arpeggio on {0} of 4 parts</value></data>
+  <data name="VocTitle" xml:space="preserve"><value>Vocoder</value></data>
+  <data name="VocOn" xml:space="preserve"><value>On</value></data>
+  <data name="VocOff" xml:space="preserve"><value>Off</value></data>
+  <data name="VocIntro" xml:space="preserve"><value>The vocoder makes an instrument talk: the mic (MIC input) shapes the carrier – the program's fifth part. The carrier's tone, tuning and playing are in the panel on the right.</value></data>
+  <data name="VocCarrierTitle" xml:space="preserve"><value>Carrier</value></data>
+  <data name="VocCarrierShort" xml:space="preserve"><value>vocoder</value></data>
+  <data name="VocFlow" xml:space="preserve"><value>SIGNAL PATH</value></data>
+  <data name="VocFlowCarrier" xml:space="preserve"><value>Carrier</value></data>
+  <data name="VocFlowMic" xml:space="preserve"><value>Mic</value></data>
+  <data name="VocFlowOut" xml:space="preserve"><value>Output</value></data>
+  <data name="VocFlowShapes" xml:space="preserve"><value>shapes</value></data>
+  <data name="VocSound" xml:space="preserve"><value>VOCODER</value></data>
+  <data name="VocEnvelope" xml:space="preserve"><value>Character (Envelope)</value></data>
+  <data name="VocEnvSharp" xml:space="preserve"><value>Sharp</value></data>
+  <data name="VocEnvSharpTip" xml:space="preserve"><value>Emphasizes the voice.</value></data>
+  <data name="VocEnvSoft" xml:space="preserve"><value>Soft</value></data>
+  <data name="VocEnvSoftTip" xml:space="preserve"><value>Emphasizes the instrument.</value></data>
+  <data name="VocEnvLong" xml:space="preserve"><value>Long</value></data>
+  <data name="VocEnvLongTip" xml:space="preserve"><value>A vintage sound with a long decay.</value></data>
+  <data name="VocLevel" xml:space="preserve"><value>Level</value></data>
+  <data name="VocLevelTip" xml:space="preserve"><value>Output level of the vocoded sound.</value></data>
+  <data name="VocCarrierLevel" xml:space="preserve"><value>Carrier level</value></data>
+  <data name="VocCarrierLevelTip" xml:space="preserve"><value>How loud the instrument sound goes into the vocoder.</value></data>
+  <data name="VocMic" xml:space="preserve"><value>MIC</value></data>
+  <data name="VocMicSens" xml:space="preserve"><value>Sensitivity</value></data>
+  <data name="VocMicSensTip" xml:space="preserve"><value>Input sensitivity of the mic.</value></data>
+  <data name="VocMicMix" xml:space="preserve"><value>Mic mix</value></data>
+  <data name="VocMicMixTip" xml:space="preserve"><value>Adds the plain mic sound (after the high-pass filter) to the output – makes consonants clearer.</value></data>
+  <data name="VocMicHpf" xml:space="preserve"><value>Mic high-pass</value></data>
+  <data name="VocMicHpfTip" xml:space="preserve"><value>Only the mic's frequencies above this are mixed in (the s and t sounds). BYPASS = no filter.</value></data>
+  <data name="VocCarrierKeys" xml:space="preserve"><value>CARRIER KEYBOARD</value></data>
+  <data name="VocCarrierKeysHint" xml:space="preserve"><value>Which keys and velocities play the carrier – drag the bar.</value></data>
+  <data name="VocWarnOff" xml:space="preserve"><value>The vocoder is off in this program.</value></data>
+  <data name="VocWarnCarrierOff" xml:space="preserve"><value>The carrier part is off – switch it on in the panel on the right.</value></data>
+  <data name="VocWarnSilent" xml:space="preserve"><value>Level or carrier level is 0 – the vocoder is silent.</value></data>
 </root>

@@ -100,7 +100,7 @@ public class ModelTests
 
         var summary = session.ReadProgramBlocks(2, AxEdgeLayout.ProgramSummaryBlocks);
 
-        Assert.Equal(9, unit.Requests - before); // 9 of the 25 blocks
+        Assert.Equal(10, unit.Requests - before); // 10 of the 25 blocks
         Assert.Equal("Prog 2", summary.Name);
         Assert.Equal(2, summary.Parts[0].Tone.UserToneNumber);
         Assert.True(summary.Parts[0].KeyboardSwitch);

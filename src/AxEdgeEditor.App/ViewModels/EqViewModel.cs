@@ -23,7 +23,7 @@ public sealed partial class PartEqViewModel(PartViewModel part, PartEq eq) : Vie
     public PartViewModel Part { get; } = part;
     public PartEq Eq { get; } = eq;
     public IBrush Brush => Part.Brush;
-    public string Title => $"Part {Part.Number} · {Part.ToneName}";
+    public string Title => $"{Part.Title} · {Part.ToneName}";
 
     public static IReadOnlyList<string> FrequencyOptions { get; } =
         PartEq.Frequencies.Select(f => f >= 1000 ? $"{f / 1000.0:0.##} kHz" : $"{f} Hz").ToList();

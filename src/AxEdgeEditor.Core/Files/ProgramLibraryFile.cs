@@ -17,9 +17,9 @@ public sealed class LibraryProgram(ProgramData data, IReadOnlyDictionary<int, To
     public IReadOnlyDictionary<int, ToneData> Tones { get; } = tones;
     public string Name => Data.Name;
 
-    /// <summary>User tone slots the 4 parts refer to.</summary>
+    /// <summary>User tone slots the 4 parts and the vocoder carrier refer to.</summary>
     public static IReadOnlyList<int> UserTonesOf(ProgramData data) =>
-        data.Parts.Select(p => p.Tone.UserToneNumber).OfType<int>().Distinct().Order().ToList();
+        data.AllParts.Select(p => p.Tone.UserToneNumber).OfType<int>().Distinct().Order().ToList();
 
     public LibraryProgram Clone() => new(Data.Clone(), Tones);
 }

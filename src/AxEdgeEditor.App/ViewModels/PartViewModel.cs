@@ -46,6 +46,9 @@ public sealed partial class PartViewModel : ViewModelBase
 
     public ProgramPart Part { get; }
     public int Number => Part.Number;
+    /// <summary>Part 5 is the vocoder's carrier, not a keyboard part.</summary>
+    public bool IsCarrier => Part.Number == ProgramData.CarrierPartNumber;
+    public string Title => IsCarrier ? Strings.VocCarrierTitle : $"Part {Number}";
     public Color Color { get; }
     public IBrush Brush { get; }
     /// <summary>Every selectable tone (user + preset); the picker shows <see cref="FilteredToneOptions"/>.</summary>

@@ -286,4 +286,39 @@
   <data name="ArpPartsHint" xml:space="preserve"><value>Které party arpeggio hraje (je to i v inspektoru partu).</value></data>
   <data name="ArpPartOn" xml:space="preserve"><value>arpeggio</value></data>
   <data name="ArpPartsCount" xml:space="preserve"><value>Arpeggio na {0} ze 4 partů</value></data>
+  <data name="VocTitle" xml:space="preserve"><value>Vocoder</value></data>
+  <data name="VocOn" xml:space="preserve"><value>Zapnuto</value></data>
+  <data name="VocOff" xml:space="preserve"><value>Vypnuto</value></data>
+  <data name="VocIntro" xml:space="preserve"><value>Vocoder rozmluví nástroj: mikrofon (vstup MIC) tvaruje nosný zvuk – pátý part programu. Zvuk, ladění a hraní nosného zvuku jsou v panelu vpravo.</value></data>
+  <data name="VocCarrierTitle" xml:space="preserve"><value>Nosný zvuk</value></data>
+  <data name="VocCarrierShort" xml:space="preserve"><value>vocoder</value></data>
+  <data name="VocFlow" xml:space="preserve"><value>CESTA SIGNÁLU</value></data>
+  <data name="VocFlowCarrier" xml:space="preserve"><value>Nosný zvuk</value></data>
+  <data name="VocFlowMic" xml:space="preserve"><value>Mikrofon</value></data>
+  <data name="VocFlowOut" xml:space="preserve"><value>Výstup</value></data>
+  <data name="VocFlowShapes" xml:space="preserve"><value>tvaruje</value></data>
+  <data name="VocSound" xml:space="preserve"><value>VOCODER</value></data>
+  <data name="VocEnvelope" xml:space="preserve"><value>Charakter (Envelope)</value></data>
+  <data name="VocEnvSharp" xml:space="preserve"><value>Ostrý</value></data>
+  <data name="VocEnvSharpTip" xml:space="preserve"><value>Zdůrazní hlas.</value></data>
+  <data name="VocEnvSoft" xml:space="preserve"><value>Měkký</value></data>
+  <data name="VocEnvSoftTip" xml:space="preserve"><value>Zdůrazní nástroj.</value></data>
+  <data name="VocEnvLong" xml:space="preserve"><value>Dlouhý</value></data>
+  <data name="VocEnvLongTip" xml:space="preserve"><value>Vintage zvuk s dlouhým dozvukem.</value></data>
+  <data name="VocLevel" xml:space="preserve"><value>Hlasitost</value></data>
+  <data name="VocLevelTip" xml:space="preserve"><value>Hlasitost zvuku, který prošel vocoderem.</value></data>
+  <data name="VocCarrierLevel" xml:space="preserve"><value>Nosný zvuk</value></data>
+  <data name="VocCarrierLevelTip" xml:space="preserve"><value>Jak silně jde zvuk nástroje do vocoderu.</value></data>
+  <data name="VocMic" xml:space="preserve"><value>MIKROFON</value></data>
+  <data name="VocMicSens" xml:space="preserve"><value>Citlivost</value></data>
+  <data name="VocMicSensTip" xml:space="preserve"><value>Vstupní citlivost mikrofonu.</value></data>
+  <data name="VocMicMix" xml:space="preserve"><value>Přimíchat mic</value></data>
+  <data name="VocMicMixTip" xml:space="preserve"><value>Přidá k výstupu čistý zvuk mikrofonu (po horní propusti) – souhlásky jsou pak srozumitelnější.</value></data>
+  <data name="VocMicHpf" xml:space="preserve"><value>Horní propust</value></data>
+  <data name="VocMicHpfTip" xml:space="preserve"><value>Přimíchají se jen frekvence mikrofonu nad touto hranicí (sykavky s, t). BYPASS = bez filtru.</value></data>
+  <data name="VocCarrierKeys" xml:space="preserve"><value>KLAVIATURA NOSNÉHO ZVUKU</value></data>
+  <data name="VocCarrierKeysHint" xml:space="preserve"><value>Které klávesy a síly úhozu hrají nosný zvuk – táhni pruh.</value></data>
+  <data name="VocWarnOff" xml:space="preserve"><value>Vocoder je v tomhle programu vypnutý.</value></data>
+  <data name="VocWarnCarrierOff" xml:space="preserve"><value>Part nosného zvuku je vypnutý – zapni ho v panelu vpravo.</value></data>
+  <data name="VocWarnSilent" xml:space="preserve"><value>Hlasitost nebo nosný zvuk je na 0 – vocoder nebude slyšet.</value></data>
 </root>

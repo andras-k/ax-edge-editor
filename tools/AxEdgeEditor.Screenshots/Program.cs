@@ -128,6 +128,22 @@ vm.Editor.Parts[0].ArpeggioSwitch = true;
 vm.Editor.Tempo = 128;   // the top bar and the tab show the same tempo
 Console.WriteLine($"arp: tab tempo {arp.Tempo}, block [{string.Join(",", vm.Editor.Program.Arpeggio.Block.Data)}], parts on {arp.PartsOn}, notes {arp.PreviewNotes.Count}");
 Shot("23-program-arpeggio");
+vm.Editor.ShowTabCommand.Execute("vocoder");
+var voc = vm.Editor.Vocoder;
+Shot("24-program-vocoder-as-loaded");
+voc.Switch = true;
+voc.Envelope = 1;
+voc.Level = 110;
+voc.CarrierLevel = 100;
+voc.MicSens = 90;
+voc.MicMixLevel = 20;
+voc.MicHpf = 7;
+vm.Editor.Carrier.IsOn = true;
+vm.Editor.Carrier.SetKeyRange(36, 72);
+Console.WriteLine($"vocoder: inspector is carrier {vm.Editor.InspectorPart == vm.Editor.Carrier}, block [{string.Join(",", vm.Editor.Program.Vocoder.Block.Data)}], carrier '{vm.Editor.Carrier.ToneName}' {vm.Editor.Carrier.RangeLabel}, warning '{voc.Warning}'");
+Shot("25-program-vocoder");
+vm.Editor.ShowTabCommand.Execute("eq");
+Console.WriteLine($"vocoder: back on EQ the inspector is part {vm.Editor.InspectorPart?.Number}");
 
 vm.NavigateCommand.Execute("library");
 Shot("04-library");

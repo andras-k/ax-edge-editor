@@ -9,7 +9,7 @@
     <UserControl.Resources>
         <!-- a row of toggle buttons that behaves like a radio group -->
         <ItemsPanelTemplate x:Key="SegmentPanel"><WrapPanel Orientation="Horizontal" ItemSpacing="4" LineSpacing="4" /></ItemsPanelTemplate>
-        <DataTemplate x:Key="SegmentItem" x:DataType="vm:ArpeggioViewModel+Choice">
+        <DataTemplate x:Key="SegmentItem" x:DataType="vm:Choice">
             <ToggleButton Classes="seg" Content="{Binding Label}" IsChecked="{Binding IsSelected}" ToolTip.Tip="{Binding Tip}" />
         </DataTemplate>
     </UserControl.Resources>

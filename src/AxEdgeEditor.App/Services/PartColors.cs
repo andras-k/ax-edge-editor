@@ -11,6 +11,7 @@ public static class PartColors
         Color.Parse("#4C9DFF"), // part 2 – blue
         Color.Parse("#2FC79A"), // part 3 – teal
         Color.Parse("#B78BFF"), // part 4 – violet
+        Color.Parse("#E3C04B"), // part 5 (vocoder carrier) – yellow
     ];
 
     public static Color For(int partNumber) => Colors[(partNumber - 1) % Colors.Length];

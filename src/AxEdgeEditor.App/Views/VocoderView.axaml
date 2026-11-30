@@ -1,0 +1,189 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AxEdgeEditor.App.ViewModels"
+             xmlns:res="using:AxEdgeEditor.App.Resources"
+             xmlns:c="using:AxEdgeEditor.App.Controls"
+             x:Class="AxEdgeEditor.App.Views.VocoderView"
+             x:DataType="vm:VocoderViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="TextBlock.arrow">
+            <Setter Property="Foreground" Value="{StaticResource FaintBrush}" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="8,0" />
+        </Style>
+        <Style Selector="Border.node">
+            <Setter Property="Background" Value="{StaticResource TileBrush}" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="12,7" />
+            <Setter Property="MinWidth" Value="96" />
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+
+            <!-- Switch + what it is -->
+            <Border Classes="panel">
+                <StackPanel Spacing="10">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Classes="h2" Text="{x:Static res:Strings.VocTitle}" VerticalAlignment="Center" />
+                        <ToggleSwitch IsChecked="{Binding Switch}" Margin="16,-6,0,-6"
+                                      OnContent="{x:Static res:Strings.VocOn}" OffContent="{x:Static res:Strings.VocOff}" />
+                    </StackPanel>
+                    <TextBlock Classes="muted" Text="{x:Static res:Strings.VocIntro}" TextWrapping="Wrap" />
+                    <TextBlock Classes="error" Text="{Binding Warning}" TextWrapping="Wrap"
+                               IsVisible="{Binding Warning, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Signal path -->
+            <Border Classes="panel">
+                <StackPanel Spacing="12">
+                    <TextBlock Classes="caption" Text="{x:Static res:Strings.VocFlow}" />
+                    <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*" RowDefinitions="Auto,8,Auto,8,Auto">
+                        <!-- carrier → carrier level → vocoder → level → out -->
+                        <Border Classes="node" BorderBrush="{Binding Carrier.Brush}" BorderThickness="1">
+                            <StackPanel>
+                                <TextBlock Classes="caption" Text="{x:Static res:Strings.VocFlowCarrier}" />
+                                <TextBlock Text="{Binding Carrier.ToneName}" FontWeight="SemiBold" MaxWidth="160" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                        </Border>
+                        <TextBlock Grid.Column="1" Classes="arrow" Text="→" />
+                        <Border Grid.Column="2" Classes="node">
+                            <StackPanel>
+                                <TextBlock Classes="caption" Text="{x:Static res:Strings.VocCarrierLevel}" />
+                                <TextBlock Classes="mono" Text="{Binding CarrierLevel}" />
+                            </StackPanel>
+                        </Border>
+                        <TextBlock Grid.Column="3" Classes="arrow" Text="→" />
+                        <Border Grid.Column="4" Grid.RowSpan="3" Classes="node" Background="#2B3B52" VerticalAlignment="Stretch">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Classes="caption" Text="{x:Static res:Strings.VocSound}" Foreground="#CFE3FF" />
+                                <TextBlock Text="{Binding EnvelopeLabel}" FontWeight="SemiBold" Foreground="#CFE3FF" />
+                            </StackPanel>
+                        </Border>
+                        <TextBlock Grid.Column="5" Classes="arrow" Text="→" />
+                        <Border Grid.Column="6" Classes="node">
+                            <StackPanel>
+                                <TextBlock Classes="caption" Text="{x:Static res:Strings.VocLevel}" />
+                                <TextBlock Classes="mono" Text="{Binding Level}" />
+                            </StackPanel>
+                        </Border>
+                        <TextBlock Grid.Column="7" Classes="arrow" Text="→" />
+                        <Border Grid.Column="8" Grid.RowSpan="5" Classes="node" HorizontalAlignment="Left" VerticalAlignment="Stretch">
+                            <TextBlock Classes="caption" Text="{x:Static res:Strings.VocFlowOut}" VerticalAlignment="Center" />
+                        </Border>
+
+                        <!-- mic → sensitivity → shapes the vocoder -->
+                        <Border Grid.Row="2" Classes="node">
+                            <StackPanel>
+                                <TextBlock Classes="caption" Text="{x:Static res:Strings.VocFlowMic}" />
+                                <TextBlock Text="MIC" FontWeight="SemiBold" />
+                            </StackPanel>
+                        </Border>
+                        <TextBlock Grid.Row="2" Grid.Column="1" Classes="arrow" Text="→" />
+                        <Border Grid.Row="2" Grid.Column="2" Classes="node">
+                            <StackPanel>
+                                <TextBlock Classes="caption" Text="{x:Static res:Strings.VocMicSens}" />
+                                <TextBlock Classes="mono" Text="{Binding MicSens}" />
+                            </StackPanel>
+                        </Border>
+                        <TextBlock Grid.Row="2" Grid.Column="3" Classes="arrow" Text="→" ToolTip.Tip="{x:Static res:Strings.VocFlowShapes}" />
+
+                        <!-- mic → high-pass → mic mix → out -->
+                        <Border Grid.Row="4" Classes="node">
+                            <StackPanel>
+                                <TextBlock Classes="caption" Text="{x:Static res:Strings.VocFlowMic}" />
+                                <TextBlock Text="MIC" FontWeight="SemiBold" />
+                            </StackPanel>
+                        </Border>
+                        <TextBlock Grid.Row="4" Grid.Column="1" Classes="arrow" Text="→" />
+                        <Border Grid.Row="4" Grid.Column="2" Classes="node">
+                            <StackPanel>
+                                <TextBlock Classes="caption" Text="{x:Static res:Strings.VocMicHpf}" />
+                                <TextBlock Classes="mono" Text="{Binding MicHpfLabel}" />
+                            </StackPanel>
+                        </Border>
+                        <TextBlock Grid.Row="4" Grid.Column="3" Grid.ColumnSpan="3" Classes="arrow" Text="→ → →" HorizontalAlignment="Center" />
+                        <Border Grid.Row="4" Grid.Column="6" Classes="node">
+                            <StackPanel>
+                                <TextBlock Classes="caption" Text="{x:Static res:Strings.VocMicMix}" />
+                                <TextBlock Classes="mono" Text="{Binding MicMixLevel}" />
+                            </StackPanel>
+                        </Border>
+                        <TextBlock Grid.Row="4" Grid.Column="7" Classes="arrow" Text="→" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Grid ColumnDefinitions="*,16,*">
+                <!-- Vocoder -->
+                <Border Classes="panel">
+                    <StackPanel Spacing="14">
+                        <TextBlock Classes="caption" Text="{x:Static res:Strings.VocSound}" />
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="{x:Static res:Strings.VocEnvelope}" Classes="muted" FontSize="11" />
+                            <ItemsControl ItemsSource="{Binding EnvelopeChoices}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate><WrapPanel Orientation="Horizontal" ItemSpacing="4" LineSpacing="4" /></ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:Choice">
+                                        <ToggleButton Classes="seg" Content="{Binding Label}" IsChecked="{Binding IsSelected}" ToolTip.Tip="{Binding Tip}" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                        <Grid ColumnDefinitions="110,*,40" RowDefinitions="Auto,Auto" RowSpacing="2">
+                            <TextBlock Text="{x:Static res:Strings.VocLevel}" Classes="muted" VerticalAlignment="Center" ToolTip.Tip="{x:Static res:Strings.VocLevelTip}" />
+                            <Slider Grid.Column="1" Minimum="0" Maximum="127" Value="{Binding Level}" ToolTip.Tip="{x:Static res:Strings.VocLevelTip}" />
+                            <TextBlock Grid.Column="2" Classes="mono" Text="{Binding Level}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+
+                            <TextBlock Grid.Row="1" Text="{x:Static res:Strings.VocCarrierLevel}" Classes="muted" VerticalAlignment="Center" ToolTip.Tip="{x:Static res:Strings.VocCarrierLevelTip}" />
+                            <Slider Grid.Row="1" Grid.Column="1" Minimum="0" Maximum="127" Value="{Binding CarrierLevel}" ToolTip.Tip="{x:Static res:Strings.VocCarrierLevelTip}" />
+                            <TextBlock Grid.Row="1" Grid.Column="2" Classes="mono" Text="{Binding CarrierLevel}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Mic -->
+                <Border Grid.Column="2" Classes="panel">
+                    <StackPanel Spacing="14">
+                        <TextBlock Classes="caption" Text="{x:Static res:Strings.VocMic}" />
+                        <Grid ColumnDefinitions="110,*,40" RowDefinitions="Auto,Auto" RowSpacing="2">
+                            <TextBlock Text="{x:Static res:Strings.VocMicSens}" Classes="muted" VerticalAlignment="Center" ToolTip.Tip="{x:Static res:Strings.VocMicSensTip}" />
+                            <Slider Grid.Column="1" Minimum="0" Maximum="127" Value="{Binding MicSens}" ToolTip.Tip="{x:Static res:Strings.VocMicSensTip}" />
+                            <TextBlock Grid.Column="2" Classes="mono" Text="{Binding MicSens}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+
+                            <TextBlock Grid.Row="1" Text="{x:Static res:Strings.VocMicMix}" Classes="muted" VerticalAlignment="Center" ToolTip.Tip="{x:Static res:Strings.VocMicMixTip}" />
+                            <Slider Grid.Row="1" Grid.Column="1" Minimum="0" Maximum="127" Value="{Binding MicMixLevel}" ToolTip.Tip="{x:Static res:Strings.VocMicMixTip}" />
+                            <TextBlock Grid.Row="1" Grid.Column="2" Classes="mono" Text="{Binding MicMixLevel}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                        </Grid>
+                        <Grid ColumnDefinitions="110,*">
+                            <TextBlock Text="{x:Static res:Strings.VocMicHpf}" Classes="muted" VerticalAlignment="Center" ToolTip.Tip="{x:Static res:Strings.VocMicHpfTip}" />
+                            <ComboBox Grid.Column="1" ItemsSource="{x:Static vm:VocoderViewModel.MicHpfOptions}" SelectedIndex="{Binding MicHpf}"
+                                      HorizontalAlignment="Stretch" MaxDropDownHeight="320" ToolTip.Tip="{x:Static res:Strings.VocMicHpfTip}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Carrier keyboard -->
+            <Border Classes="panel">
+                <StackPanel Spacing="12">
+                    <DockPanel>
+                        <TextBlock Classes="caption" Text="{x:Static res:Strings.VocCarrierKeys}" VerticalAlignment="Center" />
+                        <TextBlock Classes="muted" Text="{x:Static res:Strings.VocCarrierKeysHint}" Margin="12,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    </DockPanel>
+                    <c:KeyZoneControl Parts="{Binding CarrierParts}" SelectedPart="{Binding Carrier, Mode=OneWay}" LowNote="24" HighNote="96" />
+                    <c:VelocityZoneControl Parts="{Binding CarrierParts}" SelectedPart="{Binding Carrier, Mode=OneWay}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Carrier EQ -->
+            <ContentControl Content="{Binding CarrierEq}" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

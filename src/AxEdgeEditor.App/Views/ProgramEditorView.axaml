@@ -19,7 +19,7 @@
                     <Button Classes="tab" Classes.selected="{Binding IsEffectsTab}" Command="{Binding ShowTabCommand}" CommandParameter="effects" Content="{x:Static res:Strings.TabEffects}" />
                     <Button Classes="tab" Classes.selected="{Binding IsEqTab}" Command="{Binding ShowTabCommand}" CommandParameter="eq">EQ</Button>
                     <Button Classes="tab" Classes.selected="{Binding IsArpTab}" Command="{Binding ShowTabCommand}" CommandParameter="arp" Content="{x:Static res:Strings.ArpTitle}" />
-                    <Button Classes="tab" Command="{Binding ShowTabCommand}" CommandParameter="vocoder">Vocoder</Button>
+                    <Button Classes="tab" Classes.selected="{Binding IsVocoderTab}" Command="{Binding ShowTabCommand}" CommandParameter="vocoder" Content="{x:Static res:Strings.VocTitle}" />
                 </StackPanel>
             </Border>
 
@@ -103,6 +103,7 @@
                 <ContentControl IsVisible="{Binding IsEffectsTab}" Content="{Binding Effects}" />
                 <ContentControl IsVisible="{Binding IsEqTab}" Content="{Binding Eq}" />
                 <ContentControl IsVisible="{Binding IsArpTab}" Content="{Binding Arpeggio}" />
+                <ContentControl IsVisible="{Binding IsVocoderTab}" Content="{Binding Vocoder}" />
 
                 <!-- ===== Not yet ===== -->
                 <Border IsVisible="{Binding IsOtherTab}" Classes="panel" VerticalAlignment="Top">
@@ -114,12 +115,11 @@
         <!-- ===== Inspector ===== -->
         <Border Grid.Column="1" Background="{StaticResource SidebarBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1,0,0,0">
             <ScrollViewer HorizontalScrollBarVisibility="Disabled">
-                <StackPanel Margin="18,16" Spacing="16" DataContext="{Binding SelectedPart}" x:DataType="vm:PartViewModel">
+                <StackPanel Margin="18,16" Spacing="16" DataContext="{Binding InspectorPart}" x:DataType="vm:PartViewModel">
                     <Grid ColumnDefinitions="Auto,*,Auto">
-                        <StackPanel Orientation="Horizontal" Spacing="10">
-                            <Border Width="12" Height="12" CornerRadius="3" Background="{Binding Brush}" VerticalAlignment="Center" />
-                            <TextBlock Text="{Binding Number, StringFormat='Part {0}'}" FontSize="15" FontWeight="SemiBold" />
-                        </StackPanel>
+                        <Border Width="12" Height="12" CornerRadius="3" Background="{Binding Brush}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                        <TextBlock Grid.Column="1" Text="{Binding Title}" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                                   ToolTip.Tip="{Binding Title}" VerticalAlignment="Center" Margin="0,0,8,0" />
                         <ToggleSwitch Grid.Column="2" IsChecked="{Binding IsOn}" OnContent="ON" OffContent="OFF" Margin="0,-6" />
                     </Grid>
 

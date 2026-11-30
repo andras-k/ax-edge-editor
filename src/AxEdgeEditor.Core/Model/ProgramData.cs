@@ -33,6 +33,7 @@ public sealed class ProgramData
         Chorus = new ChorusBlock(_blocks["Program Chorus"]);
         Reverb = new ReverbBlock(_blocks["Program Reverb"]);
         Eq = Enumerable.Range(1, PartCount).Select(i => new PartEq(_blocks[$"Program EQ {i}"])).ToList();
+        Arpeggio = new ArpeggioBlock(_blocks["Program Arpeggio"]);
     }
 
     public ProgramCommon Common { get; }
@@ -42,6 +43,7 @@ public sealed class ProgramData
     public ChorusBlock Chorus { get; }
     public ReverbBlock Reverb { get; }
     public IReadOnlyList<PartEq> Eq { get; }
+    public ArpeggioBlock Arpeggio { get; }
 
     public IReadOnlyCollection<BlockData> Blocks => _blocks.Values;
     public BlockData Block(string name) => _blocks[name];

@@ -141,4 +141,19 @@
         <Setter Property="Background" Value="#2B3B52" />
         <Setter Property="Foreground" Value="#CFE3FF" />
     </Style>
+
+    <!-- Segmented choice (arpeggio motif, grid …) -->
+    <Style Selector="ToggleButton.seg">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Padding" Value="10,5" />
+        <Setter Property="MinWidth" Value="44" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Background" Value="{StaticResource FieldBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+    </Style>
+    <Style Selector="ToggleButton.seg:checked /template/ ContentPresenter">
+        <Setter Property="Background" Value="#2B3B52" />
+        <Setter Property="Foreground" Value="#CFE3FF" />
+    </Style>
 </Styles>

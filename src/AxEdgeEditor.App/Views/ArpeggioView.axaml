@@ -1,0 +1,141 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AxEdgeEditor.App.ViewModels"
+             xmlns:res="using:AxEdgeEditor.App.Resources"
+             xmlns:c="using:AxEdgeEditor.App.Controls"
+             x:Class="AxEdgeEditor.App.Views.ArpeggioView"
+             x:DataType="vm:ArpeggioViewModel">
+
+    <UserControl.Resources>
+        <!-- a row of toggle buttons that behaves like a radio group -->
+        <ItemsPanelTemplate x:Key="SegmentPanel"><WrapPanel Orientation="Horizontal" ItemSpacing="4" LineSpacing="4" /></ItemsPanelTemplate>
+        <DataTemplate x:Key="SegmentItem" x:DataType="vm:ArpeggioViewModel+Choice">
+            <ToggleButton Classes="seg" Content="{Binding Label}" IsChecked="{Binding IsSelected}" ToolTip.Tip="{Binding Tip}" />
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="16">
+
+            <!-- Switch, hold, tempo -->
+            <Border Classes="panel">
+                <StackPanel Spacing="10">
+                    <Grid ColumnDefinitions="Auto,Auto,*,Auto,Auto">
+                        <TextBlock Classes="h2" Text="{x:Static res:Strings.ArpTitle}" VerticalAlignment="Center" />
+                        <ToggleSwitch Grid.Column="1" IsChecked="{Binding Switch}" Margin="16,-6,0,-6"
+                                      OnContent="{x:Static res:Strings.ArpOn}" OffContent="{x:Static res:Strings.ArpOff}" />
+                        <CheckBox Grid.Column="3" IsChecked="{Binding Hold}" Content="{x:Static res:Strings.ArpHold}"
+                                  ToolTip.Tip="{x:Static res:Strings.ArpHoldTip}" Margin="0,0,20,0" />
+                        <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="8">
+                            <TextBlock Text="{x:Static res:Strings.ArpTempo}" Classes="muted" VerticalAlignment="Center" />
+                            <NumericUpDown Value="{Binding Tempo}" Minimum="20" Maximum="250" Increment="1" FormatString="0" Width="130" />
+                            <TextBlock Text="BPM" Classes="muted" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock Classes="muted" Text="{x:Static res:Strings.ArpIntro}" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <!-- Preview -->
+            <Border Classes="panel">
+                <StackPanel Spacing="10">
+                    <DockPanel>
+                        <TextBlock Classes="caption" Text="{x:Static res:Strings.ArpPreview}" VerticalAlignment="Center" />
+                        <TextBlock Classes="muted" Text="{x:Static res:Strings.ArpPreviewHint}" Margin="12,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    </DockPanel>
+                    <c:ArpPreviewControl Notes="{Binding PreviewNotes}" Beats="{x:Static vm:ArpeggioViewModel.PreviewBeats}" IsActive="{Binding PreviewActive}" />
+                    <TextBlock Classes="error" Text="{Binding PreviewWarning}" TextWrapping="Wrap"
+                               IsVisible="{Binding PreviewWarning, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                </StackPanel>
+            </Border>
+
+            <Grid ColumnDefinitions="*,16,*">
+
+                <!-- Pattern -->
+                <Border Classes="panel" VerticalAlignment="Stretch">
+                    <StackPanel Spacing="14">
+                        <TextBlock Classes="caption" Text="{x:Static res:Strings.ArpPattern}" />
+
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="{x:Static res:Strings.ArpMotif}" Classes="muted" FontSize="11" />
+                            <ItemsControl ItemsSource="{Binding MotifChoices}" ItemsPanel="{StaticResource SegmentPanel}" ItemTemplate="{StaticResource SegmentItem}" />
+                        </StackPanel>
+
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="{x:Static res:Strings.ArpGrid}" Classes="muted" FontSize="11" />
+                            <ItemsControl ItemsSource="{Binding GridChoices}" ItemsPanel="{StaticResource SegmentPanel}" ItemTemplate="{StaticResource SegmentItem}" />
+                        </StackPanel>
+
+                        <Grid ColumnDefinitions="110,*,48" RowDefinitions="Auto,Auto" RowSpacing="2">
+                            <TextBlock Text="{x:Static res:Strings.ArpOctaveRange}" Classes="muted" VerticalAlignment="Center" ToolTip.Tip="{x:Static res:Strings.ArpOctaveRangeTip}" />
+                            <Slider Grid.Column="1" Minimum="-3" Maximum="3" TickFrequency="1" IsSnapToTickEnabled="True" TickPlacement="BottomRight"
+                                    Value="{Binding OctaveRange}" ToolTip.Tip="{x:Static res:Strings.ArpOctaveRangeTip}" />
+                            <TextBlock Grid.Column="2" Classes="mono" Text="{Binding OctaveRangeLabel}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+
+                            <TextBlock Grid.Row="1" Text="{x:Static res:Strings.ArpDuration}" Classes="muted" VerticalAlignment="Center" ToolTip.Tip="{x:Static res:Strings.ArpDurationTip}" />
+                            <Slider Grid.Row="1" Grid.Column="1" Minimum="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True"
+                                    Value="{Binding Duration}" ToolTip.Tip="{x:Static res:Strings.ArpDurationTip}" />
+                            <TextBlock Grid.Row="1" Grid.Column="2" Classes="mono" Text="{Binding DurationLabel}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Feel -->
+                <Border Grid.Column="2" Classes="panel">
+                    <StackPanel Spacing="14">
+                        <TextBlock Classes="caption" Text="{x:Static res:Strings.ArpFeel}" />
+
+                        <Grid ColumnDefinitions="110,*,48">
+                            <TextBlock Text="{x:Static res:Strings.ArpShuffle}" Classes="muted" VerticalAlignment="Center" ToolTip.Tip="{x:Static res:Strings.ArpShuffleTip}" />
+                            <Slider Grid.Column="1" Minimum="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True"
+                                    Value="{Binding ShuffleRate}" ToolTip.Tip="{x:Static res:Strings.ArpShuffleTip}" />
+                            <TextBlock Grid.Column="2" Classes="mono" Text="{Binding ShuffleLabel}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                        </Grid>
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <TextBlock Text="{x:Static res:Strings.ArpShuffleResolution}" Classes="muted" VerticalAlignment="Center" Width="100" />
+                            <ItemsControl ItemsSource="{Binding ShuffleResolutionChoices}" ItemsPanel="{StaticResource SegmentPanel}" ItemTemplate="{StaticResource SegmentItem}" />
+                        </StackPanel>
+
+                        <Grid ColumnDefinitions="110,*,48" RowDefinitions="Auto,Auto">
+                            <TextBlock Text="{x:Static res:Strings.ArpVelocity}" Classes="muted" VerticalAlignment="Center" />
+                            <CheckBox Grid.Column="1" Grid.ColumnSpan="2" IsChecked="{Binding VelocityReal}" Content="{x:Static res:Strings.ArpVelocityReal}"
+                                      ToolTip.Tip="{x:Static res:Strings.ArpVelocityRealTip}" />
+                            <Slider Grid.Row="1" Grid.Column="1" Minimum="1" Maximum="127" TickFrequency="1" IsSnapToTickEnabled="True"
+                                    Value="{Binding VelocityValue}" IsEnabled="{Binding !VelocityReal}" />
+                            <TextBlock Grid.Row="1" Grid.Column="2" Classes="mono" Text="{Binding VelocityLabel}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+            </Grid>
+
+            <!-- Parts -->
+            <Border Classes="panel">
+                <StackPanel Spacing="10">
+                    <DockPanel>
+                        <TextBlock Classes="caption" Text="{x:Static res:Strings.ArpParts}" VerticalAlignment="Center" />
+                        <TextBlock Classes="muted" Text="{Binding PartsSummary}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </DockPanel>
+                    <ItemsControl ItemsSource="{Binding Parts}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate><UniformGrid Columns="2" ColumnSpacing="8" RowSpacing="6" /></ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:PartViewModel">
+                                <Border Classes="tile" Opacity="{Binding IsOn, Converter={x:Static vm:Converters.BoolToOpacity}}">
+                                    <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+                                        <Border Width="10" Height="10" CornerRadius="3" Background="{Binding Brush}" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="1" Classes="caption" Text="{Binding Number, StringFormat='PART {0}'}" Margin="8,0,12,0" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="2" Text="{Binding ToneName}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                        <CheckBox Grid.Column="3" IsChecked="{Binding ArpeggioSwitch}" Content="{x:Static res:Strings.ArpPartOn}" Margin="8,0,0,0" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Classes="muted" FontSize="11" Text="{x:Static res:Strings.ArpPartsHint}" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

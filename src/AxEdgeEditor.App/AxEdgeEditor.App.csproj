@@ -14,6 +14,8 @@
   <ItemGroup>
     <!-- Effect type/parameter names (from Roland Parameter Guide) shipped next to the app -->
     <None Include="..\..\docs\effects.json" Link="effects.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Preset tone names read from the unit (Probe preset-tones) -->
+    <None Include="..\..\docs\preset-tones.json" Link="preset-tones.json" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\..\docs\preset-tones.json')" />
   </ItemGroup>
 
   <ItemGroup>

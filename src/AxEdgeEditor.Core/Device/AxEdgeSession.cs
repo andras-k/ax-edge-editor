@@ -84,6 +84,58 @@ public sealed class AxEdgeSession : IDisposable
         };
     }
 
+    public const int PresetToneCount = 1296;
+
+    /// <summary>
+    /// Names and categories of the preset tones. The address map has no preset tone area, so each preset is put into
+    /// part 1 of the Temporary Program and its name is read from the Temporary Tone. Nothing is stored; part 1's tone
+    /// is restored at the end. Needs writes enabled.
+    /// </summary>
+    public List<ToneInfo> ReadPresetTones(int from = 1, int to = PresetToneCount,
+        IProgress<BackupProgress>? progress = null, CancellationToken ct = default)
+    {
+        var temp = ReadTemporaryProgram();
+        var part = temp.Parts[0];
+        var original = part.Tone;
+        var toneBlock = new ByteChange(part.ToneBlock.Def.Name, 0, 3);
+        var result = new List<ToneInfo>();
+        try
+        {
+            string? previous = null;
+            for (var n = from; n <= to; n++)
+            {
+                ct.ThrowIfCancellationRequested();
+                part.Tone = ToneRef.Preset(n);
+                WriteTemporary(temp, toneBlock);
+                var (name, category) = ReadTemporaryToneName(1);
+                // the unit may still answer with the previous tone; neighbours rarely share a name, so re-check
+                for (var retry = 0; retry < 3 && name == previous; retry++)
+                {
+                    Thread.Sleep(60);
+                    (name, category) = ReadTemporaryToneName(1);
+                }
+                previous = name;
+                result.Add(new ToneInfo(n, name, category));
+                progress?.Report(new BackupProgress("Presets", n - from + 1, to - from + 1, name));
+            }
+        }
+        finally
+        {
+            part.Tone = original;
+            try { WriteTemporary(temp, toneBlock); } catch (Exception ex) { Diagnostics.Log.Error("Session", "restoring part 1 tone failed", ex); }
+        }
+        return result;
+    }
+
+    private (string Name, int Category) ReadTemporaryToneName(int part)
+    {
+        lock (_gate)
+        {
+            var data = _reader.Read(AxEdgeMap.TemporaryTone(part), AxEdgeMap.ToneNameAndCategorySize);
+            return (AxEdgeMap.DecodeName(data), data[AxEdgeMap.NameLength]);
+        }
+    }
+
     // ---------------- writes (gated) ----------------
 
     /// <summary>Selects a user program on the unit (writes [Setup]); afterwards the Temporary Program holds it.</summary>

@@ -34,6 +34,9 @@
   <data name="VelocityHint" xml:space="preserve"><value>Vrstvení podle síly úhozu, 1–127</value></data>
   <data name="SectionNotReady" xml:space="preserve"><value>Tahle sekce zatím není hotová. Data se čtou i ukládají celá, jen pro ně ještě není editor.</value></data>
   <data name="CaptionTone" xml:space="preserve"><value>ZVUK</value></data>
+  <data name="ToneGroupAll" xml:space="preserve"><value>Všechny zvuky ({0})</value></data>
+  <data name="ToneGroupUser" xml:space="preserve"><value>Uživatelské zvuky ({0})</value></data>
+  <data name="ToneGroupTip" xml:space="preserve"><value>Které zvuky nabídnout: tvoje uživatelské, nebo jednu kategorii vestavěných presetů</value></data>
   <data name="CaptionKeyboard" xml:space="preserve"><value>KLAVIATURA</value></data>
   <data name="From" xml:space="preserve"><value>Od</value></data>
   <data name="To" xml:space="preserve"><value>Do</value></data>

@@ -32,7 +32,8 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
         _catalog = catalog ?? EffectCatalog.Empty;
 
         var toneOptions = BuildToneOptions(library, program);
-        Parts = new ObservableCollection<PartViewModel>(program.Parts.Select(p => new PartViewModel(p, library, toneOptions)));
+        var toneGroups = BuildToneGroups(library, toneOptions);
+        Parts = new ObservableCollection<PartViewModel>(program.Parts.Select(p => new PartViewModel(p, library, toneOptions, toneGroups)));
         Controllers = new ControllersViewModel(program, Parts);
         Effects = new EffectsViewModel(program, Parts, _catalog);
         Eq = new EqViewModel(program, Parts);
@@ -252,12 +253,29 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
     {
         var options = library.Tones
             .Where(t => !t.IsInit)
-            .Select(t => new ToneOption(ToneRef.User(t.Number), $"T{t.Number:000}  {t.Name}"))
+            .Select(t => new ToneOption(ToneRef.User(t.Number), $"T{t.Number:000}  {t.Name}", "user"))
+            .Concat(library.PresetTones.Select(t =>
+                new ToneOption(ToneRef.Preset(t.Number), $"P{t.Number:0000}  {t.Name}", $"cat:{t.Category:00}")))
             .ToList();
-        // keep whatever the program currently uses selectable (presets, INIT slots)
+        // keep whatever the program currently uses selectable (INIT slots, presets without a known name)
         foreach (var part in program.Parts)
             if (options.All(o => o.Ref != part.Tone))
-                options.Add(new ToneOption(part.Tone, $"{part.Tone}  {library.ToneDisplayName(part.Tone)}"));
+                options.Add(new ToneOption(part.Tone, $"{part.Tone}  {library.ToneDisplayName(part.Tone)}",
+                    part.Tone.UserToneNumber is not null ? "user" : "other"));
         return options;
+    }
+
+    private static List<ToneGroup> BuildToneGroups(Library library, List<ToneOption> options)
+    {
+        var groups = new List<ToneGroup>
+        {
+            new("all", options.Count),
+            new("user", options.Count(o => o.Group == "user")),
+        };
+        groups.AddRange(library.PresetTones
+            .GroupBy(t => t.Category)
+            .OrderBy(g => g.Key)
+            .Select(g => new ToneGroup($"cat:{g.Key:00}", g.Count(), g.Key)));
+        return groups;
     }
 }

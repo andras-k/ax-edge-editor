@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Headless;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using AxEdgeEditor.App.Services;
 using AxEdgeEditor.App.ViewModels;
 using AxEdgeEditor.App.Views;
@@ -80,6 +81,19 @@ Shot("01-program-parts");
 
 vm.Editor!.SelectedPart = vm.Editor.Parts[1];
 Shot("02-program-part2");
+
+// part 4 plays a preset: its name, category and the preset tone picker
+vm.Editor.SelectedPart = vm.Editor.Parts[3];
+var toneCombos = window.GetVisualDescendants().OfType<Avalonia.Controls.ComboBox>()
+    .Where(c => c.ItemsSource == vm.Editor.Parts[3].FilteredToneOptions).ToList();
+Dispatcher.UIThread.RunJobs();
+toneCombos = window.GetVisualDescendants().OfType<Avalonia.Controls.ComboBox>()
+    .Where(c => c.ItemsSource is IEnumerable<ToneOption>).ToList();
+if (toneCombos.FirstOrDefault() is { } toneCombo) toneCombo.IsDropDownOpen = true;
+Pump(Task.Delay(300));
+Shot("13-part-preset-picker");
+if (toneCombos.FirstOrDefault() is { } open) open.IsDropDownOpen = false;
+vm.Editor.SelectedPart = vm.Editor.Parts[1];
 
 vm.Editor.ShowTabCommand.Execute("controllers");
 Shot("03-program-controllers");

@@ -51,7 +51,7 @@ Arpeggio, Vocoder, Backups and System are still missing.
 ## Probe
 
 By default everything outgoing goes through `ReadOnlyTransport`, which lets only Identity Request and RQ1 (data request) through.
-Writes (DT1), Program Change or other messages cannot leave. The only exception is `rename-program`, which writes just the 16-byte name.
+Writes (DT1), Program Change or other messages cannot leave. The exceptions are `rename-program`, which writes just the 16-byte name, and `preset-tones`, which only touches the Temporary Program (see below).
 
 ```bash
 dotnet run --project tools/AxEdgeEditor.Probe -- ports
@@ -65,6 +65,7 @@ dotnet run --project tools/AxEdgeEditor.Probe -- dump
 dotnet run --project tools/AxEdgeEditor.Probe -- check 1 1
 dotnet run --project tools/AxEdgeEditor.Probe -- backup --dir backups
 dotnet run --project tools/AxEdgeEditor.Probe -- rename-program 72 "My Bass" --dry-run
+dotnet run --project tools/AxEdgeEditor.Probe -- preset-tones --file docs/preset-tones.json
 ```
 
 `--device <name>` / `--bt` chooses what to talk through. Bluetooth diagnostics: `scan`, `gatt`, `pair`, `unpair`, `pairconnect`, `ble`, `sniff`.
@@ -83,6 +84,10 @@ Each block is one DT1 message with its own address, so any other SysEx tool can 
 - Program MFX (04) is at `00 36 00`, not `00 37 00`.
 - Partial Pitch Env has size `2D` and Filter Env `2C` (the PDF text has them swapped).
 - Identity Reply returns device ID `7F`; the actual device ID is `10`.
+
+## Preset tones
+
+The SysEx address map has no area for the 1296 preset tones, so their names can't be read directly. `preset-tones` puts each preset into part 1 of the Temporary Program, reads the name and category from the Temporary Tone, and restores part 1 at the end – nothing is stored in the unit. Over Bluetooth it takes about 7 minutes. The result is `docs/preset-tones.json` (`[{"n":1,"name":"AX Classic Lead","cat":34}, …]`), which the app ships next to itself; the part's tone picker then offers the presets grouped by category.
 
 ## Effects catalog
 

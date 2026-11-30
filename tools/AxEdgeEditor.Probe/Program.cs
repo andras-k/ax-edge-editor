@@ -90,6 +90,31 @@ if (command == "gatt")
     return 0;
 }
 
+if (command == "preset-tones")
+{
+    // preset-tones [from] [to] [--file <json>] – preset names via the Temporary Program (part 1); nothing is stored
+    var file = Option("--file") ?? "preset-tones.json";
+    var a2 = argList.Skip(1).ToArray();
+    var from = a2.Length > 0 ? int.Parse(a2[0]) : 1;
+    var to = a2.Length > 1 ? int.Parse(a2[1]) : AxEdgeSession.PresetToneCount;
+    var all = await MidiDevices.FindAllAsync();
+    var dev = all.FirstOrDefault(d => d.LooksLikeAxEdge && d.Kind == MidiConnectionKind.Usb)
+              ?? all.FirstOrDefault(d => d.LooksLikeAxEdge);
+    if (dev is null) { Console.Error.WriteLine("AX-Edge not found (USB or Bluetooth)."); return 2; }
+    Console.WriteLine($"device: {dev.Name} ({dev.Kind})");
+    using var presetSession = new AxEdgeSession(await Task.Run(() => dev.OpenAsync()), writesEnabled: true);
+    var sw = System.Diagnostics.Stopwatch.StartNew();
+    var tones = await Task.Run(() => presetSession.ReadPresetTones(from, to,
+        new Progress<BackupProgress>(p => { if (p.Done % 50 == 0 || p.Done <= 10) Console.WriteLine($"  {p.Done}/{p.Total} {p.Item}"); })));
+    Console.WriteLine($"{tones.Count} presets in {sw.Elapsed.TotalSeconds:0.0} s");
+    foreach (var t in tones.Take(12)) Console.WriteLine($"  P{t.Number:0000} {t.Name} (cat {t.Category})");
+    File.WriteAllText(file, System.Text.Json.JsonSerializer.Serialize(
+        tones.Select(t => new { n = t.Number, name = t.Name, cat = t.Category }),
+        new System.Text.Json.JsonSerializerOptions { WriteIndented = false }));
+    Console.WriteLine($"saved {Path.GetFullPath(file)}");
+    return 0;
+}
+
 if (command == "rename-program")
 {
     // rename-program <n> <new name> [--dry-run]   – the FIRST write test: only the 16 name bytes

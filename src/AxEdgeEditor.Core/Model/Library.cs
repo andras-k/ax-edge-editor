@@ -17,6 +17,14 @@ public sealed class Library
 {
     public required IReadOnlyList<ProgramSlot> Programs { get; init; }
     public required IReadOnlyList<ToneInfo> Tones { get; init; }
+
+    /// <summary>Preset tones 1–1296 (names come from docs/preset-tones.json); empty when unknown.</summary>
+    public IReadOnlyList<ToneInfo> PresetTones { get; set; } = [];
+
+    public ToneInfo? PresetTone(int number) =>
+        number >= 1 && number <= PresetTones.Count && PresetTones[number - 1].Number == number
+            ? PresetTones[number - 1]
+            : PresetTones.FirstOrDefault(t => t.Number == number);
     public string Source { get; init; } = "";
     public string? Firmware { get; init; }
 
@@ -26,7 +34,7 @@ public sealed class Library
     public string ToneDisplayName(ToneRef tone) =>
         tone.UserToneNumber is { } n
             ? UserTone(n)?.Name ?? $"User Tone {n}"
-            : tone.PresetToneNumber is { } p ? $"Preset {p:0000}" : tone.ToString();
+            : tone.PresetToneNumber is { } p ? PresetTone(p)?.Name ?? $"Preset {p:0000}" : tone.ToString();
 
     /// <summary>Program numbers (1-based) that use User Tone <paramref name="toneNumber"/> in one of their 4 parts.</summary>
     public IReadOnlyList<int> ProgramsUsingTone(int toneNumber) =>

@@ -200,6 +200,12 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
             else if (_session is not null)
                 _library = await Task.Run(() => _session.ReadLibrary());
 
+            if (_library is not null && BackupLocator.FindPresetTones() is { } presetFile)
+            {
+                try { _library.PresetTones = PresetTones.Load(presetFile); }
+                catch (Exception ex) { Log.Error("App", $"loading {presetFile} failed", ex); }
+            }
+
             if (_library is null)
             {
                 Message = Strings.NoUnitNoBackup;

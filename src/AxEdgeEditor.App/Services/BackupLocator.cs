@@ -25,11 +25,16 @@ public static class BackupLocator
     }
 
     /// <summary>effects.json (effect type/parameter names) next to the app, or in a docs folder above it.</summary>
-    public static string? FindEffectCatalog()
+    public static string? FindEffectCatalog() => FindDataFile("effects.json");
+
+    /// <summary>preset-tones.json (preset tone names and categories) next to the app, or in a docs folder above it.</summary>
+    public static string? FindPresetTones() => FindDataFile("preset-tones.json");
+
+    private static string? FindDataFile(string name)
     {
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
         {
-            foreach (var candidate in new[] { Path.Combine(dir.FullName, "effects.json"), Path.Combine(dir.FullName, "docs", "effects.json") })
+            foreach (var candidate in new[] { Path.Combine(dir.FullName, name), Path.Combine(dir.FullName, "docs", name) })
                 if (File.Exists(candidate)) return candidate;
         }
         return null;

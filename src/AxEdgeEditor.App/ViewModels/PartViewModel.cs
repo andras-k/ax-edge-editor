@@ -8,8 +8,23 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace AxEdgeEditor.App.ViewModels;
 
-public sealed record ToneOption(ToneRef Ref, string Label)
+/// <summary>One tone in the part's tone picker; <see cref="Group"/> is "user" or "cat:NN" (preset category).</summary>
+public sealed record ToneOption(ToneRef Ref, string Label, string Group)
 {
+    public override string ToString() => Label;
+}
+
+/// <summary>Filter of the tone picker: all tones, user tones, or one preset category.</summary>
+public sealed record ToneGroup(string Key, int Count, int Category = -1)
+{
+    /// <summary>Computed on read, so it follows the UI language.</summary>
+    public string Label => Key switch
+    {
+        "all" => Localization.Format(Strings.ToneGroupAll, Count),
+        "user" => Localization.Format(Strings.ToneGroupUser, Count),
+        _ => $"Preset · {ToneCategories.Name(Category)} ({Count})",
+    };
+
     public override string ToString() => Label;
 }
 
@@ -18,11 +33,13 @@ public sealed partial class PartViewModel : ViewModelBase
 {
     private readonly Library _library;
 
-    public PartViewModel(ProgramPart part, Library library, IReadOnlyList<ToneOption> toneOptions)
+    public PartViewModel(ProgramPart part, Library library, IReadOnlyList<ToneOption> toneOptions, IReadOnlyList<ToneGroup> toneGroups)
     {
         Part = part;
         _library = library;
         ToneOptions = toneOptions;
+        ToneGroups = toneGroups;
+        SelectedToneGroup = GroupOfCurrentTone();
         Color = PartColors.For(part.Number);
         Brush = new SolidColorBrush(Color);
     }
@@ -31,7 +48,29 @@ public sealed partial class PartViewModel : ViewModelBase
     public int Number => Part.Number;
     public Color Color { get; }
     public IBrush Brush { get; }
+    /// <summary>Every selectable tone (user + preset); the picker shows <see cref="FilteredToneOptions"/>.</summary>
     public IReadOnlyList<ToneOption> ToneOptions { get; }
+    public IReadOnlyList<ToneGroup> ToneGroups { get; }
+
+    [ObservableProperty]
+    public partial ToneGroup? SelectedToneGroup { get; set; }
+
+    partial void OnSelectedToneGroupChanged(ToneGroup? value)
+    {
+        OnPropertyChanged(nameof(FilteredToneOptions));
+        OnPropertyChanged(nameof(SelectedTone));
+    }
+
+    /// <summary>Tones of the chosen group; the current tone stays in the list so the picker never shows it empty.</summary>
+    public IReadOnlyList<ToneOption> FilteredToneOptions => SelectedToneGroup is not { Key: not "all" } group
+        ? ToneOptions
+        : ToneOptions.Where(o => o.Group == group.Key || o.Ref == Part.Tone).ToList();
+
+    private ToneGroup? GroupOfCurrentTone()
+    {
+        var key = ToneOptions.FirstOrDefault(o => o.Ref == Part.Tone)?.Group;
+        return ToneGroups.FirstOrDefault(g => g.Key == key) ?? ToneGroups.FirstOrDefault();
+    }
 
     [ObservableProperty]
     public partial bool IsSelected { get; set; }
@@ -52,7 +91,10 @@ public sealed partial class PartViewModel : ViewModelBase
     // ---- tone ----
     public string ToneName => _library.ToneDisplayName(Part.Tone);
     public string ToneId => Part.Tone.ToString();
-    public string ToneKind => Part.Tone.UserToneNumber is not null ? "User Tone" : Part.Tone.IsPreset ? "Preset" : "Tone";
+    public string ToneKind => Part.Tone.UserToneNumber is not null ? "User Tone"
+        : Part.Tone.PresetToneNumber is { } p
+            ? _library.PresetTone(p) is { } preset ? $"Preset · {ToneCategories.Name(preset.Category)}" : "Preset"
+            : "Tone";
 
     public ToneOption? SelectedTone
     {

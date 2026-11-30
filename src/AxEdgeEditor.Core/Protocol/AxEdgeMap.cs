@@ -36,6 +36,9 @@ public static class AxEdgeMap
     }
 
     /// <summary>User Tone 1..256 → 20 00 00 00, 20 02 00 00, ... 23 7E 00 00.</summary>
+    /// <summary>Temporary Tone of program part 1–5 (01 01 00 00, 01 03 00 00, …): the tone the part plays right now.</summary>
+    public static RolandAddress TemporaryTone(int part) => TemporaryProgram + ((1 + (part - 1) * 2) << 14);
+
     public static RolandAddress UserTone(int number)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(number, 1);

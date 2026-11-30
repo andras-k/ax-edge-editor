@@ -52,6 +52,29 @@ public sealed class AxEdgeSession : IDisposable
         return new ProgramData(blocks);
     }
 
+    private readonly Dictionary<int, ToneData> _toneCache = [];
+
+    /// <summary>
+    /// All blocks of User Tone <paramref name="number"/>. The editor never writes tones, so a tone read once in this
+    /// session is served from memory afterwards (tones are 33 blocks – about 3 s each over Bluetooth).
+    /// </summary>
+    public ToneData ReadTone(int number, Action<int, int>? progress = null)
+    {
+        lock (_toneCache)
+            if (_toneCache.TryGetValue(number, out var cached)) return cached;
+        var layout = AxEdgeLayout.Tone;
+        var baseAddress = AxEdgeMap.UserTone(number);
+        var blocks = new List<BlockData>(layout.Count);
+        foreach (var def in layout)
+        {
+            lock (_gate) blocks.Add(new BlockData(def, _reader.Read(baseAddress + def.Offset, def.Size)));
+            progress?.Invoke(blocks.Count, layout.Count);
+        }
+        var tone = new ToneData(blocks);
+        lock (_toneCache) _toneCache[number] = tone;
+        return tone;
+    }
+
     public ToneInfo ReadToneInfo(int number)
     {
         lock (_gate)

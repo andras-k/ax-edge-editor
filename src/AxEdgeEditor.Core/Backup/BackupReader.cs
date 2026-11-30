@@ -35,6 +35,15 @@ public static class BackupReader
         return new Library { Programs = programs, Tones = tones, Source = folder, Firmware = manifest.Firmware };
     }
 
+    /// <summary>User Tone <paramref name="number"/> as stored in a backup; null when the backup lacks it.</summary>
+    public static ToneData? LoadTone(string folder, BackupManifest manifest, int number)
+    {
+        var entry = manifest.Tones.FirstOrDefault(t => t.Number == number);
+        if (entry is null || !File.Exists(Path.Combine(folder, entry.File))) return null;
+        var messages = SysExFile.Read(Path.Combine(folder, entry.File));
+        return ToneData.FromMessages(AxEdgeMap.UserTone(number), messages.Select(m => (m.Address, m.Data)));
+    }
+
     public static ProgramData LoadProgram(string folder, string file, int number)
     {
         var messages = SysExFile.Read(Path.Combine(folder, file));

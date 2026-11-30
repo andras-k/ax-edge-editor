@@ -62,27 +62,10 @@
   <data name="BkTargetSlot" xml:space="preserve"><value>Restore into slot</value></data>
   <data name="BkWrite" xml:space="preserve"><value>Write</value></data>
   <data name="BkDetail" xml:space="preserve"><value>DETAIL</value></data>
-  <data name="ArrStart" xml:space="preserve"><value>Rearrange</value></data>
-  <data name="ArrStartTip" xml:space="preserve"><value>Move, swap or copy programs between slots. Nothing is written until you confirm.</value></data>
-  <data name="ArrStop" xml:space="preserve"><value>Done</value></data>
-  <data name="ArrHint" xml:space="preserve"><value>Select a program, then move it up or down, move it to a slot (the slots in between shift), swap it with a slot or copy it there. The plan is written only after you confirm it.</value></data>
-  <data name="ArrUpTip" xml:space="preserve"><value>Move one slot up</value></data>
-  <data name="ArrDownTip" xml:space="preserve"><value>Move one slot down</value></data>
-  <data name="ArrSlot" xml:space="preserve"><value>Slot</value></data>
-  <data name="ArrMove" xml:space="preserve"><value>Move here</value></data>
-  <data name="ArrMoveTip" xml:space="preserve"><value>Moves the selected program to the slot; the programs in between shift by one.</value></data>
-  <data name="ArrSwap" xml:space="preserve"><value>Swap</value></data>
-  <data name="ArrSwapTip" xml:space="preserve"><value>Exchanges the selected program with the one in the slot.</value></data>
-  <data name="ArrCopy" xml:space="preserve"><value>Copy here</value></data>
-  <data name="ArrCopyTip" xml:space="preserve"><value>Copies the selected program into the slot, overwriting what is there.</value></data>
   <data name="ArrReset" xml:space="preserve"><value>Undo all</value></data>
   <data name="ArrApply" xml:space="preserve"><value>Write to the unit…</value></data>
-  <data name="ArrNoChanges" xml:space="preserve"><value>No changes planned.</value></data>
   <data name="ArrChanges" xml:space="preserve"><value>Slots that change: {0}</value></data>
   <data name="ArrLost" xml:space="preserve"><value>overwritten without a copy: {0}</value></data>
-  <data name="ArrConfirm" xml:space="preserve"><value>Slots to write: {0}. Each one is read from the unit and backed up first; only slots whose content really changes are written.</value></data>
-  <data name="ArrReading" xml:space="preserve"><value>Reading {0}/{1} · {2}</value></data>
-  <data name="ArrWriting" xml:space="preserve"><value>Writing {0}/{1} · {2}</value></data>
   <data name="ArrDone" xml:space="preserve"><value>Done – slots written and verified: {0}. Safety copies are in {1}</value></data>
   <data name="ArrDoneVirtual" xml:space="preserve"><value>Done – slots written: {0} (virtual unit, memory only).</value></data>
   <data name="ArrFailed" xml:space="preserve"><value>Rearranging stopped: {0}. Slots written so far stay written; safety copies of all affected slots are in {1}</value></data>
@@ -107,6 +90,80 @@
   <data name="StBackup" xml:space="preserve"><value>Backing up the unit</value></data>
   <data name="StArranging" xml:space="preserve"><value>Writing the new program order</value></data>
   <data name="StHistory" xml:space="preserve"><value>History</value></data>
+  <data name="LbLibraryMeta" xml:space="preserve"><value>{0} programs · edited {1}</value></data>
+  <data name="LbNewName" xml:space="preserve"><value>New library {0}</value></data>
+  <data name="LbImport" xml:space="preserve"><value>Importing a library</value></data>
+  <data name="LbImported" xml:space="preserve"><value>Imported {0}</value></data>
+  <data name="LbImportFailed" xml:space="preserve"><value>Import failed: {0}</value></data>
+  <data name="LbExport" xml:space="preserve"><value>Exporting the library</value></data>
+  <data name="LbExported" xml:space="preserve"><value>Exported to {0}</value></data>
+  <data name="LbOpen" xml:space="preserve"><value>Opening a library</value></data>
+  <data name="LbOpenFailed" xml:space="preserve"><value>{0} could not be opened: {1}</value></data>
+  <data name="LbPrograms" xml:space="preserve"><value>{0} programs</value></data>
+  <data name="LbBackupMeta" xml:space="preserve"><value>{0} programs · read only</value></data>
+  <data name="LbSave" xml:space="preserve"><value>Saving the library</value></data>
+  <data name="LbSaveFailed" xml:space="preserve"><value>Saving failed: {0}</value></data>
+  <data name="LbNoChanges" xml:space="preserve"><value>Unit: no planned changes</value></data>
+  <data name="LbFrom" xml:space="preserve"><value>from {0}</value></data>
+  <data name="LbCopying" xml:space="preserve"><value>Copying {0} to the library</value></data>
+  <data name="LbCopied" xml:space="preserve"><value>{0} {1} copied to {2} ({3})</value></data>
+  <data name="LbUnitName" xml:space="preserve"><value>AX-Edge {0}</value></data>
+  <data name="LbBeforeWriteName" xml:space="preserve"><value>AX-Edge before writing {0}</value></data>
+  <data name="LbSavingUnit" xml:space="preserve"><value>Saving the whole unit as a library</value></data>
+  <data name="LbUnitSaved" xml:space="preserve"><value>Library {0} saved ({1})</value></data>
+  <data name="LbUnitCancelled" xml:space="preserve"><value>Saving the unit cancelled</value></data>
+  <data name="LbWrite" xml:space="preserve"><value>Writing to the unit</value></data>
+  <data name="LbCheckingTones" xml:space="preserve"><value>Checking the tones the programs need</value></data>
+  <data name="LbToneEdited" xml:space="preserve"><value>{0} {1}: the unit holds an edited version – the program will sound different.</value></data>
+  <data name="LbToneDiffers" xml:space="preserve"><value>{0}: the unit holds “{1}”, the library expects “{2}” – the program will sound different.</value></data>
+  <data name="LbConfirmTitle" xml:space="preserve"><value>Write changes to the unit</value></data>
+  <data name="LbConfirmText" xml:space="preserve"><value>Slots that change: {0}. The other programs in the unit stay as they are.</value></data>
+  <data name="LbConfirmWrite" xml:space="preserve"><value>Write {0} slots</value></data>
+  <data name="LbEstimate" xml:space="preserve"><value>Over Bluetooth this takes about {0} min (each slot is read, backed up, written and checked).</value></data>
+  <data name="LbNow" xml:space="preserve"><value>NOW</value></data>
+  <data name="LbAfter" xml:space="preserve"><value>AFTER WRITING</value></data>
+  <data name="LbCheck1" xml:space="preserve"><value>✓ Each slot is read from the unit and saved as a safety copy first.</value></data>
+  <data name="LbCheck2" xml:space="preserve"><value>✓ Only slots whose content really changes are written, and each one is verified.</value></data>
+  <data name="LbChecking" xml:space="preserve"><value>Checking tones…</value></data>
+  <data name="LbToneWarnTitle" xml:space="preserve"><value>Some tones in the unit differ from the library:</value></data>
+  <data name="LbSaveUnitFirst" xml:space="preserve"><value>Save the whole unit as a library first (takes minutes over Bluetooth)</value></data>
+  <data name="LbPcLibraries" xml:space="preserve"><value>LIBRARIES ON THE PC</value></data>
+  <data name="LbNew" xml:space="preserve"><value>+ New empty library</value></data>
+  <data name="LbImportButton" xml:space="preserve"><value>Import .axlib file…</value></data>
+  <data name="LbExportButton" xml:space="preserve"><value>Export…</value></data>
+  <data name="LbFileType" xml:space="preserve"><value>AX Edge library</value></data>
+  <data name="LbSaveUnit" xml:space="preserve"><value>Save the whole unit as a library…</value></data>
+  <data name="LbSaveUnitHint" xml:space="preserve"><value>One file with all programs and the user tones they use.</value></data>
+  <data name="LbUnitBadge" xml:space="preserve"><value>UNIT</value></data>
+  <data name="LbUnitHint" xml:space="preserve"><value>drag here to plan changes</value></data>
+  <data name="LbOpenSecond" xml:space="preserve"><value>Open a second library next to the unit</value></data>
+  <data name="LbOpenSecondHint" xml:space="preserve"><value>Pick a library on the left, or a backup below. Then drag programs between them – the unit always stays on the left.</value></data>
+  <data name="LbBackupsCaption" xml:space="preserve"><value>BACKUPS (READ ONLY)</value></data>
+  <data name="LbBackupReadOnly" xml:space="preserve"><value>drag programs back into the unit</value></data>
+  <data name="LbBackupBadge" xml:space="preserve"><value>BACKUP</value></data>
+  <data name="LbRenameTip" xml:space="preserve"><value>Library name – click to rename</value></data>
+  <data name="LbClose" xml:space="preserve"><value>Close the library</value></data>
+  <data name="LbSideHint" xml:space="preserve"><value>Drag programs into the unit, or from the unit here. A PC library saves its order straight to its file.</value></data>
+  <data name="LbRemoveTip" xml:space="preserve"><value>Remove from the library</value></data>
+  <data name="LbSearchTones" xml:space="preserve"><value>Search tones…</value></data>
+  <data name="LbCategory" xml:space="preserve"><value>CATEGORY</value></data>
+  <data name="LbPickTone" xml:space="preserve"><value>Pick a tone to see which programs use it.</value></data>
+  <data name="LbUsedInPrograms" xml:space="preserve"><value>USED IN PROGRAMS</value></data>
+  <data name="LbOpenInEditor" xml:space="preserve"><value>Open in the editor</value></data>
+  <data name="LbParts" xml:space="preserve"><value>part {0}</value></data>
+  <data name="LbSameName" xml:space="preserve"><value>same name as {0}</value></data>
+  <data name="DdMove" xml:space="preserve"><value>Move here to {0} – {1}–{2} shift by one.</value></data>
+  <data name="DdSwap" xml:space="preserve"><value>Swap “{0}” with {1} {2}.</value></data>
+  <data name="DdReplace" xml:space="preserve"><value>Replace {0} {1}.</value></data>
+  <data name="DdInsert" xml:space="preserve"><value>Insert at {0}. {1}–{2} shift down by one, into the empty {3}.</value></data>
+  <data name="DdInsertEmpty" xml:space="preserve"><value>Insert into the empty {0}.</value></data>
+  <data name="DdInsertPush" xml:space="preserve"><value>Insert at {0}. {1}–{2} shift down by one; there is no empty slot, so {3} {4} drops out (it is backed up before writing).</value></data>
+  <data name="DdNotHere" xml:space="preserve"><value>Can't drop here.</value></data>
+  <data name="DdSideMove" xml:space="preserve"><value>Move within the library.</value></data>
+  <data name="DdSideSwap" xml:space="preserve"><value>Swap within the library.</value></data>
+  <data name="DdSideReplace" xml:space="preserve"><value>Replace “{0}” in the library with a copy.</value></data>
+  <data name="DdSideCopy" xml:space="preserve"><value>Copy into {0}.</value></data>
+  <data name="DdKeys" xml:space="preserve"><value>Between rows = insert · on a row = replace / swap · Ctrl = copy · Esc = cancel</value></data>
   <data name="CaptionKeyboard" xml:space="preserve"><value>KEYBOARD</value></data>
   <data name="From" xml:space="preserve"><value>From</value></data>
   <data name="To" xml:space="preserve"><value>To</value></data>
@@ -154,21 +211,16 @@
   <data name="EqOn" xml:space="preserve"><value>EQ on</value></data>
   <data name="EqOff" xml:space="preserve"><value>EQ off</value></data>
   <data name="EqInput" xml:space="preserve"><value>Input</value></data>
-  <data name="LibSearch" xml:space="preserve"><value>Search programs or tones…</value></data>
   <data name="LibPrograms" xml:space="preserve"><value>Programs</value></data>
   <data name="LibName" xml:space="preserve"><value>NAME</value></data>
-  <data name="LibTonesInParts" xml:space="preserve"><value>TONES IN PARTS</value></data>
-  <data name="LibPresetsOnly" xml:space="preserve"><value>presets only</value></data>
   <data name="LibTones" xml:space="preserve"><value>Tones</value></data>
   <data name="LibUsedIn" xml:space="preserve"><value>USED IN</value></data>
-  <data name="LibDuplicateTip" xml:space="preserve"><value>Several tones have this name</value></data>
   <data name="LibUnused" xml:space="preserve"><value>unused</value></data>
   <data name="LibDuplicateLabel" xml:space="preserve"><value>{0}× name</value></data>
   <data name="FilterAll" xml:space="preserve"><value>All</value></data>
   <data name="FilterUnused" xml:space="preserve"><value>Unused</value></data>
   <data name="FilterDup" xml:space="preserve"><value>Duplicate names</value></data>
   <data name="FilterInit" xml:space="preserve"><value>Empty (INIT)</value></data>
-  <data name="LibProgramsSummary" xml:space="preserve"><value>{0} slots · {1} with your tones</value></data>
   <data name="LibTonesSummary" xml:space="preserve"><value>{0} slots · {1} named · {2} in programs</value></data>
   <data name="NotConnected" xml:space="preserve"><value>Not connected</value></data>
   <data name="ConnNoResponse" xml:space="preserve"><value>not responding</value></data>

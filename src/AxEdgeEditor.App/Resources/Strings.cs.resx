@@ -62,27 +62,10 @@
   <data name="BkTargetSlot" xml:space="preserve"><value>Obnovit do slotu</value></data>
   <data name="BkWrite" xml:space="preserve"><value>Zapsat</value></data>
   <data name="BkDetail" xml:space="preserve"><value>PODROBNOSTI</value></data>
-  <data name="ArrStart" xml:space="preserve"><value>Uspořádat</value></data>
-  <data name="ArrStartTip" xml:space="preserve"><value>Přesouvej, prohazuj nebo kopíruj programy mezi sloty. Nic se nezapíše, dokud to nepotvrdíš.</value></data>
-  <data name="ArrStop" xml:space="preserve"><value>Hotovo</value></data>
-  <data name="ArrHint" xml:space="preserve"><value>Vyber program a posuň ho nahoru či dolů, přesuň ho na slot (sloty mezi se posunou), prohoď ho se slotem nebo ho tam zkopíruj. Plán se zapíše až po potvrzení.</value></data>
-  <data name="ArrUpTip" xml:space="preserve"><value>O slot výš</value></data>
-  <data name="ArrDownTip" xml:space="preserve"><value>O slot níž</value></data>
-  <data name="ArrSlot" xml:space="preserve"><value>Slot</value></data>
-  <data name="ArrMove" xml:space="preserve"><value>Přesunout sem</value></data>
-  <data name="ArrMoveTip" xml:space="preserve"><value>Přesune vybraný program na slot; programy mezi tím se posunou o jeden.</value></data>
-  <data name="ArrSwap" xml:space="preserve"><value>Prohodit</value></data>
-  <data name="ArrSwapTip" xml:space="preserve"><value>Prohodí vybraný program s programem ve slotu.</value></data>
-  <data name="ArrCopy" xml:space="preserve"><value>Zkopírovat sem</value></data>
-  <data name="ArrCopyTip" xml:space="preserve"><value>Zkopíruje vybraný program do slotu a přepíše, co v něm je.</value></data>
   <data name="ArrReset" xml:space="preserve"><value>Vrátit vše</value></data>
   <data name="ArrApply" xml:space="preserve"><value>Zapsat do nástroje…</value></data>
-  <data name="ArrNoChanges" xml:space="preserve"><value>Žádné naplánované změny.</value></data>
   <data name="ArrChanges" xml:space="preserve"><value>Změní se slotů: {0}</value></data>
   <data name="ArrLost" xml:space="preserve"><value>přepíše se bez kopie: {0}</value></data>
-  <data name="ArrConfirm" xml:space="preserve"><value>Zapíše se slotů: {0}. Každý se nejdřív přečte z nástroje a zazálohuje; zapisují se jen sloty, jejichž obsah se opravdu mění.</value></data>
-  <data name="ArrReading" xml:space="preserve"><value>Čtu {0}/{1} · {2}</value></data>
-  <data name="ArrWriting" xml:space="preserve"><value>Zapisuji {0}/{1} · {2}</value></data>
   <data name="ArrDone" xml:space="preserve"><value>Hotovo: zapsáno a ověřeno slotů: {0}. Pojistné kopie jsou v {1}</value></data>
   <data name="ArrDoneVirtual" xml:space="preserve"><value>Hotovo: zapsáno slotů: {0} (virtuální nástroj, jen v paměti).</value></data>
   <data name="ArrFailed" xml:space="preserve"><value>Uspořádání se zastavilo: {0}. Už zapsané sloty zůstávají; pojistné kopie všech dotčených slotů jsou v {1}</value></data>
@@ -107,6 +90,80 @@
   <data name="StBackup" xml:space="preserve"><value>Zálohuji nástroj</value></data>
   <data name="StArranging" xml:space="preserve"><value>Zapisuji nové pořadí programů</value></data>
   <data name="StHistory" xml:space="preserve"><value>Historie</value></data>
+  <data name="LbLibraryMeta" xml:space="preserve"><value>{0} programů · upraveno {1}</value></data>
+  <data name="LbNewName" xml:space="preserve"><value>Nová knihovna {0}</value></data>
+  <data name="LbImport" xml:space="preserve"><value>Import knihovny</value></data>
+  <data name="LbImported" xml:space="preserve"><value>Importováno {0}</value></data>
+  <data name="LbImportFailed" xml:space="preserve"><value>Import selhal: {0}</value></data>
+  <data name="LbExport" xml:space="preserve"><value>Export knihovny</value></data>
+  <data name="LbExported" xml:space="preserve"><value>Exportováno do {0}</value></data>
+  <data name="LbOpen" xml:space="preserve"><value>Otevírám knihovnu</value></data>
+  <data name="LbOpenFailed" xml:space="preserve"><value>{0} se nepodařilo otevřít: {1}</value></data>
+  <data name="LbPrograms" xml:space="preserve"><value>{0} programů</value></data>
+  <data name="LbBackupMeta" xml:space="preserve"><value>{0} programů · jen pro čtení</value></data>
+  <data name="LbSave" xml:space="preserve"><value>Ukládám knihovnu</value></data>
+  <data name="LbSaveFailed" xml:space="preserve"><value>Uložení selhalo: {0}</value></data>
+  <data name="LbNoChanges" xml:space="preserve"><value>Nástroj: žádné naplánované změny</value></data>
+  <data name="LbFrom" xml:space="preserve"><value>z {0}</value></data>
+  <data name="LbCopying" xml:space="preserve"><value>Kopíruji {0} do knihovny</value></data>
+  <data name="LbCopied" xml:space="preserve"><value>{0} {1} zkopírován do {2} ({3})</value></data>
+  <data name="LbUnitName" xml:space="preserve"><value>AX-Edge {0}</value></data>
+  <data name="LbBeforeWriteName" xml:space="preserve"><value>AX-Edge před zápisem {0}</value></data>
+  <data name="LbSavingUnit" xml:space="preserve"><value>Ukládám celý nástroj jako knihovnu</value></data>
+  <data name="LbUnitSaved" xml:space="preserve"><value>Knihovna {0} uložena ({1})</value></data>
+  <data name="LbUnitCancelled" xml:space="preserve"><value>Ukládání nástroje zrušeno</value></data>
+  <data name="LbWrite" xml:space="preserve"><value>Zápis do nástroje</value></data>
+  <data name="LbCheckingTones" xml:space="preserve"><value>Kontroluji zvuky, které programy potřebují</value></data>
+  <data name="LbToneEdited" xml:space="preserve"><value>{0} {1}: v nástroji je upravená verze – program bude znít jinak.</value></data>
+  <data name="LbToneDiffers" xml:space="preserve"><value>{0}: v nástroji je „{1}“, knihovna počítá se „{2}“ – program bude znít jinak.</value></data>
+  <data name="LbConfirmTitle" xml:space="preserve"><value>Zapsat změny do nástroje</value></data>
+  <data name="LbConfirmText" xml:space="preserve"><value>Změní se slotů: {0}. Ostatní programy v nástroji zůstanou, jak jsou.</value></data>
+  <data name="LbConfirmWrite" xml:space="preserve"><value>Zapsat sloty: {0}</value></data>
+  <data name="LbEstimate" xml:space="preserve"><value>Přes Bluetooth to potrvá asi {0} min (každý slot se přečte, zazálohuje, zapíše a ověří).</value></data>
+  <data name="LbNow" xml:space="preserve"><value>TEĎ</value></data>
+  <data name="LbAfter" xml:space="preserve"><value>PO ZÁPISU</value></data>
+  <data name="LbCheck1" xml:space="preserve"><value>✓ Každý slot se před zápisem přečte z nástroje a uloží jako pojistná kopie.</value></data>
+  <data name="LbCheck2" xml:space="preserve"><value>✓ Zapisují se jen sloty, které se opravdu mění, a každý se po zápisu ověří.</value></data>
+  <data name="LbChecking" xml:space="preserve"><value>Kontroluji zvuky…</value></data>
+  <data name="LbToneWarnTitle" xml:space="preserve"><value>Některé zvuky v nástroji se liší od knihovny:</value></data>
+  <data name="LbSaveUnitFirst" xml:space="preserve"><value>Předtím uložit celý nástroj jako knihovnu (přes Bluetooth trvá minuty)</value></data>
+  <data name="LbPcLibraries" xml:space="preserve"><value>KNIHOVNY NA PC</value></data>
+  <data name="LbNew" xml:space="preserve"><value>+ Nová prázdná knihovna</value></data>
+  <data name="LbImportButton" xml:space="preserve"><value>Importovat soubor .axlib…</value></data>
+  <data name="LbExportButton" xml:space="preserve"><value>Exportovat…</value></data>
+  <data name="LbFileType" xml:space="preserve"><value>Knihovna AX Edge</value></data>
+  <data name="LbSaveUnit" xml:space="preserve"><value>Uložit celý nástroj jako knihovnu…</value></data>
+  <data name="LbSaveUnitHint" xml:space="preserve"><value>Jeden soubor se všemi programy a uživatelskými zvuky, které používají.</value></data>
+  <data name="LbUnitBadge" xml:space="preserve"><value>NÁSTROJ</value></data>
+  <data name="LbUnitHint" xml:space="preserve"><value>sem přetahuj a plánuj změny</value></data>
+  <data name="LbOpenSecond" xml:space="preserve"><value>Otevři druhou knihovnu vedle nástroje</value></data>
+  <data name="LbOpenSecondHint" xml:space="preserve"><value>Vyber knihovnu vlevo nebo zálohu níže. Pak mezi nimi přetahuj programy – nástroj zůstává vlevo vždycky.</value></data>
+  <data name="LbBackupsCaption" xml:space="preserve"><value>ZÁLOHY (JEN PRO ČTENÍ)</value></data>
+  <data name="LbBackupReadOnly" xml:space="preserve"><value>programy z ní přetáhneš zpět do nástroje</value></data>
+  <data name="LbBackupBadge" xml:space="preserve"><value>ZÁLOHA</value></data>
+  <data name="LbRenameTip" xml:space="preserve"><value>Název knihovny – kliknutím přejmenuješ</value></data>
+  <data name="LbClose" xml:space="preserve"><value>Zavřít knihovnu</value></data>
+  <data name="LbSideHint" xml:space="preserve"><value>Přetahuj programy do nástroje nebo z nástroje sem. Knihovna na PC ukládá pořadí rovnou do souboru.</value></data>
+  <data name="LbRemoveTip" xml:space="preserve"><value>Odebrat z knihovny</value></data>
+  <data name="LbSearchTones" xml:space="preserve"><value>Hledat zvuk…</value></data>
+  <data name="LbCategory" xml:space="preserve"><value>KATEGORIE</value></data>
+  <data name="LbPickTone" xml:space="preserve"><value>Vyber zvuk a uvidíš, které programy ho používají.</value></data>
+  <data name="LbUsedInPrograms" xml:space="preserve"><value>POUŽITO V PROGRAMECH</value></data>
+  <data name="LbOpenInEditor" xml:space="preserve"><value>Otevřít v editoru</value></data>
+  <data name="LbParts" xml:space="preserve"><value>part {0}</value></data>
+  <data name="LbSameName" xml:space="preserve"><value>stejné jméno má i {0}</value></data>
+  <data name="DdMove" xml:space="preserve"><value>Přesunout na {0} – {1}–{2} se posunou o jeden.</value></data>
+  <data name="DdSwap" xml:space="preserve"><value>Prohodit „{0}“ s {1} {2}.</value></data>
+  <data name="DdReplace" xml:space="preserve"><value>Nahradit {0} {1}.</value></data>
+  <data name="DdInsert" xml:space="preserve"><value>Vložit na {0}. {1}–{2} se posunou o jeden dolů, do prázdného {3}.</value></data>
+  <data name="DdInsertEmpty" xml:space="preserve"><value>Vložit do prázdného {0}.</value></data>
+  <data name="DdInsertPush" xml:space="preserve"><value>Vložit na {0}. {1}–{2} se posunou o jeden dolů; prázdný slot není, takže {3} {4} vypadne (před zápisem se zazálohuje).</value></data>
+  <data name="DdNotHere" xml:space="preserve"><value>Sem pustit nejde.</value></data>
+  <data name="DdSideMove" xml:space="preserve"><value>Přesunout v knihovně.</value></data>
+  <data name="DdSideSwap" xml:space="preserve"><value>Prohodit v knihovně.</value></data>
+  <data name="DdSideReplace" xml:space="preserve"><value>Nahradit „{0}“ v knihovně kopií.</value></data>
+  <data name="DdSideCopy" xml:space="preserve"><value>Zkopírovat do {0}.</value></data>
+  <data name="DdKeys" xml:space="preserve"><value>Mezi řádky = vložit · na řádek = nahradit / prohodit · Ctrl = kopie · Esc = zrušit</value></data>
   <data name="CaptionKeyboard" xml:space="preserve"><value>KLAVIATURA</value></data>
   <data name="From" xml:space="preserve"><value>Od</value></data>
   <data name="To" xml:space="preserve"><value>Do</value></data>
@@ -154,21 +211,16 @@
   <data name="EqOn" xml:space="preserve"><value>EQ zap.</value></data>
   <data name="EqOff" xml:space="preserve"><value>EQ vyp.</value></data>
   <data name="EqInput" xml:space="preserve"><value>Vstup</value></data>
-  <data name="LibSearch" xml:space="preserve"><value>Hledat program nebo zvuk…</value></data>
   <data name="LibPrograms" xml:space="preserve"><value>Programy</value></data>
   <data name="LibName" xml:space="preserve"><value>NÁZEV</value></data>
-  <data name="LibTonesInParts" xml:space="preserve"><value>ZVUKY V PARTECH</value></data>
-  <data name="LibPresetsOnly" xml:space="preserve"><value>jen presety</value></data>
   <data name="LibTones" xml:space="preserve"><value>Zvuky</value></data>
   <data name="LibUsedIn" xml:space="preserve"><value>POUŽITO V</value></data>
-  <data name="LibDuplicateTip" xml:space="preserve"><value>Stejné jméno má víc zvuků</value></data>
   <data name="LibUnused" xml:space="preserve"><value>nepoužitý</value></data>
   <data name="LibDuplicateLabel" xml:space="preserve"><value>{0}× jméno</value></data>
   <data name="FilterAll" xml:space="preserve"><value>Všechny</value></data>
   <data name="FilterUnused" xml:space="preserve"><value>Nepoužité</value></data>
   <data name="FilterDup" xml:space="preserve"><value>Duplicity jmen</value></data>
   <data name="FilterInit" xml:space="preserve"><value>Prázdné (INIT)</value></data>
-  <data name="LibProgramsSummary" xml:space="preserve"><value>{0} slotů · {1} s tvými zvuky</value></data>
   <data name="LibTonesSummary" xml:space="preserve"><value>{0} slotů · {1} pojmenovaných · {2} v programech</value></data>
   <data name="NotConnected" xml:space="preserve"><value>Nepřipojeno</value></data>
   <data name="ConnNoResponse" xml:space="preserve"><value>neodpovídá</value></data>

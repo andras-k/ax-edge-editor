@@ -32,6 +32,7 @@ void Pump(Task task, int seconds = 60)
     task.GetAwaiter().GetResult();
 }
 
+Environment.SetEnvironmentVariable("AXEDGE_LIBRARIES", Path.Combine(Path.GetTempPath(), "axedge-screenshots-libraries-" + Guid.NewGuid().ToString("N")));
 var lang = Environment.GetEnvironmentVariable("AXEDGE_LANG") is "cs" ? "cs" : "en";
 Localization.Apply(lang);
 var vm = new MainViewModel();
@@ -137,36 +138,43 @@ backups.TargetSlot = 7;
 backups.RestoreCommand.Execute(null);
 Shot("14-backups");
 
-// library: rearrange on the virtual unit (memory only)
+// library: the unit next to a PC library (kept in a temporary folder), drag and drop through the view-model
 vm.NavigateCommand.Execute("library");
-var lib = (LibraryViewModel)vm.CurrentPage!;
-lib.StartArrangingCommand.Execute(null);
-lib.SelectedProgram = lib.Programs[4];
-lib.TargetSlot = 2;
-lib.MoveToCommand.Execute(null);
-lib.SelectedProgram = lib.Programs[9];
-lib.TargetSlot = 12;
-lib.SwapWithCommand.Execute(null);
-lib.ApplyCommand.Execute(null);
-Shot("15-library-arrange");
-var p2Before = lib.Programs[1].Name;
-Pump(lib.ConfirmApplyCommand.ExecuteAsync(null));
-Console.WriteLine($"arrange: {lib.ArrangeStatus}; P002 now '{vm.ProgramList[1].Name}' (planned '{p2Before}')");
-Shot("16-library-arranged");
+var lib = ((LibraryViewModel)vm.CurrentPage!).Programs;
+Shot("15-library-empty-side");
+lib.NewLibraryCommand.Execute(null);
+foreach (var slot in new[] { 1, 9, 11, 15 })
+    Pump(lib.Drop(DragList.Device, slot, DragList.Side, lib.SideRows.Count + 1, DropMode.End, copy: false));
+lib.SideName = "Koncert Lucerna 2026";
+Pump(lib.Drop(DragList.Side, 3, DragList.Device, 316, DropMode.Before, copy: false)); // insert, shifting down to the end
+lib.SelectedDevice = lib.DeviceRows[315];
+Pump(lib.Drop(DragList.Device, 5, DragList.Device, 2, DropMode.Before, copy: false)); // move within the unit
+lib.Preview(DragList.Side, 2, DragList.Device, 4, DropMode.Onto, copy: false); // a drag in progress: replace P004
+Shot("16-library-two-panes");
+lib.ClearIndicators();
+Pump(lib.ApplyCommand.ExecuteAsync(null));
+Shot("17-library-confirm");
+var p7Planned = lib.DeviceRows[315].Name;
+Pump(lib.ConfirmApplyCommand.ExecuteAsync(null), 180);
+Console.WriteLine($"library: {vm.StatusBar.Text}; P316 now '{vm.ProgramList[315].Name}' (planned '{p7Planned}'); PC library has {lib.SideRows.Count}");
+var tonesTab = (LibraryViewModel)vm.CurrentPage!;
+tonesTab.ShowTabCommand.Execute("tones");
+tonesTab.Tones.SelectedTone = tonesTab.Tones.Tones.FirstOrDefault(t => t.UsedIn.Count > 1) ?? tonesTab.Tones.Tones[0];
+Shot("19-library-tones");
 vm.NavigateCommand.Execute("program");
 
 // status bar: an operation with known progress, then the history of finished ones
 var busy = vm.StatusBar.Begin(Localization.Format(AxEdgeEditor.App.Resources.Strings.StLoadingProgram, "P012"));
 busy.Report(14, 25);
 Pump(Task.Delay(100));
-Shot("17-status-busy");
+Shot("20-status-busy");
 busy.Complete("done");
 Pump(Task.Delay(100));
 var historyButton = window.GetVisualDescendants().OfType<Avalonia.Controls.Button>()
     .FirstOrDefault(b => b.Content as string == AxEdgeEditor.App.Resources.Strings.StHistory);
 historyButton?.Flyout?.ShowAt(historyButton);
 Pump(Task.Delay(300));
-Shot("18-status-history");
+Shot("21-status-history");
 historyButton?.Flyout?.Hide();
 
 // switch the language at runtime: same view-model, rebuilt window, unsaved edits kept

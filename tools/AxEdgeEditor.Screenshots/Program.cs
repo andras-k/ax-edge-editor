@@ -49,6 +49,23 @@ void Shot(string name)
     Console.WriteLine(frame is null ? $"{name}: no frame" : $"saved {Path.GetFullPath(path)}");
 }
 
+if (Environment.GetEnvironmentVariable("AXEDGE_TEST_BT") == "1")
+{
+    // End-to-end over Bluetooth through the real view-model: find devices, connect, reload program 1.
+    Pump(vm.RefreshDevicesCommand.ExecuteAsync(null));
+    foreach (var c in vm.Connections) Console.WriteLine($"option: {c.Kind} {c.Name}");
+    var bt = vm.Connections.FirstOrDefault(c => c.Kind == "Bluetooth");
+    if (bt is null) { Console.WriteLine("no Bluetooth option"); return; }
+    var sw = System.Diagnostics.Stopwatch.StartNew();
+    Pump(vm.ConnectCommand.ExecuteAsync(bt), 90);
+    Console.WriteLine($"connected in {sw.ElapsedMilliseconds} ms: {vm.ConnectionLabel}; message: {vm.Message}");
+    Console.WriteLine($"program: {vm.Editor?.NumberLabel} {vm.Editor?.Name}, part1 tone {vm.Editor?.Parts[0].ToneName}");
+    Shot("10-bluetooth-connected");
+    window.Close();
+    Dispatcher.UIThread.RunJobs();
+    return;
+}
+
 Shot("01-program-parts");
 
 vm.Editor!.SelectedPart = vm.Editor.Parts[1];
@@ -71,6 +88,12 @@ Shot("08-program-eq");
 
 vm.NavigateCommand.Execute("library");
 Shot("04-library");
+
+var connectionButton = Avalonia.Controls.ControlExtensions.FindControl<Avalonia.Controls.Button>(window, "ConnectionButton")!;
+connectionButton.Flyout!.ShowAt(connectionButton);
+Pump(Task.Delay(300));
+Shot("09-connection-menu");
+connectionButton.Flyout.Hide();
 
 vm.NavigateCommand.Execute("program");
 vm.Editor.ShowTabCommand.Execute("parts");

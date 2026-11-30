@@ -35,7 +35,8 @@ if (command is "help" or "-h" or "--help")
     Console.WriteLine("""
         AX-Edge probe (READ-ONLY)
 
-          ports                         list MIDI ports
+          ports                         list MIDI ports (USB / WinMM)
+          devices                       list MIDI devices incl. Bluetooth LE MIDI
           identity                      Identity Request -> model/firmware
           current                       name of the currently selected program (Temporary Program) + Setup
           programs [from] [to]          user program names (default 1-320)
@@ -46,7 +47,8 @@ if (command is "help" or "-h" or "--help")
           backup [--dir folder] [--programs 1-320] [--tones 1-256] [--no-system]
                                         full backup: .syx per program/tone + manifest.json
 
-        Options: --in <port>  --out <port>  (default: first port containing "AX-Edge")
+        Options: --device <name>  pick a device from 'devices'   --bt  prefer the Bluetooth connection
+                 --in <port>  --out <port>  (explicit USB/WinMM ports)
                  --dev <hex>   device ID (default 10 = 17 on the unit)
         """);
     return 0;
@@ -61,18 +63,336 @@ if (command == "ports")
     return 0;
 }
 
-inName ??= DryWetMidiTransport.InputNames().FirstOrDefault(n => n.Contains("AX-Edge", StringComparison.OrdinalIgnoreCase));
-outName ??= DryWetMidiTransport.OutputNames().FirstOrDefault(n => n.Contains("AX-Edge", StringComparison.OrdinalIgnoreCase));
-if (inName is null || outName is null)
+if (command == "gatt")
 {
-    Console.Error.WriteLine("AX-Edge MIDI port not found. Run 'ports' and pass --in/--out.");
-    return 2;
+    // Dump every GATT service/characteristic straight from the device (uncached) and hold the link 20 s.
+    var adapter = await Windows.Devices.Bluetooth.BluetoothAdapter.GetDefaultAsync();
+    Console.WriteLine($"default adapter: {adapter?.BluetoothAddress:X12} LE={adapter?.IsLowEnergySupported}");
+    var found = await BleGattMidiTransport.ScanAsync(TimeSpan.FromSeconds(5));
+    if (found.Count == 0) { Console.WriteLine("AX-Edge not advertising."); return 2; }
+    using var dev = await Windows.Devices.Bluetooth.BluetoothLEDevice.FromBluetoothAddressAsync(found[0].Address);
+    var t = System.Diagnostics.Stopwatch.StartNew();
+    dev.ConnectionStatusChanged += (d, _) => Console.WriteLine($"  [{t.ElapsedMilliseconds,5} ms] link {d.ConnectionStatus}");
+    Console.WriteLine($"device {dev.Name} paired={dev.DeviceInformation.Pairing.IsPaired} protection={dev.DeviceInformation.Pairing.ProtectionLevel} status={dev.ConnectionStatus}");
+    using var session = await Windows.Devices.Bluetooth.GenericAttributeProfile.GattSession.FromDeviceIdAsync(dev.BluetoothDeviceId);
+    session.MaintainConnection = true;
+    session.SessionStatusChanged += (_, e) => Console.WriteLine($"  [{t.ElapsedMilliseconds,5} ms] session {e.Status} {e.Error}");
+    var svcs = await dev.GetGattServicesAsync(Windows.Devices.Bluetooth.BluetoothCacheMode.Uncached);
+    Console.WriteLine($"services ({svcs.Status}, {t.ElapsedMilliseconds} ms):");
+    foreach (var s in svcs.Services)
+    {
+        var cs = await s.GetCharacteristicsAsync(Windows.Devices.Bluetooth.BluetoothCacheMode.Uncached);
+        Console.WriteLine($"  {s.Uuid}  ({cs.Status})");
+        foreach (var c in cs.Characteristics) Console.WriteLine($"      {c.Uuid}  {c.CharacteristicProperties}");
+    }
+    Console.WriteLine($"session={session.SessionStatus} mtu={session.MaxPduSize} link={dev.ConnectionStatus}; holding 20 s – watch the AX-Edge display");
+    await Task.Delay(20000);
+    return 0;
 }
 
-using var reader = new AxEdgeReader(new DryWetMidiTransport(inName, outName));
+if (command == "pairconnect")
+{
+    // Pair on the open link and use it immediately (the AX-Edge must NOT be paired in Windows before).
+    var found = await BleGattMidiTransport.ScanAsync(TimeSpan.FromSeconds(5));
+    if (found.Count == 0) { Console.WriteLine("AX-Edge not advertising."); return 2; }
+    var t0 = System.Diagnostics.Stopwatch.StartNew();
+    void Log(string s) => Console.WriteLine($"  [{t0.ElapsedMilliseconds,5} ms] {s}");
+    using var ble = await BleGattMidiTransport.OpenWithPairingAsync(found[0].Address, found[0].Name, Log);
+    Log($"MIDI ready: {BleGattMidiTransport.Diagnostics}");
+    var rawCount = 0;
+    ble.RawPacket += p =>
+    {
+        // notes are noise here; show only packets that carry SysEx (F0/F7)
+        Interlocked.Increment(ref rawCount);
+        if (Array.IndexOf(p, (byte)0xF0) >= 0 || Array.IndexOf(p, (byte)0xF7) >= 0) Log($"<- BLE {Convert.ToHexString(p)}");
+    };
+    ble.ConnectionChanged += s => Log($"link: {s}");
+    var writes = 0;
+    ble.WriteTimed += ms => { if (Interlocked.Increment(ref writes) <= 6 || ms > 200) Log($"write took {ms} ms"); };
+
+    var sysexIn = 0;
+    ble.SysExReceived += m => { Interlocked.Increment(ref sysexIn); Log($"<- SysEx {Convert.ToHexString(m)}"); };
+    if (argList.Contains("--spam"))
+    {
+        var idReq = RolandSysEx.BuildIdentityRequest();
+        var rq = RolandSysEx.BuildRq1(AxEdgeMap.Setup, AxEdgeMap.SetupSize);
+        for (var k = 0; k < 10; k++)
+        {
+            await ble.SendSysExAsync(k % 2 == 0 ? idReq : rq);
+            Log(k % 2 == 0 ? "-> identity" : "-> RQ1 setup");
+            await Task.Delay(1000);
+        }
+        Log($"sysex replies {sysexIn}");
+        return 0;
+    }
+
+    using var r = new AxEdgeReader(ble) { Timeout = TimeSpan.FromSeconds(20) };
+    try
+    {
+        // like the app: blocking reads run on a thread-pool thread, never on the thread that set up WinRT
+        var id = await Task.Run(() => r.RequestIdentity());
+        Log(id is null ? "Identity: no reply" : $"Identity: {id}");
+        Log($"Temporary program: '{await Task.Run(() => r.ReadTemporaryProgramName())}'");
+        var sw2 = System.Diagnostics.Stopwatch.StartNew();
+        var blocks = await Task.Run(() => r.ReadBlocks(AxEdgeMap.UserProgram(1), AxEdgeLayout.Program));
+        Log($"P001 all {blocks.Count} blocks: '{AxEdgeMap.DecodeName(blocks[0].Data)}' in {sw2.ElapsedMilliseconds} ms");
+    }
+    catch (Exception ex) when (ex is TimeoutException or IOException)
+    {
+        Log($"!! {ex.Message}"); // keep running so the link stays up and the display can be checked
+    }
+    var hold = int.TryParse(Option("--wait"), out var hw) ? hw : 10;
+    Log($"holding the link {hold} s – watch the AX-Edge display");
+    await Task.Delay(hold * 1000);
+    Log($"raw packets {rawCount}");
+    return 0;
+}
+
+if (command == "unpair")
+{
+    var pairedDevs = await Windows.Devices.Enumeration.DeviceInformation.FindAllAsync(
+        Windows.Devices.Bluetooth.BluetoothLEDevice.GetDeviceSelectorFromPairingState(true));
+    foreach (var d in pairedDevs.Where(d => d.Name.Contains("AX-Edge", StringComparison.OrdinalIgnoreCase)))
+    {
+        var r = await d.Pairing.UnpairAsync();
+        Console.WriteLine($"unpair {d.Id}: {r.Status}");
+    }
+    return 0;
+}
+
+if (command == "pair")
+{
+    var found = await BleGattMidiTransport.ScanAsync(TimeSpan.FromSeconds(5));
+    if (found.Count == 0) { Console.WriteLine("AX-Edge not advertising."); return 2; }
+    Console.WriteLine($"pairing {found[0].Name} {found[0].Address:X12} ...");
+    Console.WriteLine($"result: {await BleGattMidiTransport.PairAsync(found[0].Address)}");
+    return 0;
+}
+
+if (command == "scan")
+{
+    // every BLE advertisement for N seconds: is the AX-Edge advertising at all?
+    var secs = int.TryParse(Option("--wait"), out var sc) ? sc : 10;
+    var seen = new Dictionary<ulong, (string Name, bool Midi, short Rssi)>();
+    var watcher = new Windows.Devices.Bluetooth.Advertisement.BluetoothLEAdvertisementWatcher
+    {
+        ScanningMode = Windows.Devices.Bluetooth.Advertisement.BluetoothLEScanningMode.Active,
+    };
+    watcher.Received += (_, e) =>
+    {
+        lock (seen)
+        {
+            var name = e.Advertisement.LocalName;
+            var midi = e.Advertisement.ServiceUuids.Contains(BleGattMidiTransport.MidiService);
+            if (seen.TryGetValue(e.BluetoothAddress, out var old))
+                seen[e.BluetoothAddress] = (old.Name.Length > 0 ? old.Name : name, old.Midi || midi, e.RawSignalStrengthInDBm);
+            else
+                seen[e.BluetoothAddress] = (name, midi, e.RawSignalStrengthInDBm);
+        }
+    };
+    watcher.Stopped += (_, e) => Console.WriteLine($"watcher stopped: {e.Error}");
+    watcher.Start();
+    Console.WriteLine($"scanning {secs} s, watcher status {watcher.Status}");
+    await Task.Delay(secs * 1000);
+    watcher.Stop();
+    lock (seen)
+    {
+        Console.WriteLine($"{seen.Count} devices advertising:");
+        foreach (var (addr, v) in seen.OrderByDescending(s => s.Value.Midi).ThenBy(s => s.Value.Name))
+            Console.WriteLine($"  {addr:X12}  rssi {v.Rssi,4}  {(v.Midi ? "MIDI " : "     ")} {v.Name}");
+    }
+    return 0;
+}
+
+if (command == "ble")
+{
+    // Direct BLE-MIDI over GATT: connect, listen, then Identity + a few reads (read-only).
+    var paired = await BleGattMidiTransport.FindPairedAsync();
+    Console.WriteLine($"paired BLE devices named AX-Edge: {paired.Count}");
+    foreach (var p in paired) Console.WriteLine($"  {p.Name}  {p.Id}");
+    Console.WriteLine("scanning 5 s for BLE MIDI advertisements...");
+    var scanned = await BleGattMidiTransport.ScanAsync(TimeSpan.FromSeconds(5));
+    foreach (var s in scanned) Console.WriteLine($"  advertised: {s.Name}  {s.Address:X12}");
+
+    var sw = System.Diagnostics.Stopwatch.StartNew();
+    BleGattMidiTransport? opened = null;
+    foreach (var s in scanned)
+    {
+        try
+        {
+            opened = await BleGattMidiTransport.OpenByAddressAsync(s.Address, s.Name);
+            Console.WriteLine($"opened via scan {s.Address:X12}");
+            break;
+        }
+        catch (Exception ex) when (ex is IOException or ArgumentException)
+        {
+            Console.WriteLine($"  {s.Address:X12}: {ex.Message}");
+        }
+    }
+    foreach (var p in opened is null ? paired : [])
+    {
+        try
+        {
+            opened = await BleGattMidiTransport.OpenAsync(p.Id, p.Name);
+            Console.WriteLine($"opened via {p.Id}");
+            break;
+        }
+        catch (Exception ex) when (ex is IOException or ArgumentException)
+        {
+            Console.WriteLine($"  {p.Id}: {ex.Message}");
+        }
+    }
+    Console.WriteLine($"shared open: {BleGattMidiTransport.LastOpenStatus}");
+    Console.WriteLine($"diag: {BleGattMidiTransport.Diagnostics}");
+    if (opened is null) return 3;
+    using var ble = opened;
+    Console.WriteLine($"GATT MIDI connected in {sw.ElapsedMilliseconds} ms");
+    var other = 0;
+    var raw = 0;
+    ble.ForceWriteWithResponse = argList.Contains("--with-response");
+    var t0 = System.Diagnostics.Stopwatch.StartNew();
+    ble.ConnectionChanged += s => Console.WriteLine($"  [{t0.ElapsedMilliseconds,5} ms] link: {s}");
+    var sysexIn = 0;
+    ble.SysExReceived += m => { Interlocked.Increment(ref sysexIn); Console.WriteLine($"  [{t0.ElapsedMilliseconds,5} ms] <- SysEx {Convert.ToHexString(m)}"); };
+    if (argList.Contains("--spam"))
+    {
+        // Identity Request every 500 ms for 8 s, logging time of each send and anything received.
+        var idReq = RolandSysEx.BuildIdentityRequest();
+        for (var k = 0; k < 16; k++)
+        {
+            try
+            {
+                await ble.SendSysExAsync(idReq);
+                Console.WriteLine($"  [{t0.ElapsedMilliseconds,5} ms] -> identity request");
+            }
+            catch (IOException ex)
+            {
+                Console.WriteLine($"  [{t0.ElapsedMilliseconds,5} ms] !! {ex.Message}");
+            }
+            await Task.Delay(500);
+        }
+        Console.WriteLine($"raw packets {raw}, sysex {sysexIn}, other {other}");
+        return 0;
+    }
+    if (argList.Contains("--watch"))
+    {
+        Console.WriteLine("watching the link for 40 s, sending nothing...");
+        await Task.Delay(40000);
+        Console.WriteLine($"raw packets {raw}, sysex {sysexIn}, other {other}");
+        return 0;
+    }
+    ble.OtherMessage += s => { if (Interlocked.Increment(ref other) <= 10) Console.WriteLine($"  <- status {s:X2}"); };
+    ble.RawPacket += p => { if (Interlocked.Increment(ref raw) <= 30) Console.WriteLine($"  <- BLE {Convert.ToHexString(p)}"); };
+    var waitBle = int.TryParse(Option("--wait"), out var wb) ? wb : 2;
+    await Task.Delay(waitBle * 1000);
+    Console.WriteLine($"non-SysEx messages in {waitBle} s: {other}");
+
+    using var bleReader = new AxEdgeReader(ble) { Timeout = TimeSpan.FromSeconds(3) };
+    sw.Restart();
+    var bleId = bleReader.RequestIdentity();
+    Console.WriteLine(bleId is null ? "Identity: no reply" : $"Identity: {bleId} ({sw.ElapsedMilliseconds} ms)");
+    try
+    {
+        sw.Restart();
+        Console.WriteLine($"Temporary program: '{bleReader.ReadTemporaryProgramName()}' ({sw.ElapsedMilliseconds} ms)");
+        sw.Restart();
+        var blocks = bleReader.ReadBlocks(AxEdgeMap.UserProgram(1), AxEdgeLayout.Program);
+        Console.WriteLine($"P001 all {blocks.Count} blocks: '{AxEdgeMap.DecodeName(blocks[0].Data)}' in {sw.ElapsedMilliseconds} ms");
+    }
+    catch (TimeoutException ex)
+    {
+        Console.WriteLine(ex.Message);
+    }
+    return 0;
+}
+
+if (command == "sniff")
+{
+    // Raw WinRT diagnostics: list every MIDI port, then listen on the AX-Edge input(s) and print what arrives.
+    var ins = await Windows.Devices.Enumeration.DeviceInformation.FindAllAsync(Windows.Devices.Midi.MidiInPort.GetDeviceSelector());
+    var outs = await Windows.Devices.Enumeration.DeviceInformation.FindAllAsync(Windows.Devices.Midi.MidiOutPort.GetDeviceSelector());
+    Console.WriteLine("WinRT inputs:");
+    foreach (var d in ins) Console.WriteLine($"  {d.Name}\n      {d.Id}");
+    Console.WriteLine("WinRT outputs:");
+    foreach (var d in outs) Console.WriteLine($"  {d.Name}\n      {d.Id}");
+
+    var inDev = ins.FirstOrDefault(d => d.Name.Contains("AX-Edge", StringComparison.OrdinalIgnoreCase));
+    var outDev = outs.FirstOrDefault(d => d.Name.Contains("AX-Edge", StringComparison.OrdinalIgnoreCase));
+    if (inDev is null) { Console.WriteLine("No AX-Edge input."); return 2; }
+
+    using var port = await Windows.Devices.Midi.MidiInPort.FromIdAsync(inDev.Id);
+    Console.WriteLine(port is null ? "!! MidiInPort.FromIdAsync returned null" : $"opened input '{inDev.Name}'");
+    var count = 0;
+    if (port is not null)
+        port.MessageReceived += (_, e) =>
+        {
+            Windows.Security.Cryptography.CryptographicBuffer.CopyToByteArray(e.Message.RawData, out var b);
+            if (Interlocked.Increment(ref count) <= 40)
+                Console.WriteLine($"  <- {e.Message.Type,-22} {Convert.ToHexString(b ?? [])}");
+        };
+
+    var wait = int.TryParse(Option("--wait"), out var w) ? w : 3;
+    Console.WriteLine($"listening {wait} s – play some keys / move the mod bar now...");
+    await Task.Delay(wait * 1000);
+    Console.WriteLine($"received {count} messages so far");
+
+    if (outDev is not null)
+    {
+        var outPort = await Windows.Devices.Midi.MidiOutPort.FromIdAsync(outDev.Id);
+        Console.WriteLine(outPort is null ? "!! MidiOutPort.FromIdAsync returned null" : $"opened output '{outDev.Name}'");
+        if (outPort is not null)
+        {
+            byte[] idReq = RolandSysEx.BuildIdentityRequest();
+            outPort.SendMessage(new Windows.Devices.Midi.MidiSystemExclusiveMessage(
+                Windows.Security.Cryptography.CryptographicBuffer.CreateFromByteArray(idReq)));
+            Console.WriteLine($"  -> identity request {Convert.ToHexString(idReq)}");
+            var rq1 = RolandSysEx.BuildRq1(AxEdgeMap.Setup, AxEdgeMap.SetupSize);
+            outPort.SendMessage(new Windows.Devices.Midi.MidiSystemExclusiveMessage(
+                Windows.Security.Cryptography.CryptographicBuffer.CreateFromByteArray(rq1)));
+            Console.WriteLine($"  -> RQ1 setup {Convert.ToHexString(rq1)}");
+            await Task.Delay(3000);
+            outPort.Dispose();
+        }
+    }
+    Console.WriteLine($"received {count} messages total");
+    return 0;
+}
+
+var devices = await MidiDevices.FindAllAsync();
+if (command == "devices")
+{
+    if (devices.Count == 0) Console.WriteLine("No MIDI devices.");
+    foreach (var d in devices)
+        Console.WriteLine($"  {(d.Kind == MidiConnectionKind.Bluetooth ? "Bluetooth" : "USB      ")}  {d.Name}{(d.LooksLikeAxEdge ? "   <- AX-Edge" : "")}");
+    return 0;
+}
+
+IMidiTransport transport;
+if (inName is not null && outName is not null)
+{
+    transport = new DryWetMidiTransport(inName, outName);
+}
+else
+{
+    // --device <part of name>, or --bt to prefer Bluetooth; default: first AX-Edge device (USB first)
+    var wanted = Option("--device");
+    var preferBt = argList.Remove("--bt");
+    rest = argList.Skip(1).ToArray();
+    var candidates = devices.Where(d => wanted is null ? d.LooksLikeAxEdge : d.Name.Contains(wanted, StringComparison.OrdinalIgnoreCase));
+    var device = (preferBt ? candidates.OrderByDescending(d => d.Kind == MidiConnectionKind.Bluetooth) : candidates).FirstOrDefault();
+    if (device is null)
+    {
+        Console.Error.WriteLine("AX-Edge not found. Run 'devices' and pass --device <name> (or --in/--out).");
+        return 2;
+    }
+    transport = await device.OpenAsync();
+    Console.WriteLine($"Device: {device.Name} ({device.Kind})");
+}
+
+using var reader = new AxEdgeReader(transport);
 if (devId is not null) reader.DeviceId = Convert.ToByte(devId, 16);
 reader.Warning += w => Console.Error.WriteLine($"  ! {w}");
-Console.WriteLine($"Port: in='{inName}' out='{outName}', device ID {reader.DeviceId:X2}, read-only");
+Console.WriteLine($"Port: {transport.Name}, device ID {reader.DeviceId:X2}, read-only");
 
 int Arg(int index, int fallback) => rest.Length > index ? int.Parse(rest[index]) : fallback;
 

@@ -38,10 +38,50 @@
                     <TextBlock Text="{Binding Editor.DirtyLabel}" Foreground="{StaticResource WarnTextBrush}" FontSize="12" FontWeight="Medium" />
                 </Border>
 
-                <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" Margin="0,0,14,0">
-                    <Ellipse Width="8" Height="8" Fill="{StaticResource OkBrush}" IsVisible="{Binding IsConnected}" />
-                    <TextBlock Text="{Binding ConnectionLabel}" Classes="muted" VerticalAlignment="Center" />
-                </StackPanel>
+                <Button Grid.Column="4" x:Name="ConnectionButton" Classes="ghost" Margin="0,0,10,0" Padding="12,6" VerticalAlignment="Center"
+                        ToolTip.Tip="Vybrat, k čemu se editor připojí">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Ellipse Width="8" Height="8" Fill="{StaticResource OkBrush}" IsVisible="{Binding IsConnected}" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding ConnectionLabel}" FontSize="12" VerticalAlignment="Center" />
+                        <TextBlock Text="▾" FontSize="11" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <Button.Flyout>
+                        <Flyout Placement="BottomEdgeAlignedRight">
+                            <StackPanel Width="380" Spacing="10" Margin="4" x:Name="ConnectionPanel">
+                                <DockPanel>
+                                    <TextBlock Classes="h2" Text="Připojení" VerticalAlignment="Center" />
+                                    <Button DockPanel.Dock="Right" HorizontalAlignment="Right" Classes="ghost" Padding="10,4" FontSize="12"
+                                            Command="{Binding RefreshDevicesCommand}">Hledat znovu</Button>
+                                </DockPanel>
+                                <ItemsControl ItemsSource="{Binding Connections}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:ConnectionOption">
+                                            <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Margin="0,0,0,6" Padding="12,8" CornerRadius="8"
+                                                    Background="{StaticResource FieldBrush}" BorderThickness="1"
+                                                    BorderBrush="{Binding IsCurrent, Converter={x:Static vm:Converters.BoolToAccentBorder}}"
+                                                    Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).ConnectCommand}" CommandParameter="{Binding}">
+                                                <Grid ColumnDefinitions="Auto,*">
+                                                    <Border Classes="badge" Background="{StaticResource NavSelectedBrush}" VerticalAlignment="Center" Margin="0,0,10,0" MinWidth="70">
+                                                        <TextBlock Text="{Binding Kind}" FontSize="11" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                                                    </Border>
+                                                    <StackPanel Grid.Column="1">
+                                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                                            <TextBlock Text="● připojeno" Foreground="{StaticResource OkBrush}" FontSize="11" VerticalAlignment="Center" IsVisible="{Binding IsCurrent}" />
+                                                        </StackPanel>
+                                                        <TextBlock Text="{Binding Detail}" Classes="muted" FontSize="11" TextWrapping="Wrap" />
+                                                    </StackPanel>
+                                                </Grid>
+                                            </Button>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <TextBlock Classes="muted" FontSize="11" TextWrapping="Wrap"
+                                           Text="Bluetooth: zapni Bluetooth na AX-Edge a klikni na „Hledat znovu“. Ve Windows ho ručně nepáruj – editor ho při připojení spáruje sám (AX-Edge mluví MIDI jen na spojení, na kterém se spároval). Skutečný nástroj je zatím jen pro čtení." />
+                            </StackPanel>
+                        </Flyout>
+                    </Button.Flyout>
+                </Button>
                 <Button Grid.Column="5" Classes="ghost" Margin="0,0,8,0" Command="{Binding Editor.RevertCommand, FallbackValue={x:Null}}"
                         IsEnabled="{Binding Editor.IsDirty, FallbackValue=False}">Vrátit změny</Button>
                 <Button Grid.Column="6" Classes="primary" Command="{Binding Editor.SaveCommand, FallbackValue={x:Null}}"

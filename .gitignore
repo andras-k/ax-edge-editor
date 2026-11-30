@@ -489,3 +489,6 @@ screenshots/
 # Roland manuals (copyrighted) and their text dumps - keep local, don't redistribute
 docs/*.pdf
 docs/AX-Edge_*.txt
+
+# Bluetooth captures (may contain pairing keys)
+captures/

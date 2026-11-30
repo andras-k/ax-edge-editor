@@ -51,9 +51,14 @@ Každý blok je jedna DT1 zpráva se svou adresou, takže `.syx` přečte i jin�
 dotnet run --project src/AxEdgeEditor.App
 ```
 
-Aplikace se při startu:
-- připojí ke skutečnému AX-Edge, pokud najde MIDI port „AX-Edge“ – **jen pro čtení** (zápis zatím vypnutý, dokud ho neověříme na nástroji),
-- jinak spustí **virtuální AX-Edge** nad nejnovější zálohou ve složce `backups/` (nebo v cestě z proměnné `AXEDGE_BACKUP`, případně z prvního argumentu). Virtuální nástroj zápisy přijímá jen do paměti – soubory zálohy se nikdy nemění.
+**Připojení** se vybírá v horní liště (tlačítko se stavem připojení → menu *Připojení*):
+- **USB** – AX-Edge připojený kabelem,
+- **Bluetooth** – zapni Bluetooth na AX-Edge a dej *Hledat znovu*. Ve Windows ho **ručně nepáruj**: AX-Edge spustí MIDI jen na spojení, na kterém se spároval, a Windows po vlastním párování nečinné spojení za ~3 s zavře („MIDI Offline“). Editor proto při připojení odebere staré párování, připojí se, spáruje **na tom samém spojení** a hned se přihlásí k MIDI (vlastní BLE-MIDI přes GATT, ne Windows MIDI ovladač). Připravené za ~6 s, celý program se načte za ~2,3 s,
+- **Virtuální AX-Edge** – offline nad nejnovější zálohou ve `backups/` (nebo `AXEDGE_BACKUP`, případně první argument). Zápisy jdou jen do paměti, soubory zálohy se nikdy nemění.
+
+Skutečný nástroj je zatím **jen pro čtení** (zápis vypnutý, dokud ho neověříme). Při startu má připojený AX-Edge přednost; poslední volba (USB/Bluetooth/virtuální) se pamatuje v `%APPDATA%\AxEdgeEditor\settings.json`.
+
+Probe umí totéž z příkazové řádky: `devices` vypíše zařízení, `--device <jméno>` / `--bt` vybere, přes co komunikovat.
 
 Hotové obrazovky: **Program → Party a zóny** (karty partů, klaviatura se zónami a velocity – tažení myší, inspektor partu), **Program → Ovladače** (funkce ovladačů, matice ovladač × part), **Program → Efekty** (signálová cesta part → MFX → DRY/IFX, editor MFX 1–4, IFX, Chorus, Reverb), **Program → EQ** (3pásmový EQ každého partu s křivkou), **Knihovna** (programy s použitými zvuky, zvuky s „použito v“, filtry nepoužité / duplicity / prázdné). Arpeggio, Vocoder, Zálohy a Systém zatím chybí.
 

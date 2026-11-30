@@ -28,10 +28,10 @@ public sealed class EffectCatalog
 
     public static EffectCatalog Empty { get; } = new();
 
-    public static EffectCatalog Load(string path) =>
-        File.Exists(path)
-            ? JsonSerializer.Deserialize<EffectCatalog>(File.ReadAllText(path), new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? new()
-            : new();
+    public static EffectCatalog Load(string path) => File.Exists(path) ? Parse(File.ReadAllText(path)) : new();
+
+    public static EffectCatalog Parse(string json) =>
+        JsonSerializer.Deserialize<EffectCatalog>(json, new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? new();
 
     public string MfxName(int type) => Mfx.TryGetValue(type, out var t) && t.Name.Length > 0 ? t.Name : $"MFX type {type}";
     public string ChorusName(int type) => Chorus.TryGetValue(type, out var t) && t.Name.Length > 0 ? t.Name : $"Chorus type {type}";

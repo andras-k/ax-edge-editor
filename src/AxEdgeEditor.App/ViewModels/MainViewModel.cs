@@ -234,11 +234,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
                 op.Complete();
             }
 
-            if (_library is not null && BackupLocator.FindPresetTones() is { } presetFile)
-            {
-                try { _library.PresetTones = PresetTones.Load(presetFile); }
-                catch (Exception ex) { Log.Error("App", $"loading {presetFile} failed", ex); }
-            }
+            if (_library is not null) _library.PresetTones = DataFiles.PresetTones();
 
             if (_library is null)
             {
@@ -285,7 +281,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
                 ? await Task.Run(() => session.ReadProgram(number, (done, total) => op.Report(done, total)))
                 : _library.Programs[number - 1].Data.Clone();
 
-            _catalog ??= BackupLocator.FindEffectCatalog() is { } path ? EffectCatalog.Load(path) : EffectCatalog.Empty;
+            _catalog ??= DataFiles.EffectCatalog();
             var editor = new ProgramEditorViewModel(number, data, _library, _session, _catalog, StatusBar)
             {
                 Tab = Editor?.Tab ?? "parts", // stay on the same tab when switching programs

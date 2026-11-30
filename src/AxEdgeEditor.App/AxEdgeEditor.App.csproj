@@ -12,10 +12,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Effect type/parameter names (from Roland Parameter Guide) shipped next to the app -->
-    <None Include="..\..\docs\effects.json" Link="effects.json" CopyToOutputDirectory="PreserveNewest" />
-    <!-- Preset tone names read from the unit (Probe preset-tones) -->
-    <None Include="..\..\docs\preset-tones.json" Link="preset-tones.json" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\..\docs\preset-tones.json')" />
+    <!-- Built into the exe (read by Services/DataFiles): effect type/parameter names from the Roland Parameter Guide,
+         and preset tone names read from the unit (Probe preset-tones). A file of the same name next to the app wins. -->
+    <EmbeddedResource Include="..\..\docs\effects.json" LogicalName="effects.json" />
+    <EmbeddedResource Include="..\..\docs\preset-tones.json" LogicalName="preset-tones.json" />
   </ItemGroup>
 
   <ItemGroup>

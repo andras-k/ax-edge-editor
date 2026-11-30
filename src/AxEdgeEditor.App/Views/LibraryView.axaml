@@ -33,10 +33,55 @@
             <!-- Programs -->
             <Border Classes="panel" Padding="0">
                 <DockPanel>
-                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10" Margin="16,14">
-                        <TextBlock Classes="h2" Text="{x:Static res:Strings.LibPrograms}" />
-                        <TextBlock Classes="muted" Text="{Binding ProgramsSummary}" VerticalAlignment="Center" />
-                    </StackPanel>
+                    <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*,Auto" Margin="16,10">
+                        <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                            <TextBlock Classes="h2" Text="{x:Static res:Strings.LibPrograms}" />
+                            <TextBlock Classes="muted" Text="{Binding ProgramsSummary}" VerticalAlignment="Center" IsVisible="{Binding !IsArranging}" />
+                        </StackPanel>
+                        <Button Grid.Column="2" Classes="ghost" Padding="10,5" Command="{Binding StartArrangingCommand}" IsVisible="{Binding !IsArranging}"
+                                Content="{x:Static res:Strings.ArrStart}" ToolTip.Tip="{x:Static res:Strings.ArrStartTip}" />
+                        <Button Grid.Column="2" Classes="ghost" Padding="10,5" Command="{Binding StopArrangingCommand}" IsVisible="{Binding IsArranging}"
+                                IsEnabled="{Binding !IsWriting}" Content="{x:Static res:Strings.ArrStop}" />
+                    </Grid>
+
+                    <!-- rearranging: tools, plan, confirmation -->
+                    <Border DockPanel.Dock="Top" Background="{StaticResource FieldBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0"
+                            Padding="16,10" IsVisible="{Binding IsArranging}">
+                        <StackPanel Spacing="10">
+                            <WrapPanel ItemSpacing="6" LineSpacing="6" ToolTip.Tip="{x:Static res:Strings.ArrHint}">
+                                <Button Classes="ghost" Padding="10,5" Command="{Binding MoveUpCommand}" Content="↑" ToolTip.Tip="{x:Static res:Strings.ArrUpTip}" />
+                                <Button Classes="ghost" Padding="10,5" Command="{Binding MoveDownCommand}" Content="↓" ToolTip.Tip="{x:Static res:Strings.ArrDownTip}" />
+                                <TextBlock Text="{x:Static res:Strings.ArrSlot}" Classes="muted" VerticalAlignment="Center" Margin="4,0,0,0" />
+                                <NumericUpDown Value="{Binding TargetSlot}" Minimum="1" Maximum="320" Increment="1" FormatString="0" Width="124" />
+                                <Button Classes="ghost" Padding="8,5" Command="{Binding MoveToCommand}" Content="{x:Static res:Strings.ArrMove}" ToolTip.Tip="{x:Static res:Strings.ArrMoveTip}" />
+                                <Button Classes="ghost" Padding="8,5" Command="{Binding SwapWithCommand}" Content="{x:Static res:Strings.ArrSwap}" ToolTip.Tip="{x:Static res:Strings.ArrSwapTip}" />
+                                <Button Classes="ghost" Padding="8,5" Command="{Binding CopyToCommand}" Content="{x:Static res:Strings.ArrCopy}" ToolTip.Tip="{x:Static res:Strings.ArrCopyTip}" />
+                            </WrapPanel>
+                            <Grid ColumnDefinitions="*,Auto,Auto">
+                                <TextBlock Text="{Binding PlanSummary}" TextWrapping="Wrap" VerticalAlignment="Center" FontSize="12" />
+                                <Button Grid.Column="1" Classes="ghost" Margin="12,0,8,0" Command="{Binding ResetPlanCommand}" IsEnabled="{Binding HasPlanChanges}"
+                                        Content="{x:Static res:Strings.ArrReset}" />
+                                <Button Grid.Column="2" Classes="primary" Command="{Binding ApplyCommand}" Content="{x:Static res:Strings.ArrApply}">
+                                    <Button.IsEnabled>
+                                        <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                            <Binding Path="HasPlanChanges" />
+                                            <Binding Path="!IsWriting" />
+                                        </MultiBinding>
+                                    </Button.IsEnabled>
+                                </Button>
+                            </Grid>
+                            <Border Background="{StaticResource WarnBgBrush}" CornerRadius="8" Padding="12,10" IsVisible="{Binding IsConfirming}">
+                                <Grid ColumnDefinitions="*,Auto,Auto">
+                                    <TextBlock Text="{Binding ConfirmText}" Foreground="{StaticResource WarnTextBrush}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                    <Button Grid.Column="1" Classes="primary" Margin="12,0,8,0" Command="{Binding ConfirmApplyCommand}" Content="{x:Static res:Strings.BkWrite}" />
+                                    <Button Grid.Column="2" Classes="ghost" Command="{Binding CancelApplyCommand}" Content="{x:Static res:Strings.Cancel}" />
+                                </Grid>
+                            </Border>
+                            <ProgressBar Minimum="0" Maximum="100" Value="{Binding WriteProgress}" Height="4" MinHeight="4" IsVisible="{Binding IsWriting}" />
+                            <TextBlock Text="{Binding ArrangeStatus}" Classes="muted" FontSize="11" TextWrapping="Wrap"
+                                       IsVisible="{Binding ArrangeStatus, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                        </StackPanel>
+                    </Border>
                     <Border DockPanel.Dock="Top" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1" Padding="16,8">
                         <Grid ColumnDefinitions="56,1.1*,2*">
                             <TextBlock Classes="caption" Text="SLOT" />
@@ -44,13 +89,16 @@
                             <TextBlock Grid.Column="2" Classes="caption" Text="{x:Static res:Strings.LibTonesInParts}" />
                         </Grid>
                     </Border>
-                    <ListBox ItemsSource="{Binding Programs}" x:Name="ProgramsList" Classes="rows">
+                    <ListBox ItemsSource="{Binding Programs}" SelectedItem="{Binding SelectedProgram}" x:Name="ProgramsList" Classes="rows">
                         <ListBox.ItemTemplate>
                             <DataTemplate x:DataType="vm:ProgramRow">
                                 <Border Padding="16,8" BorderBrush="#1E2228" BorderThickness="0,0,0,1">
                                     <Grid ColumnDefinitions="56,1.1*,2*">
                                         <TextBlock Classes="mono" Foreground="{StaticResource FaintBrush}" Text="{Binding NumberLabel}" VerticalAlignment="Center" />
-                                        <TextBlock Grid.Column="1" Text="{Binding Name}" FontWeight="Medium" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,8,0">
+                                            <TextBlock Text="{Binding Name}" FontWeight="Medium" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{Binding FromLabel}" Classes="mono" FontSize="10" Foreground="{StaticResource WarnTextBrush}" IsVisible="{Binding IsMoved}" />
+                                        </StackPanel>
                                         <StackPanel Grid.Column="2">
                                             <ItemsControl ItemsSource="{Binding Tones}">
                                                 <ItemsControl.ItemsPanel>

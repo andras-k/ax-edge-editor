@@ -32,6 +32,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
     private Library? _library;
     private AxEdgeSession? _session;
     private LibraryViewModel? _libraryPage;
+    private BackupsViewModel? _backupsPage;
     private EffectCatalog? _catalog;
 
     public ObservableCollection<ProgramListItem> ProgramList { get; } = [];
@@ -72,16 +73,24 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
 
     public bool IsProgramPage => Page == "program";
     public bool IsLibraryPage => Page == "library";
+    public bool IsBackupsPage => Page == "backups";
 
     partial void OnPageChanged(string value)
     {
         OnPropertyChanged(nameof(IsProgramPage));
         OnPropertyChanged(nameof(IsLibraryPage));
+        OnPropertyChanged(nameof(IsBackupsPage));
         CurrentPage = value switch
         {
-            "library" => _libraryPage ??= _library is null ? null : new LibraryViewModel(_library, n => _ = OpenProgramAsync(n)),
+            "library" => _libraryPage ??= _library is null ? null : new LibraryViewModel(_library, n => _ = OpenProgramAsync(n),
+                () => _session, OnProgramsWritten),
             "program" => Editor,
-            _ => new PlaceholderViewModel(value == "backups" ? Strings.NavBackups : Strings.NavSystem),
+            "backups" => _backupsPage ??= new BackupsViewModel(() => _session,
+                n => _library is { } lib && n <= lib.Programs.Count ? lib.Programs[n - 1].Name : null,
+                (n, data) => OnProgramsWritten(new System.Collections.Generic.Dictionary<int, ProgramData> { [n] = data }),
+                folder => _ = ReloadLibraryAsync(folder),
+                () => _library?.PresetTones ?? []),
+            _ => new PlaceholderViewModel(Strings.NavSystem),
         };
     }
 
@@ -269,6 +278,48 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         finally
         {
             IsBusy = false;
+        }
+    }
+
+    /// <summary>Slots were overwritten on the unit (restore, rearrangement): update library, sidebar and the open program.</summary>
+    private void OnProgramsWritten(System.Collections.Generic.IReadOnlyDictionary<int, ProgramData> written)
+    {
+        if (_library is null) return;
+        foreach (var (number, data) in written)
+        {
+            _library.Programs[number - 1].Data = data.Clone();
+            ProgramList[number - 1].Name = data.Name;
+        }
+        if (Page != "library") _libraryPage = null; // the library page refreshes itself after a rearrangement
+        if (Editor is { } editor && written.ContainsKey(editor.Number))
+        {
+            if (editor.IsDirty) Message = Localization.Format(Strings.OpenProgramOverwritten, editor.NumberLabel);
+            else _ = ReopenEditorAsync(editor.Number);
+        }
+    }
+
+    private async Task ReopenEditorAsync(int number)
+    {
+        var page = Page;
+        await OpenProgramAsync(number);
+        if (page != "program") Page = page;
+    }
+
+    /// <summary>After a new full backup: it becomes the library (names, tones used, the virtual unit's image).</summary>
+    private async Task ReloadLibraryAsync(string folder)
+    {
+        try
+        {
+            var library = await Task.Run(() => BackupReader.LoadLibrary(folder));
+            library.PresetTones = _library?.PresetTones ?? [];
+            _library = library;
+            _backupFolder = folder;
+            for (var i = 0; i < ProgramList.Count && i < library.Programs.Count; i++) ProgramList[i].Name = library.Programs[i].Name;
+            _libraryPage = null;
+        }
+        catch (Exception ex)
+        {
+            Log.Error("App", $"loading {folder} failed", ex);
         }
     }
 

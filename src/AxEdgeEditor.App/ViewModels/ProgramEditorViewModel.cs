@@ -219,23 +219,7 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
         try
         {
             Status = Localization.Format(Strings.Saving, NumberLabel);
-            var backupFile = await Task.Run(() =>
-            {
-                // 1) safety copy of what is in the slot right now (real unit only; the virtual one never touches files)
-                string? file = null;
-                if (!session.IsVirtual)
-                {
-                    var current = session.ReadProgram(number);
-                    file = SlotBackups.Save(number, current);
-                }
-                // 2) write all blocks, 3) read back and compare
-                session.SaveProgram(number, snapshot);
-                var check = session.ReadProgram(number);
-                foreach (var block in snapshot.Blocks)
-                    if (!block.Data.AsSpan().SequenceEqual(check.Block(block.Def.Name).Data))
-                        throw new IOException(Localization.Format(Strings.VerifyMismatch, block.Def.Name));
-                return file;
-            });
+            var backupFile = await Task.Run(() => ProgramSaver.Save(session, number, snapshot));
             _original = snapshot;
             OnPropertyChanged(string.Empty);
             Status = backupFile is null

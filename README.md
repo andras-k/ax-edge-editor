@@ -31,7 +31,8 @@ On startup a connected AX-Edge wins; the last choice (USB / Bluetooth / virtual)
 
 - Edits are made on a copy of the program. The top bar shows the number of unsaved changes; **Revert** throws them away.
 - **Live** sends every edit to the unit's Temporary Program, so you hear it immediately – nothing is stored, just like the mobile editor. Live edit stays on when you switch programs.
-- **Save** first reads the slot and stores a safety copy in `%LOCALAPPDATA%\AxEdgeEditor\slot-backups`, then writes all blocks and reads them back to verify.
+- **Save** (and restoring or rearranging) first reads the slot and stores a safety copy in `%LOCALAPPDATA%\AxEdgeEditor\slot-backups`, then writes all blocks and reads them back to verify.
+- Full backups made in the app go next to the newest existing backup (the repository's `backups/` when run from source), otherwise to `Documents\AX Edge Editor\Backups`.
 - Logs (every message sent to the unit, errors) are in `%LOCALAPPDATA%\AxEdgeEditor\logs\editor-yyyyMMdd.log`.
 
 ### Language
@@ -44,9 +45,10 @@ The language button in the sidebar switches between English and Czech. The defau
 - **Program → Controllers** – controller functions, controller × part matrix
 - **Program → Effects** – signal path part → MFX → DRY/IFX, editor for MFX 1–4, IFX, Chorus, Reverb
 - **Program → EQ** – 3-band EQ of each part with a response curve
-- **Library** – programs with the tones they use, tones with "used in", filters for unused / duplicates / empty
+- **Library** – programs with the tones they use, tones with "used in", filters for unused / duplicates / empty; **Rearrange** moves, swaps or copies programs between slots as a plan, written only after confirmation (every affected slot is read fresh from the unit and backed up first; only slots whose content really changes are written and verified)
+- **Backups** – full backup of the unit from the app (all programs, tones, system; ~25 min over Bluetooth), list of backups and of the per-slot safety copies, restoring any program from them into any slot. A new full backup also becomes the library.
 
-Arpeggio, Vocoder, Backups and System are still missing.
+Arpeggio, Vocoder and System are still missing.
 
 ## Probe
 

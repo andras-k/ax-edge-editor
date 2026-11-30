@@ -37,6 +37,55 @@
   <data name="ToneGroupAll" xml:space="preserve"><value>Všechny zvuky ({0})</value></data>
   <data name="ToneGroupUser" xml:space="preserve"><value>Uživatelské zvuky ({0})</value></data>
   <data name="ToneGroupTip" xml:space="preserve"><value>Které zvuky nabídnout: tvoje uživatelské, nebo jednu kategorii vestavěných presetů</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Zrušit</value></data>
+  <data name="OpenProgramOverwritten" xml:space="preserve"><value>{0} se v nástroji přepsal, ale tady má neuložené změny. Uložením bys ho přepsal znovu.</value></data>
+  <data name="BkSafetyTitle" xml:space="preserve"><value>Pojistné kopie slotů</value></data>
+  <data name="BkFullSubtitle" xml:space="preserve"><value>{0} · {1} programů · {2} zvuků</value></data>
+  <data name="BkErrors" xml:space="preserve"><value> · {0} chyb</value></data>
+  <data name="BkSafetySubtitle" xml:space="preserve"><value>{0} kopií jednotlivých slotů, pořízených před tím, než je editor přepsal</value></data>
+  <data name="BkRestoreTo" xml:space="preserve"><value>Obnovit do {0}…</value></data>
+  <data name="BkConfirmRestore" xml:space="preserve"><value>{0} {1} ze zálohy přepíše v nástroji {2} ({3}). Slot se předtím zazálohuje.</value></data>
+  <data name="BkRestored" xml:space="preserve"><value>{0} obnoven do {1}.</value></data>
+  <data name="BkRestoredWithBackup" xml:space="preserve"><value>{0} obnoven do {1} a ověřen. Původní obsah slotu je v {2}</value></data>
+  <data name="BkProgress" xml:space="preserve"><value>{0}/{1} · {2}</value></data>
+  <data name="BkDone" xml:space="preserve"><value>Záloha {0} je hotová. Knihovna se teď bere z ní.</value></data>
+  <data name="BkDoneWithErrors" xml:space="preserve"><value>Záloha {0} je hotová, ale s {1} chybami (viz manifest.json).</value></data>
+  <data name="BkCancelled" xml:space="preserve"><value>Záloha zrušena, nedokončená složka byla smazána.</value></data>
+  <data name="BkFailed" xml:space="preserve"><value>Záloha selhala: {0}</value></data>
+  <data name="BkCreate" xml:space="preserve"><value>Zálohovat nástroj</value></data>
+  <data name="BkCreateHint" xml:space="preserve"><value>Všech 320 programů, 256 zvuků a systémová nastavení. Přes Bluetooth to trvá asi 25 minut, přes USB mnohem méně; editace mezitím čeká.</value></data>
+  <data name="BkOpenFolder" xml:space="preserve"><value>Otevřít složku</value></data>
+  <data name="BkRefresh" xml:space="preserve"><value>Obnovit seznam</value></data>
+  <data name="BkNone" xml:space="preserve"><value>Zatím žádné zálohy. Vytvoř první tlačítkem nahoře.</value></data>
+  <data name="BkProgramsInBackup" xml:space="preserve"><value>Programy v záloze</value></data>
+  <data name="BkSearch" xml:space="preserve"><value>Hledat…</value></data>
+  <data name="BkTargetSlot" xml:space="preserve"><value>Obnovit do slotu</value></data>
+  <data name="BkWrite" xml:space="preserve"><value>Zapsat</value></data>
+  <data name="BkDetail" xml:space="preserve"><value>PODROBNOSTI</value></data>
+  <data name="ArrStart" xml:space="preserve"><value>Uspořádat</value></data>
+  <data name="ArrStartTip" xml:space="preserve"><value>Přesouvej, prohazuj nebo kopíruj programy mezi sloty. Nic se nezapíše, dokud to nepotvrdíš.</value></data>
+  <data name="ArrStop" xml:space="preserve"><value>Hotovo</value></data>
+  <data name="ArrHint" xml:space="preserve"><value>Vyber program a posuň ho nahoru či dolů, přesuň ho na slot (sloty mezi se posunou), prohoď ho se slotem nebo ho tam zkopíruj. Plán se zapíše až po potvrzení.</value></data>
+  <data name="ArrUpTip" xml:space="preserve"><value>O slot výš</value></data>
+  <data name="ArrDownTip" xml:space="preserve"><value>O slot níž</value></data>
+  <data name="ArrSlot" xml:space="preserve"><value>Slot</value></data>
+  <data name="ArrMove" xml:space="preserve"><value>Přesunout sem</value></data>
+  <data name="ArrMoveTip" xml:space="preserve"><value>Přesune vybraný program na slot; programy mezi tím se posunou o jeden.</value></data>
+  <data name="ArrSwap" xml:space="preserve"><value>Prohodit</value></data>
+  <data name="ArrSwapTip" xml:space="preserve"><value>Prohodí vybraný program s programem ve slotu.</value></data>
+  <data name="ArrCopy" xml:space="preserve"><value>Zkopírovat sem</value></data>
+  <data name="ArrCopyTip" xml:space="preserve"><value>Zkopíruje vybraný program do slotu a přepíše, co v něm je.</value></data>
+  <data name="ArrReset" xml:space="preserve"><value>Vrátit vše</value></data>
+  <data name="ArrApply" xml:space="preserve"><value>Zapsat do nástroje…</value></data>
+  <data name="ArrNoChanges" xml:space="preserve"><value>Žádné naplánované změny.</value></data>
+  <data name="ArrChanges" xml:space="preserve"><value>Změní se slotů: {0}</value></data>
+  <data name="ArrLost" xml:space="preserve"><value>přepíše se bez kopie: {0}</value></data>
+  <data name="ArrConfirm" xml:space="preserve"><value>Zapíše se slotů: {0}. Každý se nejdřív přečte z nástroje a zazálohuje; zapisují se jen sloty, jejichž obsah se opravdu mění.</value></data>
+  <data name="ArrReading" xml:space="preserve"><value>Čtu {0}/{1} · {2}</value></data>
+  <data name="ArrWriting" xml:space="preserve"><value>Zapisuji {0}/{1} · {2}</value></data>
+  <data name="ArrDone" xml:space="preserve"><value>Hotovo: zapsáno a ověřeno slotů: {0}. Pojistné kopie jsou v {1}</value></data>
+  <data name="ArrDoneVirtual" xml:space="preserve"><value>Hotovo: zapsáno slotů: {0} (virtuální nástroj, jen v paměti).</value></data>
+  <data name="ArrFailed" xml:space="preserve"><value>Uspořádání se zastavilo: {0}. Už zapsané sloty zůstávají; pojistné kopie všech dotčených slotů jsou v {1}</value></data>
   <data name="CaptionKeyboard" xml:space="preserve"><value>KLAVIATURA</value></data>
   <data name="From" xml:space="preserve"><value>Od</value></data>
   <data name="To" xml:space="preserve"><value>Do</value></data>
@@ -120,7 +169,6 @@
   <data name="Reverted" xml:space="preserve"><value>Změny vráceny.</value></data>
   <data name="WritesDisabled" xml:space="preserve"><value>Zápis do nástroje je vypnutý.</value></data>
   <data name="Saving" xml:space="preserve"><value>Ukládám do {0}…</value></data>
-  <data name="VerifyMismatch" xml:space="preserve"><value>kontrola po zápisu nesedí v bloku {0}</value></data>
   <data name="Saved" xml:space="preserve"><value>Uloženo do {0}.</value></data>
   <data name="SavedWithBackup" xml:space="preserve"><value>Uloženo do {0} a ověřeno. Původní obsah slotu je v {1}</value></data>
   <data name="SaveFailed" xml:space="preserve"><value>Uložení selhalo: {0}</value></data>

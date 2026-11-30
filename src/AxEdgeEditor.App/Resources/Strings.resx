@@ -37,6 +37,55 @@
   <data name="ToneGroupAll" xml:space="preserve"><value>All tones ({0})</value></data>
   <data name="ToneGroupUser" xml:space="preserve"><value>User tones ({0})</value></data>
   <data name="ToneGroupTip" xml:space="preserve"><value>Which tones to list: your user tones or one category of the built-in presets</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="OpenProgramOverwritten" xml:space="preserve"><value>{0} was overwritten on the unit, but it has unsaved edits here. Saving them would overwrite it again.</value></data>
+  <data name="BkSafetyTitle" xml:space="preserve"><value>Safety copies of slots</value></data>
+  <data name="BkFullSubtitle" xml:space="preserve"><value>{0} · {1} programs · {2} tones</value></data>
+  <data name="BkErrors" xml:space="preserve"><value> · {0} errors</value></data>
+  <data name="BkSafetySubtitle" xml:space="preserve"><value>{0} copies of single slots, taken before the editor overwrote them</value></data>
+  <data name="BkRestoreTo" xml:space="preserve"><value>Restore to {0}…</value></data>
+  <data name="BkConfirmRestore" xml:space="preserve"><value>{0} {1} from the backup will overwrite {2} ({3}) on the unit. The slot is backed up first.</value></data>
+  <data name="BkRestored" xml:space="preserve"><value>{0} restored to {1}.</value></data>
+  <data name="BkRestoredWithBackup" xml:space="preserve"><value>{0} restored to {1} and verified. The previous content is in {2}</value></data>
+  <data name="BkProgress" xml:space="preserve"><value>{0}/{1} · {2}</value></data>
+  <data name="BkDone" xml:space="preserve"><value>Backup {0} finished. The library now comes from it.</value></data>
+  <data name="BkDoneWithErrors" xml:space="preserve"><value>Backup {0} finished with {1} errors (see manifest.json).</value></data>
+  <data name="BkCancelled" xml:space="preserve"><value>Backup cancelled; the unfinished folder was removed.</value></data>
+  <data name="BkFailed" xml:space="preserve"><value>Backup failed: {0}</value></data>
+  <data name="BkCreate" xml:space="preserve"><value>Back up the unit</value></data>
+  <data name="BkCreateHint" xml:space="preserve"><value>All 320 programs, 256 tones and the system settings. Over Bluetooth this takes about 25 minutes, over USB much less; editing waits meanwhile.</value></data>
+  <data name="BkOpenFolder" xml:space="preserve"><value>Open folder</value></data>
+  <data name="BkRefresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="BkNone" xml:space="preserve"><value>No backups yet. Create one with the button above.</value></data>
+  <data name="BkProgramsInBackup" xml:space="preserve"><value>Programs in the backup</value></data>
+  <data name="BkSearch" xml:space="preserve"><value>Search…</value></data>
+  <data name="BkTargetSlot" xml:space="preserve"><value>Restore into slot</value></data>
+  <data name="BkWrite" xml:space="preserve"><value>Write</value></data>
+  <data name="BkDetail" xml:space="preserve"><value>DETAIL</value></data>
+  <data name="ArrStart" xml:space="preserve"><value>Rearrange</value></data>
+  <data name="ArrStartTip" xml:space="preserve"><value>Move, swap or copy programs between slots. Nothing is written until you confirm.</value></data>
+  <data name="ArrStop" xml:space="preserve"><value>Done</value></data>
+  <data name="ArrHint" xml:space="preserve"><value>Select a program, then move it up or down, move it to a slot (the slots in between shift), swap it with a slot or copy it there. The plan is written only after you confirm it.</value></data>
+  <data name="ArrUpTip" xml:space="preserve"><value>Move one slot up</value></data>
+  <data name="ArrDownTip" xml:space="preserve"><value>Move one slot down</value></data>
+  <data name="ArrSlot" xml:space="preserve"><value>Slot</value></data>
+  <data name="ArrMove" xml:space="preserve"><value>Move here</value></data>
+  <data name="ArrMoveTip" xml:space="preserve"><value>Moves the selected program to the slot; the programs in between shift by one.</value></data>
+  <data name="ArrSwap" xml:space="preserve"><value>Swap</value></data>
+  <data name="ArrSwapTip" xml:space="preserve"><value>Exchanges the selected program with the one in the slot.</value></data>
+  <data name="ArrCopy" xml:space="preserve"><value>Copy here</value></data>
+  <data name="ArrCopyTip" xml:space="preserve"><value>Copies the selected program into the slot, overwriting what is there.</value></data>
+  <data name="ArrReset" xml:space="preserve"><value>Undo all</value></data>
+  <data name="ArrApply" xml:space="preserve"><value>Write to the unit…</value></data>
+  <data name="ArrNoChanges" xml:space="preserve"><value>No changes planned.</value></data>
+  <data name="ArrChanges" xml:space="preserve"><value>Slots that change: {0}</value></data>
+  <data name="ArrLost" xml:space="preserve"><value>overwritten without a copy: {0}</value></data>
+  <data name="ArrConfirm" xml:space="preserve"><value>Slots to write: {0}. Each one is read from the unit and backed up first; only slots whose content really changes are written.</value></data>
+  <data name="ArrReading" xml:space="preserve"><value>Reading {0}/{1} · {2}</value></data>
+  <data name="ArrWriting" xml:space="preserve"><value>Writing {0}/{1} · {2}</value></data>
+  <data name="ArrDone" xml:space="preserve"><value>Done – slots written and verified: {0}. Safety copies are in {1}</value></data>
+  <data name="ArrDoneVirtual" xml:space="preserve"><value>Done – slots written: {0} (virtual unit, memory only).</value></data>
+  <data name="ArrFailed" xml:space="preserve"><value>Rearranging stopped: {0}. Slots written so far stay written; safety copies of all affected slots are in {1}</value></data>
   <data name="CaptionKeyboard" xml:space="preserve"><value>KEYBOARD</value></data>
   <data name="From" xml:space="preserve"><value>From</value></data>
   <data name="To" xml:space="preserve"><value>To</value></data>
@@ -120,7 +169,6 @@
   <data name="Reverted" xml:space="preserve"><value>Changes reverted.</value></data>
   <data name="WritesDisabled" xml:space="preserve"><value>Writing to the unit is disabled.</value></data>
   <data name="Saving" xml:space="preserve"><value>Saving to {0}…</value></data>
-  <data name="VerifyMismatch" xml:space="preserve"><value>verification after writing failed in block {0}</value></data>
   <data name="Saved" xml:space="preserve"><value>Saved to {0}.</value></data>
   <data name="SavedWithBackup" xml:space="preserve"><value>Saved to {0} and verified. The previous slot contents are in {1}</value></data>
   <data name="SaveFailed" xml:space="preserve"><value>Saving failed: {0}</value></data>

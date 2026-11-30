@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using AxEdgeEditor.Core.Backup;
 using AxEdgeEditor.Core.Model;
 using AxEdgeEditor.Core.Protocol;
@@ -14,6 +15,32 @@ public static class SlotBackups
 {
     public static string Folder =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AxEdgeEditor", "slot-backups");
+
+    /// <summary>One safety copy: slot number, program name and when it was taken (from the file name).</summary>
+    public sealed record Entry(string File, int Number, string Name, DateTime TakenAt);
+
+    private static readonly System.Text.RegularExpressions.Regex FilePattern =
+        new(@"^P(?<n>\d{3}) (?<name>.*) (?<date>\d{4}-\d{2}-\d{2} \d{6})$");
+
+    public static System.Collections.Generic.List<Entry> List()
+    {
+        var list = new System.Collections.Generic.List<Entry>();
+        if (!Directory.Exists(Folder)) return list;
+        foreach (var file in Directory.EnumerateFiles(Folder, "*.syx"))
+        {
+            var m = FilePattern.Match(Path.GetFileNameWithoutExtension(file));
+            if (!m.Success) continue;
+            var taken = DateTime.TryParseExact(m.Groups["date"].Value, "yyyy-MM-dd HHmmss",
+                System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var d)
+                ? d : File.GetLastWriteTime(file);
+            list.Add(new Entry(file, int.Parse(m.Groups["n"].Value), m.Groups["name"].Value, taken));
+        }
+        list.Sort((a, b) => b.TakenAt.CompareTo(a.TakenAt));
+        return list;
+    }
+
+    public static ProgramData Load(Entry entry) =>
+        ProgramData.FromMessages(AxEdgeMap.UserProgram(entry.Number), SysExFile.Read(entry.File).Select(m => (m.Address, m.Data)));
 
     public static string Save(int number, ProgramData program)
     {

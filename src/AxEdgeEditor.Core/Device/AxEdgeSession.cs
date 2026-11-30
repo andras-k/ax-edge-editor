@@ -165,6 +165,32 @@ public sealed class AxEdgeSession : IDisposable
         Write(AxEdgeMap.UserProgram(number), bytes);
     }
 
+    /// <summary>
+    /// Stores a program and reads it back; throws <see cref="IOException"/> when a block differs.
+    /// The caller is responsible for backing up the slot first.
+    /// </summary>
+    public void SaveProgramVerified(int number, ProgramData program)
+    {
+        SaveProgram(number, program);
+        var check = ReadProgram(number);
+        foreach (var block in program.Blocks)
+            if (!block.Data.AsSpan().SequenceEqual(check.Block(block.Def.Name).Data))
+                throw new IOException($"P{number:000}: verification after writing failed in block {block.Def.Name}");
+    }
+
+    /// <summary>Full backup of the unit (system, all programs, all tones) into <paramref name="folder"/>.</summary>
+    public BackupManifest Backup(string folder, IProgress<BackupProgress>? progress = null, CancellationToken ct = default)
+    {
+        lock (_gate)
+        {
+            var writer = new BackupWriter(_reader) { Cancellation = ct };
+            if (progress is not null) writer.Progress += progress.Report;
+            var manifest = writer.Run(folder,
+                Enumerable.Range(1, AxEdgeMap.UserProgramCount), Enumerable.Range(1, AxEdgeMap.UserToneCount));
+            return manifest;
+        }
+    }
+
     /// <summary>Stores a whole program into User Program <paramref name="number"/> (every block).</summary>
     public void SaveProgram(int number, ProgramData program)
     {

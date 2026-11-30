@@ -129,6 +129,32 @@ Pump(vm.Editor.SaveCommand.ExecuteAsync(null));
 Console.WriteLine($"save status: {vm.Editor.Status}; dirty after save: {vm.Editor.IsDirty}");
 Shot("11-program-saved");
 
+// backups: list, pick a program, ask for the restore confirmation (not confirmed)
+vm.NavigateCommand.Execute("backups");
+var backups = (BackupsViewModel)vm.CurrentPage!;
+backups.SelectedEntry = backups.Entries.Skip(4).FirstOrDefault();
+backups.TargetSlot = 7;
+backups.RestoreCommand.Execute(null);
+Shot("14-backups");
+
+// library: rearrange on the virtual unit (memory only)
+vm.NavigateCommand.Execute("library");
+var lib = (LibraryViewModel)vm.CurrentPage!;
+lib.StartArrangingCommand.Execute(null);
+lib.SelectedProgram = lib.Programs[4];
+lib.TargetSlot = 2;
+lib.MoveToCommand.Execute(null);
+lib.SelectedProgram = lib.Programs[9];
+lib.TargetSlot = 12;
+lib.SwapWithCommand.Execute(null);
+lib.ApplyCommand.Execute(null);
+Shot("15-library-arrange");
+var p2Before = lib.Programs[1].Name;
+Pump(lib.ConfirmApplyCommand.ExecuteAsync(null));
+Console.WriteLine($"arrange: {lib.ArrangeStatus}; P002 now '{vm.ProgramList[1].Name}' (planned '{p2Before}')");
+Shot("16-library-arranged");
+vm.NavigateCommand.Execute("program");
+
 // switch the language at runtime: same view-model, rebuilt window, unsaved edits kept
 vm.Editor.Parts[0].Level = 80;
 vm.Language = Localization.Languages.First(l => l.Code != lang);

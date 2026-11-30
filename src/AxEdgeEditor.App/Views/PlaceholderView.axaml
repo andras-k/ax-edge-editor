@@ -1,0 +1,12 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AxEdgeEditor.App.ViewModels"
+             x:Class="AxEdgeEditor.App.Views.PlaceholderView"
+             x:DataType="vm:PlaceholderViewModel">
+    <Border Classes="panel" Margin="24" VerticalAlignment="Top">
+        <StackPanel Spacing="6">
+            <TextBlock Classes="h2" Text="{Binding Title}" />
+            <TextBlock Classes="muted" Text="Tahle obrazovka zatím není hotová." />
+        </StackPanel>
+    </Border>
+</UserControl>

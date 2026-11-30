@@ -1,0 +1,48 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AxEdgeEditor.App.App"
+             xmlns:local="using:AxEdgeEditor.App"
+             RequestedThemeVariant="Dark">
+
+    <Application.DataTemplates>
+        <local:ViewLocator />
+    </Application.DataTemplates>
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <!-- Palette from the UI design (docs: claude.ai canvas "AX Edge Editor UI") -->
+            <Color x:Key="BgColor">#0F1114</Color>
+            <SolidColorBrush x:Key="BgBrush" Color="#0F1114" />
+            <SolidColorBrush x:Key="TopBarBrush" Color="#15181D" />
+            <SolidColorBrush x:Key="SidebarBrush" Color="#13161A" />
+            <SolidColorBrush x:Key="PanelBrush" Color="#15181D" />
+            <SolidColorBrush x:Key="CardBrush" Color="#171A1F" />
+            <SolidColorBrush x:Key="CardSelectedBrush" Color="#1E232A" />
+            <SolidColorBrush x:Key="FieldBrush" Color="#1C2026" />
+            <SolidColorBrush x:Key="TileBrush" Color="#1A1E24" />
+            <SolidColorBrush x:Key="NavSelectedBrush" Color="#22262D" />
+            <SolidColorBrush x:Key="BorderBrush" Color="#262A31" />
+            <SolidColorBrush x:Key="FieldBorderBrush" Color="#2E333B" />
+            <SolidColorBrush x:Key="TextBrush" Color="#E8EAED" />
+            <SolidColorBrush x:Key="TextSecondaryBrush" Color="#B4BAC4" />
+            <SolidColorBrush x:Key="MutedBrush" Color="#9AA3AF" />
+            <SolidColorBrush x:Key="FaintBrush" Color="#8A929E" />
+            <SolidColorBrush x:Key="AccentBrush" Color="#F28C38" />
+            <SolidColorBrush x:Key="AccentTextBrush" Color="#1A1206" />
+            <SolidColorBrush x:Key="OkBrush" Color="#3DD68C" />
+            <SolidColorBrush x:Key="WarnBgBrush" Color="#3A2A12" />
+            <SolidColorBrush x:Key="WarnTextBrush" Color="#F6C27A" />
+            <SolidColorBrush x:Key="InfoBgBrush" Color="#172433" />
+            <SolidColorBrush x:Key="InfoTextBrush" Color="#B9D6F7" />
+            <FontFamily x:Key="MonoFont">Cascadia Mono, Consolas, monospace</FontFamily>
+
+            <!-- Fluent accent -->
+            <Color x:Key="SystemAccentColor">#F28C38</Color>
+        </ResourceDictionary>
+    </Application.Resources>
+
+    <Application.Styles>
+        <Fluent2Theme />
+        <StyleInclude Source="avares://AxEdgeEditor.App/Styles/AppStyles.axaml" />
+    </Application.Styles>
+</Application>

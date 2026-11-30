@@ -1,0 +1,204 @@
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Threading.Tasks;
+using AxEdgeEditor.Core.Device;
+using AxEdgeEditor.Core.Model;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+
+namespace AxEdgeEditor.App.ViewModels;
+
+/// <summary>Editor of one user program. Works on a copy; the original stays for revert and change count.</summary>
+public sealed partial class ProgramEditorViewModel : ViewModelBase
+{
+    private readonly Library _library;
+    private readonly AxEdgeSession? _session;
+    private ProgramData _original;
+
+    public ProgramEditorViewModel(int number, ProgramData program, Library library, AxEdgeSession? session, EffectCatalog? catalog = null)
+    {
+        Number = number;
+        Program = program;
+        _original = program.Clone();
+        _library = library;
+        _session = session;
+
+        var toneOptions = BuildToneOptions(library, program);
+        Parts = new ObservableCollection<PartViewModel>(program.Parts.Select(p => new PartViewModel(p, library, toneOptions)));
+        Controllers = new ControllersViewModel(program, Parts);
+        Effects = new EffectsViewModel(program, Parts, catalog ?? EffectCatalog.Empty);
+        Eq = new EqViewModel(program, Parts);
+        SelectedPart = Parts[0];
+
+        Program.Changed += OnProgramChanged;
+    }
+
+    public int Number { get; }
+    public ProgramData Program { get; }
+    public ObservableCollection<PartViewModel> Parts { get; }
+    public ControllersViewModel Controllers { get; }
+    public EffectsViewModel Effects { get; }
+    public EqViewModel Eq { get; }
+
+    public string NumberLabel => $"P{Number:000}";
+
+    [ObservableProperty]
+    public partial PartViewModel? SelectedPart { get; set; }
+
+    partial void OnSelectedPartChanged(PartViewModel? oldValue, PartViewModel? newValue)
+    {
+        if (oldValue is not null) oldValue.IsSelected = false;
+        if (newValue is not null) newValue.IsSelected = true;
+    }
+
+    [ObservableProperty]
+    public partial string Tab { get; set; } = "parts";
+
+    [RelayCommand]
+    private void ShowTab(string tab) => Tab = tab;
+
+    public bool IsPartsTab => Tab == "parts";
+    public bool IsControllersTab => Tab == "controllers";
+    public bool IsEffectsTab => Tab == "effects";
+    public bool IsEqTab => Tab == "eq";
+    public bool IsOtherTab => Tab is not ("parts" or "controllers" or "effects" or "eq");
+
+    partial void OnTabChanged(string value)
+    {
+        OnPropertyChanged(nameof(IsPartsTab));
+        OnPropertyChanged(nameof(IsControllersTab));
+        OnPropertyChanged(nameof(IsEffectsTab));
+        OnPropertyChanged(nameof(IsEqTab));
+        OnPropertyChanged(nameof(IsOtherTab));
+    }
+
+    [RelayCommand]
+    private void SelectPart(PartViewModel part) => SelectedPart = part;
+
+    public string Name
+    {
+        get => Program.Name;
+        set { Program.Name = value; OnPropertyChanged(); }
+    }
+
+    public int Tempo
+    {
+        get => Program.Common.Tempo;
+        set { Program.Common.Tempo = value; OnPropertyChanged(); }
+    }
+
+    public int Level
+    {
+        get => Program.Common.Level;
+        set { Program.Common.Level = value; OnPropertyChanged(); }
+    }
+
+    // ---- change tracking ----
+
+    public int ChangeCount => Program.Blocks.Sum(b =>
+    {
+        var orig = _original.Block(b.Def.Name).Data;
+        var n = 0;
+        for (var i = 0; i < orig.Length; i++) if (orig[i] != b.Data[i]) n++;
+        return n;
+    });
+
+    public bool IsDirty => ChangeCount > 0;
+    public string DirtyLabel => ChangeCount == 1 ? "Neuloženo · 1 změna" : ChangeCount is >= 2 and <= 4 ? $"Neuloženo · {ChangeCount} změny" : $"Neuloženo · {ChangeCount} změn";
+
+    /// <summary>Sends every edit to the unit's Temporary Program, so you hear it immediately.</summary>
+    [ObservableProperty]
+    public partial bool LiveEdit { get; set; }
+
+    public bool CanWrite => _session?.WritesEnabled == true;
+
+    [ObservableProperty]
+    public partial string? Status { get; set; }
+
+    private void OnProgramChanged(ByteChange change)
+    {
+        OnPropertyChanged(nameof(ChangeCount));
+        OnPropertyChanged(nameof(IsDirty));
+        OnPropertyChanged(nameof(DirtyLabel));
+        if (LiveEdit && CanWrite)
+        {
+            var session = _session!;
+            var program = Program;
+            Task.Run(() => session.WriteTemporary(program, change));
+        }
+    }
+
+    partial void OnLiveEditChanged(bool value)
+    {
+        if (!value || !CanWrite) return;
+        var session = _session!;
+        var number = Number;
+        var program = Program;
+        Task.Run(() =>
+        {
+            session.SelectProgram(number);
+            // push the current (possibly edited) state so the unit plays what the editor shows
+            foreach (var block in program.Blocks)
+                session.WriteTemporary(program, new ByteChange(block.Def.Name, 0, block.Def.Length));
+        });
+    }
+
+    [RelayCommand]
+    private void Revert()
+    {
+        foreach (var block in Program.Blocks)
+        {
+            var orig = _original.Block(block.Def.Name).Data;
+            if (orig.AsSpan().SequenceEqual(block.Data)) continue;
+            orig.CopyTo(block.Data, 0);
+            OnProgramChanged(new ByteChange(block.Def.Name, 0, block.Def.Length));
+        }
+        foreach (var p in Parts) p.Refresh();
+        Controllers.Refresh();
+        Effects.Refresh();
+        Eq.Refresh();
+        OnPropertyChanged(string.Empty);
+        Status = "Změny vráceny.";
+    }
+
+    /// <summary>Raised after a successful save so the library and sidebar can refresh.</summary>
+    public event Action<int, ProgramData>? Saved;
+
+    [RelayCommand]
+    private async Task Save()
+    {
+        if (!CanWrite)
+        {
+            Status = "Zápis do nástroje je vypnutý (jen čtení). Ukládání do skutečného AX-Edge ještě ověříme.";
+            return;
+        }
+        var snapshot = Program.Clone();
+        try
+        {
+            await Task.Run(() => _session!.SaveProgram(Number, snapshot));
+            _original = snapshot;
+            OnPropertyChanged(string.Empty);
+            Status = $"Uloženo do {NumberLabel}.";
+            Saved?.Invoke(Number, snapshot.Clone());
+        }
+        catch (Exception ex)
+        {
+            Status = $"Uložení selhalo: {ex.Message}";
+        }
+    }
+
+    private static List<ToneOption> BuildToneOptions(Library library, ProgramData program)
+    {
+        var options = library.Tones
+            .Where(t => !t.IsInit)
+            .Select(t => new ToneOption(ToneRef.User(t.Number), $"T{t.Number:000}  {t.Name}"))
+            .ToList();
+        // keep whatever the program currently uses selectable (presets, INIT slots)
+        foreach (var part in program.Parts)
+            if (options.All(o => o.Ref != part.Tone))
+                options.Add(new ToneOption(part.Tone, $"{part.Tone}  {library.ToneDisplayName(part.Tone)}"));
+        return options;
+    }
+}

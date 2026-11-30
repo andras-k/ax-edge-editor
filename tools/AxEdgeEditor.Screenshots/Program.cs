@@ -1,0 +1,82 @@
+﻿using Avalonia;
+using Avalonia.Headless;
+using Avalonia.Threading;
+using AxEdgeEditor.App.ViewModels;
+using AxEdgeEditor.App.Views;
+
+// Renders the editor's screens headlessly (virtual AX-Edge over a backup) and saves PNGs.
+// Usage: AxEdgeEditor.Screenshots <output folder> [backup folder]
+
+var outDir = args.Length > 0 ? args[0] : "screenshots";
+var backup = args.Length > 1 ? args[1] : null;
+Directory.CreateDirectory(outDir);
+
+AppBuilder.Configure<AxEdgeEditor.App.App>()
+    .UseSkia()
+    .WithInterFont()
+    .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false })
+    .SetupWithoutStarting();
+
+// We are the UI thread: pump the dispatcher ourselves until a task finishes.
+void Pump(Task task, int seconds = 60)
+{
+    var deadline = DateTime.UtcNow.AddSeconds(seconds);
+    while (!task.IsCompleted && DateTime.UtcNow < deadline)
+    {
+        Dispatcher.UIThread.RunJobs();
+        Thread.Sleep(10);
+    }
+    if (!task.IsCompleted) throw new TimeoutException("UI task did not finish.");
+    task.GetAwaiter().GetResult();
+}
+
+var vm = new MainViewModel();
+var window = new MainWindow { DataContext = vm, Width = 1440, Height = 900 };
+window.Show();
+Pump(vm.InitializeAsync(backup));
+if (vm.Message is not null) Console.WriteLine("Message: " + vm.Message);
+
+void Shot(string name)
+{
+    for (var i = 0; i < 5; i++)
+    {
+        Dispatcher.UIThread.RunJobs();
+        AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+    }
+    var frame = window.CaptureRenderedFrame();
+    var path = Path.Combine(outDir, name + ".png");
+    frame?.Save(path);
+    Console.WriteLine(frame is null ? $"{name}: no frame" : $"saved {Path.GetFullPath(path)}");
+}
+
+Shot("01-program-parts");
+
+vm.Editor!.SelectedPart = vm.Editor.Parts[1];
+Shot("02-program-part2");
+
+vm.Editor.ShowTabCommand.Execute("controllers");
+Shot("03-program-controllers");
+
+vm.Editor.ShowTabCommand.Execute("effects");
+Shot("06-program-effects");
+
+vm.Editor.Effects.Selected = vm.Editor.Effects.Reverb;
+Shot("07-program-effects-reverb");
+
+vm.Editor.ShowTabCommand.Execute("eq");
+vm.Editor.Eq.Parts[0].LowGain = 6;
+vm.Editor.Eq.Parts[0].MidGain = -5;
+vm.Editor.Eq.Parts[0].MidQ = 2;
+Shot("08-program-eq");
+
+vm.NavigateCommand.Execute("library");
+Shot("04-library");
+
+vm.NavigateCommand.Execute("program");
+vm.Editor.ShowTabCommand.Execute("parts");
+vm.Editor.Parts[1].SetKeyRange(36, 62);
+vm.Editor.Parts[0].Level = 90;
+Shot("05-program-edited");
+
+window.Close();
+Dispatcher.UIThread.RunJobs();

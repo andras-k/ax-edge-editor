@@ -1,0 +1,13314 @@
+{
+ "source": "Roland AX-Edge Parameter Guide (eng03): MFX/IFX p.40–77, Chorus p.32–33, Reverb p.34–35, Note list p.77. Chorus/Reverb type 0 = OFF (inferred). Value specs: list = index into items; lin = a + raw*step for raw in rmin..rmax; pan = L64..63R; bal = D/W balance. Specs that contradicted real unit data were removed.",
+ "mfx": {
+  "0": {
+   "name": "THRU",
+   "parameters": [],
+   "values": []
+  },
+  "1": {
+   "name": "EQUALIZER",
+   "parameters": [
+    "Low Freq",
+    "Low Gain",
+    "Mid1 Freq",
+    "Mid1 Gain",
+    "Mid1 Q",
+    "Mid2 Freq",
+    "Mid2 Gain",
+    "Mid2 Q",
+    "HighFreq",
+    "High Gain",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "20",
+      "25",
+      "31",
+      "40",
+      "50",
+      "63",
+      "80",
+      "100",
+      "125",
+      "160",
+      "200",
+      "250",
+      "315",
+      "400"
+     ],
+     "unit": "Hz"
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "200",
+      "250",
+      "315",
+      "400",
+      "500",
+      "630",
+      "800",
+      "1000",
+      "1250",
+      "1600",
+      "2000",
+      "2500",
+      "3150",
+      "4000",
+      "5000",
+      "6300",
+      "8000"
+     ],
+     "unit": "Hz"
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "0.5",
+      "1.0",
+      "2.0",
+      "4.0",
+      "8.0"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "200",
+      "250",
+      "315",
+      "400",
+      "500",
+      "630",
+      "800",
+      "1000",
+      "1250",
+      "1600",
+      "2000",
+      "2500",
+      "3150",
+      "4000",
+      "5000",
+      "6300",
+      "8000"
+     ],
+     "unit": "Hz"
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "0.5",
+      "1.0",
+      "2.0",
+      "4.0",
+      "8.0"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "2000",
+      "2500",
+      "3150",
+      "4000",
+      "5000",
+      "6300",
+      "8000",
+      "10000",
+      "12500",
+      "16000"
+     ],
+     "unit": "Hz"
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "2": {
+   "name": "SPECTRUM",
+   "parameters": [
+    "Band1",
+    "Band2",
+    "Band3",
+    "Band4",
+    "Band5",
+    "Band6",
+    "Band7",
+    "Band8",
+    "Q",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "0.5",
+      "1.0",
+      "2.0",
+      "4.0",
+      "8.0"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "3": {
+   "name": "ISOLATOR",
+   "parameters": [
+    "Low Level",
+    "Mid Level",
+    "High Level",
+    "Low AP Sw",
+    "Low AP Level",
+    "Mid AP Sw",
+    "Mid AP Level",
+    "Boost Sw",
+    "Boost Level",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": -60,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 64,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -60,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 64,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -60,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 64,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "4": {
+   "name": "LOW BOOST",
+   "parameters": [
+    "Boost Freq",
+    "Boost Gain",
+    "Boost Wid",
+    "Low Gain",
+    "High Gain",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "50",
+      "56",
+      "63",
+      "71",
+      "80",
+      "90",
+      "100",
+      "112",
+      "125"
+     ],
+     "unit": "Hz"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 12,
+     "dec": 0,
+     "unit": "dB"
+    },
+    {
+     "t": "list",
+     "items": [
+      "WIDE",
+      "MID",
+      "NARROW"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "5": {
+   "name": "SUPER FILTER",
+   "parameters": [
+    "Filt Type",
+    "Filt Slope",
+    "Filt Cutoff",
+    "Filt Reso",
+    "Filt Gain",
+    "Mod Switch",
+    "Mod Wave",
+    "Rate Sync",
+    "Rate Hz",
+    "Rate Note",
+    "Depth",
+    "Attack",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "LPF",
+      "BPF",
+      "HPF",
+      "NOTCH"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "-12",
+      "-24",
+      "-36"
+     ],
+     "unit": "dB"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 100,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 12,
+     "dec": 0,
+     "unit": "dB"
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "TRI",
+      "SQR",
+      "SIN",
+      "SAW1",
+      "SAW2"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "6": {
+   "name": "STEP FILTER",
+   "parameters": [
+    "Step 01",
+    "Step 02",
+    "Step 03",
+    "Step 04",
+    "Step 05",
+    "Step 06",
+    "Step 07",
+    "Step 08",
+    "Step 09",
+    "Step 10",
+    "Step 11",
+    "Step 12",
+    "Step 13",
+    "Step 14",
+    "Step 15",
+    "Step 16",
+    "Rate Sync",
+    "Rate Hz",
+    "Rate Note",
+    "Attack",
+    "Filt Type",
+    "Filt Slope",
+    "Filt Reso",
+    "Filt Gain",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "LPF",
+      "BPF",
+      "HPF",
+      "NOTCH"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "-12",
+      "-24",
+      "-36"
+     ],
+     "unit": "dB"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 12,
+     "dec": 0,
+     "unit": "dB"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "7": {
+   "name": "ENHANCER",
+   "parameters": [
+    "Sens",
+    "Mix",
+    "Low Gain",
+    "High Gain",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "8": {
+   "name": "AUTO WAH",
+   "parameters": [
+    "Mode",
+    "Manual",
+    "Peak",
+    "Sens",
+    "Polarity",
+    "Rate Sync",
+    "Rate Hz",
+    "Rate Note",
+    "Depth",
+    "Phase",
+    "Low Gain",
+    "High Gain",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "LPF",
+      "BPF"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "UP",
+      "DOWN"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 180,
+     "dec": 0,
+     "unit": "deg"
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "9": {
+   "name": "HUMANIZER",
+   "parameters": [
+    "Drive Sw",
+    "Drive",
+    "Vowel1",
+    "Vowel2",
+    "Rate Sync",
+    "Rate Hz",
+    "Rate Note",
+    "Depth",
+    "In Sync Sw",
+    "In Sync Thre",
+    "Manual",
+    "Low Gain",
+    "High Gain",
+    "Pan",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "a",
+      "e",
+      "i",
+      "o",
+      "u"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "a",
+      "e",
+      "i",
+      "o",
+      "u"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 100,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "pan"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "10": {
+   "name": "SPEAKER SIMULATOR",
+   "parameters": [
+    "Type",
+    "Mic Setting",
+    "Mic Level",
+    "Direct Level",
+    "Level"
+   ],
+   "values": [
+    null,
+    {
+     "t": "list",
+     "items": [
+      "1",
+      "2",
+      "3"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "11": {
+   "name": "PHASER",
+   "parameters": [
+    "Mode",
+    "Manual",
+    "Rate Sync",
+    "Rate Hz",
+    "Rate Note",
+    "Depth",
+    "Polarity",
+    "Resonance",
+    "Feedback",
+    "Mix",
+    "Low Gain",
+    "High Gain",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "4-STAGE",
+      "8-STAGE",
+      "12-STAGE"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "INVERSE",
+      "SYNCHRO"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "12": {
+   "name": "SMALL PHASER",
+   "parameters": [
+    "Rate",
+    "Color",
+    "Low Gain",
+    "High Gain",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 100,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "1",
+      "2"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "13": {
+   "name": "SCRIPT 90",
+   "parameters": [
+    "Speed",
+    "Depth",
+    "Low Gain",
+    "High Gain",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 100,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "14": {
+   "name": "STEP PHASER",
+   "parameters": [
+    "Mode",
+    "Manual",
+    "Rate Sync",
+    "Rate Hz",
+    "Rate Note",
+    "Depth",
+    "Polarity",
+    "Resonance",
+    "Feedback",
+    "S Rate Sync",
+    "S RateHz",
+    "S RateNote",
+    "Mix",
+    "Low Gain",
+    "High Gain",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "4-STAGE",
+      "8-STAGE",
+      "12-STAGE"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "INVERSE",
+      "SYNCHRO"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "15": {
+   "name": "MULTI STAGE PHASER",
+   "parameters": [
+    "Mode",
+    "Manual",
+    "Rate Sync",
+    "Rate Hz",
+    "Rate Note",
+    "Depth",
+    "Resonance",
+    "Mix",
+    "Pan",
+    "Low Gain",
+    "High Gain",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "4-STAGE",
+      "8-STAGE",
+      "12-STAGE",
+      "16-STAGE",
+      "20-STAGE",
+      "24-STAGE"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "pan"
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "16": {
+   "name": "INFINITE PHASER",
+   "parameters": [
+    "Mode",
+    "Speed",
+    "Resonance",
+    "Mix",
+    "Pan",
+    "Low Gain",
+    "High Gain",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -100,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 200,
+     "dec": 0,
+     "unit": "",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "pan"
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "17": {
+   "name": "RING MODULATOR",
+   "parameters": [
+    "Frequency",
+    "Sens",
+    "Polarity",
+    "Low Gain",
+    "High Gain",
+    "Balance",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "UP",
+      "DOWN"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "18": {
+   "name": "TREMOLO",
+   "parameters": [
+    "Mod Wave",
+    "Rate Sync",
+    "Rate Hz",
+    "Rate Note",
+    "Depth",
+    "Low Gain",
+    "High Gain",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "TRI",
+      "SQR",
+      "SIN",
+      "SAW1",
+      "SAW2",
+      "TRP"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "19": {
+   "name": "AUTO PAN",
+   "parameters": [
+    "Mod Wave",
+    "Rate Sync",
+    "Rate Hz",
+    "Rate Note",
+    "Depth",
+    "Low Gain",
+    "High Gain",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "TRI",
+      "SQR",
+      "SIN",
+      "SAW1",
+      "SAW2",
+      "TRP"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "20": {
+   "name": "SLICER",
+   "parameters": [
+    "Step 01",
+    "Step 02",
+    "Step 03",
+    "Step 04",
+    "Step 05",
+    "Step 06",
+    "Step 07",
+    "Step 08",
+    "Step 09",
+    "Step 10",
+    "Step 11",
+    "Step 12",
+    "Step 13",
+    "Step 14",
+    "Step 15",
+    "Step 16",
+    "Rate Sync",
+    "Rate Hz",
+    "Rate Note",
+    "Attack",
+    "In Sync Sw",
+    "In Sync Thre",
+    "Mode",
+    "Shuffle",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "LEGATO",
+      "SLASH"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "21": {
+   "name": "ROTARY",
+   "parameters": [
+    "Speed",
+    "Wf Slow",
+    "Wf Fast",
+    "Wf Accel",
+    "Wf Level",
+    "Tw Slow",
+    "Tw Fast",
+    "Tw Accel",
+    "Tw Level",
+    "Separation",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "SLOW",
+      "FAST"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 15,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 15,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "22": {
+   "name": "VK ROTARY",
+   "parameters": [
+    "Speed",
+    "Brake",
+    "Wf Slow",
+    "Wf Fast",
+    "Wf Trans Up",
+    "Wf Trans Dw",
+    "Wf Level",
+    "Tw Slow",
+    "Tw Fast",
+    "Tw Trans Up",
+    "Tw Trans Dw",
+    "Tw Level",
+    "Spread",
+    "Low Gain",
+    "High Gain",
+    "Level",
+    "OD Switch",
+    "OD Gain",
+    "OD Drive",
+    "OD Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "SLOW",
+      "FAST"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 10,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "23": {
+   "name": "CHORUS",
+   "parameters": [
+    "Filter Type",
+    "Cof Freq",
+    "Pre Delay",
+    "Rate Sync",
+    "Rate Hz",
+    "Rate Note",
+    "Depth",
+    "Phase",
+    "Low Gain",
+    "High Gain",
+    "Balance",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "LPF",
+      "HPF"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "200",
+      "250",
+      "315",
+      "400",
+      "500",
+      "630",
+      "800",
+      "1000",
+      "1250",
+      "1600",
+      "2000",
+      "2500",
+      "3150",
+      "4000",
+      "5000",
+      "6300",
+      "8000"
+     ],
+     "unit": "Hz"
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 180,
+     "dec": 0,
+     "unit": "deg"
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "24": {
+   "name": "FLANGER",
+   "parameters": [
+    "Filter Type",
+    "Cof Freq",
+    "Pre Delay",
+    "Rate Sync",
+    "Rate Hz",
+    "Rate Note",
+    "Depth",
+    "Phase",
+    "Feedback",
+    "Low Gain",
+    "High Gain",
+    "Balance",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "LPF",
+      "HPF"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "200",
+      "250",
+      "315",
+      "400",
+      "500",
+      "630",
+      "800",
+      "1000",
+      "1250",
+      "1600",
+      "2000",
+      "2500",
+      "3150",
+      "4000",
+      "5000",
+      "6300",
+      "8000"
+     ],
+     "unit": "Hz"
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 180,
+     "dec": 0,
+     "unit": "deg"
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "25": {
+   "name": "STEP FLANGER",
+   "parameters": [
+    "Filter Type",
+    "Cof Freq",
+    "Pre Delay",
+    "Rate Sync",
+    "Rate Hz",
+    "Rate Note",
+    "Depth",
+    "Phase",
+    "Feedback",
+    "S Rate Sync",
+    "S RateHz",
+    "S RateNote",
+    "Low Gain",
+    "High Gain",
+    "Balance",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "LPF",
+      "HPF"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "200",
+      "250",
+      "315",
+      "400",
+      "500",
+      "630",
+      "800",
+      "1000",
+      "1250",
+      "1600",
+      "2000",
+      "2500",
+      "3150",
+      "4000",
+      "5000",
+      "6300",
+      "8000"
+     ],
+     "unit": "Hz"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.1,
+     "rmin": 0,
+     "rmax": 1000,
+     "dec": 1,
+     "unit": "msec"
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 180,
+     "dec": 0,
+     "unit": "deg"
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "26": {
+   "name": "HEXA-CHORUS",
+   "parameters": [
+    "Pre Delay",
+    "Rate Sync",
+    "Rate Hz",
+    "Rate Note",
+    "Depth",
+    "Pre Delay Dev",
+    "Depth Dev",
+    "Pan Dev",
+    "Balance",
+    "Level"
+   ],
+   "values": [
+    null,
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 20,
+     "dec": 0,
+     "unit": ""
+    },
+    null,
+    {
+     "t": "lin",
+     "a": -20,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 40,
+     "dec": 0,
+     "unit": "",
+     "sign": true
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "27": {
+   "name": "TREMOLO CHORUS",
+   "parameters": [
+    "Pre Delay",
+    "Cho Sync",
+    "Cho Hz",
+    "Cho Note",
+    "CHO_DEPTH",
+    "Trm Sync",
+    "Trm Hz",
+    "Trm Note",
+    "Trm Separate",
+    "Trm Phase",
+    "Balance",
+    "Level"
+   ],
+   "values": [
+    null,
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 180,
+     "dec": 0,
+     "unit": "deg"
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "28": {
+   "name": "SPACE-D",
+   "parameters": [
+    "Pre Delay",
+    "Rate Sync",
+    "Rate Hz",
+    "Rate Note",
+    "Depth",
+    "Phase",
+    "Low Gain",
+    "High Gain",
+    "Balance",
+    "Level"
+   ],
+   "values": [
+    null,
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 180,
+     "dec": 0,
+     "unit": "deg"
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "29": {
+   "name": "OVERDRIVE",
+   "parameters": [
+    "Drive",
+    "Tone",
+    "Amp Switch",
+    "AmpType",
+    "Low Gain",
+    "High Gain",
+    "Pan",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "SMALL",
+      "BUILT-IN",
+      "2-STACK",
+      "3-STACK"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "pan"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "30": {
+   "name": "DISTORTION",
+   "parameters": [
+    "Drive",
+    "Tone",
+    "Amp Switch",
+    "AmpType",
+    "Low Gain",
+    "High Gain",
+    "Pan",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "SMALL",
+      "BUILT-IN",
+      "2-STACK",
+      "3-STACK"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "pan"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "31": {
+   "name": "T-SCREAM",
+   "parameters": [
+    "Distortion",
+    "Tone",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "32": {
+   "name": "GUITAR AMP SIMULATOR",
+   "parameters": [
+    "Pre Amp Sw",
+    "Type",
+    "Volume",
+    "Master",
+    "Gain",
+    "Bass",
+    "Middle",
+    "Treble",
+    "Presence",
+    "Bright",
+    "Speaker Sw",
+    "SpType",
+    "Mic Setting",
+    "Mic Level",
+    "Direct Level",
+    "Pan",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "LOW",
+      "MIDDLE",
+      "HIGH"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "1",
+      "2",
+      "3"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "pan"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "33": {
+   "name": "COMPRESSOR",
+   "parameters": [
+    "Attack",
+    "Release",
+    "Threshold",
+    "Knee",
+    "Ratio",
+    "Post Gain",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 124,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 124,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -60,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 60,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1:1",
+      "1.5:1",
+      "2:1",
+      "4:1",
+      "16:1",
+      "INF:1"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 18,
+     "dec": 0,
+     "unit": "dB"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "34": {
+   "name": "LIMITER",
+   "parameters": [
+    "Release",
+    "Threshold",
+    "Ratio",
+    "Post Gain",
+    "Low Gain",
+    "High Gain",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "1.5: 1",
+      "2: 1",
+      "4: 1",
+      "100: 1"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 18,
+     "dec": 0,
+     "unit": "dB"
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "35": {
+   "name": "SUSTAINER",
+   "parameters": [
+    "Sustain",
+    "Attack",
+    "Release",
+    "Post Gain",
+    "Low Gain",
+    "High Gain",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "36": {
+   "name": "GATE",
+   "parameters": [
+    "Threshold",
+    "Mode",
+    "Attack",
+    "Hold",
+    "Release",
+    "Balance",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "GATE",
+      "DUCK"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "37": {
+   "name": "DELAY",
+   "parameters": [
+    "Dly L Sync",
+    "Dly L Msec",
+    "Dly L Note",
+    "Dly R Sync",
+    "Dly R Msec",
+    "Dly R Note",
+    "Phase L",
+    "Phase R",
+    "Fbk Mode",
+    "Feedback",
+    "HF Damp",
+    "Low Gain",
+    "High Gain",
+    "Balance",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 1300,
+     "dec": 0,
+     "unit": "msec"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 1300,
+     "dec": 0,
+     "unit": "msec"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "NORMAL",
+      "INVERSE"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "NORMAL",
+      "INVERSE"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "NORMAL",
+      "CROSS"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "200",
+      "250",
+      "315",
+      "400",
+      "500",
+      "630",
+      "800",
+      "1000",
+      "1250",
+      "1600",
+      "2000",
+      "2500",
+      "3150",
+      "4000",
+      "5000",
+      "6300",
+      "8000",
+      "BYPASS"
+     ],
+     "unit": "Hz"
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "38": {
+   "name": "MODULATION DELAY",
+   "parameters": [
+    "Dly L Sync",
+    "Dly L Msec",
+    "Dly L Note",
+    "Dly R Sync",
+    "Dly R Msec",
+    "Dly R Note",
+    "Fbk Mode",
+    "Feedback",
+    "HF Damp",
+    "Rate Sync",
+    "Rate Hz",
+    "Rate Note",
+    "Depth",
+    "Phase",
+    "Low Gain",
+    "High Gain",
+    "Balance",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 1300,
+     "dec": 0,
+     "unit": "msec"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 1300,
+     "dec": 0,
+     "unit": "msec"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "NORMAL",
+      "CROSS"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "200",
+      "250",
+      "315",
+      "400",
+      "500",
+      "630",
+      "800",
+      "1000",
+      "1250",
+      "1600",
+      "2000",
+      "2500",
+      "3150",
+      "4000",
+      "5000",
+      "6300",
+      "8000",
+      "BYPASS"
+     ],
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 180,
+     "dec": 0,
+     "unit": "deg"
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "39": {
+   "name": "3TAP PAN DELAY",
+   "parameters": [
+    "Dly L Sync",
+    "Dly L Msec",
+    "Dly L Note",
+    "Dly R Sync",
+    "Dly R Msec",
+    "Dly R Note",
+    "Dly C Sync",
+    "Dly C Msec",
+    "Dly C Note",
+    "C Feedback",
+    "HF Damp",
+    "Left Level",
+    "Right Level",
+    "Center Level",
+    "Low Gain",
+    "High Gain",
+    "Balance",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 2600,
+     "dec": 0,
+     "unit": "msec"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 2600,
+     "dec": 0,
+     "unit": "msec"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 2600,
+     "dec": 0,
+     "unit": "msec"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "200",
+      "250",
+      "315",
+      "400",
+      "500",
+      "630",
+      "800",
+      "1000",
+      "1250",
+      "1600",
+      "2000",
+      "2500",
+      "3150",
+      "4000",
+      "5000",
+      "6300",
+      "8000",
+      "BYPASS"
+     ],
+     "unit": "Hz"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "40": {
+   "name": "4TAP PAN DELAY",
+   "parameters": [
+    "Dly 1 Sync",
+    "Dly 1 Msec",
+    "Dly 1 Note",
+    "Dly 2 Sync",
+    "Dly 2 Msec",
+    "Dly 2 Note",
+    "Dly 3 Sync",
+    "Dly 3 Msec",
+    "Dly 3 Note",
+    "Dly 4 Sync",
+    "Dly 4 Msec",
+    "Dly 4 Note",
+    "Dly 1 Fbk",
+    "HF Damp",
+    "Dly 1 Level",
+    "Dly 2 Level",
+    "Dly 3 Level",
+    "Dly 4 Level",
+    "Low Gain",
+    "High Gain",
+    "Balance",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 2600,
+     "dec": 0,
+     "unit": "msec"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 2600,
+     "dec": 0,
+     "unit": "msec"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 2600,
+     "dec": 0,
+     "unit": "msec"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 2600,
+     "dec": 0,
+     "unit": "msec"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "200",
+      "250",
+      "315",
+      "400",
+      "500",
+      "630",
+      "800",
+      "1000",
+      "1250",
+      "1600",
+      "2000",
+      "2500",
+      "3150",
+      "4000",
+      "5000",
+      "6300",
+      "8000",
+      "BYPASS"
+     ],
+     "unit": "Hz"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "41": {
+   "name": "MULTI TAP DELAY",
+   "parameters": [
+    "Dly 1 Sync",
+    "Dly 1 Msec",
+    "Dly 1 Note",
+    "Dly 2 Sync",
+    "Dly 2 Msec",
+    "Dly 2 Note",
+    "Dly 3 Sync",
+    "Dly 3 Msec",
+    "Dly 3 Note",
+    "Dly 4 Sync",
+    "Dly 4 Msec",
+    "Dly 4 Note",
+    "Dly 1 Fbk",
+    "HF Damp",
+    "Dly 1 Pan",
+    "Dly 2 Pan",
+    "Dly 3 Pan",
+    "Dly 4 Pan",
+    "Dly 1 Level",
+    "Dly 2 Level",
+    "Dly 3 Level",
+    "Dly 4 Level",
+    "Low Gain",
+    "High Gain",
+    "Balance",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 2600,
+     "dec": 0,
+     "unit": "msec"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 2600,
+     "dec": 0,
+     "unit": "msec"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 2600,
+     "dec": 0,
+     "unit": "msec"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 2600,
+     "dec": 0,
+     "unit": "msec"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "200",
+      "250",
+      "315",
+      "400",
+      "500",
+      "630",
+      "800",
+      "1000",
+      "1250",
+      "1600",
+      "2000",
+      "2500",
+      "3150",
+      "4000",
+      "5000",
+      "6300",
+      "8000",
+      "BYPASS"
+     ],
+     "unit": "Hz"
+    },
+    {
+     "t": "pan"
+    },
+    {
+     "t": "pan"
+    },
+    {
+     "t": "pan"
+    },
+    {
+     "t": "pan"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "42": {
+   "name": "REVERSE DELAY",
+   "parameters": [
+    "Threshold",
+    "Dly R Sync",
+    "Dly R Msec",
+    "Dly R Note",
+    "Dly R Fbk",
+    "Dly R HF",
+    "Dly R Pan",
+    "Dly R Level",
+    "Dly 1 Sync",
+    "Dly 1 Msec",
+    "Dly 1 Note",
+    "Dly 2 Sync",
+    "Dly 2 Msec",
+    "Dly 2 Note",
+    "Dly 3 Sync",
+    "Dly 3 Msec",
+    "Dly 3 Note",
+    "Dly 3 Fbk",
+    "Dly HF",
+    "Dly 1 Pan",
+    "Dly 2 Pan",
+    "Dly 1 Level",
+    "Dly 2 Level",
+    "Low Gain",
+    "High Gain",
+    "Balance",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 1300,
+     "dec": 0,
+     "unit": "msec"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "200",
+      "250",
+      "315",
+      "400",
+      "500",
+      "630",
+      "800",
+      "1000",
+      "1250",
+      "1600",
+      "2000",
+      "2500",
+      "3150",
+      "4000",
+      "5000",
+      "6300",
+      "8000",
+      "BYPASS"
+     ],
+     "unit": "Hz"
+    },
+    {
+     "t": "pan"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 1300,
+     "dec": 0,
+     "unit": "msec"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 1300,
+     "dec": 0,
+     "unit": "msec"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 1300,
+     "dec": 0,
+     "unit": "msec"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "200",
+      "250",
+      "315",
+      "400",
+      "500",
+      "630",
+      "800",
+      "1000",
+      "1250",
+      "1600",
+      "2000",
+      "2500",
+      "3150",
+      "4000",
+      "5000",
+      "6300",
+      "8000",
+      "BYPASS"
+     ],
+     "unit": "Hz"
+    },
+    {
+     "t": "pan"
+    },
+    {
+     "t": "pan"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "43": {
+   "name": "TIME CTRL DELAY",
+   "parameters": [
+    "Dly Sync",
+    "Dly Msec",
+    "Dly Note",
+    "Acceleration",
+    "Feedback",
+    "HF Damp",
+    "Low Gain",
+    "High Gain",
+    "Balance",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 1300,
+     "dec": 0,
+     "unit": "msec"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 15,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "200",
+      "250",
+      "315",
+      "400",
+      "500",
+      "630",
+      "800",
+      "1000",
+      "1250",
+      "1600",
+      "2000",
+      "2500",
+      "3150",
+      "4000",
+      "5000",
+      "6300",
+      "8000",
+      "BYPASS"
+     ],
+     "unit": "Hz"
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "44": {
+   "name": "TAPE ECHO",
+   "parameters": [
+    "Mode",
+    "Repeat Rate",
+    "Intensity",
+    "Bass",
+    "Treble",
+    "Head S Pan",
+    "Head M Pan",
+    "Head L Pan",
+    "Distortion",
+    "Wf Rate",
+    "Wf Depth",
+    "Echo Level",
+    "Direct Level",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "S",
+      "M",
+      "L",
+      "S+M",
+      "S+L",
+      "M+L",
+      "S+M+L"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "pan"
+    },
+    {
+     "t": "pan"
+    },
+    {
+     "t": "pan"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 5,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "45": {
+   "name": "LOFI COMPRESS",
+   "parameters": [
+    "Pre Filter",
+    "LoFi Type",
+    "Post Filter",
+    "Cutoff",
+    "Low Gain",
+    "High Gain",
+    "Balance",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "LPF",
+      "HPF"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "200",
+      "250",
+      "315",
+      "400",
+      "500",
+      "630",
+      "800",
+      "1000",
+      "1250",
+      "1600",
+      "2000",
+      "2500",
+      "3150",
+      "4000",
+      "5000",
+      "6300",
+      "8000"
+     ],
+     "unit": "Hz"
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "46": {
+   "name": "BIT CRUSHER",
+   "parameters": [
+    "Sample Rate",
+    "Bit Down",
+    "Filter",
+    "Low Gain",
+    "High Gain",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 20,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "47": {
+   "name": "PITCH SHIFTER",
+   "parameters": [
+    "Coarse",
+    "Fine",
+    "Dly Sync",
+    "Dly Msec",
+    "Dly Note",
+    "Feedback",
+    "Low Gain",
+    "High Gain",
+    "Balance",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": -24,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 36,
+     "dec": 0,
+     "unit": "semi",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -100,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 200,
+     "dec": 0,
+     "unit": "cent",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 1300,
+     "dec": 0,
+     "unit": "msec"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "48": {
+   "name": "2V PITCH SHIFTER",
+   "parameters": [
+    "P1Coarse",
+    "P1 Fine",
+    "P1 Dly Sync",
+    "P1 Dly Msec",
+    "P1 DlyNote",
+    "P1 Feedback",
+    "P1 Pan",
+    "P1 Level",
+    "P2Coarse",
+    "P2 Fine",
+    "P2 Dly Sync",
+    "P2 Dly Msec",
+    "P2 DlyNote",
+    "P2 Feedback",
+    "P2 Pan",
+    "P2 Level",
+    "Low Gain",
+    "High Gain",
+    "Balance",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": -24,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 36,
+     "dec": 0,
+     "unit": "semi",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -100,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 200,
+     "dec": 0,
+     "unit": "cent",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 1300,
+     "dec": 0,
+     "unit": "msec"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    {
+     "t": "pan"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -24,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 36,
+     "dec": 0,
+     "unit": "semi",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -100,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 200,
+     "dec": 0,
+     "unit": "cent",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 1300,
+     "dec": 0,
+     "unit": "msec"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    {
+     "t": "pan"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "49": {
+   "name": "OVERDRIVE → CHORUS",
+   "parameters": [
+    "OD Drive",
+    "OD Pan",
+    "Cho PreDly",
+    "Cho Sync",
+    "Cho Hz",
+    "Cho Note",
+    "Cho Depth",
+    "Cho Bal",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "pan"
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "50": {
+   "name": "OVERDRIVE → FLANGER",
+   "parameters": [
+    "OD Drive",
+    "OD Pan",
+    "Flg PreDly",
+    "Flg Sync",
+    "Flg Hz",
+    "Flg Note",
+    "Flg Depth",
+    "Flg Fbk",
+    "Flg Bal",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "pan"
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "51": {
+   "name": "OVERDRIVE → DELAY",
+   "parameters": [
+    "OD Drive",
+    "OD Pan",
+    "Dly Sync",
+    "Dly Msec",
+    "Dly Note",
+    "Dly Fbk",
+    "Dly HF",
+    "Dly Bal",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "pan"
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 2600,
+     "dec": 0,
+     "unit": "msec"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "200",
+      "250",
+      "315",
+      "400",
+      "500",
+      "630",
+      "800",
+      "1000",
+      "1250",
+      "1600",
+      "2000",
+      "2500",
+      "3150",
+      "4000",
+      "5000",
+      "6300",
+      "8000",
+      "BYPASS"
+     ],
+     "unit": "Hz"
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "52": {
+   "name": "DISTORTION → CHORUS",
+   "parameters": [
+    "Dist Drive",
+    "Dist Pan",
+    "Cho PreDly",
+    "Cho Sync",
+    "Cho Hz",
+    "Cho Note",
+    "Cho Depth",
+    "Cho Bal",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "pan"
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "53": {
+   "name": "DISTORTION → FLANGER",
+   "parameters": [
+    "Dist Drive",
+    "Dist Pan",
+    "Flg PreDly",
+    "Flg Sync",
+    "Flg Hz",
+    "Flg Note",
+    "Flg Depth",
+    "Flg Fbk",
+    "Flg Bal",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "pan"
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "54": {
+   "name": "DISTORTION → DELAY",
+   "parameters": [
+    "Dist Drive",
+    "Dist Pan",
+    "Dly Sync",
+    "Dly Msec",
+    "Dly Note",
+    "Dly Fbk",
+    "Dly HF",
+    "Dly Bal",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "pan"
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 2600,
+     "dec": 0,
+     "unit": "msec"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "200",
+      "250",
+      "315",
+      "400",
+      "500",
+      "630",
+      "800",
+      "1000",
+      "1250",
+      "1600",
+      "2000",
+      "2500",
+      "3150",
+      "4000",
+      "5000",
+      "6300",
+      "8000",
+      "BYPASS"
+     ],
+     "unit": "Hz"
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "55": {
+   "name": "OD/DS → TWAH",
+   "parameters": [
+    "Drive Switch",
+    "Type",
+    "Drive",
+    "Tone",
+    "Amp Switch",
+    "AmpType",
+    "TWah Switch",
+    "TWah Mode",
+    "TWah Polar",
+    "TWah Sens",
+    "TWah Manual",
+    "TWah Peak",
+    "TWah Bal",
+    "Low Gain",
+    "High Gain",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OVERDRIVE",
+      "DISTORTION"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "SMALL",
+      "BUILT-IN",
+      "2-STACK",
+      "3-STACK"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "LPF",
+      "BPF"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "DOWN",
+      "UP"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "56": {
+   "name": "OD/DS → AWAH",
+   "parameters": [
+    "Drive Switch",
+    "Type",
+    "Drive",
+    "Tone",
+    "Amp Switch",
+    "AmpType",
+    "AWah Switch",
+    "AWah Mode",
+    "AWah Manual",
+    "AWah Peak",
+    "AWah Sync",
+    "AWah Hz",
+    "AWah Hz",
+    "AWah Depth",
+    "AWah Bal",
+    "Low Gain",
+    "High Gain",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OVERDRIVE",
+      "DISTORTION"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "SMALL",
+      "BUILT-IN",
+      "2-STACK",
+      "3-STACK"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "LPF",
+      "BPF"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    null,
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "57": {
+   "name": "GTAMPSIM → CHORUS",
+   "parameters": [
+    "Pre Amp Sw",
+    "Type",
+    "Volume",
+    "Master",
+    "Gain",
+    "Bass",
+    "Middle",
+    "Treble",
+    "Speaker Sw",
+    "SpType",
+    "Cho Switch",
+    "Cho PreDly",
+    "Cho Hz",
+    "Cho Depth",
+    "Cho Bal",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "LOW",
+      "MIDDLE",
+      "HIGH"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "58": {
+   "name": "GTAMPSIM → FLNGR",
+   "parameters": [
+    "Pre Amp Sw",
+    "Type",
+    "Volume",
+    "Master",
+    "Gain",
+    "Bass",
+    "Middle",
+    "Treble",
+    "Speaker Sw",
+    "SpType",
+    "Flg Switch",
+    "Flg PreDly",
+    "Flg Hz",
+    "Flg Depth",
+    "Flg Fbk",
+    "Flg Bal",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "LOW",
+      "MIDDLE",
+      "HIGH"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "59": {
+   "name": "GTAMPSIM → PHASER",
+   "parameters": [
+    "Pre Amp Sw",
+    "Type",
+    "Volume",
+    "Master",
+    "Gain",
+    "Bass",
+    "Middle",
+    "Treble",
+    "Speaker Sw",
+    "SpType",
+    "Phs Switch",
+    "Phs Hz",
+    "Phs Manual",
+    "Phs Depth",
+    "Phs Reso",
+    "Phs Mix",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "LOW",
+      "MIDDLE",
+      "HIGH"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "60": {
+   "name": "GTAMPSIM → DELAY",
+   "parameters": [
+    "Pre Amp Sw",
+    "Type",
+    "Volume",
+    "Master",
+    "Gain",
+    "Bass",
+    "Middle",
+    "Treble",
+    "Speaker Sw",
+    "SpType",
+    "Dly Switch",
+    "Dly Time",
+    "Dly Fbk",
+    "Dly HF",
+    "Dly Bal",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "LOW",
+      "MIDDLE",
+      "HIGH"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 1300,
+     "dec": 0,
+     "unit": "msec"
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "200",
+      "250",
+      "315",
+      "400",
+      "500",
+      "630",
+      "800",
+      "1000",
+      "1250",
+      "1600",
+      "2000",
+      "2500",
+      "3150",
+      "4000",
+      "5000",
+      "6300",
+      "8000",
+      "BYPASS"
+     ],
+     "unit": "Hz"
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "61": {
+   "name": "EP → TREMOLO",
+   "parameters": [
+    "Type",
+    "Bass",
+    "Treble",
+    "Trm Switch",
+    "Trm Sync",
+    "Trm Hz",
+    "Trm Note",
+    "Trm Depth",
+    "Trm Duty",
+    "Sp Type",
+    "OD Switch",
+    "OD Gain",
+    "OD Drive",
+    "Level"
+   ],
+   "values": [
+    null,
+    {
+     "t": "lin",
+     "a": -50,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 100,
+     "dec": 0,
+     "unit": "",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -50,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 100,
+     "dec": 0,
+     "unit": "",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -10,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 20,
+     "dec": 0,
+     "unit": "",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "LINE",
+      "OLD",
+      "NEW",
+      "WURLY",
+      "TWIN"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "62": {
+   "name": "EP → CHORUS",
+   "parameters": [
+    "Type",
+    "Bass",
+    "Treble",
+    "Cho Switch",
+    "Cho PreDly",
+    "Cho Sync",
+    "Cho Hz",
+    "Cho Note",
+    "Cho Depth",
+    "Cho Bal",
+    "Sp Type",
+    "OD Switch",
+    "OD Gain",
+    "OD Drive",
+    "Level"
+   ],
+   "values": [
+    null,
+    {
+     "t": "lin",
+     "a": -50,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 100,
+     "dec": 0,
+     "unit": "",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -50,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 100,
+     "dec": 0,
+     "unit": "",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "list",
+     "items": [
+      "LINE",
+      "OLD",
+      "NEW",
+      "WURLY",
+      "TWIN"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "63": {
+   "name": "EP → FLANGER",
+   "parameters": [
+    "Type",
+    "Bass",
+    "Treble",
+    "Flg Switch",
+    "Flg PreDly",
+    "Flg Sync",
+    "Flg Hz",
+    "Flg Note",
+    "Flg Depth",
+    "Flg Fbk",
+    "Flg Bal",
+    "Sp Type",
+    "OD Switch",
+    "OD Gain",
+    "OD Drive",
+    "Level"
+   ],
+   "values": [
+    null,
+    {
+     "t": "lin",
+     "a": -50,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 100,
+     "dec": 0,
+     "unit": "",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -50,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 100,
+     "dec": 0,
+     "unit": "",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "list",
+     "items": [
+      "LINE",
+      "OLD",
+      "NEW",
+      "WURLY",
+      "TWIN"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "64": {
+   "name": "EP → PHASER",
+   "parameters": [
+    "Type",
+    "Bass",
+    "Treble",
+    "Phs Switch",
+    "Phs Sync",
+    "Phs Hz",
+    "Phs Note",
+    "Phs Manual",
+    "Phs Depth",
+    "Phs Reso",
+    "Phs Mix",
+    "Sp Type",
+    "OD Switch",
+    "OD Gain",
+    "OD Drive",
+    "Level"
+   ],
+   "values": [
+    null,
+    {
+     "t": "lin",
+     "a": -50,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 100,
+     "dec": 0,
+     "unit": "",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -50,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 100,
+     "dec": 0,
+     "unit": "",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "LINE",
+      "OLD",
+      "NEW",
+      "WURLY",
+      "TWIN"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "65": {
+   "name": "EP → DELAY",
+   "parameters": [
+    "Type",
+    "Bass",
+    "Treble",
+    "Dly Switch",
+    "Dly Sync",
+    "Dly Msec",
+    "Dly Note",
+    "Dly Accel",
+    "Dly Fbk",
+    "Dly HF",
+    "Dly Bal",
+    "Sp Type",
+    "OD Switch",
+    "OD Gain",
+    "OD Drive",
+    "Level"
+   ],
+   "values": [
+    null,
+    {
+     "t": "lin",
+     "a": -50,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 100,
+     "dec": 0,
+     "unit": "",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -50,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 100,
+     "dec": 0,
+     "unit": "",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 1300,
+     "dec": 0,
+     "unit": "msec"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 15,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "200",
+      "250",
+      "315",
+      "400",
+      "500",
+      "630",
+      "800",
+      "1000",
+      "1250",
+      "1600",
+      "2000",
+      "2500",
+      "3150",
+      "4000",
+      "5000",
+      "6300",
+      "8000",
+      "BYPASS"
+     ],
+     "unit": "Hz"
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "list",
+     "items": [
+      "LINE",
+      "OLD",
+      "NEW",
+      "WURLY",
+      "TWIN"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "66": {
+   "name": "ENHANCER → CHORUS",
+   "parameters": [
+    "Enh Sens",
+    "Enh Mix",
+    "Cho PreDly",
+    "Cho Sync",
+    "Cho Hz",
+    "Cho Note",
+    "Cho Depth",
+    "Cho Bal",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "67": {
+   "name": "ENHANCER → FLNGR",
+   "parameters": [
+    "Enh Sens",
+    "Enh Mix",
+    "Flg PreDly",
+    "Flg Sync",
+    "Flg Hz",
+    "Flg Note",
+    "FLG_DEPTH",
+    "Flg Fbk",
+    "Flg Bal",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "68": {
+   "name": "ENHANCER → DELAY",
+   "parameters": [
+    "Enh Sens",
+    "Enh Mix",
+    "Dly Sync",
+    "Dly Msec",
+    "Dly Note",
+    "Dly Fbk",
+    "Dly HF",
+    "Dly Bal",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 2600,
+     "dec": 0,
+     "unit": "msec"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "200",
+      "250",
+      "315",
+      "400",
+      "500",
+      "630",
+      "800",
+      "1000",
+      "1250",
+      "1600",
+      "2000",
+      "2500",
+      "3150",
+      "4000",
+      "5000",
+      "6300",
+      "8000",
+      "BYPASS"
+     ],
+     "unit": "Hz"
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "69": {
+   "name": "CHORUS → DELAY",
+   "parameters": [
+    "Cho PreDly",
+    "Cho Sync",
+    "Cho Hz",
+    "Cho Note",
+    "Cho Depth",
+    "Cho Bal",
+    "Dly Sync",
+    "Dly Msec",
+    "Dly Note",
+    "Dly Fbk",
+    "Dly HF",
+    "Dly Bal",
+    "Level"
+   ],
+   "values": [
+    null,
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 2600,
+     "dec": 0,
+     "unit": "msec"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "200",
+      "250",
+      "315",
+      "400",
+      "500",
+      "630",
+      "800",
+      "1000",
+      "1250",
+      "1600",
+      "2000",
+      "2500",
+      "3150",
+      "4000",
+      "5000",
+      "6300",
+      "8000",
+      "BYPASS"
+     ],
+     "unit": "Hz"
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "70": {
+   "name": "FLANGER → DELAY",
+   "parameters": [
+    "Flg PreDly",
+    "Flg Sync",
+    "Flg Hz",
+    "Flg Note",
+    "Flg Depth",
+    "Flg Fbk",
+    "Flg Bal",
+    "Dly Sync",
+    "Dly Msec",
+    "Dly Note",
+    "Dly Fbk",
+    "Dly HF",
+    "Dly Bal",
+    "Level"
+   ],
+   "values": [
+    null,
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 2600,
+     "dec": 0,
+     "unit": "msec"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "200",
+      "250",
+      "315",
+      "400",
+      "500",
+      "630",
+      "800",
+      "1000",
+      "1250",
+      "1600",
+      "2000",
+      "2500",
+      "3150",
+      "4000",
+      "5000",
+      "6300",
+      "8000",
+      "BYPASS"
+     ],
+     "unit": "Hz"
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "71": {
+   "name": "CHORUS → FLANGER",
+   "parameters": [
+    "Cho PreDly",
+    "Cho Sync",
+    "Cho Hz",
+    "Cho Note",
+    "Cho Depth",
+    "Cho Bal",
+    "Flg PreDly",
+    "Flg Sync",
+    "Flg Hz",
+    "Flg Note",
+    "Flg Depth",
+    "Flg Fbk",
+    "Flg Bal",
+    "Level"
+   ],
+   "values": [
+    null,
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "bal"
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "72": {
+   "name": "CE-1 (Chorus)",
+   "parameters": [
+    "Intensity",
+    "Low Gain",
+    "High Gain",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "73": {
+   "name": "SBF-325 (Flanger)",
+   "parameters": [
+    "Mode",
+    "Rate Sync",
+    "Rate Hz",
+    "Rate Note",
+    "Depth",
+    "Manual",
+    "Feedback",
+    "R Mod Phase",
+    "L Phase",
+    "R Phase",
+    "Level"
+   ],
+   "values": [
+    null,
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "NORM",
+      "INV"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "NORM",
+      "INV"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "NORM",
+      "INV"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "74": {
+   "name": "SDD-320 (DIMENSION D)",
+   "parameters": [
+    "Mode",
+    "Low Gain",
+    "High Gain",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "1+4",
+      "2+4",
+      "3+4"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "75": {
+   "name": "2TAP PAN DELAY",
+   "parameters": [
+    "Dly Sync",
+    "Dly Msec",
+    "Dly Note",
+    "Dly Fbk",
+    "Dly HF",
+    "Dly 1 Pan",
+    "Dly 2 Pan",
+    "Dly 1 Level",
+    "Dly 2 Level",
+    "Low Gain",
+    "High Gain",
+    "Balance",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 2600,
+     "dec": 0,
+     "unit": "msec"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "200",
+      "250",
+      "315",
+      "400",
+      "500",
+      "630",
+      "800",
+      "1000",
+      "1250",
+      "1600",
+      "2000",
+      "2500",
+      "3150",
+      "4000",
+      "5000",
+      "6300",
+      "8000",
+      "BYPASS"
+     ],
+     "unit": "Hz"
+    },
+    {
+     "t": "pan"
+    },
+    {
+     "t": "pan"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -15,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "76": {
+   "name": "TRANSIENT",
+   "parameters": [
+    "Attack",
+    "Release",
+    "Out Gain",
+    "Sens",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": -50,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 100,
+     "dec": 0,
+     "unit": "",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -50,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 100,
+     "dec": 0,
+     "unit": "",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": -24,
+     "rmax": 12,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "LOW",
+      "MID",
+      "HIGH"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "77": {
+   "name": "MID-SIDE EQ",
+   "parameters": [
+    "M EQ Switch",
+    "M In G",
+    "M Low F",
+    "M Low G",
+    "M Mid1 F",
+    "M Mid1G",
+    "M Mid1 Q",
+    "M Mid2 F",
+    "M Mid2G",
+    "M Mid2 Q",
+    "M Mid3 F",
+    "M Mid3G",
+    "M Mid3 Q",
+    "M High F",
+    "M HighG",
+    "S EQ Switch",
+    "S In G",
+    "S Low F",
+    "S Low G",
+    "S Mid1 F",
+    "S Mid1G",
+    "S Mid1 Q",
+    "S Mid2 F",
+    "S Mid2G",
+    "S Mid2 Q",
+    "S Mid3 F",
+    "S Mid3G",
+    "S Mid3 Q",
+    "S High F",
+    "S HighG",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "20",
+      "25",
+      "31",
+      "40",
+      "50",
+      "63",
+      "80",
+      "100",
+      "125",
+      "160",
+      "200",
+      "250",
+      "315",
+      "400"
+     ],
+     "unit": "Hz"
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "200",
+      "250",
+      "315",
+      "400",
+      "500",
+      "630",
+      "800",
+      "1000",
+      "1250",
+      "1600",
+      "2000",
+      "2500",
+      "3150",
+      "4000",
+      "5000",
+      "6300",
+      "8000"
+     ],
+     "unit": "Hz"
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "0.5",
+      "1.0",
+      "2.0",
+      "4.0",
+      "8.0"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "200",
+      "250",
+      "315",
+      "400",
+      "500",
+      "630",
+      "800",
+      "1000",
+      "1250",
+      "1600",
+      "2000",
+      "2500",
+      "3150",
+      "4000",
+      "5000",
+      "6300",
+      "8000"
+     ],
+     "unit": "Hz"
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "0.5",
+      "1.0",
+      "2.0",
+      "4.0",
+      "8.0"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "200",
+      "250",
+      "315",
+      "400",
+      "500",
+      "630",
+      "800",
+      "1000",
+      "1250",
+      "1600",
+      "2000",
+      "2500",
+      "3150",
+      "4000",
+      "5000",
+      "6300",
+      "8000"
+     ],
+     "unit": "Hz"
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "0.5",
+      "1.0",
+      "2.0",
+      "4.0",
+      "8.0"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "2000",
+      "2500",
+      "3150",
+      "4000",
+      "5000",
+      "6300",
+      "8000",
+      "10000",
+      "12500",
+      "16000"
+     ],
+     "unit": "Hz"
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "20",
+      "25",
+      "31",
+      "40",
+      "50",
+      "63",
+      "80",
+      "100",
+      "125",
+      "160",
+      "200",
+      "250",
+      "315",
+      "400"
+     ],
+     "unit": "Hz"
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "200",
+      "250",
+      "315",
+      "400",
+      "500",
+      "630",
+      "800",
+      "1000",
+      "1250",
+      "1600",
+      "2000",
+      "2500",
+      "3150",
+      "4000",
+      "5000",
+      "6300",
+      "8000"
+     ],
+     "unit": "Hz"
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "0.5",
+      "1.0",
+      "2.0",
+      "4.0",
+      "8.0"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "200",
+      "250",
+      "315",
+      "400",
+      "500",
+      "630",
+      "800",
+      "1000",
+      "1250",
+      "1600",
+      "2000",
+      "2500",
+      "3150",
+      "4000",
+      "5000",
+      "6300",
+      "8000"
+     ],
+     "unit": "Hz"
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "0.5",
+      "1.0",
+      "2.0",
+      "4.0",
+      "8.0"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "200",
+      "250",
+      "315",
+      "400",
+      "500",
+      "630",
+      "800",
+      "1000",
+      "1250",
+      "1600",
+      "2000",
+      "2500",
+      "3150",
+      "4000",
+      "5000",
+      "6300",
+      "8000"
+     ],
+     "unit": "Hz"
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "0.5",
+      "1.0",
+      "2.0",
+      "4.0",
+      "8.0"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "2000",
+      "2500",
+      "3150",
+      "4000",
+      "5000",
+      "6300",
+      "8000",
+      "10000",
+      "12500",
+      "16000"
+     ],
+     "unit": "Hz"
+    },
+    null,
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "78": {
+   "name": "MID-SIDE COMP",
+   "parameters": [
+    "M Comp Sw",
+    "M Attack",
+    "M Release",
+    "M Thres",
+    "M Knee",
+    "M Ratio",
+    "M Gain",
+    "S Comp Sw",
+    "S Attack",
+    "S Release",
+    "S Thres",
+    "S Knee",
+    "S Ratio",
+    "S Gain",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 124,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 124,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -60,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 60,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1: 1",
+      "1.5: 1",
+      "2: 1",
+      "4: 1",
+      "16: 1",
+      "INF: 1"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 124,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 124,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -60,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 60,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 30,
+     "dec": 0,
+     "unit": "dB"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1: 1",
+      "1.5: 1",
+      "2: 1",
+      "4: 1",
+      "16: 1",
+      "INF: 1"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 18,
+     "dec": 0,
+     "unit": "dB"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "79": {
+   "name": "TONE FATTENER",
+   "parameters": [
+    "Odd Level",
+    "Even Level",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 400,
+     "dec": 0,
+     "unit": "%"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 400,
+     "dec": 0,
+     "unit": "%"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "80": {
+   "name": "M/S DELAY (Mid-Side Delay)",
+   "parameters": [
+    "MD Level",
+    "MD Mode",
+    "MD Tm Sync",
+    "MD. Time",
+    "MDTime Nt",
+    "MD Feedback",
+    "MD HFDamp",
+    "MD1 Pan",
+    "MD2 Pan",
+    "MD3 Pan",
+    "MD4 Pan",
+    "SD Level",
+    "SD Mode",
+    "SD Tm Sync",
+    "SD Time",
+    "SDTime Nt",
+    "SD Feedback",
+    "SD HFDamp",
+    "SD1 Pan",
+    "SD2 Pan",
+    "SD3 Pan",
+    "SD4 Pan",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "2TAP",
+      "3TAP",
+      "4TAP"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 1300,
+     "dec": 0,
+     "unit": ""
+    },
+    null,
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "200",
+      "250",
+      "315",
+      "400",
+      "500",
+      "630",
+      "800",
+      "1000",
+      "1250",
+      "1600",
+      "2000",
+      "2500",
+      "3150",
+      "4000",
+      "5000",
+      "6300",
+      "8000",
+      "BYPASS"
+     ],
+     "unit": "Hz"
+    },
+    {
+     "t": "pan"
+    },
+    {
+     "t": "pan"
+    },
+    {
+     "t": "pan"
+    },
+    {
+     "t": "pan"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "2TAP",
+      "3TAP",
+      "4TAP"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 1300,
+     "dec": 0,
+     "unit": ""
+    },
+    null,
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "200",
+      "250",
+      "315",
+      "400",
+      "500",
+      "630",
+      "800",
+      "1000",
+      "1250",
+      "1600",
+      "2000",
+      "2500",
+      "3150",
+      "4000",
+      "5000",
+      "6300",
+      "8000",
+      "BYPASS"
+     ],
+     "unit": "Hz"
+    },
+    {
+     "t": "pan"
+    },
+    {
+     "t": "pan"
+    },
+    {
+     "t": "pan"
+    },
+    {
+     "t": "pan"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "81": {
+   "name": "EP AMP SIM (RD EP Amp Simulator)",
+   "parameters": [
+    "Bass",
+    "Treble",
+    "Tremolo Sw",
+    "Type",
+    "Speed Sync",
+    "Speed",
+    "Speed Nt",
+    "Depth",
+    "Shape",
+    "AMP",
+    "Speaker",
+    "Drive",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": -50,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 100,
+     "dec": 0,
+     "unit": "",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": -50,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 100,
+     "dec": 0,
+     "unit": "",
+     "sign": true
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    null,
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 20,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "LINE",
+      "OLD",
+      "NEW",
+      "WURLY",
+      "TWIN"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "82": {
+   "name": "DJFX LOOPER",
+   "parameters": [
+    "Length",
+    "Speed",
+    "Loop Sw",
+    "Level"
+   ],
+   "values": [
+    null,
+    null,
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "83": {
+   "name": "BPM LOOPER",
+   "parameters": [
+    "Length",
+    "Rate Sync",
+    "Rate",
+    "Rate Note",
+    "Timing",
+    "Lenth",
+    "Loop Mode",
+    "Level"
+   ],
+   "values": [
+    null,
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 8,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 8,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "AUTO",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "84": {
+   "name": "SATURATOR",
+   "parameters": [
+    "Pre Type",
+    "Pre Freq",
+    "Pre Gain",
+    "Drive",
+    "Post1 Type",
+    "Post1Frq",
+    "Post1Gain",
+    "Post2 Type",
+    "Post2Frq",
+    "Post2Gain",
+    "Post3 Type",
+    "Post3Frq",
+    "Post3Gain",
+    "Post3 Q",
+    "Sense",
+    "PostGain",
+    "Balance",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "THRU",
+      "LPF",
+      "HPF",
+      "LSV",
+      "HSV"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.1,
+     "rmin": -240,
+     "rmax": 240,
+     "dec": 1,
+     "unit": "dB"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.1,
+     "rmin": 0,
+     "rmax": 480,
+     "dec": 1,
+     "unit": "dB"
+    },
+    {
+     "t": "list",
+     "items": [
+      "THRU",
+      "LPF",
+      "HPF",
+      "LSV",
+      "HSV"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.1,
+     "rmin": -240,
+     "rmax": 240,
+     "dec": 1,
+     "unit": "dB"
+    },
+    {
+     "t": "list",
+     "items": [
+      "THRU",
+      "LPF",
+      "HPF",
+      "LSV",
+      "HSV"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.1,
+     "rmin": -240,
+     "rmax": 240,
+     "dec": 1,
+     "unit": "dB"
+    },
+    {
+     "t": "list",
+     "items": [
+      "THRU",
+      "LPF",
+      "HPF",
+      "BPF",
+      "PKG"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.1,
+     "rmin": -240,
+     "rmax": 240,
+     "dec": 1,
+     "unit": "dB"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.1,
+     "rmin": 5,
+     "rmax": 160,
+     "dec": 1,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.1,
+     "rmin": -600,
+     "rmax": 0,
+     "dec": 1,
+     "unit": "dB"
+    },
+    null,
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "85": {
+   "name": "W SATURATOR (Worm Saturator)",
+   "parameters": [
+    "LowFreq",
+    "LowGain",
+    "Hi Slope",
+    "Hi Freq",
+    "Pre1 Type",
+    "Pre1Freq",
+    "Pre1Gain",
+    "Drive",
+    "Post1 Type",
+    "Post1Frq",
+    "Post1Gain",
+    "Post2 Type",
+    "Post2Frq",
+    "Post2Gain",
+    "Post3 Type",
+    "Post3Frq",
+    "Post3Gain",
+    "Post3 Q",
+    "Sense",
+    "PostGain",
+    "Balance",
+    "Level"
+   ],
+   "values": [
+    null,
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.1,
+     "rmin": -240,
+     "rmax": 240,
+     "dec": 1,
+     "unit": "dB"
+    },
+    {
+     "t": "list",
+     "items": [
+      "THRU",
+      "-12dB",
+      "-24dB"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "THRU",
+      "LPF",
+      "HPF",
+      "LSV",
+      "HSV"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.1,
+     "rmin": -240,
+     "rmax": 240,
+     "dec": 1,
+     "unit": "dB"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.1,
+     "rmin": 0,
+     "rmax": 480,
+     "dec": 1,
+     "unit": "dB"
+    },
+    {
+     "t": "list",
+     "items": [
+      "THRU",
+      "LPF",
+      "HPF",
+      "LSV",
+      "HSV"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.1,
+     "rmin": -240,
+     "rmax": 240,
+     "dec": 1,
+     "unit": "dB"
+    },
+    {
+     "t": "list",
+     "items": [
+      "THRU",
+      "LPF",
+      "HPF",
+      "LSV",
+      "HSV"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.1,
+     "rmin": -240,
+     "rmax": 240,
+     "dec": 1,
+     "unit": "dB"
+    },
+    {
+     "t": "list",
+     "items": [
+      "THRU",
+      "LPF",
+      "HPF",
+      "BPF",
+      "PKG"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.1,
+     "rmin": -240,
+     "rmax": 240,
+     "dec": 1,
+     "unit": "dB"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.1,
+     "rmin": 5,
+     "rmax": 160,
+     "dec": 1,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.1,
+     "rmin": -600,
+     "rmax": 0,
+     "dec": 1,
+     "unit": "dB"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.1,
+     "rmin": -480,
+     "rmax": 120,
+     "dec": 1,
+     "unit": "dB"
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "86": {
+   "name": "FUZZ",
+   "parameters": [
+    "Drive",
+    "Tone",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "87": {
+   "name": "JUNO-106 CHORUS",
+   "parameters": [
+    "Mode",
+    "Noise Lv",
+    "Balance",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "I",
+      "II",
+      "I+II",
+      "JX I",
+      "JX II"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "bal"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "88": {
+   "name": "MM FILTER (Multi-mode Filter)",
+   "parameters": [
+    "Type",
+    "Tone",
+    "Color",
+    "Slope",
+    "Gain",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "LPF/HPF",
+      "LPF",
+      "HPF",
+      "BPF"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 255,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 255,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "-12",
+      "-24",
+      "-36"
+     ],
+     "unit": "dB"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 12,
+     "dec": 0,
+     "unit": "dB"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "89": {
+   "name": "HMS DISTORT (HMS Distortion)",
+   "parameters": [
+    "Dist",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "90": {
+   "name": "SCRIPT 100",
+   "parameters": [
+    "Rate Sync",
+    "Rate",
+    "Rate Note",
+    "Duty",
+    "Min",
+    "Max",
+    "Manual Sw",
+    "Manual",
+    "Resonance",
+    "Mix",
+    "Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.05,
+     "rmin": 1,
+     "rmax": 200,
+     "dec": 2,
+     "unit": "Hz"
+    },
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": -50,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 100,
+     "dec": 0,
+     "unit": "",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 100,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 100,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 100,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 66,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  }
+ },
+ "chorus": {
+  "0": {
+   "name": "OFF",
+   "parameters": [],
+   "values": []
+  },
+  "1": {
+   "name": "CHORUS",
+   "parameters": [
+    "Rate",
+    "Depth",
+    "Feedback"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "2": {
+   "name": "CE-1",
+   "parameters": [
+    "Intensity"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "3": {
+   "name": "SDD-320",
+   "parameters": [
+    "Mode"
+   ],
+   "values": [
+    null
+   ]
+  },
+  "4": {
+   "name": "DELAY",
+   "parameters": [
+    "Dly Sync",
+    "Dly Msec",
+    "Dly Note",
+    "Feedback",
+    "HF Damp"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    null
+   ]
+  },
+  "5": {
+   "name": "T-CTRL DELAY",
+   "parameters": [
+    "Dly Sync",
+    "Dly Msec",
+    "Dly Note",
+    "Acceleration",
+    "Feedback",
+    "HF Damp"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 15,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    null
+   ]
+  },
+  "6": {
+   "name": "DELAY → TREMOLO",
+   "parameters": [
+    "Input",
+    "Dly Sync",
+    "Dly Msec",
+    "Dly Note",
+    "Feedback",
+    "HF Damp",
+    "Trm Switch",
+    "Trm ModWave",
+    "Trm Sync",
+    "Trm Hz",
+    "Trm Note",
+    "Trm Depth"
+   ],
+   "values": [
+    null,
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "7": {
+   "name": "2TAP PAN DELAY",
+   "parameters": [
+    "Dly Sync",
+    "Dly Msec",
+    "Dly Note",
+    "Feedback",
+    "HF Damp",
+    "Dly 1 Pan",
+    "Dly 2 Pan",
+    "Dly 1 Level",
+    "Dly 2 Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    null,
+    {
+     "t": "pan"
+    },
+    {
+     "t": "pan"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "8": {
+   "name": "3TAP PAN DELAY",
+   "parameters": [
+    "Dly Sync",
+    "Dly Msec",
+    "Dly Note",
+    "Feedback",
+    "HF Damp",
+    "Dly 1 Pan",
+    "Dly 2 Pan",
+    "Dly 3 Pan",
+    "Dly 1 Level",
+    "Dly 2 Level",
+    "Dly 3 Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "OFF",
+      "ON"
+     ],
+     "unit": ""
+    },
+    null,
+    {
+     "t": "list",
+     "items": [
+      "1/64T",
+      "1/64",
+      "1/32T",
+      "1/32",
+      "1/16T",
+      "1/32.",
+      "1/16",
+      "1/8T",
+      "1/16.",
+      "1/8",
+      "1/4T",
+      "1/8.",
+      "1/4",
+      "1/2T",
+      "1/4.",
+      "1/2",
+      "1/1T",
+      "1/2.",
+      "1/1",
+      "2/1T",
+      "1/1.",
+      "2/1"
+     ]
+    },
+    {
+     "t": "lin",
+     "a": -98,
+     "step": 2,
+     "rmin": 0,
+     "rmax": 98,
+     "dec": 0,
+     "unit": "%",
+     "sign": true
+    },
+    null,
+    {
+     "t": "pan"
+    },
+    {
+     "t": "pan"
+    },
+    {
+     "t": "pan"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "9": {
+   "name": "JUNO-106 CHORUS",
+   "parameters": [
+    "Mode",
+    "Noise Level"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "I",
+      "II",
+      "I+II",
+      "JX I",
+      "JX II"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  }
+ },
+ "reverb": {
+  "0": {
+   "name": "OFF",
+   "parameters": [],
+   "values": []
+  },
+  "1": {
+   "name": "INTEGRA",
+   "parameters": [
+    "Type",
+    "Pre Delay",
+    "Time",
+    "Density",
+    "Diffusion",
+    "LF Damp",
+    "HF Damp",
+    "Spread",
+    "Tone"
+   ],
+   "values": [
+    null,
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 100,
+     "dec": 0,
+     "unit": "msec"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.1,
+     "rmin": 1,
+     "rmax": 100,
+     "dec": 1,
+     "unit": "sec"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 100,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 100,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "2": {
+   "name": "WARM HALL",
+   "parameters": [
+    "Pre Delay",
+    "Time",
+    "PreLPF",
+    "PreHPF",
+    "PreLoop LPF",
+    "Diffusion",
+    "HF Damp Freq",
+    "HF Damp Ratio"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 100,
+     "dec": 0,
+     "unit": "msec"
+    },
+    null,
+    null,
+    null,
+    null,
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    null,
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.1,
+     "rmin": 1,
+     "rmax": 10,
+     "dec": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "3": {
+   "name": "HALL",
+   "parameters": [
+    "Pre Delay",
+    "Time",
+    "Size",
+    "High Cut",
+    "Density",
+    "Diffusion",
+    "LF Damp F",
+    "LF Damp G",
+    "HF DampF",
+    "HF Damp G"
+   ],
+   "values": [
+    null,
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 8,
+     "dec": 0,
+     "unit": ""
+    },
+    null,
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    null,
+    {
+     "t": "lin",
+     "a": -36,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 36,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    null,
+    {
+     "t": "lin",
+     "a": -36,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 36,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    }
+   ]
+  },
+  "4": {
+   "name": "GS",
+   "parameters": [
+    "Char",
+    "Pre LPF",
+    "Level",
+    "Feedback"
+   ],
+   "values": [
+    {
+     "t": "list",
+     "items": [
+      "ROOM1",
+      "ROOM2",
+      "ROOM3",
+      "HALL1",
+      "HALL2",
+      "PLATE",
+      "DELAY",
+      "PAN-DELAY"
+     ],
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 7,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  },
+  "5": {
+   "name": "SRV2000",
+   "parameters": [
+    "Selection",
+    "Pre Delay",
+    "Time",
+    "HF Damp",
+    "Density",
+    "Attack Gain",
+    "Attack Time",
+    "ER Density",
+    "ER Level",
+    "Low Freq",
+    "Low Gain",
+    "Mid Freq",
+    "Mid Gain",
+    "Mid Q",
+    "High Freq",
+    "High Gain",
+    "HIGH Q"
+   ],
+   "values": [
+    null,
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 160,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 1,
+     "rmax": 990,
+     "dec": 0,
+     "unit": "msec"
+    },
+    null,
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 9,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 9,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 9,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 9,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 99,
+     "dec": 0,
+     "unit": ""
+    },
+    null,
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": -24,
+     "rmax": 12,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    null,
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": -24,
+     "rmax": 12,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.1,
+     "rmin": 2,
+     "rmax": 90,
+     "dec": 1,
+     "unit": ""
+    },
+    null,
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": -24,
+     "rmax": 12,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.1,
+     "rmin": 2,
+     "rmax": 90,
+     "dec": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "6": {
+   "name": "SRV2000 NONLINEAR",
+   "parameters": [
+    "Pre Delay",
+    "Time",
+    "GateTime",
+    "EQ Low Frequency",
+    "EQ Low Gain",
+    "EQ Mid Frequency",
+    "EQ Mid Gain",
+    "EQ Mid Q",
+    "EQ High Frequency",
+    "EQ High Gain",
+    "EQ Hi Q"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 120,
+     "dec": 0,
+     "unit": "msec"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.1,
+     "rmin": -9,
+     "rmax": 990,
+     "dec": 1,
+     "unit": "sec"
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 10,
+     "rmax": 450,
+     "dec": 0,
+     "unit": ""
+    },
+    null,
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": -24,
+     "rmax": 12,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    null,
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": -24,
+     "rmax": 12,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.1,
+     "rmin": 2,
+     "rmax": 90,
+     "dec": 1,
+     "unit": ""
+    },
+    null,
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": -24,
+     "rmax": 12,
+     "dec": 0,
+     "unit": "dB",
+     "sign": true
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 0.1,
+     "rmin": 2,
+     "rmax": 90,
+     "dec": 1,
+     "unit": ""
+    }
+   ]
+  },
+  "7": {
+   "name": "GM2 REVERB",
+   "parameters": [
+    "Character",
+    "Time"
+   ],
+   "values": [
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 5,
+     "dec": 0,
+     "unit": ""
+    },
+    {
+     "t": "lin",
+     "a": 0,
+     "step": 1,
+     "rmin": 0,
+     "rmax": 127,
+     "dec": 0,
+     "unit": ""
+    }
+   ]
+  }
+ }
+}

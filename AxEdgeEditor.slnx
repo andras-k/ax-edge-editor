@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AxEdgeEditor.App/AxEdgeEditor.App.csproj" />
+    <Project Path="src/AxEdgeEditor.Core/AxEdgeEditor.Core.csproj" />
+    <Project Path="src/AxEdgeEditor.Midi/AxEdgeEditor.Midi.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AxEdgeEditor.Core.Tests/AxEdgeEditor.Core.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/AxEdgeEditor.Probe/AxEdgeEditor.Probe.csproj" />
+    <Project Path="tools/AxEdgeEditor.Screenshots/AxEdgeEditor.Screenshots.csproj" />
+  </Folder>
+</Solution>

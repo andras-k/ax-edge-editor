@@ -1,0 +1,211 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AxEdgeEditor.App.ViewModels"
+             xmlns:c="using:AxEdgeEditor.App.Controls"
+             x:Class="AxEdgeEditor.App.Views.ProgramEditorView"
+             x:DataType="vm:ProgramEditorViewModel">
+
+    <Grid ColumnDefinitions="*,320">
+
+        <!-- ===== Main column ===== -->
+        <DockPanel Margin="24,12,24,20">
+
+            <!-- Tabs -->
+            <Border DockPanel.Dock="Top" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" Margin="0,0,0,16">
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                    <Button Classes="tab" Classes.selected="{Binding IsPartsTab}" Command="{Binding ShowTabCommand}" CommandParameter="parts">Party a zóny</Button>
+                    <Button Classes="tab" Classes.selected="{Binding IsControllersTab}" Command="{Binding ShowTabCommand}" CommandParameter="controllers">Ovladače</Button>
+                    <Button Classes="tab" Classes.selected="{Binding IsEffectsTab}" Command="{Binding ShowTabCommand}" CommandParameter="effects">Efekty</Button>
+                    <Button Classes="tab" Classes.selected="{Binding IsEqTab}" Command="{Binding ShowTabCommand}" CommandParameter="eq">EQ</Button>
+                    <Button Classes="tab" Command="{Binding ShowTabCommand}" CommandParameter="arp">Arpeggio</Button>
+                    <Button Classes="tab" Command="{Binding ShowTabCommand}" CommandParameter="vocoder">Vocoder</Button>
+                </StackPanel>
+            </Border>
+
+            <!-- Status line -->
+            <TextBlock DockPanel.Dock="Bottom" Text="{Binding Status}" Classes="muted" Margin="0,10,0,0"
+                       IsVisible="{Binding Status, Converter={x:Static ObjectConverters.IsNotNull}}" TextWrapping="Wrap" />
+
+            <Panel>
+                <!-- ===== Parts & zones ===== -->
+                <ScrollViewer IsVisible="{Binding IsPartsTab}" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Spacing="16">
+
+                        <!-- Part strip -->
+                        <ItemsControl ItemsSource="{Binding Parts}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Columns="4" ColumnSpacing="10" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:PartViewModel">
+                                    <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="12" CornerRadius="10"
+                                            Background="{Binding CardBackground}" BorderBrush="{Binding CardBorderBrush}" BorderThickness="1"
+                                            Opacity="{Binding IsOn, Converter={x:Static vm:Converters.BoolToOpacity}}"
+                                            Command="{Binding $parent[ItemsControl].((vm:ProgramEditorViewModel)DataContext).SelectPartCommand}"
+                                            CommandParameter="{Binding}">
+                                        <StackPanel Spacing="8">
+                                            <Grid ColumnDefinitions="Auto,*,Auto">
+                                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                                    <Border Width="10" Height="10" CornerRadius="3" Background="{Binding Brush}" />
+                                                    <TextBlock Classes="caption" Text="{Binding Number, StringFormat='PART {0}'}" />
+                                                </StackPanel>
+                                                <Border Grid.Column="2" Classes="badge" Background="{Binding OnBadgeBackground}">
+                                                    <TextBlock Text="{Binding OnLabel}" FontSize="10" FontWeight="Bold" Foreground="{Binding OnBadgeForeground}" />
+                                                </Border>
+                                            </Grid>
+                                            <TextBlock Text="{Binding ToneName}" FontWeight="SemiBold" FontSize="14" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Classes="mono" FontSize="11" Foreground="{StaticResource FaintBrush}">
+                                                <Run Text="{Binding ToneId}" /><Run Text=" · " /><Run Text="{Binding RangeLabel}" />
+                                            </TextBlock>
+                                            <Grid ColumnDefinitions="30,*,30">
+                                                <TextBlock Text="Lvl" FontSize="11" Foreground="{StaticResource FaintBrush}" VerticalAlignment="Center" />
+                                                <ProgressBar Grid.Column="1" Minimum="0" Maximum="127" Value="{Binding Level}" Foreground="{Binding Brush}" Height="4" MinHeight="4" MinWidth="0" VerticalAlignment="Center" />
+                                                <TextBlock Grid.Column="2" Classes="mono" FontSize="11" Text="{Binding Level}" HorizontalAlignment="Right" />
+                                            </Grid>
+                                            <TextBlock FontSize="11" Foreground="{StaticResource FaintBrush}">
+                                                <Run Text="Pan " /><Run Text="{Binding PanLabel}" Foreground="#C9CED6" /><Run Text="    Oct " /><Run Text="{Binding OctaveLabel}" Foreground="#C9CED6" />
+                                            </TextBlock>
+                                        </StackPanel>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <!-- Key zones -->
+                        <Border Classes="panel">
+                            <StackPanel Spacing="12">
+                                <DockPanel>
+                                    <TextBlock Classes="h2" Text="Rozsah kláves" VerticalAlignment="Center" />
+                                    <TextBlock Classes="muted" Text="Táhni konce pruhů nebo celý pruh · klik vybere part" Margin="12,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                </DockPanel>
+                                <c:KeyZoneControl Parts="{Binding Parts}" SelectedPart="{Binding SelectedPart}" LowNote="24" HighNote="96" />
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Velocity -->
+                        <Border Classes="panel">
+                            <StackPanel Spacing="12">
+                                <DockPanel>
+                                    <TextBlock Classes="h2" Text="Síla úhozu (velocity)" VerticalAlignment="Center" />
+                                    <TextBlock Classes="muted" Text="Vrstvení podle síly úhozu, 1–127" Margin="12,0,0,0" VerticalAlignment="Center" />
+                                </DockPanel>
+                                <c:VelocityZoneControl Parts="{Binding Parts}" SelectedPart="{Binding SelectedPart}" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- ===== Controllers ===== -->
+                <ContentControl IsVisible="{Binding IsControllersTab}" Content="{Binding Controllers}" />
+                <ContentControl IsVisible="{Binding IsEffectsTab}" Content="{Binding Effects}" />
+                <ContentControl IsVisible="{Binding IsEqTab}" Content="{Binding Eq}" />
+
+                <!-- ===== Not yet ===== -->
+                <Border IsVisible="{Binding IsOtherTab}" Classes="panel" VerticalAlignment="Top">
+                    <TextBlock Classes="muted" Text="Tahle sekce zatím není hotová. Data se čtou i ukládají celá, jen pro ně ještě není editor." TextWrapping="Wrap" />
+                </Border>
+            </Panel>
+        </DockPanel>
+
+        <!-- ===== Inspector ===== -->
+        <Border Grid.Column="1" Background="{StaticResource SidebarBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1,0,0,0">
+            <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="18,16" Spacing="16" DataContext="{Binding SelectedPart}" x:DataType="vm:PartViewModel">
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <Border Width="12" Height="12" CornerRadius="3" Background="{Binding Brush}" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding Number, StringFormat='Part {0}'}" FontSize="15" FontWeight="SemiBold" />
+                        </StackPanel>
+                        <ToggleSwitch Grid.Column="2" IsChecked="{Binding IsOn}" OnContent="ON" OffContent="OFF" Margin="0,-6" />
+                    </Grid>
+
+                    <StackPanel Spacing="6">
+                        <TextBlock Classes="caption" Text="ZVUK" />
+                        <ComboBox ItemsSource="{Binding ToneOptions}" SelectedItem="{Binding SelectedTone}" HorizontalAlignment="Stretch" MaxDropDownHeight="420" />
+                        <TextBlock Classes="mono" FontSize="11" Foreground="{StaticResource FaintBrush}">
+                            <Run Text="{Binding ToneId}" /><Run Text=" · " /><Run Text="{Binding ToneKind}" />
+                        </TextBlock>
+                    </StackPanel>
+
+                    <StackPanel Spacing="8">
+                        <TextBlock Classes="caption" Text="KLAVIATURA" />
+                        <Grid ColumnDefinitions="*,8,*" RowDefinitions="Auto,Auto,8,Auto,Auto">
+                            <TextBlock Text="Od" Classes="muted" FontSize="11" />
+                            <TextBox Grid.Row="1" Classes="mono" Text="{Binding KeyLowText}" ToolTip.Tip="Nejnižší nota, např. C2 nebo F#3" />
+                            <TextBlock Grid.Column="2" Text="Do" Classes="muted" FontSize="11" />
+                            <TextBox Grid.Column="2" Grid.Row="1" Classes="mono" Text="{Binding KeyHighText}" ToolTip.Tip="Nejvyšší nota, např. B3 nebo G9" />
+                            <TextBlock Grid.Row="3" Text="Fade dole" Classes="muted" FontSize="11" />
+                            <NumericUpDown Grid.Row="4" Value="{Binding KeyFadeLow}" Minimum="0" Maximum="127" FormatString="0" />
+                            <TextBlock Grid.Column="2" Grid.Row="3" Text="Fade nahoře" Classes="muted" FontSize="11" />
+                            <NumericUpDown Grid.Column="2" Grid.Row="4" Value="{Binding KeyFadeHigh}" Minimum="0" Maximum="127" FormatString="0" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,8,*" RowDefinitions="Auto,Auto">
+                            <TextBlock Text="Velocity od" Classes="muted" FontSize="11" />
+                            <NumericUpDown Grid.Row="1" Value="{Binding VelocityLow}" Minimum="1" Maximum="127" FormatString="0" />
+                            <TextBlock Grid.Column="2" Text="Velocity do" Classes="muted" FontSize="11" />
+                            <NumericUpDown Grid.Column="2" Grid.Row="1" Value="{Binding VelocityHigh}" Minimum="1" Maximum="127" FormatString="0" />
+                        </Grid>
+                        <CheckBox IsChecked="{Binding ArpeggioSwitch}" Content="Arpeggio v této zóně" />
+                    </StackPanel>
+
+                    <StackPanel Spacing="4">
+                        <TextBlock Classes="caption" Text="MIX A LADĚNÍ" Margin="0,0,0,4" />
+                        <Grid ColumnDefinitions="92,*,40">
+                            <TextBlock Text="Level" Classes="muted" VerticalAlignment="Center" />
+                            <Slider Grid.Column="1" Minimum="0" Maximum="127" Value="{Binding Level}" />
+                            <TextBlock Grid.Column="2" Classes="mono" Text="{Binding Level}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                        </Grid>
+                        <Grid ColumnDefinitions="92,*,40">
+                            <TextBlock Text="Pan" Classes="muted" VerticalAlignment="Center" />
+                            <Slider Grid.Column="1" Minimum="-64" Maximum="63" Value="{Binding Pan}" />
+                            <TextBlock Grid.Column="2" Classes="mono" Text="{Binding PanLabel}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                        </Grid>
+                        <Grid ColumnDefinitions="92,*,40">
+                            <TextBlock Text="Octave" Classes="muted" VerticalAlignment="Center" />
+                            <Slider Grid.Column="1" Minimum="-3" Maximum="3" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding OctaveShift}" />
+                            <TextBlock Grid.Column="2" Classes="mono" Text="{Binding OctaveLabel}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                        </Grid>
+                        <Grid ColumnDefinitions="92,*,40">
+                            <TextBlock Text="Coarse" Classes="muted" VerticalAlignment="Center" />
+                            <Slider Grid.Column="1" Minimum="-48" Maximum="48" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding CoarseTune}" />
+                            <TextBlock Grid.Column="2" Classes="mono" Text="{Binding CoarseTune}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                        </Grid>
+                        <Grid ColumnDefinitions="92,*,40">
+                            <TextBlock Text="Fine" Classes="muted" VerticalAlignment="Center" />
+                            <Slider Grid.Column="1" Minimum="-50" Maximum="50" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding FineTune}" />
+                            <TextBlock Grid.Column="2" Classes="mono" Text="{Binding FineTune}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                        </Grid>
+                        <Grid ColumnDefinitions="92,*,40">
+                            <TextBlock Text="Chorus send" Classes="muted" VerticalAlignment="Center" />
+                            <Slider Grid.Column="1" Minimum="0" Maximum="127" Value="{Binding ChorusSend}" />
+                            <TextBlock Grid.Column="2" Classes="mono" Text="{Binding ChorusSend}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                        </Grid>
+                        <Grid ColumnDefinitions="92,*,40">
+                            <TextBlock Text="Reverb send" Classes="muted" VerticalAlignment="Center" />
+                            <Slider Grid.Column="1" Minimum="0" Maximum="127" Value="{Binding ReverbSend}" />
+                            <TextBlock Grid.Column="2" Classes="mono" Text="{Binding ReverbSend}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                        </Grid>
+                    </StackPanel>
+
+                    <StackPanel Spacing="8">
+                        <TextBlock Classes="caption" Text="HRANÍ" />
+                        <Grid ColumnDefinitions="*,8,*" RowDefinitions="Auto,Auto,8,Auto,Auto,8,Auto,Auto">
+                            <TextBlock Text="Mono / Poly" Classes="muted" FontSize="11" />
+                            <ComboBox Grid.Row="1" ItemsSource="{x:Static vm:PartViewModel.MonoPolyOptions}" SelectedIndex="{Binding MonoPoly}" HorizontalAlignment="Stretch" />
+                            <TextBlock Grid.Column="2" Text="Legato" Classes="muted" FontSize="11" />
+                            <ComboBox Grid.Column="2" Grid.Row="1" ItemsSource="{x:Static vm:PartViewModel.OffOnToneOptions}" SelectedIndex="{Binding Legato}" HorizontalAlignment="Stretch" />
+                            <TextBlock Grid.Row="3" Text="Portamento" Classes="muted" FontSize="11" />
+                            <ComboBox Grid.Row="4" ItemsSource="{x:Static vm:PartViewModel.OffOnToneOptions}" SelectedIndex="{Binding PortamentoSwitch}" HorizontalAlignment="Stretch" />
+                            <TextBlock Grid.Column="2" Grid.Row="3" Text="Unison" Classes="muted" FontSize="11" />
+                            <ComboBox Grid.Column="2" Grid.Row="4" ItemsSource="{x:Static vm:PartViewModel.OffOnToneOptions}" SelectedIndex="{Binding Unison}" HorizontalAlignment="Stretch" />
+                            <TextBlock Grid.Row="6" Text="Bend range" Classes="muted" FontSize="11" />
+                            <ComboBox Grid.Row="7" ItemsSource="{x:Static vm:PartViewModel.BendRangeOptions}" SelectedIndex="{Binding BendRange}" HorizontalAlignment="Stretch" MaxDropDownHeight="300" />
+                        </Grid>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</UserControl>

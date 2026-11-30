@@ -1,0 +1,68 @@
+﻿using AxEdgeEditor.Core.Device;
+using Melanchall.DryWetMidi.Core;
+using Melanchall.DryWetMidi.Multimedia;
+
+namespace AxEdgeEditor.Midi;
+
+/// <summary>USB (and any OS-visible) MIDI port via DryWetMIDI. Windows + macOS.</summary>
+public sealed class DryWetMidiTransport : IMidiTransport
+{
+    private readonly InputDevice _input;
+    private readonly OutputDevice _output;
+
+    public string Name { get; }
+    public event Action<byte[]>? SysExReceived;
+
+    public DryWetMidiTransport(string inputName, string outputName)
+    {
+        _input = InputDevice.GetByName(inputName);
+        _output = OutputDevice.GetByName(outputName);
+        Name = $"in='{inputName}' out='{outputName}'";
+
+        _input.EventReceived += (_, e) =>
+        {
+            if (e.Event is SysExEvent sysEx)
+            {
+                // DryWetMIDI keeps F7 in Data but not F0.
+                var msg = new byte[sysEx.Data.Length + 1];
+                msg[0] = 0xF0;
+                sysEx.Data.CopyTo(msg, 1);
+                SysExReceived?.Invoke(msg);
+            }
+        };
+        _input.StartEventsListening();
+    }
+
+    public void SendSysEx(byte[] message)
+    {
+        if (message.Length < 2 || message[0] != 0xF0 || message[^1] != 0xF7)
+            throw new ArgumentException("Not a complete SysEx message.");
+        _output.SendEvent(new NormalSysExEvent(message[1..]));
+    }
+
+    /// <summary>First input/output port pair whose name contains "AX-Edge", or null when the unit isn't connected.</summary>
+    public static (string Input, string Output)? FindAxEdge()
+    {
+        try
+        {
+            var input = InputNames().FirstOrDefault(n => n.Contains("AX-Edge", StringComparison.OrdinalIgnoreCase));
+            var output = OutputNames().FirstOrDefault(n => n.Contains("AX-Edge", StringComparison.OrdinalIgnoreCase));
+            return input is null || output is null ? null : (input, output);
+        }
+        catch (Exception)
+        {
+            return null; // no MIDI subsystem available
+        }
+    }
+
+    public static IReadOnlyList<string> InputNames() => InputDevice.GetAll().Select(d => d.Name).ToList();
+    public static IReadOnlyList<string> OutputNames() => OutputDevice.GetAll().Select(d => d.Name).ToList();
+
+    public void Dispose()
+    {
+        _input.StopEventsListening();
+        _input.Dispose();
+        _output.Dispose();
+    }
+}
+

@@ -3,6 +3,16 @@
 A desktop app (C#, .NET 10, Avalonia) for managing the library and editing programs on a Roland AX-Edge keytar.
 Windows first; it also builds and runs on macOS (USB, or Bluetooth paired in macOS). The UI is available in English and Czech.
 
+> [!TIP]
+> **Using the editor? Start with the [Wiki](https://github.com/andras-k/ax-edge-editor/wiki).** It's the user guide; this README is mostly for developers.
+>
+> | I want to… | Wiki page |
+> |---|---|
+> | download the app and start it on Windows or macOS | [Installation](https://github.com/andras-k/ax-edge-editor/wiki/Installation) |
+> | connect the AX-Edge over USB or Bluetooth | [Connecting](https://github.com/andras-k/ax-edge-editor/wiki/Connecting) |
+> | back up the unit, edit, hear edits live, save, rearrange programs | [First steps](https://github.com/andras-k/ax-edge-editor/wiki/First-steps) |
+> | fix a problem or report a bug | [Troubleshooting](https://github.com/andras-k/ax-edge-editor/wiki/Troubleshooting) |
+
 ## Structure
 
 - `src/AxEdgeEditor.App` – UI (Avalonia, MVVM with CommunityToolkit.Mvvm), localized texts in `Resources/Strings*.resx`
@@ -16,7 +26,7 @@ Windows first; it also builds and runs on macOS (USB, or Bluetooth paired in mac
 
 ## Download
 
-Builds are on the [Releases](https://github.com/andras-k/ax-edge-editor/releases) page (no .NET installation needed).
+Builds are on the [Releases](https://github.com/andras-k/ax-edge-editor/releases) page (no .NET installation needed). Step-by-step instructions are in the [Wiki](https://github.com/andras-k/ax-edge-editor/wiki/Installation).
 
 **Windows:** unzip `…-win-x64.zip` and run `AX Edge Editor.exe`. The exe is not code-signed, so Windows SmartScreen may warn the first time – click *More info → Run anyway*.
 

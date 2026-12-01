@@ -56,7 +56,7 @@ public partial class MainWindow : Window
 
     /// <summary>
     /// Keyboard shortcuts with the command key each platform expects: ⌘ on macOS, Ctrl elsewhere. ⌘Z / ⇧⌘Z undo and
-    /// redo (Windows also Ctrl+Y), ⌘S saves, ⌘1…4 open Program, Library, Backups and System, PgUp / PgDn (also with ⌘)
+    /// redo (Windows also Ctrl+Y), ⌘S saves, ⌘B switches A/B (saved ↔ edited, live edit), ⌘1…4 open Program, Library, Backups and System, PgUp / PgDn (also with ⌘)
     /// step through the programs. The tooltips name the same keys.
     /// </summary>
     private void AddShortcuts(MainViewModel vm)
@@ -81,6 +81,9 @@ public partial class MainWindow : Window
 
         Bind(Key.S, command, vm.SaveShortcutCommand);
         ToolTip.SetTip(SaveButton, Keys("S"));
+
+        Bind(Key.B, command, vm.CompareShortcutCommand);
+        ToolTip.SetTip(CompareButton, Localization.Format(Strings.CompareTip, Keys("B")));
 
         foreach (var modifiers in new[] { KeyModifiers.None, command })
         {

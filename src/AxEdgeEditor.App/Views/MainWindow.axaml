@@ -43,6 +43,15 @@
                     <CheckBox IsChecked="{Binding Editor.LiveEdit, FallbackValue=False}" IsEnabled="{Binding Editor.CanWrite, FallbackValue=False}"
                               Content="{x:Static res:Strings.Live}" FontSize="12"
                               ToolTip.Tip="{x:Static res:Strings.LiveTip}" />
+                    <!-- A/B: hear the saved version against the edits (live edit only) -->
+                    <ToggleButton x:Name="CompareButton" Classes="seg" Content="A/B" VerticalAlignment="Center"
+                                  IsChecked="{Binding Editor.IsPlayingSaved, FallbackValue=False}"
+                                  IsEnabled="{Binding Editor.CanCompare, FallbackValue=False}"
+                                  IsVisible="{Binding Editor.LiveEdit, FallbackValue=False}" />
+                    <Border Classes="badge" Background="{StaticResource InfoBgBrush}" VerticalAlignment="Center" CornerRadius="13" Padding="10,4"
+                            IsVisible="{Binding Editor.IsPlayingSaved, FallbackValue=False}">
+                        <TextBlock Text="{x:Static res:Strings.PlayingSaved}" Foreground="{StaticResource InfoTextBrush}" FontSize="12" FontWeight="Medium" />
+                    </Border>
                 </StackPanel>
 
                 <!-- in the star column: the label shortens when the window is narrow -->

@@ -48,6 +48,28 @@ public sealed class LiveEditSender : IDisposable
             Enqueue(new ByteChange(block.Def.Name, 0, block.Def.Length));
     }
 
+    /// <summary>
+    /// One range per block covering every byte that differs between two versions of a program – what has to be sent
+    /// to switch the unit from one to the other (A/B comparison: saved ↔ edited).
+    /// </summary>
+    public static IEnumerable<ByteChange> Differences(ProgramData a, ProgramData b)
+    {
+        foreach (var block in b.Blocks)
+        {
+            var x = a.Block(block.Def.Name).Data;
+            var y = block.Data;
+            var first = -1;
+            var last = -1;
+            for (var i = 0; i < y.Length; i++)
+            {
+                if (x[i] == y[i]) continue;
+                if (first < 0) first = i;
+                last = i;
+            }
+            if (first >= 0) yield return new ByteChange(block.Def.Name, first, last - first + 1);
+        }
+    }
+
     private async Task LoopAsync()
     {
         var ct = _stop.Token;

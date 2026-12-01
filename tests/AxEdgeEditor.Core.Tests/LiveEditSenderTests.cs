@@ -1,5 +1,6 @@
 using AxEdgeEditor.Core.Device;
 using AxEdgeEditor.Core.Diagnostics;
+using AxEdgeEditor.Core.Model;
 using AxEdgeEditor.Core.Protocol;
 
 namespace AxEdgeEditor.Core.Tests;
@@ -36,5 +37,65 @@ public class LiveEditSenderTests
         Assert.Equal(60, temp.Parts[0].Level);
         Assert.False(temp.Parts[1].KeyboardSwitch);
         Assert.All(writes, w => Assert.True(w.Address.Value >= AxEdgeMap.TemporaryProgram.Value));
+    }
+
+    [Fact]
+    public void Differences_cover_only_the_changed_bytes_per_block()
+    {
+        var unit = new VirtualAxEdge(ModelTests.SyntheticImage()) { Latency = TimeSpan.Zero };
+        using var session = new AxEdgeSession(unit, writesEnabled: true);
+        var saved = session.ReadProgram(1);
+        var edited = saved.Clone();
+        Assert.Empty(LiveEditSender.Differences(saved, edited));
+
+        edited.Parts[0].Level = saved.Parts[0].Level == 10 ? 11 : 10;
+        edited.Parts[2].KeyboardSwitch = !saved.Parts[2].KeyboardSwitch;
+        var diff = LiveEditSender.Differences(saved, edited).ToList();
+
+        Assert.Equal(2, diff.Count);
+        Assert.All(diff, d => Assert.Equal(1, d.Length));
+        Assert.Equal(diff, LiveEditSender.Differences(edited, saved));
+    }
+
+    [Fact]
+    public async Task Ab_switch_sends_only_the_differences_both_ways()
+    {
+        var unit = new VirtualAxEdge(ModelTests.SyntheticImage()) { Latency = TimeSpan.Zero };
+        using var session = new AxEdgeSession(unit, writesEnabled: true);
+        var saved = session.ReadProgram(1);
+        var program = saved.Clone(); // what the editor edits and live edit sends
+        using var live = new LiveEditSender(session, program) { Interval = TimeSpan.FromMilliseconds(10) };
+        program.Changed += live.Enqueue;
+        live.EnqueueAll();
+        program.Parts[0].Level = saved.Parts[0].Level == 10 ? 11 : 10;
+        program.Name = "Edited";
+        await Task.Delay(200);
+        Assert.Equal("Edited", session.ReadTemporaryProgram().Name);
+
+        // B: the saved bytes go into the program the way the editor puts them there (no Changed, no undo step)
+        void Show(ProgramData version)
+        {
+            foreach (var change in LiveEditSender.Differences(program, version).ToList())
+            {
+                Array.Copy(version.Block(change.Block).Data, change.Offset, program.Block(change.Block).Data, change.Offset, change.Length);
+                live.Enqueue(change);
+            }
+        }
+        var edits = program.Clone();
+        unit.Writes.Clear();
+        Show(saved);
+        await Task.Delay(200);
+        var temp = session.ReadTemporaryProgram();
+        Assert.Equal(saved.Name, temp.Name);
+        Assert.Equal(saved.Parts[0].Level, temp.Parts[0].Level);
+        Assert.Empty(LiveEditSender.Differences(saved, program));
+        // the name and the part level only, not the whole program
+        Assert.InRange(unit.Writes.Sum(w => w.Data.Length), 2, 16 + 1);
+
+        Show(edits); // A: the edits again
+        await Task.Delay(200);
+        temp = session.ReadTemporaryProgram();
+        Assert.Equal("Edited", temp.Name);
+        Assert.Equal(edits.Parts[0].Level, temp.Parts[0].Level);
     }
 }

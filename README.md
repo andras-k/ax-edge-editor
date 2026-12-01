@@ -161,3 +161,11 @@ dotnet run --project tools/AxEdgeEditor.Screenshots -- screenshots
 ```bash
 dotnet test
 ```
+
+## License
+
+[MIT](LICENSE) © 2026 Kryštof Andráš
+
+This is an unofficial project, not affiliated with or endorsed by Roland Corporation. Roland and AX-Edge are trademarks
+of Roland Corporation. The bundled third-party libraries (Avalonia, CommunityToolkit.Mvvm, DryWetMIDI, the Inter font)
+keep their own licenses.

@@ -389,4 +389,6 @@
   <data name="UnsavedSave" xml:space="preserve"><value>Save</value></data>
   <data name="UnsavedDiscard" xml:space="preserve"><value>Discard</value></data>
   <data name="UnsavedStay" xml:space="preserve"><value>Stay</value></data>
+  <data name="UndoTip" xml:space="preserve"><value>Undo ({0})</value></data>
+  <data name="RedoTip" xml:space="preserve"><value>Redo ({0})</value></data>
 </root>

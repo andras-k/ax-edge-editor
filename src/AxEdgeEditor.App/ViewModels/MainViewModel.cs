@@ -10,6 +10,7 @@ using AxEdgeEditor.Core.Backup;
 using AxEdgeEditor.Core.Device;
 using AxEdgeEditor.Core.Diagnostics;
 using AxEdgeEditor.Core.Model;
+using AxEdgeEditor.Core.Updates;
 using AxEdgeEditor.Core.Protocol;
 using AxEdgeEditor.Midi;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -102,6 +103,68 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
 
     [RelayCommand]
     private void Navigate(string page) => Page = page;
+
+    // ---------------- update check ----------------
+
+    /// <summary>A newer release than the one running, once the check at startup found it.</summary>
+    [ObservableProperty]
+    public partial ReleaseInfo? Update { get; set; }
+
+    public bool HasUpdate => Update is not null;
+    public string UpdateLabel => Update is { } u ? Localization.Format(Strings.UpdateAvailable, u.Tag.TrimStart('v')) : "";
+    public string UpdateTip => Update is { } u ? Localization.Format(Strings.UpdateTip, AppVersion.Label, u.Tag.TrimStart('v')) : "";
+
+    partial void OnUpdateChanged(ReleaseInfo? value)
+    {
+        OnPropertyChanged(nameof(HasUpdate));
+        OnPropertyChanged(nameof(UpdateLabel));
+        OnPropertyChanged(nameof(UpdateTip));
+    }
+
+    /// <summary>Raised once when a newer release is found (the window shows the dialog).</summary>
+    public event Action<ReleaseInfo>? UpdateFound;
+
+    /// <summary>
+    /// Asks GitHub for the newest release in the background; quiet when offline. Local builds (1.0.0) don't check;
+    /// AXEDGE_NO_UPDATE_CHECK=1 turns it off (the screenshot tool).
+    /// </summary>
+    public async Task CheckForUpdateAsync()
+    {
+        if (Environment.GetEnvironmentVariable("AXEDGE_NO_UPDATE_CHECK") == "1" || AppVersion.Current is not { } current) return;
+        try
+        {
+            using var http = new System.Net.Http.HttpClient { Timeout = TimeSpan.FromSeconds(10) };
+            var latest = await ReleaseCheck.FetchLatestAsync(http);
+            Log.Info("App", $"update check: running {current}, latest {latest?.Tag ?? "unknown"}");
+            if (ReleaseCheck.NewerThan(current, latest) is { } newer) ShowUpdate(newer);
+        }
+        catch (Exception ex)
+        {
+            Log.Info("App", $"update check skipped: {ex.Message}");
+        }
+    }
+
+    /// <summary>Marks the update in the sidebar and lets the window show the dialog.</summary>
+    public void ShowUpdate(ReleaseInfo release)
+    {
+        Update = release;
+        UpdateFound?.Invoke(release);
+    }
+
+    [RelayCommand]
+    private void OpenRelease()
+    {
+        var url = Update?.Url ?? ReleaseCheck.ReleasesPage;
+        try
+        {
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(url) { UseShellExecute = true });
+        }
+        catch (Exception ex)
+        {
+            Log.Error("App", $"opening {url} failed", ex);
+            Message = url;
+        }
+    }
 
     // ---------------- connection ----------------
 
@@ -205,6 +268,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
     /// </summary>
     public async Task InitializeAsync(string? backupFolder = null, bool virtualOnly = false)
     {
+        _ = CheckForUpdateAsync();
         IsBusy = true;
         try
         {

@@ -32,6 +32,7 @@ void Pump(Task task, int seconds = 60)
     task.GetAwaiter().GetResult();
 }
 
+Environment.SetEnvironmentVariable("AXEDGE_NO_UPDATE_CHECK", "1"); // no network from the tool; the update UI is simulated below
 Environment.SetEnvironmentVariable("AXEDGE_CACHE", Path.Combine(Path.GetTempPath(), "axedge-screenshots-cache-" + Guid.NewGuid().ToString("N") + ".json"));
 Environment.SetEnvironmentVariable("AXEDGE_LIBRARIES", Path.Combine(Path.GetTempPath(), "axedge-screenshots-libraries-" + Guid.NewGuid().ToString("N")));
 var lang = Environment.GetEnvironmentVariable("AXEDGE_LANG") is "cs" ? "cs" : "en";
@@ -49,6 +50,12 @@ if (!btTest && vm.CurrentConnection?.IsVirtual != true)
 }
 if (vm.Message is not null) Console.WriteLine("Message: " + vm.Message);
 vm.ConfirmUnsaved = null; // headless: switching programs discards edits without a dialog, as before
+
+T Pump2<T>(Task<T> task)
+{
+    Pump(task);
+    return task.Result;
+}
 
 void Shot(string name)
 {
@@ -156,6 +163,20 @@ Pump(openTask);
 Console.WriteLine($"open: shown from cache while verifying {verifyingShown}, after check '{vm.Editor?.Name}' (unit '{realName5}'), editable {vm.Editor?.IsEditable}, message '{vm.Message}'");
 vm.Message = null;
 Pump(vm.OpenProgramAsync(1));
+
+// update check: the real GitHub answer once, then a simulated newer release for the dialog and the sidebar
+using (var http = new System.Net.Http.HttpClient { Timeout = TimeSpan.FromSeconds(10) })
+{
+    var latest = Pump2(AxEdgeEditor.Core.Updates.ReleaseCheck.FetchLatestAsync(http));
+    Console.WriteLine($"update: GitHub latest {latest?.Tag ?? "none"} -> {latest?.Url}");
+}
+vm.ShowUpdate(new AxEdgeEditor.Core.Updates.ReleaseInfo(new Version(9, 9, 0), "v9.9.0", AxEdgeEditor.Core.Updates.ReleaseCheck.ReleasesPage));
+for (var i = 0; i < 5; i++) { Dispatcher.UIThread.RunJobs(); AvaloniaHeadlessPlatform.ForceRenderTimerTick(); }
+var updateDialog = window.OwnedWindows.OfType<UpdateDialog>().FirstOrDefault();
+updateDialog?.CaptureRenderedFrame()?.Save(Path.Combine(outDir, "38-update-dialog.png"));
+updateDialog?.Close();
+Console.WriteLine($"update: dialog shown {updateDialog is not null}, sidebar '{vm.UpdateLabel}' visible {vm.HasUpdate}");
+Shot("39-update-sidebar");
 
 // unsaved changes: Stay keeps the program, Discard drops the edits, Save writes them first
 var answer = UnsavedChoice.Stay;

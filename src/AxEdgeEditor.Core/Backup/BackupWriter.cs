@@ -104,8 +104,18 @@ public sealed class BackupWriter(AxEdgeReader reader)
     private List<ReadBlock> ReadAll(RolandAddress baseAddress, IEnumerable<BlockDef> layout, string label,
         BackupManifest manifest, ref int failures)
     {
+        var defs = layout.ToList();
+        // fast path: all blocks pipelined (the unit answers them in order); on any trouble fall back to one by one
+        try
+        {
+            var data = reader.ReadMany(defs.Select(d => (baseAddress + d.Offset, d.Size)).ToList());
+            failures = 0;
+            return defs.Select((d, i) => new ReadBlock(d, baseAddress + d.Offset, data[i])).ToList();
+        }
+        catch (TimeoutException) { }
+
         var result = new List<ReadBlock>();
-        foreach (var def in layout)
+        foreach (var def in defs)
         {
             var address = baseAddress + def.Offset;
             byte[]? data = null;

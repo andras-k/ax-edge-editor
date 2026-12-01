@@ -145,6 +145,17 @@ Shot("25-program-vocoder");
 vm.Editor.ShowTabCommand.Execute("eq");
 Console.WriteLine($"vocoder: back on EQ the inspector is part {vm.Editor.InspectorPart?.Number}");
 
+// opening a program: shown from the library at once, checked against the unit, refreshed when it changed there
+var slot5 = vm.Library!.Programs[4];
+var realName5 = slot5.Name;
+slot5.Data.Name = "Cached old name";
+var openTask = vm.OpenProgramAsync(5);
+var verifyingShown = vm.Editor?.Number == 5 && vm.Editor.IsVerifying && vm.Editor.Name == "Cached old name";
+Pump(openTask);
+Console.WriteLine($"open: shown from cache while verifying {verifyingShown}, after check '{vm.Editor?.Name}' (unit '{realName5}'), editable {vm.Editor?.IsEditable}, message '{vm.Message}'");
+vm.Message = null;
+Pump(vm.OpenProgramAsync(1));
+
 vm.NavigateCommand.Execute("system");
 var sys = (SystemViewModel)vm.CurrentPage!;
 Pump(Task.Run(async () => { while (!sys.IsLoaded && sys.Status is null) await Task.Delay(20); }));

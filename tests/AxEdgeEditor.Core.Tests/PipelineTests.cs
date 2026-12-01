@@ -63,4 +63,22 @@ public class PipelineTests
         Assert.Equal(whole.Carrier.Tone, empty.Carrier.Tone);
         Assert.Equal(whole.Parts.Select(p => p.KeyboardSwitch), empty.Parts.Select(p => p.KeyboardSwitch));
     }
+
+    [Fact]
+    public void Whole_program_and_tone_are_read_pipelined_without_retries()
+    {
+        var (unit, session) = Connect();
+        using var _ = session;
+        session.PipelineWindow = 32;
+
+        var before = unit.Requests;
+        var program = session.ReadProgram(2);
+        Assert.Equal(AxEdgeLayout.Program.Count, unit.Requests - before);
+        Assert.Equal("Prog 2", program.Name);
+
+        before = unit.Requests;
+        var tone = session.ReadTone(3);
+        Assert.Equal(AxEdgeLayout.Tone.Count, unit.Requests - before);
+        Assert.Equal("Tone 3", tone.Name);
+    }
 }

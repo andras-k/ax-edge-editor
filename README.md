@@ -40,7 +40,7 @@ On startup a connected AX-Edge wins; the last choice (USB / Bluetooth / virtual)
 
 ### Editing and saving
 
-- Edits are made on a copy of the program. The top bar shows the number of unsaved changes; **Revert** throws them away.
+- Edits are made on a copy of the program. The top bar shows the number of unsaved changes; **Revert** throws them away. Switching to another program, reconnecting or closing the window with unsaved edits asks first: **Save**, **Discard** or **Stay** (unwritten system settings: discard or stay).
 - **Live** sends every edit to the unit's Temporary Program, so you hear it immediately – nothing is stored, just like the mobile editor. Live edit stays on when you switch programs.
 - **Save** (and restoring or rearranging) first reads the slot and stores a safety copy in `%LOCALAPPDATA%\AxEdgeEditor\slot-backups`, then writes all blocks and reads them back to verify.
 - Full backups made in the app go next to the newest existing backup (the repository's `backups/` when run from source), otherwise to `Documents\AX Edge Editor\Backups`.

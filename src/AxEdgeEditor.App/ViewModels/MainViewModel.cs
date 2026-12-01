@@ -132,8 +132,10 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
     [RelayCommand]
     private async Task Connect(ConnectionOption option)
     {
+        // reconnecting reloads the open program and the system settings
+        if (!await ConfirmLeaveProgramAsync() || !await ConfirmLeaveSystemAsync()) return;
         await ConnectAsync(option);
-        if (Editor is not null) await OpenProgramAsync(Editor.Number);
+        if (Editor is not null) await OpenProgramAsync(Editor.Number, confirmed: true);
         if (_session is { IsVirtual: false }) StartLibrarySync();
     }
 
@@ -276,9 +278,12 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
     [RelayCommand]
     private Task NextProgram() => Editor is null ? Task.CompletedTask : OpenProgramAsync(Editor.Number == 320 ? 1 : Editor.Number + 1);
 
-    public async Task OpenProgramAsync(int number)
+    public Task OpenProgramAsync(int number) => OpenProgramAsync(number, confirmed: false);
+
+    private async Task OpenProgramAsync(int number, bool confirmed)
     {
         if (_library is null) return;
+        if (!confirmed && !await ConfirmLeaveProgramAsync()) return;
         IsBusy = true;
         var label = $"P{number:000}";
         using var op = StatusBar.Begin(Localization.Format(Strings.StLoadingProgram, label));
@@ -348,6 +353,42 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
             else _ = ReopenEditorAsync(editor.Number);
         }
     }
+
+    // ---------------- unsaved changes ----------------
+
+    /// <summary>
+    /// Asks "Save / Discard / Stay" (the window shows a dialog; null = discard without asking, for tools and tests).
+    /// </summary>
+    public Func<UnsavedPrompt, Task<UnsavedChoice>>? ConfirmUnsaved { get; set; }
+
+    /// <summary>True when the open program may be left: no edits, or the user saved or discarded them.</summary>
+    public async Task<bool> ConfirmLeaveProgramAsync()
+    {
+        if (Editor is not { IsDirty: true } editor || ConfirmUnsaved is null) return true;
+        var choice = await ConfirmUnsaved(new UnsavedPrompt(
+            Localization.Format(Strings.UnsavedProgram, editor.NumberLabel, editor.Name.Trim(), editor.ChangeCount), editor.CanWrite));
+        switch (choice)
+        {
+            case UnsavedChoice.Stay:
+                return false;
+            case UnsavedChoice.Save:
+                await editor.SaveCommand.ExecuteAsync(null);
+                return !editor.IsDirty; // a failed save keeps you here
+            default:
+                return true;
+        }
+    }
+
+    /// <summary>The same for unwritten system settings (they are written from their own screen, so only discard / stay).</summary>
+    public async Task<bool> ConfirmLeaveSystemAsync()
+    {
+        if (_systemPage is not { IsDirty: true } system || ConfirmUnsaved is null) return true;
+        return await ConfirmUnsaved(new UnsavedPrompt(Localization.Format(Strings.UnsavedSystem, system.ChangeCount), CanSave: false))
+            == UnsavedChoice.Discard;
+    }
+
+    /// <summary>Before the window closes.</summary>
+    public async Task<bool> ConfirmCloseAsync() => await ConfirmLeaveProgramAsync() && await ConfirmLeaveSystemAsync();
 
     private ProgramEditorViewModel ShowEditor(int number, ProgramData data, string tab, bool verifying)
     {
@@ -617,3 +658,8 @@ public sealed class PlaceholderViewModel(string title) : ViewModelBase
 {
     public string Title { get; } = title;
 }
+
+public enum UnsavedChoice { Save, Discard, Stay }
+
+/// <summary>What the unsaved-changes question says, and whether "Save" is offered.</summary>
+public sealed record UnsavedPrompt(string Message, bool CanSave);

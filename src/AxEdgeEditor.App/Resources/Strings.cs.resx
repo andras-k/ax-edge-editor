@@ -376,4 +376,10 @@
   <data name="SysEffectsHint" xml:space="preserve"><value>Používají je programy, které mají u chorusu / reverbu zdroj Systém (Program → Efekty).</value></data>
   <data name="StVerifyingProgram" xml:space="preserve"><value>{0} zobrazen z cache – ověřuji ho v nástroji…</value></data>
   <data name="ProgramChangedOnUnit" xml:space="preserve"><value>{0} se v nástroji od posledního načtení změnil – zobrazuji aktuální verzi.</value></data>
+  <data name="UnsavedTitle" xml:space="preserve"><value>Neuložené změny</value></data>
+  <data name="UnsavedProgram" xml:space="preserve"><value>{0} {1} má neuložené změny (změněných hodnot: {2}). Uložit je nejdřív do nástroje?</value></data>
+  <data name="UnsavedSystem" xml:space="preserve"><value>Systémové nastavení má nezapsané změny (změněných hodnot: {0}). Zapiš je na obrazovce Systém, nebo je zahoď.</value></data>
+  <data name="UnsavedSave" xml:space="preserve"><value>Uložit</value></data>
+  <data name="UnsavedDiscard" xml:space="preserve"><value>Zahodit</value></data>
+  <data name="UnsavedStay" xml:space="preserve"><value>Zůstat</value></data>
 </root>

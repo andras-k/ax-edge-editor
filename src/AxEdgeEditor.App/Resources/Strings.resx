@@ -376,4 +376,10 @@
   <data name="SysEffectsHint" xml:space="preserve"><value>Used by programs whose chorus / reverb source is set to System (Program → Effects).</value></data>
   <data name="StVerifyingProgram" xml:space="preserve"><value>{0} shown from the cache – checking it against the unit…</value></data>
   <data name="ProgramChangedOnUnit" xml:space="preserve"><value>{0} has changed on the unit since it was last read – showing the current version.</value></data>
+  <data name="UnsavedTitle" xml:space="preserve"><value>Unsaved changes</value></data>
+  <data name="UnsavedProgram" xml:space="preserve"><value>{0} {1} has unsaved changes (changed values: {2}). Save them to the unit first?</value></data>
+  <data name="UnsavedSystem" xml:space="preserve"><value>The system settings have unwritten changes (changed values: {0}). Write them from the System screen, or discard them.</value></data>
+  <data name="UnsavedSave" xml:space="preserve"><value>Save</value></data>
+  <data name="UnsavedDiscard" xml:space="preserve"><value>Discard</value></data>
+  <data name="UnsavedStay" xml:space="preserve"><value>Stay</value></data>
 </root>

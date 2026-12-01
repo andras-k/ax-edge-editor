@@ -48,6 +48,7 @@ if (!btTest && vm.CurrentConnection?.IsVirtual != true)
     return;
 }
 if (vm.Message is not null) Console.WriteLine("Message: " + vm.Message);
+vm.ConfirmUnsaved = null; // headless: switching programs discards edits without a dialog, as before
 
 void Shot(string name)
 {
@@ -154,6 +155,29 @@ var verifyingShown = vm.Editor?.Number == 5 && vm.Editor.IsVerifying && vm.Edito
 Pump(openTask);
 Console.WriteLine($"open: shown from cache while verifying {verifyingShown}, after check '{vm.Editor?.Name}' (unit '{realName5}'), editable {vm.Editor?.IsEditable}, message '{vm.Message}'");
 vm.Message = null;
+Pump(vm.OpenProgramAsync(1));
+
+// unsaved changes: Stay keeps the program, Discard drops the edits, Save writes them first
+var answer = UnsavedChoice.Stay;
+var asked = 0;
+vm.ConfirmUnsaved = _ => { asked++; return Task.FromResult(answer); };
+vm.Editor!.Parts[0].Level = 77;
+Pump(vm.OpenProgramAsync(2));
+var stayed = vm.Editor.Number == 1 && vm.Editor.IsDirty;
+answer = UnsavedChoice.Discard;
+Pump(vm.OpenProgramAsync(2));
+var discarded = vm.Editor.Number == 2;
+vm.Editor.Parts[0].Level = 66;
+answer = UnsavedChoice.Save;
+Pump(vm.OpenProgramAsync(3));
+var savedLevel = vm.Session!.ReadProgram(2).Parts[0].Level;
+Console.WriteLine($"unsaved: asked {asked}x, stay kept P001 {stayed}, discard opened P002 {discarded}, save wrote P002 level {savedLevel} and opened P{vm.Editor.Number:000}");
+vm.ConfirmUnsaved = null;
+var dialog = new UnsavedChangesDialog(new UnsavedPrompt(Localization.Format(AxEdgeEditor.App.Resources.Strings.UnsavedProgram, "P012", "Radioactive", 3), true));
+dialog.Show(window);
+for (var i = 0; i < 5; i++) { Dispatcher.UIThread.RunJobs(); AvaloniaHeadlessPlatform.ForceRenderTimerTick(); }
+dialog.CaptureRenderedFrame()?.Save(Path.Combine(outDir, "33-unsaved-dialog.png"));
+dialog.Close();
 Pump(vm.OpenProgramAsync(1));
 
 vm.NavigateCommand.Execute("system");

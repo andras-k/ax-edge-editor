@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.6.0](https://github.com/andras-k/ax-edge-editor/compare/v0.5.0...v0.6.0) (2026-12-01)
+
+
+### Features
+
+* ask before unsaved edits are lost ([#18](https://github.com/andras-k/ax-edge-editor/issues/18)) ([bd3a2be](https://github.com/andras-k/ax-edge-editor/commit/bd3a2be946e1563bd5bdbfbfc255bb580ce41a39))
+* tell when a newer version is out ([#23](https://github.com/andras-k/ax-edge-editor/issues/23)) ([f956826](https://github.com/andras-k/ax-edge-editor/commit/f9568265dfffa545c8b43434872834f6526211d6))
+
 ## [0.5.0](https://github.com/andras-k/ax-edge-editor/compare/v0.4.0...v0.5.0) (2026-12-01)
 
 

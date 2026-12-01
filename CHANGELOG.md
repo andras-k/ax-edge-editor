@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.4.0](https://github.com/andras-k/ax-edge-editor/compare/v0.3.0...v0.4.0) (2026-12-01)
+
+
+### Features
+
+* arpeggio editor with a pattern preview ([#9](https://github.com/andras-k/ax-edge-editor/issues/9)) ([845c04f](https://github.com/andras-k/ax-edge-editor/commit/845c04f166953080b6f320c3e339ea8b3a96d187))
+* system settings screen ([#12](https://github.com/andras-k/ax-edge-editor/issues/12)) ([8481e93](https://github.com/andras-k/ax-edge-editor/commit/8481e93c0469058df744ede8bd0904ca83cd2c1f))
+* vocoder editor with the carrier part ([#11](https://github.com/andras-k/ax-edge-editor/issues/11)) ([a254fe5](https://github.com/andras-k/ax-edge-editor/commit/a254fe5105e54b17cdcf829b8ca0bb4bce4e9155))
+
+
+### Bug Fixes
+
+* controller function lists as shown on the unit ([#13](https://github.com/andras-k/ax-edge-editor/issues/13)) ([f79d721](https://github.com/andras-k/ax-edge-editor/commit/f79d721b0dc88fb52f5943b0412280db1a6f575d))
+
 ## [0.3.0](https://github.com/andras-k/ax-edge-editor/compare/v0.2.1...v0.3.0) (2026-11-30)
 
 

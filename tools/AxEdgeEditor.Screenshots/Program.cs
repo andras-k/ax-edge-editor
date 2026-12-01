@@ -251,6 +251,21 @@ if (vm.Session?.VirtualUnit is { } unit)
     Dispatcher.UIThread.RunJobs();
     Console.WriteLine($"played after release: {vm.Editor.PlayedNotes.Count}");
 }
+// copy from another program: MFX + EQ of part 2 of P012 into part 1, the arpeggio of P003
+Pump(vm.OpenProgramAsync(8));
+var copy = vm.Editor!.CopyFrom;
+vm.Editor.IsCopyOpen = true;
+copy.Source = copy.Sources.First(o => o.Number == 12);
+copy.FromPart = 1; copy.ToPart = 0; copy.Mfx = true; copy.Eq = true; copy.Arpeggio = false;
+Shot("36-copy-from-panel");
+Pump(copy.CopyCommand.ExecuteAsync(null));
+var p12 = vm.Session!.ReadProgram(12);
+var mfxSame = p12.Block("Program MFX 2").Data.AsSpan().SequenceEqual(vm.Editor.Program.Block("Program MFX 1").Data);
+var eqSame = p12.Block("Program EQ 2").Data.AsSpan().SequenceEqual(vm.Editor.Program.Block("Program EQ 1").Data);
+Console.WriteLine($"copy: MFX 2 of P012 -> MFX 1 {mfxSame}, EQ {eqSame}, dirty {vm.Editor.IsDirty} ({vm.Editor.ChangeCount} values), status '{copy.Status}'");
+Shot("37-copy-from-done");
+vm.Editor.RevertCommand.Execute(null);
+Pump(vm.OpenProgramAsync(1));
 
 vm.NavigateCommand.Execute("system");
 var sys = (SystemViewModel)vm.CurrentPage!;

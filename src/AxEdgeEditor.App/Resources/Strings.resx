@@ -394,4 +394,21 @@
   <data name="RedoTip" xml:space="preserve"><value>Redo ({0})</value></data>
   <data name="PrevProgramTip" xml:space="preserve"><value>Previous program (PgUp)</value></data>
   <data name="NextProgramTip" xml:space="preserve"><value>Next program (PgDn)</value></data>
+  <data name="CopyFromButton" xml:space="preserve"><value>Copy from…</value></data>
+  <data name="CopyFromTip" xml:space="preserve"><value>Take settings over from another program (a part's sound, zones, EQ, MFX, or effects, arpeggio, vocoder, controllers)</value></data>
+  <data name="CopyFromTitle" xml:space="preserve"><value>Copy from</value></data>
+  <data name="CopyPartCaption" xml:space="preserve"><value>FROM A PART</value></data>
+  <data name="CopyIntoThis" xml:space="preserve"><value>of this program</value></data>
+  <data name="CopyToneAndMix" xml:space="preserve"><value>Sound &amp; mix</value></data>
+  <data name="CopyToneAndMixTip" xml:space="preserve"><value>Tone, level, pan, tuning, mono/poly, sends</value></data>
+  <data name="CopyZones" xml:space="preserve"><value>Zones</value></data>
+  <data name="CopyZonesTip" xml:space="preserve"><value>Key and velocity ranges, on/off, arpeggio and controller switches</value></data>
+  <data name="CopyProgramCaption" xml:space="preserve"><value>FROM THE WHOLE PROGRAM</value></data>
+  <data name="CopyVocoderTip" xml:space="preserve"><value>Vocoder settings and the carrier (its tone, zone and EQ)</value></data>
+  <data name="CopyControllersTip" xml:space="preserve"><value>Functions and sources of the ribbon, mod bar, knob, pedal and buttons – not the name, level or tempo</value></data>
+  <data name="CopyButton" xml:space="preserve"><value>Copy in</value></data>
+  <data name="CopyHint" xml:space="preserve"><value>The source is read fresh from the unit. The copied settings become ordinary edits of this program – save to keep them.</value></data>
+  <data name="CopyNothingChosen" xml:space="preserve"><value>Choose what to copy.</value></data>
+  <data name="CopyNotKnown" xml:space="preserve"><value>{0} isn't known whole offline – connect to the unit to copy from it.</value></data>
+  <data name="CopyDone" xml:space="preserve"><value>Copied from {0} {1} – not saved yet.</value></data>
 </root>

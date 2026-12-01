@@ -71,6 +71,7 @@ On startup a connected AX-Edge wins; the last choice (USB / Bluetooth / virtual)
 - **Keyboard:** Ctrl+S saves (on the System screen it starts writing the settings), PgUp / PgDn switch to the previous / next program, Ctrl+1…4 open Program, Library, Backups, System. On macOS it is ⌘ instead of Ctrl.
 - **Playing shows the zones:** the notes you play on the unit light up on the keyboard in *Parts & zones*, and each part's key and velocity bar marks whether that part sounds (a dot) or not (a tick). Nothing is sent to the unit for this.
 - **Whole keyboard:** the key zones cover C-1…G9 – everything the unit reaches with Octave ±3. When the window is too narrow for all of it, the keyboard scrolls sideways (trackpad, Shift+wheel, or dragging a bar to an edge) and a strip above the zones shows the whole range with a window you can drag; notes you play outside the view scroll into it.
+- **Copy from…** (next to the program tabs) takes settings over from another program: a part's sound & mix, zones, EQ or MFX into any part, or the program's IFX, chorus, reverb, arpeggio, vocoder (with its carrier) or controller functions. The source is read fresh from the unit; the result is ordinary unsaved edits.
 - Logs (every message sent to the unit, errors) are in `%LOCALAPPDATA%\AxEdgeEditor\logs\editor-yyyyMMdd.log`.
 
 ### Language

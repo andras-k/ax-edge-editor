@@ -10,12 +10,6 @@
         Width="1440" Height="900" MinWidth="1180" MinHeight="720"
         WindowStartupLocation="CenterScreen">
 
-    <Window.KeyBindings>
-        <KeyBinding Gesture="Ctrl+Z" Command="{Binding UndoCommand}" />
-        <KeyBinding Gesture="Ctrl+Y" Command="{Binding RedoCommand}" />
-        <KeyBinding Gesture="Ctrl+Shift+Z" Command="{Binding RedoCommand}" />
-    </Window.KeyBindings>
-
     <Grid RowDefinitions="56,*,Auto">
 
         <!-- ===== Top bar ===== -->
@@ -98,10 +92,10 @@
                     </Button.Flyout>
                 </Button>
                 <StackPanel Grid.Column="5" Orientation="Horizontal" Spacing="4" Margin="0,0,8,0">
-                <Button Classes="ghost" Padding="8,7" Command="{Binding Editor.UndoCommand, FallbackValue={x:Null}}"
-                        IsEnabled="{Binding Editor.CanUndo, FallbackValue=False}" Content="↶" FontSize="15" ToolTip.Tip="{x:Static res:Strings.UndoTip}" />
-                <Button Classes="ghost" Padding="8,7" Command="{Binding Editor.RedoCommand, FallbackValue={x:Null}}"
-                        IsEnabled="{Binding Editor.CanRedo, FallbackValue=False}" Content="↷" FontSize="15" ToolTip.Tip="{x:Static res:Strings.RedoTip}" />
+                <Button x:Name="UndoButton" Classes="ghost" Padding="8,7" Command="{Binding Editor.UndoCommand, FallbackValue={x:Null}}"
+                        IsEnabled="{Binding Editor.CanUndo, FallbackValue=False}" Content="↶" FontSize="15" />
+                <Button x:Name="RedoButton" Classes="ghost" Padding="8,7" Command="{Binding Editor.RedoCommand, FallbackValue={x:Null}}"
+                        IsEnabled="{Binding Editor.CanRedo, FallbackValue=False}" Content="↷" FontSize="15" />
                 <Button Classes="ghost" Command="{Binding Editor.RevertCommand, FallbackValue={x:Null}}"
                         IsEnabled="{Binding Editor.IsDirty, FallbackValue=False}" Content="{x:Static res:Strings.Revert}" />
                 </StackPanel>

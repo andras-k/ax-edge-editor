@@ -1,6 +1,9 @@
 using System;
 using System.Linq;
 using Avalonia.Controls;
+using Avalonia.Input;
+using AxEdgeEditor.App.Resources;
+using AxEdgeEditor.App.Services;
 using AxEdgeEditor.App.ViewModels;
 
 namespace AxEdgeEditor.App.Views;
@@ -42,8 +45,30 @@ public partial class MainWindow : Window
         DataContextChanged += (_, _) =>
         {
             if (DataContext is MainViewModel vm)
+            {
                 vm.ConfirmUnsaved = prompt => new UnsavedChangesDialog(prompt).ShowDialog<UnsavedChoice>(this);
+                AddUndoShortcuts(vm);
+            }
         };
+    }
+
+    private bool _undoShortcutsAdded;
+
+    /// <summary>
+    /// Undo / redo shortcuts as each platform expects them: ⌘Z and ⇧⌘Z on macOS; Ctrl+Z, Ctrl+Y and Ctrl+Shift+Z elsewhere.
+    /// The tooltips name the same keys.
+    /// </summary>
+    private void AddUndoShortcuts(MainViewModel vm)
+    {
+        if (_undoShortcutsAdded) return;
+        _undoShortcutsAdded = true;
+        var mac = OperatingSystem.IsMacOS();
+        var command = mac ? KeyModifiers.Meta : KeyModifiers.Control;
+        KeyBindings.Add(new KeyBinding { Gesture = new KeyGesture(Key.Z, command), Command = vm.UndoCommand });
+        KeyBindings.Add(new KeyBinding { Gesture = new KeyGesture(Key.Z, command | KeyModifiers.Shift), Command = vm.RedoCommand });
+        if (!mac) KeyBindings.Add(new KeyBinding { Gesture = new KeyGesture(Key.Y, command), Command = vm.RedoCommand });
+        ToolTip.SetTip(UndoButton, Localization.Format(Strings.UndoTip, mac ? "⌘Z" : "Ctrl+Z"));
+        ToolTip.SetTip(RedoButton, Localization.Format(Strings.RedoTip, mac ? "⇧⌘Z" : "Ctrl+Y"));
     }
 
     private bool _restoringSelection;

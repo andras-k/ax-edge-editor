@@ -47,28 +47,57 @@ public partial class MainWindow : Window
             if (DataContext is MainViewModel vm)
             {
                 vm.ConfirmUnsaved = prompt => new UnsavedChangesDialog(prompt).ShowDialog<UnsavedChoice>(this);
-                AddUndoShortcuts(vm);
+                AddShortcuts(vm);
             }
         };
     }
 
-    private bool _undoShortcutsAdded;
+    private bool _shortcutsAdded;
 
     /// <summary>
-    /// Undo / redo shortcuts as each platform expects them: ⌘Z and ⇧⌘Z on macOS; Ctrl+Z, Ctrl+Y and Ctrl+Shift+Z elsewhere.
-    /// The tooltips name the same keys.
+    /// Keyboard shortcuts with the command key each platform expects: ⌘ on macOS, Ctrl elsewhere. ⌘Z / ⇧⌘Z undo and
+    /// redo (Windows also Ctrl+Y), ⌘S saves, ⌘1…4 open Program, Library, Backups and System, PgUp / PgDn (also with ⌘)
+    /// step through the programs. The tooltips name the same keys.
     /// </summary>
-    private void AddUndoShortcuts(MainViewModel vm)
+    private void AddShortcuts(MainViewModel vm)
     {
-        if (_undoShortcutsAdded) return;
-        _undoShortcutsAdded = true;
+        if (_shortcutsAdded) return;
+        _shortcutsAdded = true;
         var mac = OperatingSystem.IsMacOS();
         var command = mac ? KeyModifiers.Meta : KeyModifiers.Control;
-        KeyBindings.Add(new KeyBinding { Gesture = new KeyGesture(Key.Z, command), Command = vm.UndoCommand });
-        KeyBindings.Add(new KeyBinding { Gesture = new KeyGesture(Key.Z, command | KeyModifiers.Shift), Command = vm.RedoCommand });
-        if (!mac) KeyBindings.Add(new KeyBinding { Gesture = new KeyGesture(Key.Y, command), Command = vm.RedoCommand });
-        ToolTip.SetTip(UndoButton, Localization.Format(Strings.UndoTip, mac ? "⌘Z" : "Ctrl+Z"));
+        string Keys(string key) => mac ? "⌘" + key : "Ctrl+" + key;
+        void Bind(Key key, KeyModifiers modifiers, System.Windows.Input.ICommand cmd, string? parameter = null)
+        {
+            var binding = new KeyBinding { Gesture = new KeyGesture(key, modifiers), Command = cmd };
+            if (parameter is not null) binding.CommandParameter = parameter;
+            KeyBindings.Add(binding);
+        }
+
+        Bind(Key.Z, command, vm.UndoCommand);
+        Bind(Key.Z, command | KeyModifiers.Shift, vm.RedoCommand);
+        if (!mac) Bind(Key.Y, command, vm.RedoCommand);
+        ToolTip.SetTip(UndoButton, Localization.Format(Strings.UndoTip, Keys("Z")));
         ToolTip.SetTip(RedoButton, Localization.Format(Strings.RedoTip, mac ? "⇧⌘Z" : "Ctrl+Y"));
+
+        Bind(Key.S, command, vm.SaveShortcutCommand);
+        ToolTip.SetTip(SaveButton, Keys("S"));
+
+        foreach (var modifiers in new[] { KeyModifiers.None, command })
+        {
+            Bind(Key.PageUp, modifiers, vm.StepProgramCommand, "previous");
+            Bind(Key.PageDown, modifiers, vm.StepProgramCommand, "next");
+        }
+
+        var pages = new (Key Key, string Page, Button Button)[]
+        {
+            (Key.D1, "program", NavProgramButton), (Key.D2, "library", NavLibraryButton),
+            (Key.D3, "backups", NavBackupsButton), (Key.D4, "system", NavSystemButton),
+        };
+        for (var i = 0; i < pages.Length; i++)
+        {
+            Bind(pages[i].Key, command, vm.NavigateCommand, pages[i].Page);
+            ToolTip.SetTip(pages[i].Button, Keys((i + 1).ToString()));
+        }
     }
 
     private bool _restoringSelection;

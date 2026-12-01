@@ -68,6 +68,7 @@ On startup a connected AX-Edge wins; the last choice (USB / Bluetooth / virtual)
 - Full backups made in the app go next to the newest existing backup (the repository's `backups/` when run from source), otherwise to `Documents\AX Edge Editor\Backups`.
 - The status bar at the bottom shows what the editor is doing right now (connecting step by step, loading or saving a program block by block, backups), with a progress bar when the amount of work is known; *History* lists the last finished operations.
 - **Updates:** at startup a released build asks GitHub for the newest release (nothing about you is sent). When a newer one is out, a window says so with *Download the new version* (opens its release page) and *Close*; the sidebar then keeps a "Version x.y.z is out" button that opens the same page. Local builds don't check.
+- **Keyboard:** Ctrl+S saves (on the System screen it starts writing the settings), PgUp / PgDn switch to the previous / next program, Ctrl+1…4 open Program, Library, Backups, System. On macOS it is ⌘ instead of Ctrl.
 - Logs (every message sent to the unit, errors) are in `%LOCALAPPDATA%\AxEdgeEditor\logs\editor-yyyyMMdd.log`.
 
 ### Language

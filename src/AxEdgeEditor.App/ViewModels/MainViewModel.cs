@@ -178,6 +178,20 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
     {
         if (IsProgramPage) Editor?.RedoCommand.Execute(null);
     }
+    // ---------------- keyboard shortcuts (see MainWindow.KeyBindings) ----------------
+
+    /// <summary>Ctrl+S: save the open program, or start writing the system settings on the System screen.</summary>
+    [RelayCommand]
+    private async Task SaveShortcut()
+    {
+        if (IsSystemPage && _systemPage is { IsDirty: true } system) system.SaveCommand.Execute(null);
+        else if (IsProgramPage && Editor is { IsDirty: true, IsEditable: true } editor) await editor.SaveCommand.ExecuteAsync(null);
+    }
+
+    /// <summary>PgUp / PgDn: previous / next program (on the program screen).</summary>
+    [RelayCommand]
+    private Task StepProgram(string direction) => !IsProgramPage || Editor is null ? Task.CompletedTask
+        : direction == "next" ? NextProgramCommand.ExecuteAsync(null) : PreviousProgramCommand.ExecuteAsync(null);
 
     // ---------------- connection ----------------
 

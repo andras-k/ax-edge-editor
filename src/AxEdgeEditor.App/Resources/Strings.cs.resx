@@ -391,4 +391,6 @@
   <data name="UnsavedStay" xml:space="preserve"><value>Zůstat</value></data>
   <data name="UndoTip" xml:space="preserve"><value>Zpět ({0})</value></data>
   <data name="RedoTip" xml:space="preserve"><value>Znovu ({0})</value></data>
+  <data name="PrevProgramTip" xml:space="preserve"><value>Předchozí program (PgUp)</value></data>
+  <data name="NextProgramTip" xml:space="preserve"><value>Další program (PgDn)</value></data>
 </root>

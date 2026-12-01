@@ -156,7 +156,22 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
     [ObservableProperty]
     public partial bool LiveEdit { get; set; }
 
-    public bool CanWrite => _session?.WritesEnabled == true;
+    public bool CanWrite => _session?.WritesEnabled == true && !IsVerifying;
+
+    /// <summary>
+    /// Shown from the library cache while the program is read from the unit to make sure it is still the same –
+    /// visible at once, editable only after that check (see MainViewModel.OpenProgramAsync).
+    /// </summary>
+    [ObservableProperty]
+    public partial bool IsVerifying { get; set; }
+
+    public bool IsEditable => !IsVerifying;
+
+    partial void OnIsVerifyingChanged(bool value)
+    {
+        OnPropertyChanged(nameof(IsEditable));
+        OnPropertyChanged(nameof(CanWrite));
+    }
 
     [ObservableProperty]
     public partial string? Status { get; set; }

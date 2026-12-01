@@ -284,25 +284,38 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         using var op = StatusBar.Begin(Localization.Format(Strings.StLoadingProgram, label));
         try
         {
-            // Fresh from the unit when connected; otherwise from the library snapshot.
             var session = _session;
+            var slot = _library.Programs[number - 1];
+            var wasLive = Editor?.LiveEdit == true;
+            var tab = Editor?.Tab ?? "parts"; // stay on the same tab when switching programs
+
+            // A program read whole before (this session or an earlier one, via the cache) is shown at once and
+            // checked against the unit in the background; editing waits for that check.
+            ProgramEditorViewModel? shown = null;
+            if (session is not null && slot.IsComplete)
+            {
+                shown = ShowEditor(number, slot.Data.Clone(), tab, verifying: true);
+                op.Step(Localization.Format(Strings.StVerifyingProgram, label));
+            }
+
+            // Fresh from the unit when connected; otherwise from the library snapshot.
             var data = session is not null
                 ? await Task.Run(() => session.ReadProgram(number, (done, total) => op.Report(done, total)))
-                : _library.Programs[number - 1].Data.Clone();
+                : slot.Data.Clone();
 
-            _catalog ??= DataFiles.EffectCatalog();
-            var editor = new ProgramEditorViewModel(number, data, _library, _session, _catalog, StatusBar)
+            if (shown is not null && Editor != shown)
             {
-                Tab = Editor?.Tab ?? "parts", // stay on the same tab when switching programs
-            };
-            editor.Saved += OnProgramSaved;
-            var wasLive = Editor?.LiveEdit == true;
-            Editor?.Close();
-            Editor = editor;
+                op.Complete(); // another program was opened meanwhile
+                return;
+            }
+            var editor = shown is not null && SameContent(shown.Program, data) ? shown : ShowEditor(number, data, tab, verifying: false);
+            editor.IsVerifying = false;
+            if (shown is not null && editor != shown)
+            {
+                Log.Info("App", $"{label} changed on the unit since it was cached – shown fresh");
+                Message = Localization.Format(Strings.ProgramChangedOnUnit, label);
+            }
             if (wasLive) editor.LiveEdit = true; // live edit follows to the next program, like the mobile editor
-            foreach (var item in ProgramList) item.IsCurrent = item.Number == number;
-            Page = "program";
-            CurrentPage = editor;
             op.Complete(Localization.Format(Strings.StProgramLoaded, label, data.Name, op.Seconds));
             if (session is { IsVirtual: false }) KnowWholeProgram(number, data);
         }
@@ -335,6 +348,26 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
             else _ = ReopenEditorAsync(editor.Number);
         }
     }
+
+    private ProgramEditorViewModel ShowEditor(int number, ProgramData data, string tab, bool verifying)
+    {
+        _catalog ??= DataFiles.EffectCatalog();
+        var editor = new ProgramEditorViewModel(number, data, _library!, _session, _catalog, StatusBar)
+        {
+            Tab = tab,
+            IsVerifying = verifying,
+        };
+        editor.Saved += OnProgramSaved;
+        Editor?.Close();
+        Editor = editor;
+        foreach (var item in ProgramList) item.IsCurrent = item.Number == number;
+        Page = "program";
+        CurrentPage = editor;
+        return editor;
+    }
+
+    private static bool SameContent(ProgramData a, ProgramData b) =>
+        a.Blocks.All(block => block.Data.AsSpan().SequenceEqual(b.Block(block.Def.Name).Data));
 
     private async Task ReopenEditorAsync(int number)
     {

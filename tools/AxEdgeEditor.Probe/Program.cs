@@ -523,6 +523,30 @@ try
                 Console.WriteLine($"Note: unit uses device ID {id.DeviceId:X2}; pass --dev {id.DeviceId:X2}");
             break;
         }
+        case "program-speed":
+        {
+            // Read-only: opening a program in the editor – 25 blocks one by one (today) vs pipelined.
+            await Task.Run(() =>
+            {
+                using var session = new AxEdgeSession(transport, writesEnabled: false);
+                var numbers = new[] { 1, 2, 3, 50, 100, 160, 200, 250, 300, 320 };
+                double seqTotal = 0, pipeTotal = 0;
+                foreach (var n in numbers)
+                {
+                    var sw = System.Diagnostics.Stopwatch.StartNew();
+                    var seq = session.ReadProgram(n);
+                    var seqMs = sw.Elapsed.TotalMilliseconds;
+                    sw.Restart();
+                    var blocks = session.ReadPipelined(AxEdgeLayout.Program.Select(d => (AxEdgeMap.UserProgram(n) + d.Offset, d.Size)).ToList());
+                    var pipeMs = sw.Elapsed.TotalMilliseconds;
+                    var same = AxEdgeLayout.Program.Select((d, i) => seq.Block(d.Name).Data.AsSpan().SequenceEqual(blocks[i])).All(x => x);
+                    seqTotal += seqMs; pipeTotal += pipeMs;
+                    Console.WriteLine($"P{n:000} {seq.Name,-16}  one by one {seqMs,6:0} ms   pipelined {pipeMs,6:0} ms   {(same ? "same data" : "DIFFERENT DATA")}");
+                }
+                Console.WriteLine($"average: one by one {seqTotal / numbers.Length:0} ms, pipelined {pipeTotal / numbers.Length:0} ms ({100 - 100 * pipeTotal / seqTotal:0} % faster)");
+            });
+            break;
+        }
         case "library":
         {
             // Read-only: the app's first-load reads (names, tone names, part bytes of every program), timed.
@@ -647,7 +671,7 @@ try
             var sw = System.Diagnostics.Stopwatch.StartNew();
             writer.Progress += pr =>
                 Console.Write($"\r{pr.Phase,-8} {pr.Done,3}/{pr.Total,-3}  {pr.Item,-28}  {sw.Elapsed:mm\\:ss}");
-            var manifest = writer.Run(folder, programs, tones, includeSystem: !noSystem);
+            var manifest = await Task.Run(() => writer.Run(folder, programs, tones, includeSystem: !noSystem)); // off the WinRT thread, like the app
             Console.WriteLine();
             Console.WriteLine($"Done in {sw.Elapsed:mm\\:ss}: {manifest.Programs.Count} programs, {manifest.Tones.Count} tones -> {Path.GetFullPath(folder)}");
             if (manifest.Errors.Count > 0)

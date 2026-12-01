@@ -25,9 +25,9 @@
                     <Border Background="{StaticResource FieldBrush}" BorderBrush="{StaticResource FieldBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,0" Height="36" MinWidth="300">
                         <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
                             <TextBlock Classes="mono" Foreground="{StaticResource MutedBrush}" Text="{Binding Editor.NumberLabel}" VerticalAlignment="Center" />
-                            <TextBox Text="{Binding Editor.Name}" MaxLength="16" Width="170" FontWeight="SemiBold" FontSize="14"
+                            <TextBox Text="{Binding Editor.Name}" IsEnabled="{Binding Editor.IsEditable, FallbackValue=False}" MaxLength="16" Width="170" FontWeight="SemiBold" FontSize="14"
                                      Background="Transparent" BorderThickness="0" Padding="0" VerticalContentAlignment="Center" ToolTip.Tip="{x:Static res:Strings.ProgramNameTip}" />
-                            <NumericUpDown Value="{Binding Editor.Tempo}" Minimum="20" Maximum="250" Increment="1" FormatString="0" Width="96"
+                            <NumericUpDown Value="{Binding Editor.Tempo}" IsEnabled="{Binding Editor.IsEditable, FallbackValue=False}" Minimum="20" Maximum="250" Increment="1" FormatString="0" Width="96"
                                            ShowButtonSpinner="False" ToolTip.Tip="{x:Static res:Strings.ProgramTempoTip}" />
                             <TextBlock Text="BPM" Classes="muted" VerticalAlignment="Center" />
                         </StackPanel>

@@ -374,4 +374,6 @@
   <data name="SysCompHint" xml:space="preserve"><value>A 3-band compressor on the whole instrument's output.</value></data>
   <data name="SysSplit" xml:space="preserve"><value>Band split</value></data>
   <data name="SysEffectsHint" xml:space="preserve"><value>Used by programs whose chorus / reverb source is set to System (Program → Effects).</value></data>
+  <data name="StVerifyingProgram" xml:space="preserve"><value>{0} shown from the cache – checking it against the unit…</value></data>
+  <data name="ProgramChangedOnUnit" xml:space="preserve"><value>{0} has changed on the unit since it was last read – showing the current version.</value></data>
 </root>

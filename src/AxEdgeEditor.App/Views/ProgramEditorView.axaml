@@ -6,7 +6,7 @@
              x:Class="AxEdgeEditor.App.Views.ProgramEditorView"
              x:DataType="vm:ProgramEditorViewModel">
 
-    <Grid ColumnDefinitions="*,320">
+    <Grid ColumnDefinitions="*,320" IsEnabled="{Binding IsEditable}">
 
         <!-- ===== Main column ===== -->
         <DockPanel Margin="24,12,24,20">

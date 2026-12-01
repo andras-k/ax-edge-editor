@@ -10,6 +10,12 @@
         Width="1440" Height="900" MinWidth="1180" MinHeight="720"
         WindowStartupLocation="CenterScreen">
 
+    <Window.KeyBindings>
+        <KeyBinding Gesture="Ctrl+Z" Command="{Binding UndoCommand}" />
+        <KeyBinding Gesture="Ctrl+Y" Command="{Binding RedoCommand}" />
+        <KeyBinding Gesture="Ctrl+Shift+Z" Command="{Binding RedoCommand}" />
+    </Window.KeyBindings>
+
     <Grid RowDefinitions="56,*,Auto">
 
         <!-- ===== Top bar ===== -->
@@ -45,14 +51,15 @@
                               ToolTip.Tip="{x:Static res:Strings.LiveTip}" />
                 </StackPanel>
 
-                <Button Grid.Column="4" x:Name="ConnectionButton" Classes="ghost" Margin="0,0,10,0" Padding="12,6" VerticalAlignment="Center"
-                        ToolTip.Tip="{x:Static res:Strings.ConnectionTip}">
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <Ellipse Width="8" Height="8" Fill="{StaticResource OkBrush}" IsVisible="{Binding IsConnected}" VerticalAlignment="Center" />
-                        <TextBlock Text="{Binding ConnectionLabel}" FontSize="12" VerticalAlignment="Center" MaxWidth="200" TextTrimming="CharacterEllipsis"
+                <!-- in the star column: the label shortens when the window is narrow -->
+                <Button Grid.Column="3" x:Name="ConnectionButton" Classes="ghost" Margin="12,0,10,0" Padding="12,6" VerticalAlignment="Center"
+                        HorizontalAlignment="Right" MaxWidth="320" ToolTip.Tip="{x:Static res:Strings.ConnectionTip}">
+                    <DockPanel>
+                        <Ellipse DockPanel.Dock="Left" Width="8" Height="8" Margin="0,0,8,0" Fill="{StaticResource OkBrush}" IsVisible="{Binding IsConnected}" VerticalAlignment="Center" />
+                        <TextBlock DockPanel.Dock="Right" Text="▾" FontSize="11" Margin="8,0,0,0" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding ConnectionLabel}" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
                                    ToolTip.Tip="{Binding ConnectionLabel}" />
-                        <TextBlock Text="▾" FontSize="11" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" />
-                    </StackPanel>
+                    </DockPanel>
                     <Button.Flyout>
                         <Flyout Placement="BottomEdgeAlignedRight">
                             <StackPanel Width="380" Spacing="10" Margin="4" x:Name="ConnectionPanel">
@@ -90,8 +97,14 @@
                         </Flyout>
                     </Button.Flyout>
                 </Button>
-                <Button Grid.Column="5" Classes="ghost" Margin="0,0,8,0" Command="{Binding Editor.RevertCommand, FallbackValue={x:Null}}"
+                <StackPanel Grid.Column="5" Orientation="Horizontal" Spacing="4" Margin="0,0,8,0">
+                <Button Classes="ghost" Padding="8,7" Command="{Binding Editor.UndoCommand, FallbackValue={x:Null}}"
+                        IsEnabled="{Binding Editor.CanUndo, FallbackValue=False}" Content="↶" FontSize="15" ToolTip.Tip="{x:Static res:Strings.UndoTip}" />
+                <Button Classes="ghost" Padding="8,7" Command="{Binding Editor.RedoCommand, FallbackValue={x:Null}}"
+                        IsEnabled="{Binding Editor.CanRedo, FallbackValue=False}" Content="↷" FontSize="15" ToolTip.Tip="{x:Static res:Strings.RedoTip}" />
+                <Button Classes="ghost" Command="{Binding Editor.RevertCommand, FallbackValue={x:Null}}"
                         IsEnabled="{Binding Editor.IsDirty, FallbackValue=False}" Content="{x:Static res:Strings.Revert}" />
+                </StackPanel>
                 <Button Grid.Column="6" Classes="primary" Command="{Binding Editor.SaveCommand, FallbackValue={x:Null}}"
                         Content="{Binding SaveLabel}" />
             </Grid>

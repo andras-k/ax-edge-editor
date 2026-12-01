@@ -199,6 +199,21 @@ dialog.Show(window);
 for (var i = 0; i < 5; i++) { Dispatcher.UIThread.RunJobs(); AvaloniaHeadlessPlatform.ForceRenderTimerTick(); }
 dialog.CaptureRenderedFrame()?.Save(Path.Combine(outDir, "33-unsaved-dialog.png"));
 dialog.Close();
+// undo / redo: one quick action = one step; undo back to the loaded state clears "unsaved"
+Pump(vm.OpenProgramAsync(4));
+var level4 = vm.Editor!.Parts[0].Level;
+vm.Editor.Parts[0].Level = 12;
+Thread.Sleep(1100);
+vm.Editor.Parts[1].SetKeyRange(40, 52);
+var stepsAfterEdits = vm.Editor.History.UndoCount;
+Shot("34-undo-available");
+vm.UndoCommand.Execute(null);
+var afterOneUndo = (vm.Editor.Parts[1].KeyLow, vm.Editor.Parts[0].Level);
+vm.UndoCommand.Execute(null);
+var cleanAfterUndo = !vm.Editor.IsDirty && vm.Editor.Parts[0].Level == level4;
+vm.RedoCommand.Execute(null);
+Console.WriteLine($"undo: steps {stepsAfterEdits}, after 1 undo key low {afterOneUndo.Item1} level {afterOneUndo.Item2}, clean after 2 undos {cleanAfterUndo}, redo level {vm.Editor.Parts[0].Level}, can redo {vm.Editor.CanRedo}");
+vm.Editor.RevertCommand.Execute(null);
 Pump(vm.OpenProgramAsync(1));
 
 vm.NavigateCommand.Execute("system");

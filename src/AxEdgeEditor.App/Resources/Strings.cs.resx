@@ -383,4 +383,12 @@
   <data name="UpdateDownload" xml:space="preserve"><value>Stáhnout novou verzi</value></data>
   <data name="UpdateAvailable" xml:space="preserve"><value>Vyšla verze {0}</value></data>
   <data name="UpdateTip" xml:space="preserve"><value>Používáš {0}, nejnovější je {1} – kliknutím otevřeš stránku ke stažení</value></data>
+  <data name="UnsavedTitle" xml:space="preserve"><value>Neuložené změny</value></data>
+  <data name="UnsavedProgram" xml:space="preserve"><value>{0} {1} má neuložené změny (změněných hodnot: {2}). Uložit je nejdřív do nástroje?</value></data>
+  <data name="UnsavedSystem" xml:space="preserve"><value>Systémové nastavení má nezapsané změny (změněných hodnot: {0}). Zapiš je na obrazovce Systém, nebo je zahoď.</value></data>
+  <data name="UnsavedSave" xml:space="preserve"><value>Uložit</value></data>
+  <data name="UnsavedDiscard" xml:space="preserve"><value>Zahodit</value></data>
+  <data name="UnsavedStay" xml:space="preserve"><value>Zůstat</value></data>
+  <data name="UndoTip" xml:space="preserve"><value>Zpět (Ctrl+Z)</value></data>
+  <data name="RedoTip" xml:space="preserve"><value>Znovu (Ctrl+Y)</value></data>
 </root>

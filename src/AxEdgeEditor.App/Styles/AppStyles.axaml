@@ -156,4 +156,15 @@
         <Setter Property="Background" Value="#2B3B52" />
         <Setter Property="Foreground" Value="#CFE3FF" />
     </Style>
+
+    <!-- "a newer version is out" in the sidebar -->
+    <Style Selector="Button.update">
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="Padding" Value="10,8" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Background" Value="{StaticResource WarnBgBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource WarnTextBrush}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
 </Styles>

@@ -58,6 +58,22 @@ public partial class MainWindow : Window
     }
 
     private bool _keepViewModel;
+    private MainViewModel? _subscribed;
+
+    protected override void OnDataContextChanged(EventArgs e)
+    {
+        base.OnDataContextChanged(e);
+        if (_subscribed is not null) _subscribed.UpdateFound -= OnUpdateFound;
+        _subscribed = DataContext as MainViewModel;
+        if (_subscribed is not null) _subscribed.UpdateFound += OnUpdateFound;
+    }
+
+    private void OnUpdateFound(AxEdgeEditor.Core.Updates.ReleaseInfo release) =>
+        Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+        {
+            if (!IsVisible || DataContext is not MainViewModel vm) return;
+            _ = new UpdateDialog(release, () => vm.OpenReleaseCommand.Execute(null)).ShowDialog(this);
+        });
 
     /// <summary>Closes this window without disposing the view-model (used when the window is rebuilt for another language).</summary>
     public void CloseKeepingViewModel()
@@ -69,6 +85,7 @@ public partial class MainWindow : Window
     protected override void OnClosed(EventArgs e)
     {
         base.OnClosed(e);
+        if (_subscribed is not null) _subscribed.UpdateFound -= OnUpdateFound;
         if (!_keepViewModel) (DataContext as IDisposable)?.Dispose();
     }
 }

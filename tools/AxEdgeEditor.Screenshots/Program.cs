@@ -112,6 +112,23 @@ vm.Editor.Eq.Parts[0].MidGain = -5;
 vm.Editor.Eq.Parts[0].MidQ = 2;
 Shot("08-program-eq");
 
+vm.Editor.ShowTabCommand.Execute("arp");
+var arp = vm.Editor.Arpeggio;
+arp.Switch = false;
+Shot("22-program-arpeggio-off");
+arp.Switch = true;
+arp.Motif = 2;           // up & down
+arp.Grid = 3;            // 1/16
+arp.OctaveRange = 1;
+arp.Duration = 70;
+arp.ShuffleRate = 62;
+arp.VelocityReal = false;
+arp.VelocityValue = 96;
+vm.Editor.Parts[0].ArpeggioSwitch = true;
+vm.Editor.Tempo = 128;   // the top bar and the tab show the same tempo
+Console.WriteLine($"arp: tab tempo {arp.Tempo}, block [{string.Join(",", vm.Editor.Program.Arpeggio.Block.Data)}], parts on {arp.PartsOn}, notes {arp.PreviewNotes.Count}");
+Shot("23-program-arpeggio");
+
 vm.NavigateCommand.Execute("library");
 Shot("04-library");
 

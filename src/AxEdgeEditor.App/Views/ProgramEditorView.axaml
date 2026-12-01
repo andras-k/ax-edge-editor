@@ -18,7 +18,7 @@
                     <Button Classes="tab" Classes.selected="{Binding IsControllersTab}" Command="{Binding ShowTabCommand}" CommandParameter="controllers" Content="{x:Static res:Strings.TabControllers}" />
                     <Button Classes="tab" Classes.selected="{Binding IsEffectsTab}" Command="{Binding ShowTabCommand}" CommandParameter="effects" Content="{x:Static res:Strings.TabEffects}" />
                     <Button Classes="tab" Classes.selected="{Binding IsEqTab}" Command="{Binding ShowTabCommand}" CommandParameter="eq">EQ</Button>
-                    <Button Classes="tab" Command="{Binding ShowTabCommand}" CommandParameter="arp">Arpeggio</Button>
+                    <Button Classes="tab" Classes.selected="{Binding IsArpTab}" Command="{Binding ShowTabCommand}" CommandParameter="arp" Content="{x:Static res:Strings.ArpTitle}" />
                     <Button Classes="tab" Command="{Binding ShowTabCommand}" CommandParameter="vocoder">Vocoder</Button>
                 </StackPanel>
             </Border>
@@ -102,6 +102,7 @@
                 <ContentControl IsVisible="{Binding IsControllersTab}" Content="{Binding Controllers}" />
                 <ContentControl IsVisible="{Binding IsEffectsTab}" Content="{Binding Effects}" />
                 <ContentControl IsVisible="{Binding IsEqTab}" Content="{Binding Eq}" />
+                <ContentControl IsVisible="{Binding IsArpTab}" Content="{Binding Arpeggio}" />
 
                 <!-- ===== Not yet ===== -->
                 <Border IsVisible="{Binding IsOtherTab}" Classes="panel" VerticalAlignment="Top">

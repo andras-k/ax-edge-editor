@@ -251,4 +251,39 @@
   <data name="Saved" xml:space="preserve"><value>Uloženo do {0}.</value></data>
   <data name="SavedWithBackup" xml:space="preserve"><value>Uloženo do {0} a ověřeno. Původní obsah slotu je v {1}</value></data>
   <data name="SaveFailed" xml:space="preserve"><value>Uložení selhalo: {0}</value></data>
+  <data name="ArpTitle" xml:space="preserve"><value>Arpeggio</value></data>
+  <data name="ArpOn" xml:space="preserve"><value>Zapnuto</value></data>
+  <data name="ArpOff" xml:space="preserve"><value>Vypnuto</value></data>
+  <data name="ArpHold" xml:space="preserve"><value>Držet (Hold)</value></data>
+  <data name="ArpHoldTip" xml:space="preserve"><value>Arpeggio hraje dál i po puštění kláves.</value></data>
+  <data name="ArpIntro" xml:space="preserve"><value>Nastavení arpeggia se ukládá s programem. Tempo je tempo programu (je i v horní liště).</value></data>
+  <data name="ArpTempo" xml:space="preserve"><value>Tempo</value></data>
+  <data name="ArpPreview" xml:space="preserve"><value>NÁHLED</value></data>
+  <data name="ArpPreviewHint" xml:space="preserve"><value>Dva takty akordu C–E–G stisknutého v pořadí E, C, G. Přibližné – poslechni si to na klávesách.</value></data>
+  <data name="ArpPreviewOff" xml:space="preserve"><value>Arpeggio je v tomhle programu vypnuté.</value></data>
+  <data name="ArpPreviewNoPart" xml:space="preserve"><value>Žádný part nemá arpeggio zapnuté – zapni ho u partu níže.</value></data>
+  <data name="ArpPattern" xml:space="preserve"><value>VZOR</value></data>
+  <data name="ArpMotif" xml:space="preserve"><value>Pořadí not (Motif)</value></data>
+  <data name="ArpMotifUp" xml:space="preserve"><value>Nahoru</value></data>
+  <data name="ArpMotifDown" xml:space="preserve"><value>Dolů</value></data>
+  <data name="ArpMotifUpDown" xml:space="preserve"><value>Nahoru a dolů</value></data>
+  <data name="ArpMotifRandom" xml:space="preserve"><value>Náhodně</value></data>
+  <data name="ArpMotifNoteOrder" xml:space="preserve"><value>Jak hraješ</value></data>
+  <data name="ArpMotifNoteOrderTip" xml:space="preserve"><value>Noty zní v pořadí, v jakém jsi je stiskl.</value></data>
+  <data name="ArpGrid" xml:space="preserve"><value>Mřížka (délka kroku)</value></data>
+  <data name="ArpOctaveRange" xml:space="preserve"><value>Rozsah oktáv</value></data>
+  <data name="ArpOctaveRangeTip" xml:space="preserve"><value>Každý průchod akordem se posune o oktávu dál, až o tolik oktáv.</value></data>
+  <data name="ArpDuration" xml:space="preserve"><value>Délka not</value></data>
+  <data name="ArpDurationTip" xml:space="preserve"><value>Jak dlouho každá nota zní: krátce = staccato, 100 % = plně vydržené.</value></data>
+  <data name="ArpFeel" xml:space="preserve"><value>RYTMUS A DYNAMIKA</value></data>
+  <data name="ArpShuffle" xml:space="preserve"><value>Shuffle</value></data>
+  <data name="ArpShuffleTip" xml:space="preserve"><value>50 % je rovně; vyšší hodnota zpozdí každou druhou notu (swing).</value></data>
+  <data name="ArpShuffleResolution" xml:space="preserve"><value>Shuffle na</value></data>
+  <data name="ArpVelocity" xml:space="preserve"><value>Síla úhozu</value></data>
+  <data name="ArpVelocityReal" xml:space="preserve"><value>Podle hraní</value></data>
+  <data name="ArpVelocityRealTip" xml:space="preserve"><value>Noty mají sílu, jakou hraješ. Odškrtni, pokud mají mít všechny stejnou sílu.</value></data>
+  <data name="ArpParts" xml:space="preserve"><value>PARTY</value></data>
+  <data name="ArpPartsHint" xml:space="preserve"><value>Které party arpeggio hraje (je to i v inspektoru partu).</value></data>
+  <data name="ArpPartOn" xml:space="preserve"><value>arpeggio</value></data>
+  <data name="ArpPartsCount" xml:space="preserve"><value>Arpeggio na {0} ze 4 partů</value></data>
 </root>

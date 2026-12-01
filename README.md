@@ -57,11 +57,12 @@ The language button in the sidebar switches between English and Czech. The defau
 - **Program → Controllers** – controller functions, controller × part matrix
 - **Program → Effects** – signal path part → MFX → DRY/IFX, editor for MFX 1–4, IFX, Chorus, Reverb
 - **Program → EQ** – 3-band EQ of each part with a response curve
+- **Program → Arpeggio** – on/off, hold, program tempo, motif, grid, octave range, note length, shuffle, velocity and which parts play it, with a piano-roll preview of the pattern for a C–E–G chord
 - **Library → Programs** – the unit's 320 slots next to a second library: a library on the PC (`.axlib` in `Documents\AX Edge Editor\Libraries`, e.g. a setlist or the whole unit saved at once, with the user tones the programs use) or a backup (read only). Programs are dragged between them and within the unit: between rows = insert (the slots below shift down to the nearest empty slot, or the last program drops out), onto a row = replace (from outside) or swap (within the unit), Ctrl = copy; Alt+↑/↓ moves the selected slot. Everything is a plan until *Write to the unit*: the confirmation lists every slot, warns when a user tone in the unit differs from the one the library expects, and each slot is read fresh, backed up, written only if it really changes and verified. PC libraries save their order straight to the file; import and export copy `.axlib` files.
 - **Library → Tones** – user tones with category and "used in", filters for unused / duplicates / empty, and the programs (and parts) that use the selected tone
 - **Backups** – full backup of the unit from the app (all programs, tones, system; ~25 min over Bluetooth), list of backups and of the per-slot safety copies, restoring any program from them into any slot. A new full backup also becomes the library.
 
-Arpeggio, Vocoder and System are still missing.
+Vocoder and System are still missing.
 
 ## Probe
 

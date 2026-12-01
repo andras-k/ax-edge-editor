@@ -251,4 +251,39 @@
   <data name="Saved" xml:space="preserve"><value>Saved to {0}.</value></data>
   <data name="SavedWithBackup" xml:space="preserve"><value>Saved to {0} and verified. The previous slot contents are in {1}</value></data>
   <data name="SaveFailed" xml:space="preserve"><value>Saving failed: {0}</value></data>
+  <data name="ArpTitle" xml:space="preserve"><value>Arpeggio</value></data>
+  <data name="ArpOn" xml:space="preserve"><value>On</value></data>
+  <data name="ArpOff" xml:space="preserve"><value>Off</value></data>
+  <data name="ArpHold" xml:space="preserve"><value>Hold</value></data>
+  <data name="ArpHoldTip" xml:space="preserve"><value>The arpeggio keeps playing after you release the keys.</value></data>
+  <data name="ArpIntro" xml:space="preserve"><value>Arpeggio settings are saved with the program. The tempo is the program's tempo (also in the top bar).</value></data>
+  <data name="ArpTempo" xml:space="preserve"><value>Tempo</value></data>
+  <data name="ArpPreview" xml:space="preserve"><value>PREVIEW</value></data>
+  <data name="ArpPreviewHint" xml:space="preserve"><value>Two bars of a C–E–G chord pressed in the order E, C, G. Approximate – listen on the unit.</value></data>
+  <data name="ArpPreviewOff" xml:space="preserve"><value>Arpeggio is off in this program.</value></data>
+  <data name="ArpPreviewNoPart" xml:space="preserve"><value>No part has the arpeggio on – switch it on for a part below.</value></data>
+  <data name="ArpPattern" xml:space="preserve"><value>PATTERN</value></data>
+  <data name="ArpMotif" xml:space="preserve"><value>Motif</value></data>
+  <data name="ArpMotifUp" xml:space="preserve"><value>Up</value></data>
+  <data name="ArpMotifDown" xml:space="preserve"><value>Down</value></data>
+  <data name="ArpMotifUpDown" xml:space="preserve"><value>Up &amp; down</value></data>
+  <data name="ArpMotifRandom" xml:space="preserve"><value>Random</value></data>
+  <data name="ArpMotifNoteOrder" xml:space="preserve"><value>Note order</value></data>
+  <data name="ArpMotifNoteOrderTip" xml:space="preserve"><value>Notes sound in the order you pressed them.</value></data>
+  <data name="ArpGrid" xml:space="preserve"><value>Grid (note value)</value></data>
+  <data name="ArpOctaveRange" xml:space="preserve"><value>Octave range</value></data>
+  <data name="ArpOctaveRangeTip" xml:space="preserve"><value>Each pass through the chord moves an octave further, up to this many octaves.</value></data>
+  <data name="ArpDuration" xml:space="preserve"><value>Note length</value></data>
+  <data name="ArpDurationTip" xml:space="preserve"><value>How long each note sounds: short is staccato, 100 % is fully held.</value></data>
+  <data name="ArpFeel" xml:space="preserve"><value>FEEL</value></data>
+  <data name="ArpShuffle" xml:space="preserve"><value>Shuffle</value></data>
+  <data name="ArpShuffleTip" xml:space="preserve"><value>50 % is straight; higher values delay every second note for a swing feel.</value></data>
+  <data name="ArpShuffleResolution" xml:space="preserve"><value>Shuffle on</value></data>
+  <data name="ArpVelocity" xml:space="preserve"><value>Velocity</value></data>
+  <data name="ArpVelocityReal" xml:space="preserve"><value>As played</value></data>
+  <data name="ArpVelocityRealTip" xml:space="preserve"><value>Notes use the velocity you play with. Untick to give every note the same velocity.</value></data>
+  <data name="ArpParts" xml:space="preserve"><value>PARTS</value></data>
+  <data name="ArpPartsHint" xml:space="preserve"><value>Which parts the arpeggio plays (also in the part inspector).</value></data>
+  <data name="ArpPartOn" xml:space="preserve"><value>arpeggio</value></data>
+  <data name="ArpPartsCount" xml:space="preserve"><value>Arpeggio on {0} of 4 parts</value></data>
 </root>

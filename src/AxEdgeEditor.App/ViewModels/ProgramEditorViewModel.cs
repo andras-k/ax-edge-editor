@@ -41,6 +41,7 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
         Controllers = new ControllersViewModel(program, Parts);
         Effects = new EffectsViewModel(program, Parts, _catalog);
         Eq = new EqViewModel(program, Parts);
+        Arpeggio = new ArpeggioViewModel(program, Parts);
         SelectedPart = Parts[0];
 
         Program.Changed += OnProgramChanged;
@@ -52,6 +53,7 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
     public ControllersViewModel Controllers { get; private set; }
     public EffectsViewModel Effects { get; private set; }
     public EqViewModel Eq { get; private set; }
+    public ArpeggioViewModel Arpeggio { get; private set; }
 
     /// <summary>After a language change: rebuilds the tab view-models whose texts are built in code. The program data is untouched.</summary>
     public void Relocalize()
@@ -63,6 +65,7 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
         if (index >= 0) effects.Selected = effects.All[index];
         Effects = effects;
         Eq = new EqViewModel(Program, Parts);
+        Arpeggio = new ArpeggioViewModel(Program, Parts);
         Status = null;
         OnPropertyChanged(string.Empty);
     }
@@ -88,7 +91,8 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
     public bool IsControllersTab => Tab == "controllers";
     public bool IsEffectsTab => Tab == "effects";
     public bool IsEqTab => Tab == "eq";
-    public bool IsOtherTab => Tab is not ("parts" or "controllers" or "effects" or "eq");
+    public bool IsArpTab => Tab == "arp";
+    public bool IsOtherTab => Tab is not ("parts" or "controllers" or "effects" or "eq" or "arp");
 
     partial void OnTabChanged(string value)
     {
@@ -96,6 +100,7 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
         OnPropertyChanged(nameof(IsControllersTab));
         OnPropertyChanged(nameof(IsEffectsTab));
         OnPropertyChanged(nameof(IsEqTab));
+        OnPropertyChanged(nameof(IsArpTab));
         OnPropertyChanged(nameof(IsOtherTab));
     }
 
@@ -150,6 +155,10 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
         OnPropertyChanged(nameof(ChangeCount));
         OnPropertyChanged(nameof(IsDirty));
         OnPropertyChanged(nameof(DirtyLabel));
+        // the tempo and the parts' arpeggio switches are edited in more than one place
+        if (change.Block == "Program Common") OnPropertyChanged(nameof(Tempo));
+        if (change.Block is "Program Common" or "Program Arpeggio" || change.Block.StartsWith("Program Zone", StringComparison.Ordinal))
+            Arpeggio?.Refresh();
         _live?.Enqueue(change);
     }
 
@@ -206,6 +215,7 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
         Controllers.Refresh();
         Effects.Refresh();
         Eq.Refresh();
+        Arpeggio.Refresh();
         OnPropertyChanged(string.Empty);
         Status = Strings.Reverted;
     }

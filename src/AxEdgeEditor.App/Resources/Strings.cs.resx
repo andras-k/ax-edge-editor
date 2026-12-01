@@ -413,4 +413,33 @@
   <data name="CopyDone" xml:space="preserve"><value>Zkopírováno z {0} {1} – zatím neuloženo.</value></data>
   <data name="CompareTip" xml:space="preserve"><value>A/B: místo tvých úprav zahraje uloženou verzi programu, a zase zpět ({0}). Editor mezitím ukazuje uložené hodnoty a upravovat nejde. Jen se zapnutým Živě a neuloženými změnami.</value></data>
   <data name="PlayingSaved" xml:space="preserve"><value>Hraje uložená verze</value></data>
+  <data name="ChgTip" xml:space="preserve"><value>Neuložené změny – kliknutím zobrazíš, co se změnilo, z uložené hodnoty na tvou úpravu</value></data>
+  <data name="ChgHint" xml:space="preserve"><value>Uložená hodnota → tvoje úprava. Vrátit změny je všechny zahodí, Uložit je zapíše do slotu.</value></data>
+  <data name="ChgOther" xml:space="preserve"><value>Další data: {0} B</value></data>
+  <data name="ChgPart" xml:space="preserve"><value>Part {0}</value></data>
+  <data name="ChgPartEq" xml:space="preserve"><value>EQ partu {0}</value></data>
+  <data name="ChgCarrierEq" xml:space="preserve"><value>EQ nosného zvuku</value></data>
+  <data name="ChgName" xml:space="preserve"><value>Název</value></data>
+  <data name="ChgTone" xml:space="preserve"><value>Zvuk</value></data>
+  <data name="ChgChorusSource" xml:space="preserve"><value>Chorus z</value></data>
+  <data name="ChgReverbSource" xml:space="preserve"><value>Reverb z</value></data>
+  <data name="ChgFunction" xml:space="preserve"><value>{0} – funkce</value></data>
+  <data name="ChgSource" xml:space="preserve"><value>{0} – zdroj</value></data>
+  <data name="ChgMode" xml:space="preserve"><value>{0} – režim</value></data>
+  <data name="ChgSens" xml:space="preserve"><value>{0} – citlivost</value></data>
+  <data name="ChgTarget" xml:space="preserve"><value>{0} – cíl</value></data>
+  <data name="ChgButtons" xml:space="preserve"><value>Tlačítka</value></data>
+  <data name="ChgOutput" xml:space="preserve"><value>Výstup</value></data>
+  <data name="ChgPortamentoTime" xml:space="preserve"><value>Délka portamenta</value></data>
+  <data name="ChgScaleTune" xml:space="preserve"><value>Scale tune {0}</value></data>
+  <data name="ChgPartOn" xml:space="preserve"><value>Part zapnutý</value></data>
+  <data name="ChgKeyLow" xml:space="preserve"><value>Nejnižší klávesa</value></data>
+  <data name="ChgKeyHigh" xml:space="preserve"><value>Nejvyšší klávesa</value></data>
+  <data name="ChgKeyFadeLow" xml:space="preserve"><value>Fade kláves dole</value></data>
+  <data name="ChgKeyFadeHigh" xml:space="preserve"><value>Fade kláves nahoře</value></data>
+  <data name="ChgVelocityFadeLow" xml:space="preserve"><value>Fade velocity dole</value></data>
+  <data name="ChgVelocityFadeHigh" xml:space="preserve"><value>Fade velocity nahoře</value></data>
+  <data name="ChgController" xml:space="preserve"><value>Ovladač: {0}</value></data>
+  <data name="ChgOnOff" xml:space="preserve"><value>Zap. / vyp.</value></data>
+  <data name="ChgType" xml:space="preserve"><value>Typ</value></data>
 </root>

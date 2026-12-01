@@ -413,4 +413,33 @@
   <data name="CopyDone" xml:space="preserve"><value>Copied from {0} {1} – not saved yet.</value></data>
   <data name="CompareTip" xml:space="preserve"><value>A/B: hear the saved version of the program instead of your edits, and back ({0}). The editor shows the saved values meanwhile and editing pauses. Only with Live on and unsaved changes.</value></data>
   <data name="PlayingSaved" xml:space="preserve"><value>Playing the saved version</value></data>
+  <data name="ChgTip" xml:space="preserve"><value>Unsaved changes – click to see what changed, from the saved value to your edit</value></data>
+  <data name="ChgHint" xml:space="preserve"><value>Saved value → your edit. Revert throws all of them away; Save writes them to the slot.</value></data>
+  <data name="ChgOther" xml:space="preserve"><value>Other data: {0} B</value></data>
+  <data name="ChgPart" xml:space="preserve"><value>Part {0}</value></data>
+  <data name="ChgPartEq" xml:space="preserve"><value>Part {0} EQ</value></data>
+  <data name="ChgCarrierEq" xml:space="preserve"><value>Carrier EQ</value></data>
+  <data name="ChgName" xml:space="preserve"><value>Name</value></data>
+  <data name="ChgTone" xml:space="preserve"><value>Tone</value></data>
+  <data name="ChgChorusSource" xml:space="preserve"><value>Chorus from</value></data>
+  <data name="ChgReverbSource" xml:space="preserve"><value>Reverb from</value></data>
+  <data name="ChgFunction" xml:space="preserve"><value>{0} – function</value></data>
+  <data name="ChgSource" xml:space="preserve"><value>{0} – source</value></data>
+  <data name="ChgMode" xml:space="preserve"><value>{0} – mode</value></data>
+  <data name="ChgSens" xml:space="preserve"><value>{0} – sensitivity</value></data>
+  <data name="ChgTarget" xml:space="preserve"><value>{0} – target</value></data>
+  <data name="ChgButtons" xml:space="preserve"><value>Buttons</value></data>
+  <data name="ChgOutput" xml:space="preserve"><value>Output</value></data>
+  <data name="ChgPortamentoTime" xml:space="preserve"><value>Portamento time</value></data>
+  <data name="ChgScaleTune" xml:space="preserve"><value>Scale tune {0}</value></data>
+  <data name="ChgPartOn" xml:space="preserve"><value>Part on</value></data>
+  <data name="ChgKeyLow" xml:space="preserve"><value>Lowest key</value></data>
+  <data name="ChgKeyHigh" xml:space="preserve"><value>Highest key</value></data>
+  <data name="ChgKeyFadeLow" xml:space="preserve"><value>Key fade low</value></data>
+  <data name="ChgKeyFadeHigh" xml:space="preserve"><value>Key fade high</value></data>
+  <data name="ChgVelocityFadeLow" xml:space="preserve"><value>Velocity fade low</value></data>
+  <data name="ChgVelocityFadeHigh" xml:space="preserve"><value>Velocity fade high</value></data>
+  <data name="ChgController" xml:space="preserve"><value>Controller: {0}</value></data>
+  <data name="ChgOnOff" xml:space="preserve"><value>On / off</value></data>
+  <data name="ChgType" xml:space="preserve"><value>Type</value></data>
 </root>

@@ -62,7 +62,7 @@ On startup a connected AX-Edge wins; the last choice (USB / Bluetooth / virtual)
 
 ### Editing and saving
 
-- Edits are made on a copy of the program. The top bar shows the number of unsaved changes; **Revert** throws them away. Switching to another program, reconnecting or closing the window with unsaved edits asks first: **Save**, **Discard** or **Stay** (unwritten system settings: discard or stay). **↶ / ↷** (Ctrl+Z, Ctrl+Y) undo and redo step by step – one action is one step, dragging a slider counts once.
+- Edits are made on a copy of the program. The top bar shows the number of unsaved changes – click it for the list of changed settings, *saved value → edit*, grouped like the tabs; **Revert** throws them away. Switching to another program, reconnecting or closing the window with unsaved edits asks first: **Save**, **Discard** or **Stay** (unwritten system settings: discard or stay). **↶ / ↷** (Ctrl+Z, Ctrl+Y) undo and redo step by step – one action is one step, dragging a slider counts once.
 - **Live** sends every edit to the unit's Temporary Program, so you hear it immediately – nothing is stored, just like the mobile editor. Live edit stays on when you switch programs.
 - **A/B** (next to *Live*, Ctrl+B / ⌘B): while live edit is on and there are unsaved edits, the unit plays and the editor shows the saved version of the program instead of the edits, and back. Only the bytes that differ are sent, so switching is instant; editing pauses while the saved version is shown. Save, Revert and switching Live off end the comparison.
 - **Save** (and restoring or rearranging) first reads the slot and stores a safety copy in `%LOCALAPPDATA%\AxEdgeEditor\slot-backups`, then writes all blocks and reads them back to verify.

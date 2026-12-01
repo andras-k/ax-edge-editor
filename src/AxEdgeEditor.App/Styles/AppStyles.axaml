@@ -67,6 +67,21 @@
         <Setter Property="Background" Value="#F59E55" />
         <Setter Property="Foreground" Value="{StaticResource AccentTextBrush}" />
     </Style>
+    <!-- "Unsaved · n changes" in the top bar: a badge that opens the change list -->
+    <Style Selector="Button.changes">
+        <Setter Property="Background" Value="{StaticResource WarnBgBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource WarnTextBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="13" />
+        <Setter Property="Padding" Value="10,4" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="Medium" />
+    </Style>
+    <Style Selector="Button.changes:pointerover /template/ ContentPresenter, Button.changes:pressed /template/ ContentPresenter">
+        <Setter Property="Background" Value="#4A3618" />
+        <Setter Property="Foreground" Value="{StaticResource WarnTextBrush}" />
+    </Style>
+
     <Style Selector="Button.ghost">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="{StaticResource FieldBorderBrush}" />

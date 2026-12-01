@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.1](https://github.com/andras-k/ax-edge-editor/compare/v0.7.0...v0.7.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* unreadable backups folder broke the start and the Library page on macOS ([#29](https://github.com/andras-k/ax-edge-editor/issues/29)) ([4d01130](https://github.com/andras-k/ax-edge-editor/commit/4d011308e761832d8fb3f49c9e54f2f8c8f656ea))
+
 ## [0.7.0](https://github.com/andras-k/ax-edge-editor/compare/v0.6.0...v0.7.0) (2026-12-01)
 
 

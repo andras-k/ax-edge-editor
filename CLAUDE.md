@@ -12,6 +12,19 @@
 - Releases: release-please keeps a "chore(master): release x.y.z" PR open; merging it (owner) tags the version, creates the
   GitHub release and attaches the Windows zip (`release.yml`). Never create tags or releases by hand.
 
+## User guide (Wiki)
+
+- The user guide is the GitHub Wiki (`https://github.com/andras-k/ax-edge-editor.wiki.git`, a separate repo; clone it
+  next to this one as `../ax-edge-editor.wiki`). The README only links to it.
+- Every `feat:` PR that changes something the user can see or do in the app (a screen, button, setting, shortcut,
+  dialog, behaviour) needs at least a short description in the Wiki: what it does, where to find it, and any catch.
+  Fixes that change how something behaves for the user update the affected page too.
+- Write the Wiki text while working on the PR and mention it in the PR description ("Wiki: …"). The Wiki has no PRs
+  and is public as soon as it is pushed, so push the Wiki change only after the owner merges the PR (ask first), so
+  the guide never describes unreleased features.
+- Wiki style: English, written for players rather than developers, UI names in **bold** exactly as in `Strings.resx`,
+  Windows and macOS paths both given. Link new pages from `_Sidebar.md` and from the page they belong under.
+
 ## Safety rules for the hardware
 
 - Writing to the unit is allowed, but every slot that gets overwritten is backed up first (`ProgramSaver`, `SlotBackups`).

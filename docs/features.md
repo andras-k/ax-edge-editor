@@ -130,6 +130,12 @@ Nalezené cestou, zatím se neřeší. Ověřovat jde vždy jen čtením přes `
 - [ ] **Další nezmapovaná data programu.** Jeden RQ1 přes celý program vrátil 104 DT1 / 6372 B, víc než známých 25 bloků. Zjistit, co v rozsahu `00 00 00 – 00 55 08` ještě je, a jestli to záloha a uložení programu nemusí přenášet taky (dnes se zálohuje jen 25 známých bloků).
 - [ ] **Scale tune partů.** Program Tone obsahuje ladění jednotlivých tónů C–B pro každý part (`Part Scale Tune for C … B`, offsety `00 20`–`00 2B`, 0–127 = −64…+63 centů). Editor ho nezobrazuje; přidat do inspektoru partu (předvolby stupnic: Equal, arabské, Just…). Systémový přepínač Scale tune už v editoru je.
 - [ ] **Obnova systémového nastavení ze záloh.** Obrazovka Zálohy umí obnovit jen programy. Přidat obnovu systému ze souboru `System <datum>.syx` (bezpečnostní kopie před zápisem systému v `%LOCALAPPDATA%\AxEdgeEditor\slot-backups`) i ze `system.syx` v plné záloze – se stejným postupem jako zápis z obrazovky Systém (záloha → změněné bloky → ověření).
+- [ ] **A/B porovnání.** Jedním tlačítkem přepínat v režimu Živě mezi původní a upravenou verzí programu (do Temporary Programu se pošle uložená / upravená verze), aby šlo slyšet, jestli je úprava k lepšímu.
+- [ ] **Chytřejší filtry knihovny.** Programy s arpeggiem, s vocoderem, s daným presetem / uživatelským zvukem, podle tempa. Data máme z cache a ze souhrnu knihovny (arpeggio a vocoder by chtěly 2 bajty navíc v `LibrarySummary`).
+- [ ] **Poznámky a štítky k programům** v PC knihovnách (`.axlib`): píseň, tónina, „úvod / refrén“ – hodí se k setlistům.
+- [ ] **Porovnání se zálohou.** Co se v nástroji změnilo od poslední zálohy – po programech a sekcích (jména, zvuky partů, efekty …).
+- [ ] **Automatická záloha** před prvním zápisem daného dne (celá záloha dnes trvá ~11 min, šla by na pozadí).
+- [ ] **Kontrola nové verze** při startu (GitHub releases) s odkazem ke stažení.
 - [ ] **Import ze Zenology** – potřebuju ukázkový exportovaný soubor.
 - [ ] **Distribuce:** winget manifest, podepsaný exe (SignPath Foundation).
 

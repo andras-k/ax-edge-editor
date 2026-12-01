@@ -9,6 +9,8 @@
 - Push the branch and open a pull request whose **title** is the conventional message – the PR is squash-merged, so the
   title becomes the single commit on `master` and the changelog entry. CI (`ci.yml`) must pass.
 - The owner reviews and merges PRs. Don't merge them, and ask before pushing.
+- Releases: release-please keeps a "chore(master): release x.y.z" PR open; merging it (owner) tags the version, creates the
+  GitHub release and attaches the Windows zip (`release.yml`). Never create tags or releases by hand.
 
 ## User guide (Wiki)
 
@@ -22,8 +24,6 @@
   the guide never describes unreleased features.
 - Wiki style: English, written for players rather than developers, UI names in **bold** exactly as in `Strings.resx`,
   Windows and macOS paths both given. Link new pages from `_Sidebar.md` and from the page they belong under.
-- Releases: release-please keeps a "chore(master): release x.y.z" PR open; merging it (owner) tags the version, creates the
-  GitHub release and attaches the Windows zip (`release.yml`). Never create tags or releases by hand.
 
 ## Safety rules for the hardware
 

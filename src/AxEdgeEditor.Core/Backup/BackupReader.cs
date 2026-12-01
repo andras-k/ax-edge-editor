@@ -9,15 +9,26 @@ public static class BackupReader
 {
     public static bool IsBackupFolder(string folder) => File.Exists(Path.Combine(folder, "manifest.json"));
 
-    /// <summary>Finds the newest backup folder under <paramref name="root"/> (or <paramref name="root"/> itself).</summary>
+    /// <summary>
+    /// Finds the newest backup folder under <paramref name="root"/> (or <paramref name="root"/> itself); null when there
+    /// is none or the folder can't be read (e.g. the system's /private/var/backups, reached by walking up from a macOS
+    /// app that Gatekeeper runs from a temporary folder).
+    /// </summary>
     public static string? FindLatest(string root)
     {
-        if (!Directory.Exists(root)) return null;
-        if (IsBackupFolder(root)) return root;
-        return Directory.EnumerateDirectories(root)
-            .Where(IsBackupFolder)
-            .OrderByDescending(d => File.GetLastWriteTimeUtc(Path.Combine(d, "manifest.json")))
-            .FirstOrDefault();
+        try
+        {
+            if (!Directory.Exists(root)) return null;
+            if (IsBackupFolder(root)) return root;
+            return Directory.EnumerateDirectories(root)
+                .Where(IsBackupFolder)
+                .OrderByDescending(d => File.GetLastWriteTimeUtc(Path.Combine(d, "manifest.json")))
+                .FirstOrDefault();
+        }
+        catch (Exception ex) when (ex is UnauthorizedAccessException or IOException or System.Security.SecurityException)
+        {
+            return null;
+        }
     }
 
     public static BackupManifest ReadManifest(string folder) =>

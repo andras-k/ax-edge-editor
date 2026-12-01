@@ -25,6 +25,24 @@ public class BackupTests
     };
 
     [Fact]
+    public void FindLatest_returns_null_for_a_folder_it_cannot_read()
+    {
+        // like macOS's /private/var/backups (root only), met when walking up from a translocated app
+        if (OperatingSystem.IsWindows() || Environment.UserName == "root") return;
+        var root = Directory.CreateTempSubdirectory("axedge-locked-").FullName;
+        try
+        {
+            File.SetUnixFileMode(root, UnixFileMode.None);
+            Assert.Null(BackupReader.FindLatest(root));
+        }
+        finally
+        {
+            File.SetUnixFileMode(root, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
+    [Fact]
     public void Layout_has_expected_block_counts_and_sizes()
     {
         Assert.Equal(25, AxEdgeLayout.Program.Count);

@@ -47,6 +47,12 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
         SelectedPart = Parts[0];
 
         Program.Changed += OnProgramChanged;
+        History = new ProgramHistory(Program);
+        History.StateChanged += () =>
+        {
+            OnPropertyChanged(nameof(CanUndo));
+            OnPropertyChanged(nameof(CanRedo));
+        };
     }
 
     public int Number { get; }
@@ -171,6 +177,8 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
     {
         OnPropertyChanged(nameof(IsEditable));
         OnPropertyChanged(nameof(CanWrite));
+        OnPropertyChanged(nameof(CanUndo));
+        OnPropertyChanged(nameof(CanRedo));
     }
 
     [ObservableProperty]
@@ -232,6 +240,24 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
         _live = null;
     }
 
+    /// <summary>Undo / redo of edits (each step one action; a slider drag is one step).</summary>
+    public ProgramHistory History { get; }
+    public bool CanUndo => History.CanUndo && IsEditable;
+    public bool CanRedo => History.CanRedo && IsEditable;
+
+    [RelayCommand]
+    private void Undo() => ApplyHistory(History.Undo());
+
+    [RelayCommand]
+    private void Redo() => ApplyHistory(History.Redo());
+
+    private void ApplyHistory(IReadOnlyList<ByteChange> changes)
+    {
+        if (changes.Count == 0) return;
+        foreach (var change in changes) OnProgramChanged(change); // change count, live edit
+        RefreshAll();
+    }
+
     [RelayCommand]
     private void Revert()
     {
@@ -242,6 +268,14 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
             orig.CopyTo(block.Data, 0);
             OnProgramChanged(new ByteChange(block.Def.Name, 0, block.Def.Length));
         }
+        History.Reset();
+        RefreshAll();
+        Status = Strings.Reverted;
+    }
+
+    /// <summary>Re-reads every tab after the bytes changed underneath (revert, undo, redo).</summary>
+    private void RefreshAll()
+    {
         foreach (var p in Parts) p.Refresh();
         Controllers.Refresh();
         Effects.Refresh();
@@ -250,7 +284,6 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
         Carrier.Refresh();
         Vocoder.Refresh();
         OnPropertyChanged(string.Empty);
-        Status = Strings.Reverted;
     }
 
     /// <summary>Raised after a successful save so the library and sidebar can refresh.</summary>

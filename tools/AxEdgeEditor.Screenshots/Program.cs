@@ -312,6 +312,18 @@ vm.Editor.Parts[1].SetKeyRange(36, 62);
 vm.Editor.Parts[0].Level = 90;
 Shot("05-program-edited");
 
+// A/B: live edit on, Ctrl+B plays the saved version (editing paused), Ctrl+B again back to the edits
+vm.Editor.LiveEdit = true;
+Pump(Task.Delay(300));
+vm.CompareShortcutCommand.Execute(null);
+Pump(Task.Delay(300));
+var abSaved = vm.Editor.IsPlayingSaved && !vm.Editor.IsEditable;
+Shot("40-program-ab");
+vm.CompareShortcutCommand.Execute(null);
+Pump(Task.Delay(300));
+Console.WriteLine($"a/b: saved version playing {abSaved}, back to edits {!vm.Editor.IsPlayingSaved && vm.Editor.IsEditable}, still dirty {vm.Editor.IsDirty}");
+vm.Editor.LiveEdit = false;
+
 Pump(vm.Editor.SaveCommand.ExecuteAsync(null));
 Console.WriteLine($"save status: {vm.Editor.Status}; dirty after save: {vm.Editor.IsDirty}");
 Shot("11-program-saved");

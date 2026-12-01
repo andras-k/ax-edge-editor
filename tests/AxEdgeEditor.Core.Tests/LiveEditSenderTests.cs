@@ -37,4 +37,54 @@ public class LiveEditSenderTests
         Assert.False(temp.Parts[1].KeyboardSwitch);
         Assert.All(writes, w => Assert.True(w.Address.Value >= AxEdgeMap.TemporaryProgram.Value));
     }
+
+    [Fact]
+    public void Differences_cover_only_the_changed_bytes_per_block()
+    {
+        var unit = new VirtualAxEdge(ModelTests.SyntheticImage()) { Latency = TimeSpan.Zero };
+        using var session = new AxEdgeSession(unit, writesEnabled: true);
+        var saved = session.ReadProgram(1);
+        var edited = saved.Clone();
+        Assert.Empty(LiveEditSender.Differences(saved, edited));
+
+        edited.Parts[0].Level = saved.Parts[0].Level == 10 ? 11 : 10;
+        edited.Parts[2].KeyboardSwitch = !saved.Parts[2].KeyboardSwitch;
+        var diff = LiveEditSender.Differences(saved, edited).ToList();
+
+        Assert.Equal(2, diff.Count);
+        Assert.All(diff, d => Assert.Equal(1, d.Length));
+        Assert.Equal(diff, LiveEditSender.Differences(edited, saved));
+    }
+
+    [Fact]
+    public async Task Ab_switch_plays_the_saved_version_and_back_sending_only_the_differences()
+    {
+        var unit = new VirtualAxEdge(ModelTests.SyntheticImage()) { Latency = TimeSpan.Zero };
+        using var session = new AxEdgeSession(unit, writesEnabled: true);
+        var saved = session.ReadProgram(1);
+        var edited = saved.Clone();
+        using var live = new LiveEditSender(session, edited) { Interval = TimeSpan.FromMilliseconds(10) };
+        edited.Changed += live.Enqueue;
+        live.EnqueueAll();
+        edited.Parts[0].Level = saved.Parts[0].Level == 10 ? 11 : 10;
+        edited.Name = "Edited";
+        await Task.Delay(200);
+        Assert.Equal("Edited", session.ReadTemporaryProgram().Name);
+
+        unit.Writes.Clear();
+        live.SwitchTo(saved); // B: the saved version
+        Assert.Same(saved, live.Source);
+        await Task.Delay(200);
+        var temp = session.ReadTemporaryProgram();
+        Assert.Equal(saved.Name, temp.Name);
+        Assert.Equal(saved.Parts[0].Level, temp.Parts[0].Level);
+        // the name and the part level only, not the whole program
+        Assert.InRange(unit.Writes.Sum(w => w.Data.Length), 2, 16 + 1);
+
+        live.SwitchTo(edited); // A: the edits again
+        await Task.Delay(200);
+        temp = session.ReadTemporaryProgram();
+        Assert.Equal("Edited", temp.Name);
+        Assert.Equal(edited.Parts[0].Level, temp.Parts[0].Level);
+    }
 }

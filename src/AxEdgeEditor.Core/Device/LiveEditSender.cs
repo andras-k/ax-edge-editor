@@ -11,7 +11,7 @@ namespace AxEdgeEditor.Core.Device;
 public sealed class LiveEditSender : IDisposable
 {
     private readonly AxEdgeSession _session;
-    private readonly ProgramData _program;
+    private ProgramData _program;
     private readonly Dictionary<string, (int Start, int End)> _pending = [];
     private readonly SemaphoreSlim _signal = new(0);
     private readonly CancellationTokenSource _stop = new();
@@ -44,8 +44,41 @@ public sealed class LiveEditSender : IDisposable
     /// <summary>Queues the whole program (after switching live edit on or reverting).</summary>
     public void EnqueueAll()
     {
-        foreach (var block in _program.Blocks)
+        foreach (var block in Source.Blocks)
             Enqueue(new ByteChange(block.Def.Name, 0, block.Def.Length));
+    }
+
+    /// <summary>The program whose bytes are sent – the edited one, or the saved one while comparing A/B.</summary>
+    public ProgramData Source => Volatile.Read(ref _program);
+
+    /// <summary>
+    /// Makes the unit play another version of the same program (A/B comparison: saved ↔ edited). Only the bytes that
+    /// differ between the two are sent; changes still queued are sent from the new source.
+    /// </summary>
+    public void SwitchTo(ProgramData program)
+    {
+        var previous = Interlocked.Exchange(ref _program, program);
+        if (ReferenceEquals(previous, program)) return;
+        foreach (var change in Differences(previous, program)) Enqueue(change);
+    }
+
+    /// <summary>One range per block covering every byte that differs between two versions of a program.</summary>
+    public static IEnumerable<ByteChange> Differences(ProgramData a, ProgramData b)
+    {
+        foreach (var block in b.Blocks)
+        {
+            var x = a.Block(block.Def.Name).Data;
+            var y = block.Data;
+            var first = -1;
+            var last = -1;
+            for (var i = 0; i < y.Length; i++)
+            {
+                if (x[i] == y[i]) continue;
+                if (first < 0) first = i;
+                last = i;
+            }
+            if (first >= 0) yield return new ByteChange(block.Def.Name, first, last - first + 1);
+        }
     }
 
     private async Task LoopAsync()
@@ -66,7 +99,7 @@ public sealed class LiveEditSender : IDisposable
                 {
                     try
                     {
-                        _session.WriteTemporary(_program, change);
+                        _session.WriteTemporary(Source, change);
                     }
                     catch (Exception ex)
                     {

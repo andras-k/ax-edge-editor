@@ -173,14 +173,53 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
     [ObservableProperty]
     public partial bool IsVerifying { get; set; }
 
-    public bool IsEditable => !IsVerifying;
+    /// <summary>Not while the program is being verified, nor while the saved version is playing (A/B).</summary>
+    public bool IsEditable => !IsVerifying && !IsPlayingSaved;
 
-    partial void OnIsVerifyingChanged(bool value)
+    partial void OnIsVerifyingChanged(bool value) => OnEditableChanged();
+
+    private void OnEditableChanged()
     {
         OnPropertyChanged(nameof(IsEditable));
         OnPropertyChanged(nameof(CanWrite));
         OnPropertyChanged(nameof(CanUndo));
         OnPropertyChanged(nameof(CanRedo));
+    }
+
+    // ---- A/B: hear the saved version against the edits ----
+
+    /// <summary>
+    /// A/B comparison while live edit is on: the unit plays the saved version of the program instead of the edits.
+    /// Only the bytes that differ are sent, so switching is instant. Editing is paused meanwhile.
+    /// </summary>
+    [ObservableProperty]
+    public partial bool IsPlayingSaved { get; set; }
+
+    /// <summary>A/B needs live edit and something to compare (unsaved edits).</summary>
+    public bool CanCompare => _live is not null && IsDirty && !IsVerifying;
+
+    partial void OnIsPlayingSavedChanged(bool value)
+    {
+        if (value && !CanCompare)
+        {
+            IsPlayingSaved = false;
+            return;
+        }
+        _live?.SwitchTo(value ? _original : Program);
+        Log.Info("LiveEdit", $"{NumberLabel}: playing the {(value ? "saved" : "edited")} version");
+        OnEditableChanged();
+    }
+
+    [RelayCommand]
+    private void ToggleCompare()
+    {
+        if (IsPlayingSaved || CanCompare) IsPlayingSaved = !IsPlayingSaved;
+    }
+
+    /// <summary>Back to the edits (before saving, reverting or when live edit goes off).</summary>
+    private void StopComparing()
+    {
+        if (IsPlayingSaved) IsPlayingSaved = false;
     }
 
     [ObservableProperty]
@@ -193,6 +232,7 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
         OnPropertyChanged(nameof(ChangeCount));
         OnPropertyChanged(nameof(IsDirty));
         OnPropertyChanged(nameof(DirtyLabel));
+        OnPropertyChanged(nameof(CanCompare));
         // the tempo and the parts' arpeggio switches are edited in more than one place
         if (change.Block == "Program Common") OnPropertyChanged(nameof(Tempo));
         if (change.Block is "Program Common" or "Program Arpeggio" || change.Block.StartsWith("Program Zone", StringComparison.Ordinal))
@@ -207,6 +247,8 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
     {
         _live?.Dispose();
         _live = null;
+        StopComparing(); // after the sender is gone: the unit keeps what it plays, nothing more is sent
+        OnPropertyChanged(nameof(CanCompare));
         if (!value || !CanWrite) return;
 
         var session = _session!;
@@ -214,6 +256,7 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
         var sender = new LiveEditSender(session, Program);
         sender.Failed += ex => Status = Localization.Format(Strings.LiveSendFailed, ex.Message);
         _live = sender;
+        OnPropertyChanged(nameof(CanCompare));
         Log.Info("LiveEdit", $"on for P{number:000}");
         var op = _statusBar.Begin(Localization.Format(Strings.StLiveStarting, NumberLabel));
         var label = NumberLabel;
@@ -274,10 +317,16 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
     public bool CanRedo => History.CanRedo && IsEditable;
 
     [RelayCommand]
-    private void Undo() => ApplyHistory(History.Undo());
+    private void Undo()
+    {
+        if (IsEditable) ApplyHistory(History.Undo());
+    }
 
     [RelayCommand]
-    private void Redo() => ApplyHistory(History.Redo());
+    private void Redo()
+    {
+        if (IsEditable) ApplyHistory(History.Redo());
+    }
 
     private void ApplyHistory(IReadOnlyList<ByteChange> changes)
     {
@@ -289,6 +338,7 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
     [RelayCommand]
     private void Revert()
     {
+        StopComparing();
         foreach (var block in Program.Blocks)
         {
             var orig = _original.Block(block.Def.Name).Data;
@@ -325,6 +375,7 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
             Status = Strings.WritesDisabled;
             return;
         }
+        StopComparing();
         var snapshot = Program.Clone();
         var session = _session!;
         var number = Number;

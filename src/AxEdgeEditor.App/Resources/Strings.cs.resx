@@ -411,4 +411,6 @@
   <data name="CopyNothingChosen" xml:space="preserve"><value>Vyber, co se má zkopírovat.</value></data>
   <data name="CopyNotKnown" xml:space="preserve"><value>{0} není offline celý známý – pro kopírování z něj se připoj k nástroji.</value></data>
   <data name="CopyDone" xml:space="preserve"><value>Zkopírováno z {0} {1} – zatím neuloženo.</value></data>
+  <data name="CompareTip" xml:space="preserve"><value>A/B: místo tvých úprav zahraje uloženou verzi programu, a zase zpět ({0}). Jen se zapnutým Živě a neuloženými změnami; dokud hraje uložená verze, upravovat nejde.</value></data>
+  <data name="PlayingSaved" xml:space="preserve"><value>Hraje uložená verze</value></data>
 </root>

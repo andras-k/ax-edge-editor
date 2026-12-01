@@ -185,7 +185,14 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
     private async Task SaveShortcut()
     {
         if (IsSystemPage && _systemPage is { IsDirty: true } system) system.SaveCommand.Execute(null);
-        else if (IsProgramPage && Editor is { IsDirty: true, IsEditable: true } editor) await editor.SaveCommand.ExecuteAsync(null);
+        else if (IsProgramPage && Editor is { IsDirty: true, IsVerifying: false } editor) await editor.SaveCommand.ExecuteAsync(null);
+    }
+
+    /// <summary>Ctrl+B: A/B – switch between hearing the saved version and the edits (live edit, program screen).</summary>
+    [RelayCommand]
+    private void CompareShortcut()
+    {
+        if (IsProgramPage) Editor?.ToggleCompareCommand.Execute(null);
     }
 
     /// <summary>PgUp / PgDn: previous / next program (on the program screen).</summary>

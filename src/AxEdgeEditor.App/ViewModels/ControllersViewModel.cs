@@ -41,7 +41,7 @@ public sealed partial class ControllersViewModel : ViewModelBase
         var c = _program.Common;
         var list = new List<ControllerFunctionViewModel>
         {
-            new(Strings.CtrlRibbonPosition, () => c.RibbonPositionFunction, v => c.RibbonPositionFunction = v, ControllerFunctions.Continuous, () => c.RibbonSource, v => c.RibbonSource = v, null),
+            new(Strings.CtrlRibbonPosition, () => c.RibbonPositionFunction, v => c.RibbonPositionFunction = v, ControllerFunctions.RibbonPosition, () => c.RibbonSource, v => c.RibbonSource = v, null),
             new(Strings.CtrlRibbonPressure, () => c.RibbonPressureFunction, v => c.RibbonPressureFunction = v, ControllerFunctions.Continuous, () => c.RibbonSource, v => c.RibbonSource = v, null),
             new("Mod bar", () => c.ModBarFunction, v => c.ModBarFunction = v, ControllerFunctions.Continuous, () => c.ModBarSource, v => c.ModBarSource = v, null),
             new("Knob", () => c.KnobFunction, v => c.KnobFunction = v, ControllerFunctions.Continuous, () => c.KnobSource, v => c.KnobSource = v, null),
@@ -119,9 +119,8 @@ public sealed partial class ControllerFunctionViewModel(
 }
 
 /// <summary>
-/// Function lists of the controllers (MIDI Implementation: Assignable Button Function 0–115, others 0–100).
-/// 0 = OFF, 1–95 = CC, then the special functions. The tail of the 0–100 list is not fully legible in the PDF
-/// and still needs checking on the unit.
+/// Function lists of the controllers (MIDI Implementation: Assignable Button Function 0–115, Ribbon Position 0–99, the
+/// others 0–100). 0 = OFF, 1–95 = CC, then the special functions – the ends of the lists checked on the unit's display.
 /// </summary>
 public static class ControllerFunctions
 {
@@ -145,8 +144,15 @@ public static class ControllerFunctions
         "UNISON SW", "BEND MODE", "START/STOP", "TAP TEMPO",
     ]).ToList();
 
-    public static IReadOnlyList<string> Continuous => new[] { "OFF" }.Concat(CcList()).Concat(
+    /// <summary>Mod bar, ribbon pressure, knob, pedal (0–100).</summary>
+    public static IReadOnlyList<string> Continuous { get; } = new[] { "OFF" }.Concat(CcList()).Concat(
     [
-        "BEND", "AFTERTOUCH", $"FUNC 98 ({Strings.CtrlVerify})", $"FUNC 99 ({Strings.CtrlVerify})", $"FUNC 100 ({Strings.CtrlVerify})",
+        "AFTERTOUCH", "BEND DOWN", "BEND UP", "PART FADE1", "PART FADE2",
+    ]).ToList();
+
+    /// <summary>Ribbon position (0–99).</summary>
+    public static IReadOnlyList<string> RibbonPosition { get; } = new[] { "OFF" }.Concat(CcList()).Concat(
+    [
+        "AFTERTOUCH", "PITCH BEND", "PART FADE1", "PART FADE2",
     ]).ToList();
 }

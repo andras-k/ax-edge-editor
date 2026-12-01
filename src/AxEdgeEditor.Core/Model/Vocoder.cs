@@ -15,7 +15,8 @@ public sealed class VocoderBlock(BlockData block)
     public bool Switch { get => Block.Get(0x00) != 0; set => Block.Set(0x00, value ? 1 : 0); }
     /// <summary>Output level of the vocoded sound.</summary>
     public int Level { get => Block.Get(0x01); set => Block.Set(0x01, value); }
-    // 00 02 is "reserved" in the MIDI Implementation (the panel's vocoder Pan may live there) – left untouched.
+    // 00 02 is "reserved" in the MIDI Implementation and left untouched. The panel's vocoder Pan is the carrier's
+    // part pan ([Program Tone 5] 00 04) – checked on the unit.
     /// <summary>0 SHARP (voice), 1 SOFT (instrument), 2 LONG (vintage, long decay).</summary>
     public int Envelope { get => Math.Min(Block.Get(0x03), 2); set => Block.Set(0x03, value, 0, 2); }
     /// <summary>Input level of the carrier (instrument) sound.</summary>

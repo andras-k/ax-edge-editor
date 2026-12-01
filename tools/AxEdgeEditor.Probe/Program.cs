@@ -43,6 +43,8 @@ if (command is "help" or "-h" or "--help")
           tones [from] [to]             user tone names + category (default 1-256)
           read <address> <size>         raw RQ1, e.g.  read "10 00 00 00" 37   (hex)
           dump [--file out.syx.txt]     read all user program commons into a hex text file
+          watch [--once]                poll the edit buffer (arpeggio, vocoder, carrier) and the system area,
+                                        print every changed byte decoded by the editor's model
           check [program] [tone]        read every block of one program + one tone, report each block
           backup [--dir folder] [--programs 1-320] [--tones 1-256] [--no-system]
                                         full backup: .syx per program/tone + manifest.json
@@ -463,7 +465,7 @@ else
         Console.Error.WriteLine("AX-Edge not found. Run 'devices' and pass --device <name> (or --in/--out).");
         return 2;
     }
-    transport = await device.OpenAsync();
+    transport = await Task.Run(() => device.OpenAsync()); // like the app: WinRT BLE set up off the main thread
     Console.WriteLine($"Device: {device.Name} ({device.Kind})");
 }
 
@@ -471,6 +473,38 @@ using var reader = new AxEdgeReader(transport);
 if (devId is not null) reader.DeviceId = Convert.ToByte(devId, 16);
 reader.Warning += w => Console.Error.WriteLine($"  ! {w}");
 Console.WriteLine($"Port: {transport.Name}, device ID {reader.DeviceId:X2}, read-only");
+
+    void Watch(bool once)
+    {
+    var programBlocks = new[] { "Program Common", "Program Arpeggio", "Program Vocoder", "Program Tone 5", "Program Zone 5", "Program EQ 5" };
+    Dictionary<string, byte[]> last = [];
+    while (true)
+    {
+        var stamp = DateTime.Now.ToString("HH:mm:ss");
+        var current = new Dictionary<string, byte[]>();
+        foreach (var def in AxEdgeLayout.Program.Where(d => programBlocks.Contains(d.Name)))
+            current["Temp " + def.Name] = reader.Read(AxEdgeMap.TemporaryProgram + def.Offset, def.Size);
+        foreach (var def in AxEdgeLayout.System)
+            current[def.Name] = reader.Read(AxEdgeMap.System + def.Offset, def.Size);
+
+        foreach (var (name, data) in current)
+        {
+            if (last.TryGetValue(name, out var before))
+            {
+                for (var i = 0; i < data.Length; i++)
+                    if (before[i] != data[i])
+                        Console.WriteLine($"{stamp}  CHANGE {name} 00 {i:X2}: {before[i]} -> {data[i]}");
+            }
+            else Console.WriteLine($"{stamp}  {name,-22} {string.Join(" ", data.Select(b => b.ToString("X2")))}");
+        }
+        if (last.Count == 0 || current.Any(kv => !kv.Value.AsSpan().SequenceEqual(last[kv.Key])))
+            PrintDecoded(current, stamp);
+        Console.Out.Flush();
+        last = current;
+        if (once) break;
+        Thread.Sleep(500);
+    }
+    }
 
 int Arg(int index, int fallback) => rest.Length > index ? int.Parse(rest[index]) : fallback;
 
@@ -487,6 +521,15 @@ try
             // AX-Edge answers with dev=7F (broadcast) regardless of its real device ID, so only hint on a concrete ID.
             if (id is not null && id.DeviceId != 0x7F && id.DeviceId != reader.DeviceId)
                 Console.WriteLine($"Note: unit uses device ID {id.DeviceId:X2}; pass --dev {id.DeviceId:X2}");
+            break;
+        }
+        case "watch":
+        {
+            // Read-only: polls the edit buffer (Temporary Program) and the system area and prints every change,
+            // decoded with the editor's own model – to check the editor's mapping against the unit's display.
+            var once = argList.Contains("--once");
+            // like the app: blocking reads on a thread-pool thread, never on the thread that set up WinRT
+            await Task.Run(() => Watch(once));
             break;
         }
         case "current":
@@ -629,3 +672,24 @@ static IEnumerable<int> ParseRange(string? text, int min, int max)
     return result;
 }
 
+static void PrintDecoded(Dictionary<string, byte[]> blocks, string stamp)
+{
+    AxEdgeEditor.Core.Model.BlockData B(string layoutName, string key, IReadOnlyList<BlockDef> layout) =>
+        new AxEdgeEditor.Core.Model.BlockData(layout.Single(d => d.Name == layoutName), blocks[key]);
+    var common = new AxEdgeEditor.Core.Model.ProgramCommon(B("Program Common", "Temp Program Common", AxEdgeLayout.Program));
+    var arp = new AxEdgeEditor.Core.Model.ArpeggioBlock(B("Program Arpeggio", "Temp Program Arpeggio", AxEdgeLayout.Program));
+    var voc = new AxEdgeEditor.Core.Model.VocoderBlock(B("Program Vocoder", "Temp Program Vocoder", AxEdgeLayout.Program));
+    var carrier = new AxEdgeEditor.Core.Model.ProgramPart(5, B("Program Tone 5", "Temp Program Tone 5", AxEdgeLayout.Program), B("Program Zone 5", "Temp Program Zone 5", AxEdgeLayout.Program));
+    var sys = new AxEdgeEditor.Core.Model.SystemData(AxEdgeLayout.System.Select(d => new AxEdgeEditor.Core.Model.BlockData(d, blocks[d.Name])));
+    Console.WriteLine($"{stamp}  == '{common.Name.Trim()}' tempo {common.Tempo}");
+    Console.WriteLine($"          ARP  sw {arp.Switch} hold {arp.Hold} motif {AxEdgeEditor.Core.Model.ArpeggioBlock.MotifLabels[Math.Min(arp.Motif, 4)]} grid {AxEdgeEditor.Core.Model.ArpeggioBlock.GridLabels[Math.Min(arp.Grid, 5)]} dur {arp.Duration} vel {(arp.Velocity == 0 ? "REAL" : arp.Velocity)} oct {arp.OctaveRange} shuffle {arp.ShuffleRate} reso {(arp.ShuffleResolution == 0 ? "16TH" : "8TH")}");
+    Console.WriteLine($"          VOC  sw {voc.Switch} level {voc.Level} reserved02 {voc.Block.Get(0x02)} env {AxEdgeEditor.Core.Model.VocoderBlock.EnvelopeLabels[voc.Envelope]} carrier {voc.CarrierLevel} sens {voc.MicSens} mix {voc.MicMixLevel} hpf {voc.MicHpf}");
+    Console.WriteLine($"          CRR  tone {carrier.Tone} kbd {carrier.KeyboardSwitch} arp {carrier.ArpeggioSwitch} range {carrier.KeyLow}-{carrier.KeyHigh} level {carrier.Level} pan {carrier.Pan} oct {carrier.OctaveShift}");
+    var c = sys.Common; var k = sys.Control;
+    Console.WriteLine($"          SYS  tune {c.MasterTune / 10.0:+0.0;-0.0;0} cent shift {c.MasterKeyShift} scale {c.ScaleTuneSwitch} tempo {c.Tempo} src {(c.TempoSource == 0 ? "PRG" : "SYS")} pcCh {c.ProgramControlChannel + 1} basic {c.BasicChannel + 1} remote {c.RemoteKeyboard} ctrlSel {c.ControlSourceSelect} rxPC {c.ReceiveProgramChange} rxBS {c.ReceiveBankSelect} NS {c.NoiseSuppressorSwitch}/{c.NoiseSuppressorThreshold}/{c.NoiseSuppressorRelease}");
+    Console.WriteLine($"          CTRL vel {(k.KeyboardVelocity == 0 ? "REAL" : k.KeyboardVelocity)} curve {k.VelocityCurve} offset {k.VelocityCurveOffset} txPC {k.TransmitProgramChange} txBS {k.TransmitBankSelect} buttons {string.Join(",", Enumerable.Range(1, 7).Select(b => $"{k.ButtonFunction(b)}/{(k.ButtonMode(b) == 0 ? "L" : "M")}"))} mod {k.ModBarFunction} ribPos {k.RibbonPositionFunction} ribPrs {k.RibbonPressureFunction} knob {k.KnobFunction} pedal {k.PedalFunction} pol {k.PedalPolarity}");
+    var eq = sys.MasterEq; var comp = sys.MasterComp;
+    Console.WriteLine($"          MEQ  sw {eq.Switch} in {eq.InputGain} gains {string.Join(",", Enumerable.Range(0, 5).Select(eq.Gain))} freqs {string.Join(",", Enumerable.Range(0, 5).Select(b => AxEdgeEditor.Core.Model.PartEq.Frequencies[eq.Frequency(b)]))} q {eq.MidQ(1)},{eq.MidQ(2)},{eq.MidQ(3)}");
+    Console.WriteLine($"          MCMP sw {comp.Switch} split {AxEdgeEditor.Core.Model.MasterComp.SplitFrequencies[comp.SplitLow]}/{AxEdgeEditor.Core.Model.MasterComp.SplitFrequencies[comp.SplitHigh]} " +
+        string.Join(" | ", Enumerable.Range(0, 3).Select(b => { var x = comp.Band(b); return $"thr {x.Threshold} ratio {AxEdgeEditor.Core.Model.MasterComp.RatioLabels[x.Ratio]} att {x.Attack} rel {x.Release} knee {x.Knee} gain {x.GainHalfDb / 2.0:0.0}"; })));
+}

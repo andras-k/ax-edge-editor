@@ -411,6 +411,6 @@
   <data name="CopyNothingChosen" xml:space="preserve"><value>Choose what to copy.</value></data>
   <data name="CopyNotKnown" xml:space="preserve"><value>{0} isn't known whole offline – connect to the unit to copy from it.</value></data>
   <data name="CopyDone" xml:space="preserve"><value>Copied from {0} {1} – not saved yet.</value></data>
-  <data name="CompareTip" xml:space="preserve"><value>A/B: hear the saved version of the program instead of your edits, and back ({0}). Only with Live on and unsaved changes; editing pauses while the saved version plays.</value></data>
+  <data name="CompareTip" xml:space="preserve"><value>A/B: hear the saved version of the program instead of your edits, and back ({0}). The editor shows the saved values meanwhile and editing pauses. Only with Live on and unsaved changes.</value></data>
   <data name="PlayingSaved" xml:space="preserve"><value>Playing the saved version</value></data>
 </root>

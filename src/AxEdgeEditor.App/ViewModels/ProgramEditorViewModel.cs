@@ -148,7 +148,8 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
 
     // ---- change tracking ----
 
-    public int ChangeCount => Program.Blocks.Sum(b =>
+    /// <summary>Values that differ from the saved version – counted on the edits even while A/B shows the saved one.</summary>
+    public int ChangeCount => (_edits ?? Program).Blocks.Sum(b =>
     {
         var orig = _original.Block(b.Def.Name).Data;
         var n = 0;
@@ -189,8 +190,9 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
     // ---- A/B: hear the saved version against the edits ----
 
     /// <summary>
-    /// A/B comparison while live edit is on: the unit plays the saved version of the program instead of the edits.
-    /// Only the bytes that differ are sent, so switching is instant. Editing is paused meanwhile.
+    /// A/B comparison while live edit is on: the editor shows and the unit plays the saved version of the program
+    /// instead of the edits, which are put aside until it is switched off. Only the bytes that differ are sent, so
+    /// switching is instant. Editing is paused meanwhile; the undo history is untouched (the bytes come back exactly).
     /// </summary>
     [ObservableProperty]
     public partial bool IsPlayingSaved { get; set; }
@@ -205,9 +207,35 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
             IsPlayingSaved = false;
             return;
         }
-        _live?.SwitchTo(value ? _original : Program);
+        if (value)
+        {
+            _edits = Program.Clone();
+            ShowVersion(_original);
+        }
+        else if (_edits is { } edits)
+        {
+            _edits = null;
+            ShowVersion(edits);
+        }
         Log.Info("LiveEdit", $"{NumberLabel}: playing the {(value ? "saved" : "edited")} version");
         OnEditableChanged();
+    }
+
+    /// <summary>The edits while A/B shows the saved version; null otherwise.</summary>
+    private ProgramData? _edits;
+
+    /// <summary>
+    /// Puts another version's bytes into the edited program without making them an edit (no undo step): the tabs
+    /// show them and live edit sends just the bytes that differ.
+    /// </summary>
+    private void ShowVersion(ProgramData version)
+    {
+        foreach (var change in LiveEditSender.Differences(Program, version).ToList())
+        {
+            Array.Copy(version.Block(change.Block).Data, change.Offset, Program.Block(change.Block).Data, change.Offset, change.Length);
+            OnProgramChanged(change); // change count, live edit
+        }
+        RefreshAll();
     }
 
     [RelayCommand]
@@ -247,7 +275,7 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
     {
         _live?.Dispose();
         _live = null;
-        StopComparing(); // after the sender is gone: the unit keeps what it plays, nothing more is sent
+        StopComparing(); // after the sender is gone: the edits are shown again, the unit keeps playing what it plays
         OnPropertyChanged(nameof(CanCompare));
         if (!value || !CanWrite) return;
 
@@ -300,6 +328,7 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
         if (_session is not null) _session.ChannelMessage -= OnChannelMessage;
         _live?.Dispose();
         _live = null;
+        StopComparing(); // the program holds the edits again, nothing is sent
     }
 
     /// <summary>The "Copy from another program" panel.</summary>

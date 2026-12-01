@@ -25,9 +25,12 @@ public sealed class VelocityZoneControl : ZoneControlBase
 
     protected override int ValueAt(double x) => Math.Clamp((int)Math.Floor(x / Step) + 1, 1, 127);
 
+    protected override int PlayedValue(int note, int velocity) => velocity;
+
     public override void Render(DrawingContext ctx)
     {
         RenderLanes(ctx);
+        RenderPlayed(ctx);
         var y = LanesHeight + 2;
         foreach (var v in new[] { 1, 32, 64, 96, 127 })
         {

@@ -26,6 +26,8 @@ public sealed class KeyZoneControl : ZoneControlBase
     private static readonly IBrush WhiteKey = new SolidColorBrush(Color.Parse("#E9EBEE"));
     private static readonly IBrush BlackKey = new SolidColorBrush(Color.Parse("#1B1E22"));
     private static readonly IBrush KeyLabel = new SolidColorBrush(Color.Parse("#5A616B"));
+    private static readonly IBrush PlayedWhite = new SolidColorBrush(Color.Parse("#F5A35C"));
+    private static readonly IBrush PlayedBlack = new SolidColorBrush(Color.Parse("#E07B2E"));
     private static readonly Pen SplitPen = new(new SolidColorBrush(Color.Parse("#6B7380")), 1, new DashStyle([3, 3], 0));
 
     static KeyZoneControl()
@@ -94,9 +96,13 @@ public sealed class KeyZoneControl : ZoneControlBase
         return HighNote;
     }
 
+    protected override int PlayedValue(int note, int velocity) => note;
+
     public override void Render(DrawingContext ctx)
     {
         RenderLanes(ctx);
+        RenderPlayed(ctx);
+        var played = PlayedNotes;
 
         var top = LanesHeight + KeyboardTop;
         var w = WhiteWidth;
@@ -106,7 +112,7 @@ public sealed class KeyZoneControl : ZoneControlBase
             if (Notes.IsBlack(k)) continue;
             var (l, _) = KeySpan(k);
             var rect = new Rect(l, top, w - 1, KeyboardHeight);
-            ctx.DrawRectangle(WhiteKey, null, rect, 0, 0);
+            ctx.DrawRectangle(played?.ContainsKey(k) == true ? PlayedWhite : WhiteKey, null, rect, 0, 0);
             if (k % 12 == 0)
             {
                 var t = new FormattedText(Notes.Name(k), CultureInfo.InvariantCulture, FlowDirection.LeftToRight, Mono, 9, KeyLabel);
@@ -117,7 +123,7 @@ public sealed class KeyZoneControl : ZoneControlBase
         {
             if (!Notes.IsBlack(k)) continue;
             var (l, r) = KeySpan(k);
-            ctx.DrawRectangle(BlackKey, null, new Rect(l, top, r - l, KeyboardHeight * 0.6), 0, 0);
+            ctx.DrawRectangle(played?.ContainsKey(k) == true ? PlayedBlack : BlackKey, null, new Rect(l, top, r - l, KeyboardHeight * 0.6), 0, 0);
         }
 
         // split markers: where an active part's zone starts right after another one ends

@@ -22,6 +22,17 @@ public abstract class ZoneControlBase : Control
     public static readonly StyledProperty<PartViewModel?> SelectedPartProperty =
         AvaloniaProperty.Register<ZoneControlBase, PartViewModel?>(nameof(SelectedPart), defaultBindingMode: Avalonia.Data.BindingMode.TwoWay);
 
+    /// <summary>Notes held on the unit right now: note number → velocity (shown as markers; read-only).</summary>
+    public static readonly StyledProperty<IReadOnlyDictionary<int, int>?> PlayedNotesProperty =
+        AvaloniaProperty.Register<ZoneControlBase, IReadOnlyDictionary<int, int>?>(nameof(PlayedNotes));
+
+    /// <summary>Bumped whenever <see cref="PlayedNotes"/> changes (the dictionary itself stays the same object).</summary>
+    public static readonly StyledProperty<int> PlayedVersionProperty =
+        AvaloniaProperty.Register<ZoneControlBase, int>(nameof(PlayedVersion));
+
+    public IReadOnlyDictionary<int, int>? PlayedNotes { get => GetValue(PlayedNotesProperty); set => SetValue(PlayedNotesProperty, value); }
+    public int PlayedVersion { get => GetValue(PlayedVersionProperty); set => SetValue(PlayedVersionProperty, value); }
+
     public IReadOnlyList<PartViewModel>? Parts { get => GetValue(PartsProperty); set => SetValue(PartsProperty, value); }
     public PartViewModel? SelectedPart { get => GetValue(SelectedPartProperty); set => SetValue(SelectedPartProperty, value); }
 
@@ -43,7 +54,7 @@ public abstract class ZoneControlBase : Control
 
     static ZoneControlBase()
     {
-        AffectsRender<ZoneControlBase>(PartsProperty, SelectedPartProperty);
+        AffectsRender<ZoneControlBase>(PartsProperty, SelectedPartProperty, PlayedNotesProperty, PlayedVersionProperty);
         AffectsMeasure<ZoneControlBase>(PartsProperty);
     }
 
@@ -120,6 +131,40 @@ public abstract class ZoneControlBase : Control
 
             if (low < min) DrawArrow(ctx, "⟵", bar.X + HandleWidth + 2, bar.Y, active);
             if (high > max) DrawArrow(ctx, "⟶", bar.Right - HandleWidth - 16, bar.Y, active);
+        }
+    }
+
+    private static readonly IBrush HitDot = Brushes.White;
+    private static readonly Pen HitRing = new(new SolidColorBrush(Color.Parse("#0F1114")), 1.5);
+    private static readonly Pen MissTick = new(new SolidColorBrush(Color.FromArgb(110, 0xC9, 0xCE, 0xD6)), 1.5);
+
+    /// <summary>The value a played note shows at in this control (the key, or the velocity).</summary>
+    protected abstract int PlayedValue(int note, int velocity);
+
+    /// <summary>Does this part sound for the note: on, key in its zone, velocity in its range.</summary>
+    protected static bool Sounds(PartViewModel part, int note, int velocity) =>
+        part.IsOn && note >= part.KeyLow && note <= part.KeyHigh && velocity >= part.VelocityLow && velocity <= part.VelocityHigh;
+
+    /// <summary>Markers for the held notes: a dot on the bar of each part that sounds, a faint tick where it doesn't.</summary>
+    protected void RenderPlayed(DrawingContext ctx)
+    {
+        if (Parts is null || PlayedNotes is not { Count: > 0 } played) return;
+        var (min, max) = Limits;
+        for (var i = 0; i < Parts.Count; i++)
+        {
+            var part = Parts[i];
+            var lane = LaneRect(i);
+            foreach (var (note, velocity) in played)
+            {
+                var value = PlayedValue(note, velocity);
+                if (value < min || value > max) continue;
+                var (l, r) = ValueSpan(value, value);
+                var x = (l + r) / 2;
+                if (Sounds(part, note, velocity))
+                    ctx.DrawEllipse(HitDot, HitRing, new Point(x, lane.Y + LaneHeight / 2), 5, 5);
+                else
+                    ctx.DrawLine(MissTick, new Point(x, lane.Y + 5), new Point(x, lane.Bottom - 5));
+            }
         }
     }
 

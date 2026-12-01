@@ -81,7 +81,8 @@
                                     <TextBlock Classes="h2" Text="{x:Static res:Strings.KeyRange}" VerticalAlignment="Center" />
                                     <TextBlock Classes="muted" Text="{x:Static res:Strings.KeyRangeHint}" Margin="12,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                                 </DockPanel>
-                                <c:KeyZoneControl Parts="{Binding Parts}" SelectedPart="{Binding SelectedPart}" LowNote="24" HighNote="96" />
+                                <c:KeyZoneControl Parts="{Binding Parts}" SelectedPart="{Binding SelectedPart}" LowNote="24" HighNote="96"
+                                                  PlayedNotes="{Binding PlayedNotes}" PlayedVersion="{Binding PlayedVersion}" />
                             </StackPanel>
                         </Border>
 
@@ -92,7 +93,8 @@
                                     <TextBlock Classes="h2" Text="{x:Static res:Strings.Velocity}" VerticalAlignment="Center" />
                                     <TextBlock Classes="muted" Text="{x:Static res:Strings.VelocityHint}" Margin="12,0,0,0" VerticalAlignment="Center" />
                                 </DockPanel>
-                                <c:VelocityZoneControl Parts="{Binding Parts}" SelectedPart="{Binding SelectedPart}" />
+                                <c:VelocityZoneControl Parts="{Binding Parts}" SelectedPart="{Binding SelectedPart}"
+                                                       PlayedNotes="{Binding PlayedNotes}" PlayedVersion="{Binding PlayedVersion}" />
                             </StackPanel>
                         </Border>
                     </StackPanel>

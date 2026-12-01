@@ -9,7 +9,7 @@ namespace AxEdgeEditor.Core.Device;
 /// (DT1 replies split into ≤256-byte packets, no reply for unknown addresses) and stores DT1 writes in memory.
 /// Nothing is ever written back to the backup files.
 /// </summary>
-public sealed class VirtualAxEdge : IMidiTransport
+public sealed class VirtualAxEdge : IMidiTransport, IMidiNoteSource
 {
     private readonly ConcurrentDictionary<int, byte> _memory = new();
     private readonly BlockingCollection<byte[]> _outbox = new();
@@ -17,6 +17,12 @@ public sealed class VirtualAxEdge : IMidiTransport
 
     public string Name { get; }
     public event Action<byte[]>? SysExReceived;
+
+    public event Action<MidiChannelMessage>? ChannelMessage;
+
+    /// <summary>Simulates playing the keyboard (note on, or off with velocity 0) – for the tools and tests.</summary>
+    public void Play(int note, int velocity, int channel = 1) =>
+        ChannelMessage?.Invoke(new MidiChannelMessage((byte)(0x90 | (channel - 1)), (byte)note, (byte)velocity));
 
     /// <summary>Every DT1 the editor sent, for diagnostics and tests.</summary>
     public ConcurrentQueue<Dt1Message> Writes { get; } = new();

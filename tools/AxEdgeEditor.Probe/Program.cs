@@ -45,6 +45,7 @@ if (command is "help" or "-h" or "--help")
           dump [--file out.syx.txt]     read all user program commons into a hex text file
           watch [--once]                poll the edit buffer (arpeggio, vocoder, carrier) and the system area,
                                         print every changed byte decoded by the editor's model
+          notes [--wait 30]             print the notes / controllers the unit sends while you play
           check [program] [tone]        read every block of one program + one tone, report each block
           backup [--dir folder] [--programs 1-320] [--tones 1-256] [--no-system]
                                         full backup: .syx per program/tone + manifest.json
@@ -589,6 +590,18 @@ try
             var once = argList.Contains("--once");
             // like the app: blocking reads on a thread-pool thread, never on the thread that set up WinRT
             await Task.Run(() => Watch(once));
+            break;
+        }
+        case "notes":
+        {
+            // Read-only: prints the channel messages the unit sends while you play (note on/off, controllers).
+            if (transport is not IMidiNoteSource source) { Console.WriteLine("This connection doesn't report notes."); break; }
+            var seconds = int.TryParse(Option("--wait"), out var ws) ? ws : 30;
+            source.ChannelMessage += m => Console.WriteLine(
+                $"{DateTime.Now:HH:mm:ss.fff}  ch{m.Channel,-2} {(m.IsNoteOn ? "note on " : m.IsNoteOff ? "note off" : $"{m.Kind:X2}      ")}  {m.Data1,3} {m.Data2,3}" +
+                (m.IsNoteOn || m.IsNoteOff ? $"  ({AxEdgeEditor.Core.Model.Notes.Name(m.Data1)})" : ""));
+            Console.WriteLine($"listening {seconds} s – play the keyboard now");
+            await Task.Delay(seconds * 1000);
             break;
         }
         case "current":

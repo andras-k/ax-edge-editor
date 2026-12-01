@@ -13,7 +13,7 @@ namespace AxEdgeEditor.Midi;
 /// the same way macOS/iOS do it. Used instead of Windows' own BLE MIDI driver, which on some builds
 /// keeps the link "connected" without ever opening the MIDI session (the AX-Edge then shows no connection).
 /// </summary>
-public sealed class BleGattMidiTransport : IMidiTransport
+public sealed class BleGattMidiTransport : IMidiTransport, IMidiNoteSource
 {
     public static readonly Guid MidiService = Guid.Parse("03B80E5A-EDE8-4B33-A751-6CE34EC4C700");
     public static readonly Guid MidiCharacteristic = Guid.Parse("7772E5DB-3868-4112-A1A9-F2669D106BF3");
@@ -53,6 +53,7 @@ public sealed class BleGattMidiTransport : IMidiTransport
 
     /// <summary>Status bytes of non-SysEx messages that arrived (notes, active sensing…) – for diagnostics.</summary>
     public event Action<byte>? OtherMessage;
+    public event Action<MidiChannelMessage>? ChannelMessage;
 
     private BleGattMidiTransport(BluetoothLEDevice device, GattSession? session, GattCharacteristic characteristic, string name)
     {
@@ -76,6 +77,7 @@ public sealed class BleGattMidiTransport : IMidiTransport
         _decoder.SysEx += m => Log.Info("BLE", $"<- {Log.Hex(m)}");
         _decoder.SysEx += m => SysExReceived?.Invoke(m);
         _decoder.OtherMessage += s => OtherMessage?.Invoke(s);
+        _decoder.ChannelMessage += m => ChannelMessage?.Invoke(m);
         _characteristic.ValueChanged += (_, e) =>
         {
             CryptographicBuffer.CopyToByteArray(e.CharacteristicValue, out var bytes);

@@ -237,6 +237,20 @@ Press(Avalonia.Input.Key.S, commandKey);
 Pump(Task.Run(async () => { for (var i = 0; i < 200 && vm.Editor.IsDirty; i++) await Task.Delay(20); }));
 Console.WriteLine($"keys: PgDn P{afterPgDn:000}, PgUp P{afterPgUp:000}, cmd+2 page '{pageAfterCtrl2}', cmd+1 page '{vm.Page}', cmd+S saved {!vm.Editor.IsDirty} (unit level {vm.Session!.ReadProgram(6).Parts[0].Level})");
 Pump(vm.OpenProgramAsync(1));
+// played notes: the virtual unit "plays" a chord; the zones show which parts sound
+if (vm.Session?.VirtualUnit is { } unit)
+{
+    vm.Editor!.ShowTabCommand.Execute("parts");
+    unit.Play(48, 100);
+    unit.Play(64, 40);
+    unit.Play(72, 110);
+    Dispatcher.UIThread.RunJobs();
+    Console.WriteLine($"played: {string.Join(", ", vm.Editor.PlayedNotes.OrderBy(n => n.Key).Select(n => $"{n.Key}/{n.Value}"))}, version {vm.Editor.PlayedVersion}");
+    Shot("35-played-notes");
+    foreach (var n in new[] { 48, 64, 72 }) unit.Play(n, 0);
+    Dispatcher.UIThread.RunJobs();
+    Console.WriteLine($"played after release: {vm.Editor.PlayedNotes.Count}");
+}
 
 vm.NavigateCommand.Execute("system");
 var sys = (SystemViewModel)vm.CurrentPage!;

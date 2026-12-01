@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.8.0](https://github.com/andras-k/ax-edge-editor/compare/v0.7.1...v0.8.0) (2026-12-01)
+
+
+### Features
+
+* copy settings from another program ([#22](https://github.com/andras-k/ax-edge-editor/issues/22)) ([d3edf7e](https://github.com/andras-k/ax-edge-editor/commit/d3edf7ee095fccfdaa0b0702bf89e539e4c4ceb0))
+* key zones cover the whole keyboard, C-1 to G9 ([#35](https://github.com/andras-k/ax-edge-editor/issues/35)) ([acbb871](https://github.com/andras-k/ax-edge-editor/commit/acbb8712d6a0a95d1c238fa1ee6c3bc79e140da1))
+* keyboard shortcuts ([#20](https://github.com/andras-k/ax-edge-editor/issues/20)) ([db8c9ff](https://github.com/andras-k/ax-edge-editor/commit/db8c9ff7498a3299585a648bea923f97f6aff80f))
+* see what you play on the key and velocity zones ([#21](https://github.com/andras-k/ax-edge-editor/issues/21)) ([4addaf0](https://github.com/andras-k/ax-edge-editor/commit/4addaf030d53beed902c87fe8a32fd49235019b8))
+* undo and redo in the program editor ([#19](https://github.com/andras-k/ax-edge-editor/issues/19)) ([59b2871](https://github.com/andras-k/ax-edge-editor/commit/59b2871adca87c95c9c20f5e53e838930e3d722d))
+
 ## [0.7.1](https://github.com/andras-k/ax-edge-editor/compare/v0.7.0...v0.7.1) (2026-12-01)
 
 

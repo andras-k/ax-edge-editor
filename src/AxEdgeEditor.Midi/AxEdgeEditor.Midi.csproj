@@ -1,9 +1,11 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <!-- net10.0: USB via DryWetMIDI (Windows + macOS).
+    <!-- net10.0: USB via DryWetMIDI (WinMM on Windows, CoreMIDI on macOS).
          windows TFM adds Bluetooth LE MIDI through the WinRT Windows.Devices.Midi API. -->
     <TargetFrameworks>net10.0;net10.0-windows10.0.19041.0</TargetFrameworks>
+    <!-- lets the windows target (used by the Probe tool) compile on macOS as well -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>

@@ -1,14 +1,14 @@
 # AX Edge Editor
 
 A desktop app (C#, .NET 10, Avalonia) for managing the library and editing programs on a Roland AX-Edge keytar.
-Windows first; Avalonia keeps the door open for macOS. The UI is available in English and Czech.
+Windows first; it also builds and runs on macOS (USB only for now). The UI is available in English and Czech.
 
 ## Structure
 
 - `src/AxEdgeEditor.App` – UI (Avalonia, MVVM with CommunityToolkit.Mvvm), localized texts in `Resources/Strings*.resx`
 - `src/AxEdgeEditor.Core` – domain logic: protocol, program model (`ProgramData`), library, backups, virtual AX-Edge, live edit (no UI dependency)
-- `src/AxEdgeEditor.Midi` – USB MIDI via DryWetMIDI, Bluetooth LE MIDI via WinRT GATT
-- `tools/AxEdgeEditor.Probe` – console tool for talking to the AX-Edge (read-only by default)
+- `src/AxEdgeEditor.Midi` – USB MIDI via DryWetMIDI (WinMM on Windows, CoreMIDI on macOS), Bluetooth LE MIDI via WinRT GATT (Windows only)
+- `tools/AxEdgeEditor.Probe` – console tool for talking to the AX-Edge (read-only by default; Windows only)
 - `tools/AxEdgeEditor.Screenshots` – headless rendering of the screens to PNG (virtual unit only)
 - `tools/catalog` – Python scripts that build the effects catalog from the Parameter Guide
 - `tests/AxEdgeEditor.Core.Tests` – xUnit tests for Core
@@ -17,6 +17,9 @@ Windows first; Avalonia keeps the door open for macOS. The UI is available in En
 ## Download
 
 Windows builds are on the [Releases](https://github.com/andras-k/ax-edge-editor/releases) page: unzip and run `AX Edge Editor.exe` (no .NET installation needed). The exe is not code-signed, so Windows SmartScreen may warn the first time – click *More info → Run anyway*.
+
+There is no macOS download yet. To run it on a Mac, install the .NET 10 SDK and start it from the repository:
+`dotnet run --project src/AxEdgeEditor.App` (add `-- --offline` to try it with the virtual unit only). On macOS the editor talks to the AX-Edge over USB; Bluetooth is Windows-only for now.
 
 ## Releases
 
@@ -50,7 +53,7 @@ On startup a connected AX-Edge wins; the last choice (USB / Bluetooth / virtual)
 
 ### Language
 
-The language button in the sidebar switches between English and Czech. The default follows the Windows UI language (Czech for `cs`, otherwise English).
+The language button in the sidebar switches between English and Czech. The default follows the system UI language (Czech for `cs`, otherwise English).
 
 ### Finished screens
 

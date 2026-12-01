@@ -16,7 +16,7 @@ Zvuky vznikají v Zenology → export do souboru → flash disk → import v ná
 
 Pojmy: **Program** = to, co se vybírá na nástroji; skládá se ze **4 partů**, každý part hraje jeden **Tone** (zvuk). Zvuky jsou User Tones (256 slotů) nebo presety.
 
-> Adresová mapa obsahuje 5 Program Tone/Zone/EQ bloků, ale nástroj ani oficiální editor pátý part nezobrazují. UI počítá se 4 party; data partu 5 se při čtení/záloze/zápisu zachovávají beze změny (nejspíš interní, např. pro vocoder – neověřeno).
+> Adresová mapa obsahuje 5 Program Tone/Zone/EQ bloků. Pátý part je **nosný zvuk vocoderu** (CRR TONE) – ověřeno na nástroji 2026-12-01: výběr CRR TONE na panelu mění Program Tone 5 a Pan vocoderu je Pan partu 5. Editor ho upravuje na záložce Vocoder.
 
 ---
 
@@ -121,6 +121,17 @@ AX-Edge má: 7 Assignable buttonů, Modulation bar, Ribbon (pozice + tlak), Assi
 - System Common/Control (MIDI kanály, Tx/Rx, velocity křivka, tempo…), Master EQ, Master Comp, systémový Chorus/Reverb
 
 ---
+
+## Backlog – drobnosti na později (zapsáno 2026-12-01)
+
+Nalezené cestou, zatím se neřeší. Ověřovat jde vždy jen čtením přes `Probe watch` / `Probe speed` (nic se nezapisuje).
+
+- [ ] **MFX nosného zvuku vocoderu (CRR MFX).** Na adrese programu `00 38 00` je blok 144 B, který MIDI Implementation neuvádí – vrátil ho jeden velký RQ1 přes celý program (`Probe speed`, test E). Velikost odpovídá MFX bloku (MFX 1–4 jsou na `00 30/32/34/36 00`), takže je to nejspíš MFX partu 5. Ověřit: spustit `Probe watch` s tímto blokem a na panelu měnit CRR MFX (typ, Fllw Tone MFX). Pak přidat do `AxEdgeLayout.Program` (pozor: mění počet bloků programu → zálohy, cache, `.axlib`, `SaveProgramVerified`) a do záložky Vocoder.
+- [ ] **Další nezmapovaná data programu.** Jeden RQ1 přes celý program vrátil 104 DT1 / 6372 B, víc než známých 25 bloků. Zjistit, co v rozsahu `00 00 00 – 00 55 08` ještě je, a jestli to záloha a uložení programu nemusí přenášet taky (dnes se zálohuje jen 25 známých bloků).
+- [ ] **Scale tune partů.** Program Tone obsahuje ladění jednotlivých tónů C–B pro každý part (`Part Scale Tune for C … B`, offsety `00 20`–`00 2B`, 0–127 = −64…+63 centů). Editor ho nezobrazuje; přidat do inspektoru partu (předvolby stupnic: Equal, arabské, Just…). Systémový přepínač Scale tune už v editoru je.
+- [ ] **Obnova systémového nastavení ze záloh.** Obrazovka Zálohy umí obnovit jen programy. Přidat obnovu systému ze souboru `System <datum>.syx` (bezpečnostní kopie před zápisem systému v `%LOCALAPPDATA%\AxEdgeEditor\slot-backups`) i ze `system.syx` v plné záloze – se stejným postupem jako zápis z obrazovky Systém (záloha → změněné bloky → ověření).
+- [ ] **Import ze Zenology** – potřebuju ukázkový exportovaný soubor.
+- [ ] **Distribuce:** winget manifest, podepsaný exe (SignPath Foundation).
 
 ## Otázky pro tebe
 

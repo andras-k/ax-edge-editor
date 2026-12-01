@@ -70,6 +70,7 @@ On startup a connected AX-Edge wins; the last choice (USB / Bluetooth / virtual)
 - **Updates:** at startup a released build asks GitHub for the newest release (nothing about you is sent). When a newer one is out, a window says so with *Download the new version* (opens its release page) and *Close*; the sidebar then keeps a "Version x.y.z is out" button that opens the same page. Local builds don't check.
 - **Keyboard:** Ctrl+S saves (on the System screen it starts writing the settings), PgUp / PgDn switch to the previous / next program, Ctrl+1…4 open Program, Library, Backups, System. On macOS it is ⌘ instead of Ctrl.
 - **Playing shows the zones:** the notes you play on the unit light up on the keyboard in *Parts & zones*, and each part's key and velocity bar marks whether that part sounds (a dot) or not (a tick). Nothing is sent to the unit for this.
+- **Whole keyboard:** the key zones cover C-1…G9 – everything the unit reaches with Octave ±3. When the window is too narrow for all of it, the keyboard scrolls sideways (trackpad, Shift+wheel, or dragging a bar to an edge) and a strip above the zones shows the whole range with a window you can drag; notes you play outside the view scroll into it.
 - Logs (every message sent to the unit, errors) are in `%LOCALAPPDATA%\AxEdgeEditor\logs\editor-yyyyMMdd.log`.
 
 ### Language

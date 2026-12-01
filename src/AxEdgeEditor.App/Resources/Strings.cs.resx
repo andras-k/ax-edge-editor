@@ -31,6 +31,7 @@
   <data name="TabEffects" xml:space="preserve"><value>Efekty</value></data>
   <data name="KeyRange" xml:space="preserve"><value>Rozsah kláves</value></data>
   <data name="KeyRangeHint" xml:space="preserve"><value>Táhni konce pruhů nebo celý pruh · klik vybere part · zahraj na klávesy a uvidíš, které party zazní</value></data>
+  <data name="KeyOverviewTip" xml:space="preserve"><value>Celá klaviatura, C-1 až G9 (kam dosáhne Octave ±3) · přesuň okno tažením nebo kliknutím · nebo posouvej klaviaturu do stran (trackpad, Shift+kolečko)</value></data>
   <data name="Velocity" xml:space="preserve"><value>Síla úhozu (velocity)</value></data>
   <data name="VelocityHint" xml:space="preserve"><value>Vrstvení podle síly úhozu, 1–127</value></data>
   <data name="SectionNotReady" xml:space="preserve"><value>Tahle sekce zatím není hotová. Data se čtou i ukládají celá, jen pro ně ještě není editor.</value></data>

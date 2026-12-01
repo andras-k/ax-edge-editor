@@ -1,13 +1,13 @@
 # AX Edge Editor
 
 A desktop app (C#, .NET 10, Avalonia) for managing the library and editing programs on a Roland AX-Edge keytar.
-Windows first; it also builds and runs on macOS (USB only for now). The UI is available in English and Czech.
+Windows first; it also builds and runs on macOS (USB, or Bluetooth paired in macOS). The UI is available in English and Czech.
 
 ## Structure
 
 - `src/AxEdgeEditor.App` – UI (Avalonia, MVVM with CommunityToolkit.Mvvm), localized texts in `Resources/Strings*.resx`
 - `src/AxEdgeEditor.Core` – domain logic: protocol, program model (`ProgramData`), library, backups, virtual AX-Edge, live edit (no UI dependency)
-- `src/AxEdgeEditor.Midi` – USB MIDI via DryWetMIDI (WinMM on Windows, CoreMIDI on macOS), Bluetooth LE MIDI via WinRT GATT (Windows only)
+- `src/AxEdgeEditor.Midi` – MIDI ports via DryWetMIDI (WinMM on Windows, CoreMIDI on macOS), Bluetooth LE MIDI via WinRT GATT (Windows)
 - `tools/AxEdgeEditor.Probe` – console tool for talking to the AX-Edge (read-only by default; Windows only)
 - `tools/AxEdgeEditor.Screenshots` – headless rendering of the screens to PNG (virtual unit only)
 - `tools/catalog` – Python scripts that build the effects catalog from the Parameter Guide
@@ -19,7 +19,7 @@ Windows first; it also builds and runs on macOS (USB only for now). The UI is av
 Windows builds are on the [Releases](https://github.com/andras-k/ax-edge-editor/releases) page: unzip and run `AX Edge Editor.exe` (no .NET installation needed). The exe is not code-signed, so Windows SmartScreen may warn the first time – click *More info → Run anyway*.
 
 There is no macOS download yet. To run it on a Mac, install the .NET 10 SDK and start it from the repository:
-`dotnet run --project src/AxEdgeEditor.App` (add `-- --offline` to try it with the virtual unit only). On macOS the editor talks to the AX-Edge over USB; Bluetooth is Windows-only for now.
+`dotnet run --project src/AxEdgeEditor.App` (add `-- --offline` to try it with the virtual unit only). See *Connection* below for USB and Bluetooth on macOS.
 
 ## Releases
 
@@ -35,9 +35,13 @@ dotnet run --project src/AxEdgeEditor.App -- --offline   # virtual unit only, ne
 **Connection** is chosen in the top bar (the button showing the connection state → *Connection* menu):
 - **USB** – AX-Edge connected with a cable.
 - **Bluetooth** – turn on Bluetooth on the AX-Edge and click *Search again*. **Don't pair it manually in Windows**: the AX-Edge starts MIDI only on the connection on which it was paired, and after its own pairing Windows closes the idle connection within ~3 s ("MIDI Offline"). So when connecting, the editor removes the old pairing, connects, pairs **on that same connection** and subscribes to MIDI right away (its own BLE-MIDI over GATT, not the Windows MIDI driver). Ready in ~6 s; a whole program is read in ~1 s.
+- **MIDI (macOS)** – on a Mac every connection is a CoreMIDI port, so the menu shows *MIDI* for both. USB works with a cable;
+  for Bluetooth, turn on Bluetooth on the AX-Edge, connect it in *Audio MIDI Setup → Window → Show MIDI Studio → Bluetooth*
+  and click *Search again* (the editor's own Bluetooth pairing above is Windows-only). Tested with firmware 1.01: connecting,
+  reading the library and live edit work over Bluetooth.
 - **Virtual AX-Edge** – offline, on top of the newest backup in `backups/` (or `AXEDGE_BACKUP`, or the first argument). Writes go to memory only; backup files are never changed.
 
-**Starting fast:** the library of the real unit is kept in `%LOCALAPPDATA%\AxEdgeEditor\library-cache.json`, so the editor starts at once and then refreshes it from the unit in the background (status bar): first every program's name (~12 s over Bluetooth), then the user tones' names (~6 s), then which tones the parts and the vocoder carrier play and which parts are on (only those bytes, ~45 s) – about a minute for the whole unit. The requests are pipelined: up to 32 are sent without waiting for each reply, which the AX-Edge handles without losing any (anything missing is read again). A program you open is always read whole and fresh (~1 s); one that was read whole before is shown at once from the cache and becomes editable as soon as the unit confirms it is unchanged (if it changed there, the current version replaces it). With no cache yet, the newest backup (next to the app, in the repository's `backups/` or in `Documents\AX Edge Editor\Backups`) is used; with none, the list fills in as the refresh goes.
+**Starting fast:** the library of the real unit is kept in `%LOCALAPPDATA%\AxEdgeEditor\library-cache.json` (macOS: `~/Library/Application Support/AxEdgeEditor/`), so the editor starts at once and then refreshes it from the unit in the background (status bar): first every program's name (~12 s over Bluetooth), then the user tones' names (~6 s), then which tones the parts and the vocoder carrier play and which parts are on (only those bytes, ~45 s) – about a minute for the whole unit. The requests are pipelined: up to 32 are sent without waiting for each reply, which the AX-Edge handles without losing any (anything missing is read again). A program you open is always read whole and fresh (~1 s); one that was read whole before is shown at once from the cache and becomes editable as soon as the unit confirms it is unchanged (if it changed there, the current version replaces it). With no cache yet, the newest backup (next to the app, in the repository's `backups/` or in `Documents\AX Edge Editor\Backups`) is used; with none, the list fills in as the refresh goes.
 
 On startup a connected AX-Edge wins; the last choice (USB / Bluetooth / virtual) is remembered in `%APPDATA%\AxEdgeEditor\settings.json`, together with the UI language.
 

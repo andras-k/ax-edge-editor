@@ -85,7 +85,7 @@
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
                                 <TextBlock Classes="muted" FontSize="11" TextWrapping="Wrap"
-                                           Text="{x:Static res:Strings.ConnectionHelp}" />
+                                           Text="{Binding ConnectionHelp}" />
                             </StackPanel>
                         </Flyout>
                     </Button.Flyout>

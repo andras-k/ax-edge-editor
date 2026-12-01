@@ -1,0 +1,83 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AxEdgeEditor.App.ViewModels"
+             xmlns:res="using:AxEdgeEditor.App.Resources"
+             x:Class="AxEdgeEditor.App.Views.EffectEditorView"
+             x:DataType="vm:EffectEditorViewModel">
+
+    <Border Classes="panel">
+        <StackPanel Spacing="14">
+            <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                    <Border Width="12" Height="12" CornerRadius="3" Background="{Binding Accent}" />
+                    <TextBlock Classes="h2" Text="{Binding Title}" />
+                </StackPanel>
+                <ComboBox Grid.Column="2" ItemsSource="{Binding TypeOptions}" SelectedIndex="{Binding Type}" Width="300" MaxDropDownHeight="420" Margin="0,0,12,0" />
+                <ToggleSwitch Grid.Column="3" IsChecked="{Binding Switch}" OnContent="{x:Static res:Strings.On}" OffContent="{x:Static res:Strings.Off}" />
+            </Grid>
+
+            <Grid ColumnDefinitions="*,24,*" IsVisible="{Binding HasSends}">
+                <Grid ColumnDefinitions="110,*,40">
+                    <TextBlock Text="Chorus send" Classes="muted" VerticalAlignment="Center" />
+                    <Slider Grid.Column="1" Minimum="0" Maximum="127" Value="{Binding ChorusSend}" />
+                    <TextBlock Grid.Column="2" Classes="mono" Text="{Binding ChorusSend}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                </Grid>
+                <Grid Grid.Column="2" ColumnDefinitions="110,*,40">
+                    <TextBlock Text="Reverb send" Classes="muted" VerticalAlignment="Center" />
+                    <Slider Grid.Column="1" Minimum="0" Maximum="127" Value="{Binding ReverbSend}" />
+                    <TextBlock Grid.Column="2" Classes="mono" Text="{Binding ReverbSend}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                </Grid>
+            </Grid>
+            <Grid ColumnDefinitions="*,24,*" IsVisible="{Binding HasLevel}">
+                <Grid ColumnDefinitions="110,*,40">
+                    <TextBlock Text="Level" Classes="muted" VerticalAlignment="Center" />
+                    <Slider Grid.Column="1" Minimum="0" Maximum="127" Value="{Binding Level}" />
+                    <TextBlock Grid.Column="2" Classes="mono" Text="{Binding Level}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                </Grid>
+            </Grid>
+
+            <StackPanel Spacing="8">
+                <TextBlock Classes="caption" Text="{x:Static res:Strings.EffParameters}" />
+                <TextBlock Classes="muted" Text="{x:Static res:Strings.EffNoParameters}" IsVisible="{Binding HasNoParameters}" />
+                <ItemsControl ItemsSource="{Binding Parameters}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate><UniformGrid Columns="4" ColumnSpacing="10" RowSpacing="8" /></ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:EffectParameterViewModel">
+                            <StackPanel Spacing="2">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock Text="{Binding Name}" Classes="muted" FontSize="11" TextTrimming="CharacterEllipsis" />
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="6,0,0,0">
+                                        <TextBlock Text="{Binding Display}" IsVisible="{Binding HasDisplay}" Classes="mono" FontSize="11" Foreground="{StaticResource AccentBrush}" />
+                                        <TextBlock Text="{Binding UnitHint}" Classes="mono" FontSize="11" Foreground="{StaticResource FaintBrush}" />
+                                    </StackPanel>
+                                </Grid>
+                                <ComboBox IsVisible="{Binding IsList}" ItemsSource="{Binding Options}" SelectedIndex="{Binding SelectedIndex}" HorizontalAlignment="Stretch" MaxDropDownHeight="360" />
+                                <NumericUpDown IsVisible="{Binding IsNumber}" Value="{Binding Value}" Minimum="{Binding Minimum}" Maximum="{Binding Maximum}" Increment="1" FormatString="0" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+
+            <StackPanel Spacing="8" IsVisible="{Binding HasControls}">
+                <TextBlock Classes="caption" Text="{x:Static res:Strings.EffControls}" />
+                <ItemsControl ItemsSource="{Binding Controls}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:EffectControlViewModel">
+                            <Border Classes="tile" Margin="0,0,0,4" Padding="10,4">
+                                <Grid ColumnDefinitions="110,*,16,140,16,140">
+                                    <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+                                    <ComboBox Grid.Column="1" ItemsSource="{x:Static vm:EffectControlViewModel.SourceOptions}" SelectedIndex="{Binding Source}" HorizontalAlignment="Stretch" MaxDropDownHeight="360" ToolTip.Tip="{x:Static res:Strings.EffSourceTip}" />
+                                    <NumericUpDown Grid.Column="3" Value="{Binding Sens}" Minimum="-63" Maximum="63" FormatString="+0;-0;0" ToolTip.Tip="{x:Static res:Strings.EffSensTip}" />
+                                    <ComboBox Grid.Column="5" ItemsSource="{x:Static vm:EffectControlViewModel.AssignOptions}" SelectedIndex="{Binding Assign}" HorizontalAlignment="Stretch" ToolTip.Tip="{x:Static res:Strings.EffAssignTip}" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

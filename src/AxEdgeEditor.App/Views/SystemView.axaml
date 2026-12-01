@@ -1,0 +1,296 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AxEdgeEditor.App.ViewModels"
+             xmlns:res="using:AxEdgeEditor.App.Resources"
+             xmlns:c="using:AxEdgeEditor.App.Controls"
+             x:Class="AxEdgeEditor.App.Views.SystemView"
+             x:DataType="vm:SystemViewModel">
+
+    <UserControl.Resources>
+        <ItemsPanelTemplate x:Key="SegmentPanel"><WrapPanel Orientation="Horizontal" ItemSpacing="4" LineSpacing="4" /></ItemsPanelTemplate>
+        <DataTemplate x:Key="SegmentItem" x:DataType="vm:Choice">
+            <ToggleButton Classes="seg" Content="{Binding Label}" IsChecked="{Binding IsSelected}" ToolTip.Tip="{Binding Tip}" />
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <DockPanel Margin="24,16,24,20">
+
+        <!-- Header: what this is, changes, write -->
+        <StackPanel DockPanel.Dock="Top" Spacing="10" Margin="0,0,0,12">
+            <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+                <TextBlock Classes="h2" Text="{x:Static res:Strings.SysTitle}" FontSize="18" VerticalAlignment="Center" />
+                <Border Grid.Column="1" Classes="badge" Background="{StaticResource WarnBgBrush}" CornerRadius="13" Padding="10,4" Margin="14,0,0,0"
+                        VerticalAlignment="Center" IsVisible="{Binding IsDirty}">
+                    <TextBlock Text="{Binding DirtyLabel}" Foreground="{StaticResource WarnTextBrush}" FontSize="12" FontWeight="Medium" />
+                </Border>
+                <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="8">
+                    <Button Classes="ghost" Command="{Binding LoadCommand}" Content="{x:Static res:Strings.SysReload}" ToolTip.Tip="{x:Static res:Strings.SysReloadTip}" />
+                    <Button Classes="ghost" Command="{Binding RevertCommand}" Content="{x:Static res:Strings.Revert}" IsEnabled="{Binding IsDirty}" />
+                    <Button Classes="primary" Command="{Binding SaveCommand}" Content="{x:Static res:Strings.SysWrite}" IsEnabled="{Binding IsDirty}" />
+                </StackPanel>
+            </Grid>
+            <TextBlock Classes="muted" Text="{x:Static res:Strings.SysIntro}" TextWrapping="Wrap" />
+
+            <Border Classes="panel" IsVisible="{Binding ConfirmVisible}" BorderBrush="{StaticResource AccentBrush}">
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Text="{Binding ConfirmText}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,16,0" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                        <Button Classes="ghost" Command="{Binding CancelSaveCommand}" Content="{x:Static res:Strings.SysCancel}" />
+                        <Button Classes="primary" Command="{Binding ConfirmSaveCommand}" Content="{x:Static res:Strings.SysWriteNow}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <TextBlock Text="{Binding Status}" Classes="muted" TextWrapping="Wrap"
+                       IsVisible="{Binding Status, Converter={x:Static ObjectConverters.IsNotNull}}" />
+
+            <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" IsVisible="{Binding IsLoaded}">
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                    <Button Classes="tab" Classes.selected="{Binding IsGeneralTab}" Command="{Binding ShowTabCommand}" CommandParameter="general" Content="{x:Static res:Strings.SysTabGeneral}" />
+                    <Button Classes="tab" Classes.selected="{Binding IsControllersTab}" Command="{Binding ShowTabCommand}" CommandParameter="controllers" Content="{x:Static res:Strings.TabControllers}" />
+                    <Button Classes="tab" Classes.selected="{Binding IsMidiTab}" Command="{Binding ShowTabCommand}" CommandParameter="midi">MIDI</Button>
+                    <Button Classes="tab" Classes.selected="{Binding IsEqTab}" Command="{Binding ShowTabCommand}" CommandParameter="eq">Master EQ</Button>
+                    <Button Classes="tab" Classes.selected="{Binding IsCompTab}" Command="{Binding ShowTabCommand}" CommandParameter="comp">Master Comp</Button>
+                    <Button Classes="tab" Classes.selected="{Binding IsEffectsTab}" Command="{Binding ShowTabCommand}" CommandParameter="effects" Content="{x:Static res:Strings.SysTabEffects}" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <Panel IsVisible="{Binding IsLoaded}">
+
+            <!-- ===== General ===== -->
+            <ScrollViewer IsVisible="{Binding IsGeneralTab}" HorizontalScrollBarVisibility="Disabled">
+                <Grid ColumnDefinitions="*,16,*" RowDefinitions="Auto,16,Auto">
+                    <Border Classes="panel">
+                        <StackPanel Spacing="12">
+                            <TextBlock Classes="caption" Text="{x:Static res:Strings.SysTuning}" />
+                            <Grid ColumnDefinitions="120,*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="4">
+                                <TextBlock Text="Master tune" Classes="muted" VerticalAlignment="Center" />
+                                <Slider Grid.Column="1" Minimum="-1000" Maximum="1000" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding MasterTune}" />
+                                <TextBlock Grid.Column="2" Classes="mono" Text="{Binding MasterTuneLabel}" VerticalAlignment="Center" Margin="10,0,0,0" MinWidth="170" />
+                                <TextBlock Grid.Row="1" Text="{x:Static res:Strings.SysKeyShift}" Classes="muted" VerticalAlignment="Center" />
+                                <Slider Grid.Row="1" Grid.Column="1" Minimum="-24" Maximum="24" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding MasterKeyShift}" />
+                                <TextBlock Grid.Row="1" Grid.Column="2" Classes="mono" Text="{Binding MasterKeyShiftLabel}" VerticalAlignment="Center" Margin="10,0,0,0" />
+                                <CheckBox Grid.Row="2" Grid.Column="1" IsChecked="{Binding ScaleTuneSwitch}" Content="Scale tune" ToolTip.Tip="{x:Static res:Strings.SysScaleTuneTip}" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="2" Classes="panel">
+                        <StackPanel Spacing="12">
+                            <TextBlock Classes="caption" Text="TEMPO" />
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <TextBlock Text="{x:Static res:Strings.SysTempoSource}" Classes="muted" VerticalAlignment="Center" Width="110" />
+                                <ItemsControl ItemsSource="{Binding TempoSourceChoices}" ItemsPanel="{StaticResource SegmentPanel}" ItemTemplate="{StaticResource SegmentItem}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <TextBlock Text="{x:Static res:Strings.SysTempoSystem}" Classes="muted" VerticalAlignment="Center" Width="110" />
+                                <NumericUpDown Value="{Binding Tempo}" Minimum="20" Maximum="250" Increment="1" FormatString="0" Width="130" />
+                                <TextBlock Text="BPM" Classes="muted" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="2" Classes="panel">
+                        <StackPanel Spacing="12">
+                            <TextBlock Classes="caption" Text="{x:Static res:Strings.SysKeyboard}" />
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <TextBlock Text="{x:Static res:Strings.SysVelocityCurve}" Classes="muted" VerticalAlignment="Center" Width="110" />
+                                <ItemsControl ItemsSource="{Binding CurveChoices}" ItemsPanel="{StaticResource SegmentPanel}" ItemTemplate="{StaticResource SegmentItem}" />
+                            </StackPanel>
+                            <Grid ColumnDefinitions="120,*,48" RowDefinitions="Auto,Auto,Auto" RowSpacing="4">
+                                <TextBlock Text="{x:Static res:Strings.SysCurveOffset}" Classes="muted" VerticalAlignment="Center" ToolTip.Tip="{x:Static res:Strings.SysCurveOffsetTip}" />
+                                <Slider Grid.Column="1" Minimum="-10" Maximum="9" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding VelocityCurveOffset}" />
+                                <TextBlock Grid.Column="2" Classes="mono" Text="{Binding VelocityCurveOffsetLabel}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                <TextBlock Grid.Row="1" Text="{x:Static res:Strings.SysVelocity}" Classes="muted" VerticalAlignment="Center" />
+                                <CheckBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" IsChecked="{Binding VelocityReal}" Content="{x:Static res:Strings.SysVelocityReal}" />
+                                <Slider Grid.Row="2" Grid.Column="1" Minimum="1" Maximum="127" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding VelocityValue}" IsEnabled="{Binding !VelocityReal}" />
+                                <TextBlock Grid.Row="2" Grid.Column="2" Classes="mono" Text="{Binding VelocityLabel}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="2" Grid.Column="2" Classes="panel">
+                        <StackPanel Spacing="12">
+                            <DockPanel>
+                                <TextBlock Classes="caption" Text="{x:Static res:Strings.SysNoise}" VerticalAlignment="Center" />
+                                <ToggleSwitch IsChecked="{Binding NoiseSuppressorSwitch}" HorizontalAlignment="Right" Margin="0,-6" OnContent="ON" OffContent="OFF" />
+                            </DockPanel>
+                            <TextBlock Classes="muted" FontSize="11" Text="{x:Static res:Strings.SysNoiseHint}" TextWrapping="Wrap" />
+                            <Grid ColumnDefinitions="120,*,40" RowDefinitions="Auto,Auto" RowSpacing="4">
+                                <TextBlock Text="Threshold" Classes="muted" VerticalAlignment="Center" />
+                                <Slider Grid.Column="1" Minimum="0" Maximum="127" Value="{Binding NoiseSuppressorThreshold}" />
+                                <TextBlock Grid.Column="2" Classes="mono" Text="{Binding NoiseSuppressorThreshold}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                <TextBlock Grid.Row="1" Text="Release" Classes="muted" VerticalAlignment="Center" />
+                                <Slider Grid.Row="1" Grid.Column="1" Minimum="0" Maximum="127" Value="{Binding NoiseSuppressorRelease}" />
+                                <TextBlock Grid.Row="1" Grid.Column="2" Classes="mono" Text="{Binding NoiseSuppressorRelease}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </ScrollViewer>
+
+            <!-- ===== Controllers ===== -->
+            <ScrollViewer IsVisible="{Binding IsControllersTab}" HorizontalScrollBarVisibility="Disabled">
+                <Border Classes="panel">
+                    <StackPanel Spacing="12">
+                        <TextBlock Classes="muted" Text="{x:Static res:Strings.SysControllersHint}" TextWrapping="Wrap" />
+                        <ItemsControl ItemsSource="{Binding Controllers}">
+                            <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="6" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:SystemControllerRow">
+                                    <Grid ColumnDefinitions="140,*,160">
+                                        <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+                                        <ComboBox Grid.Column="1" ItemsSource="{Binding Options}" SelectedIndex="{Binding Function}" HorizontalAlignment="Stretch" MaxDropDownHeight="360" Margin="0,0,10,0" />
+                                        <ComboBox Grid.Column="2" ItemsSource="{x:Static vm:SystemControllerRow.ModeOptions}" SelectedIndex="{Binding Mode}" HorizontalAlignment="Stretch" IsVisible="{Binding HasMode}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <Grid ColumnDefinitions="140,*,160">
+                            <TextBlock Text="{x:Static res:Strings.SysPedalPolarity}" VerticalAlignment="Center" />
+                            <ComboBox Grid.Column="1" ItemsSource="{x:Static vm:SystemViewModel.PolarityOptions}" SelectedIndex="{Binding PedalPolarity}" HorizontalAlignment="Stretch" Margin="0,0,10,0" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </ScrollViewer>
+
+            <!-- ===== MIDI ===== -->
+            <ScrollViewer IsVisible="{Binding IsMidiTab}" HorizontalScrollBarVisibility="Disabled">
+                <Grid ColumnDefinitions="*,16,*">
+                    <Border Classes="panel">
+                        <StackPanel Spacing="12">
+                            <TextBlock Classes="caption" Text="{x:Static res:Strings.SysMidiChannels}" />
+                            <Grid ColumnDefinitions="170,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="8">
+                                <TextBlock Text="{x:Static res:Strings.SysProgramChannel}" Classes="muted" VerticalAlignment="Center" ToolTip.Tip="{x:Static res:Strings.SysProgramChannelTip}" />
+                                <ComboBox Grid.Column="1" ItemsSource="{x:Static vm:SystemViewModel.ProgramChannelOptions}" SelectedIndex="{Binding ProgramControlChannel}" HorizontalAlignment="Stretch" MaxDropDownHeight="360" />
+                                <TextBlock Grid.Row="1" Text="{x:Static res:Strings.SysBasicChannel}" Classes="muted" VerticalAlignment="Center" ToolTip.Tip="{x:Static res:Strings.SysBasicChannelTip}" />
+                                <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{x:Static vm:SystemViewModel.BasicChannelOptions}" SelectedIndex="{Binding BasicChannel}" HorizontalAlignment="Stretch" />
+                                <CheckBox Grid.Row="2" Grid.Column="1" IsChecked="{Binding RemoteKeyboard}" Content="Remote keyboard" ToolTip.Tip="{x:Static res:Strings.SysRemoteTip}" />
+                            </Grid>
+                            <TextBlock Classes="caption" Text="{x:Static res:Strings.SysMidiRxTx}" Margin="0,8,0,0" />
+                            <CheckBox IsChecked="{Binding ReceiveProgramChange}" Content="{x:Static res:Strings.SysRxPc}" />
+                            <CheckBox IsChecked="{Binding ReceiveBankSelect}" Content="{x:Static res:Strings.SysRxBank}" />
+                            <CheckBox IsChecked="{Binding TransmitProgramChange}" Content="{x:Static res:Strings.SysTxPc}" />
+                            <CheckBox IsChecked="{Binding TransmitBankSelect}" Content="{x:Static res:Strings.SysTxBank}" />
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="2" Classes="panel" VerticalAlignment="Top">
+                        <StackPanel Spacing="12">
+                            <TextBlock Classes="caption" Text="SYSTEM CONTROL 1–4" />
+                            <TextBlock Classes="muted" FontSize="11" Text="{x:Static res:Strings.SysCtrlSourceHint}" TextWrapping="Wrap" />
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <TextBlock Text="{x:Static res:Strings.SysCtrlSourceSelect}" Classes="muted" VerticalAlignment="Center" Width="120" />
+                                <ItemsControl ItemsSource="{Binding ControlSourceSelectChoices}" ItemsPanel="{StaticResource SegmentPanel}" ItemTemplate="{StaticResource SegmentItem}" />
+                            </StackPanel>
+                            <ItemsControl ItemsSource="{Binding ControlSources}">
+                                <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="6" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:SystemControllerRow">
+                                        <Grid ColumnDefinitions="130,*">
+                                            <TextBlock Text="{Binding Name}" Classes="muted" VerticalAlignment="Center" />
+                                            <ComboBox Grid.Column="1" ItemsSource="{Binding Options}" SelectedIndex="{Binding Function}" HorizontalAlignment="Stretch" MaxDropDownHeight="360" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </ScrollViewer>
+
+            <!-- ===== Master EQ ===== -->
+            <ScrollViewer IsVisible="{Binding IsEqTab}" HorizontalScrollBarVisibility="Disabled">
+                <Border Classes="panel">
+                    <StackPanel Spacing="12">
+                        <DockPanel>
+                            <TextBlock Classes="muted" Text="{x:Static res:Strings.SysEqHint}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                            <ToggleSwitch IsChecked="{Binding EqSwitch}" HorizontalAlignment="Right" Margin="12,-6,0,-6" OnContent="ON" OffContent="OFF" DockPanel.Dock="Right" />
+                        </DockPanel>
+                        <c:EqCurveControl Eq="{Binding MasterEq}" Stroke="{StaticResource AccentBrush}" Version="{Binding EqVersion}" />
+                        <Grid ColumnDefinitions="90,*,64">
+                            <TextBlock Text="{x:Static res:Strings.EqInput}" Classes="muted" VerticalAlignment="Center" />
+                            <Slider Grid.Column="1" Minimum="-24" Maximum="24" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding EqInputGain}" />
+                            <TextBlock Grid.Column="2" Classes="mono" Text="{Binding EqInputGainLabel}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                        </Grid>
+                        <ItemsControl ItemsSource="{Binding EqBands}">
+                            <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="6" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:MasterEqBandViewModel">
+                                    <Grid ColumnDefinitions="90,*,64,12,130,8,100">
+                                        <TextBlock Text="{Binding Name}" Classes="muted" VerticalAlignment="Center" />
+                                        <Slider Grid.Column="1" Minimum="-24" Maximum="24" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding Gain}" />
+                                        <TextBlock Grid.Column="2" Classes="mono" Text="{Binding GainLabel}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                        <ComboBox Grid.Column="4" ItemsSource="{x:Static vm:MasterEqBandViewModel.FrequencyOptions}" SelectedIndex="{Binding Frequency}" HorizontalAlignment="Stretch" MaxDropDownHeight="320" />
+                                        <ComboBox Grid.Column="6" ItemsSource="{x:Static vm:MasterEqBandViewModel.QOptions}" SelectedIndex="{Binding Q}" HorizontalAlignment="Stretch" IsVisible="{Binding HasQ}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </ScrollViewer>
+
+            <!-- ===== Master Comp ===== -->
+            <ScrollViewer IsVisible="{Binding IsCompTab}" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <Border Classes="panel">
+                        <StackPanel Spacing="12">
+                            <DockPanel>
+                                <TextBlock Classes="muted" Text="{x:Static res:Strings.SysCompHint}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                <ToggleSwitch IsChecked="{Binding CompSwitch}" HorizontalAlignment="Right" Margin="12,-6,0,-6" OnContent="ON" OffContent="OFF" DockPanel.Dock="Right" />
+                            </DockPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <TextBlock Text="{x:Static res:Strings.SysSplit}" Classes="muted" VerticalAlignment="Center" />
+                                <TextBlock Text="Low ↔ Mid" Classes="muted" VerticalAlignment="Center" Margin="10,0,0,0" />
+                                <ComboBox ItemsSource="{x:Static vm:SystemViewModel.SplitOptions}" SelectedIndex="{Binding SplitLow}" Width="120" MaxDropDownHeight="320" />
+                                <TextBlock Text="Mid ↔ High" Classes="muted" VerticalAlignment="Center" Margin="10,0,0,0" />
+                                <ComboBox ItemsSource="{x:Static vm:SystemViewModel.SplitOptions}" SelectedIndex="{Binding SplitHigh}" Width="120" MaxDropDownHeight="320" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    <ItemsControl ItemsSource="{Binding CompBands}">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="3" ColumnSpacing="16" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:CompBandViewModel">
+                                <Border Classes="panel">
+                                    <StackPanel Spacing="10">
+                                        <TextBlock Classes="caption" Text="{Binding Name}" />
+                                        <Grid ColumnDefinitions="76,*,64" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="2">
+                                            <TextBlock Text="Threshold" Classes="muted" FontSize="12" VerticalAlignment="Center" />
+                                            <Slider Grid.Column="1" Minimum="-60" Maximum="0" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding Threshold}" />
+                                            <TextBlock Grid.Column="2" Classes="mono" FontSize="11" Text="{Binding ThresholdLabel}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Row="1" Text="Ratio" Classes="muted" FontSize="12" VerticalAlignment="Center" />
+                                            <ComboBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" ItemsSource="{x:Static vm:CompBandViewModel.RatioOptions}" SelectedIndex="{Binding Ratio}" HorizontalAlignment="Stretch" Margin="0,4" />
+                                            <TextBlock Grid.Row="2" Text="Attack" Classes="muted" FontSize="12" VerticalAlignment="Center" />
+                                            <Slider Grid.Row="2" Grid.Column="1" Minimum="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding Attack}" />
+                                            <TextBlock Grid.Row="2" Grid.Column="2" Classes="mono" FontSize="11" Text="{Binding AttackLabel}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Row="3" Text="Release" Classes="muted" FontSize="12" VerticalAlignment="Center" />
+                                            <Slider Grid.Row="3" Grid.Column="1" Minimum="0" Maximum="99" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding Release}" />
+                                            <TextBlock Grid.Row="3" Grid.Column="2" Classes="mono" FontSize="11" Text="{Binding ReleaseLabel}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Row="4" Text="Knee" Classes="muted" FontSize="12" VerticalAlignment="Center" />
+                                            <Slider Grid.Row="4" Grid.Column="1" Minimum="0" Maximum="30" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding Knee}" />
+                                            <TextBlock Grid.Row="4" Grid.Column="2" Classes="mono" FontSize="11" Text="{Binding KneeLabel}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Row="5" Text="Gain" Classes="muted" FontSize="12" VerticalAlignment="Center" />
+                                            <Slider Grid.Row="5" Grid.Column="1" Minimum="-48" Maximum="48" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding GainHalfDb}" />
+                                            <TextBlock Grid.Row="5" Grid.Column="2" Classes="mono" FontSize="11" Text="{Binding GainLabel}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ===== System chorus & reverb ===== -->
+            <ScrollViewer IsVisible="{Binding IsEffectsTab}" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="16">
+                    <TextBlock Classes="muted" Text="{x:Static res:Strings.SysEffectsHint}" TextWrapping="Wrap" />
+                    <ContentControl Content="{Binding Chorus}" />
+                    <ContentControl Content="{Binding Reverb}" />
+                </StackPanel>
+            </ScrollViewer>
+        </Panel>
+    </DockPanel>
+</UserControl>

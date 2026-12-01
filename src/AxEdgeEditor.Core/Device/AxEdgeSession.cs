@@ -55,6 +55,19 @@ public sealed class AxEdgeSession : IDisposable
 
     public ProgramData ReadTemporaryProgram() => ReadProgramAt(AxEdgeMap.TemporaryProgram, null);
 
+    /// <summary>The system settings (6 blocks at 00 00 00 00).</summary>
+    public SystemData ReadSystem(Action<int, int>? progress = null)
+    {
+        var layout = AxEdgeLayout.System;
+        var blocks = new List<BlockData>(layout.Count);
+        foreach (var def in layout)
+        {
+            lock (_gate) blocks.Add(new BlockData(def, _reader.Read(AxEdgeMap.System + def.Offset, def.Size)));
+            progress?.Invoke(blocks.Count, layout.Count);
+        }
+        return new SystemData(blocks);
+    }
+
     private ProgramData ReadProgramAt(RolandAddress baseAddress, Action<int, int>? progress)
     {
         var layout = AxEdgeLayout.Program;
@@ -228,6 +241,30 @@ public sealed class AxEdgeSession : IDisposable
         foreach (var block in program.Blocks)
             if (!block.Data.AsSpan().SequenceEqual(check.Block(block.Def.Name).Data))
                 throw new IOException($"P{number:000}: verification after writing failed in block {block.Def.Name}");
+    }
+
+    /// <summary>
+    /// Writes the given system blocks and reads them back; throws <see cref="IOException"/> when one differs.
+    /// The caller is responsible for backing up the system settings first.
+    /// </summary>
+    public void SaveSystemVerified(SystemData system, IReadOnlyCollection<string> blockNames, Action<int, int>? progress = null)
+    {
+        var defs = AxEdgeLayout.System.Where(d => blockNames.Contains(d.Name)).ToList();
+        var total = defs.Count * 2;
+        var done = 0;
+        foreach (var def in defs)
+        {
+            Write(AxEdgeMap.System + def.Offset, system.Block(def.Name).Data);
+            progress?.Invoke(++done, total);
+        }
+        foreach (var def in defs)
+        {
+            byte[] check;
+            lock (_gate) check = _reader.Read(AxEdgeMap.System + def.Offset, def.Size);
+            if (!check.AsSpan().SequenceEqual(system.Block(def.Name).Data))
+                throw new IOException($"System: verification after writing failed in block {def.Name}");
+            progress?.Invoke(++done, total);
+        }
     }
 
     /// <summary>Full backup of the unit (system, all programs, all tones) into <paramref name="folder"/>.</summary>

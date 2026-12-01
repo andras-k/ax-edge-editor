@@ -145,6 +145,36 @@ Shot("25-program-vocoder");
 vm.Editor.ShowTabCommand.Execute("eq");
 Console.WriteLine($"vocoder: back on EQ the inspector is part {vm.Editor.InspectorPart?.Number}");
 
+vm.NavigateCommand.Execute("system");
+var sys = (SystemViewModel)vm.CurrentPage!;
+Pump(Task.Run(async () => { while (!sys.IsLoaded && sys.Status is null) await Task.Delay(20); }));
+Console.WriteLine($"system: loaded {sys.IsLoaded}, status '{sys.Status}', tune {sys.MasterTuneLabel}, tempo {sys.Tempo}");
+Shot("26-system-general");
+sys.MasterTune = 25;
+sys.VelocityCurve = 2;
+sys.NoiseSuppressorSwitch = true;
+sys.ShowTabCommand.Execute("controllers");
+sys.Controllers[5].Function = 112; // button 1: ARP SW
+Shot("27-system-controllers");
+sys.ShowTabCommand.Execute("midi");
+Shot("28-system-midi");
+sys.ShowTabCommand.Execute("eq");
+sys.EqSwitch = true;
+sys.EqBands[0].Gain = 4;
+sys.EqBands[2].Gain = -6;
+sys.EqBands[4].Gain = 3;
+Shot("29-system-master-eq");
+sys.ShowTabCommand.Execute("comp");
+Shot("30-system-master-comp");
+sys.ShowTabCommand.Execute("effects");
+Shot("31-system-effects");
+sys.ShowTabCommand.Execute("general");
+sys.SaveCommand.Execute(null);
+Shot("32-system-confirm");
+Pump(sys.ConfirmSaveCommand.ExecuteAsync(null));
+var unitSystem = vm.Session!.ReadSystem();
+Console.WriteLine($"system: after write status '{sys.Status}', dirty {sys.IsDirty}, unit tune {unitSystem.Common.MasterTune}, curve {unitSystem.Control.VelocityCurve}, button 1 {unitSystem.Control.ButtonFunction(1)}, eq {unitSystem.MasterEq.Switch}");
+
 vm.NavigateCommand.Execute("library");
 Shot("04-library");
 

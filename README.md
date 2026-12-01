@@ -16,14 +16,19 @@ Windows first; it also builds and runs on macOS (USB, or Bluetooth paired in mac
 
 ## Download
 
-Windows builds are on the [Releases](https://github.com/andras-k/ax-edge-editor/releases) page: unzip and run `AX Edge Editor.exe` (no .NET installation needed). The exe is not code-signed, so Windows SmartScreen may warn the first time – click *More info → Run anyway*.
+Builds are on the [Releases](https://github.com/andras-k/ax-edge-editor/releases) page (no .NET installation needed).
 
-There is no macOS download yet. To run it on a Mac, install the .NET 10 SDK and start it from the repository:
-`dotnet run --project src/AxEdgeEditor.App` (add `-- --offline` to try it with the virtual unit only). See *Connection* below for USB and Bluetooth on macOS.
+**Windows:** unzip `…-win-x64.zip` and run `AX Edge Editor.exe`. The exe is not code-signed, so Windows SmartScreen may warn the first time – click *More info → Run anyway*.
+
+**macOS:** `…-osx-arm64.zip` for Apple Silicon, `…-osx-x64.zip` for Intel Macs. Unzip it and move *AX Edge Editor* to
+*Applications*. The app is signed ad hoc only, not notarized by Apple, so macOS blocks the first start: open it once, then
+go to *System Settings → Privacy & Security* and click *Open Anyway* (or run `xattr -dr com.apple.quarantine "/Applications/AX Edge Editor.app"`).
+See *Connection* below for USB and Bluetooth on macOS. To run it from source instead, install the .NET 10 SDK and run
+`dotnet run --project src/AxEdgeEditor.App` (add `-- --offline` to try it with the virtual unit only).
 
 ## Releases
 
-Commits on `master` follow [Conventional Commits](https://www.conventionalcommits.org/): `feat: …` for new features, `fix: …` for bug fixes (`chore:`, `docs:`, `refactor:`, `test:`, `ci:` don't make a release). [release-please](https://github.com/googleapis/release-please) keeps a release pull request with the next version and the changelog up to date; merging it creates the tag (`v0.2.0`), the GitHub release and `CHANGELOG.md`, and `.github/workflows/release.yml` builds the self-contained Windows app and attaches the zip. Before 1.0 a `feat` bumps the minor version and a `fix` the patch. `ci.yml` builds and tests every push and pull request.
+Commits on `master` follow [Conventional Commits](https://www.conventionalcommits.org/): `feat: …` for new features, `fix: …` for bug fixes (`chore:`, `docs:`, `refactor:`, `test:`, `ci:` don't make a release). [release-please](https://github.com/googleapis/release-please) keeps a release pull request with the next version and the changelog up to date; merging it creates the tag (`v0.2.0`), the GitHub release and `CHANGELOG.md`, and `.github/workflows/release.yml` builds the self-contained Windows and macOS apps and attaches the zips (`tools/macos/make-app.sh` wraps the macOS build into an `.app`). Before 1.0 a `feat` bumps the minor version and a `fix` the patch. `ci.yml` builds and tests every push and pull request.
 
 ## Running the app
 

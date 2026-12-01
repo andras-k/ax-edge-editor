@@ -54,6 +54,7 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
             OnPropertyChanged(nameof(CanRedo));
         };
         if (session is not null) session.ChannelMessage += OnChannelMessage;
+        CopyFrom = new CopyFromViewModel(number, program, library, () => _session, _statusBar, RefreshAll);
     }
 
     public int Number { get; }
@@ -257,6 +258,15 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
         _live?.Dispose();
         _live = null;
     }
+
+    /// <summary>The "Copy from another program" panel.</summary>
+    public CopyFromViewModel CopyFrom { get; }
+
+    [ObservableProperty]
+    public partial bool IsCopyOpen { get; set; }
+
+    [RelayCommand]
+    private void ToggleCopy() => IsCopyOpen = !IsCopyOpen;
 
     /// <summary>Undo / redo of edits (each step one action; a slider drag is one step).</summary>
     public ProgramHistory History { get; }

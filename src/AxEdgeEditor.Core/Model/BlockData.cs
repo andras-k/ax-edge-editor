@@ -68,5 +68,15 @@ public sealed class BlockData(BlockDef def, byte[] data)
         Changed?.Invoke(new ByteChange(Def.Name, offset, length));
     }
 
+    /// <summary>Overwrites <paramref name="length"/> bytes from <paramref name="source"/>; one change event when anything differs.</summary>
+    public void CopyFrom(ReadOnlySpan<byte> source, int offset = 0, int length = -1)
+    {
+        if (length < 0) length = Data.Length - offset;
+        var from = source.Slice(offset, length);
+        if (from.SequenceEqual(Data.AsSpan(offset, length))) return;
+        from.CopyTo(Data.AsSpan(offset));
+        Changed?.Invoke(new ByteChange(Def.Name, offset, length));
+    }
+
     public BlockData Clone() => new(Def, (byte[])Data.Clone());
 }

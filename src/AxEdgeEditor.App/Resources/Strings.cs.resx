@@ -394,4 +394,21 @@
   <data name="RedoTip" xml:space="preserve"><value>Znovu ({0})</value></data>
   <data name="PrevProgramTip" xml:space="preserve"><value>Předchozí program (PgUp)</value></data>
   <data name="NextProgramTip" xml:space="preserve"><value>Další program (PgDn)</value></data>
+  <data name="CopyFromButton" xml:space="preserve"><value>Kopírovat z…</value></data>
+  <data name="CopyFromTip" xml:space="preserve"><value>Převzít nastavení z jiného programu (zvuk partu, zóny, EQ, MFX, nebo efekty, arpeggio, vocoder, ovladače)</value></data>
+  <data name="CopyFromTitle" xml:space="preserve"><value>Kopírovat z</value></data>
+  <data name="CopyPartCaption" xml:space="preserve"><value>Z PARTU</value></data>
+  <data name="CopyIntoThis" xml:space="preserve"><value>tohoto programu</value></data>
+  <data name="CopyToneAndMix" xml:space="preserve"><value>Zvuk a mix</value></data>
+  <data name="CopyToneAndMixTip" xml:space="preserve"><value>Zvuk, hlasitost, pan, ladění, mono/poly, sendy</value></data>
+  <data name="CopyZones" xml:space="preserve"><value>Zóny</value></data>
+  <data name="CopyZonesTip" xml:space="preserve"><value>Rozsah kláves a úhozu, zapnutí, arpeggio a přepínače ovladačů</value></data>
+  <data name="CopyProgramCaption" xml:space="preserve"><value>Z CELÉHO PROGRAMU</value></data>
+  <data name="CopyVocoderTip" xml:space="preserve"><value>Nastavení vocoderu i nosný zvuk (jeho zvuk, zóna a EQ)</value></data>
+  <data name="CopyControllersTip" xml:space="preserve"><value>Funkce a zdroje ribbonu, mod baru, knobu, pedálu a tlačítek – ne jméno, hlasitost ani tempo</value></data>
+  <data name="CopyButton" xml:space="preserve"><value>Zkopírovat</value></data>
+  <data name="CopyHint" xml:space="preserve"><value>Zdroj se čte čerstvě z nástroje. Zkopírované nastavení se stane běžnými úpravami tohoto programu – uložením ho zachováš.</value></data>
+  <data name="CopyNothingChosen" xml:space="preserve"><value>Vyber, co se má zkopírovat.</value></data>
+  <data name="CopyNotKnown" xml:space="preserve"><value>{0} není offline celý známý – pro kopírování z něj se připoj k nástroji.</value></data>
+  <data name="CopyDone" xml:space="preserve"><value>Zkopírováno z {0} {1} – zatím neuloženo.</value></data>
 </root>

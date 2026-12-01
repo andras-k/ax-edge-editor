@@ -13,6 +13,9 @@
 
             <!-- Tabs -->
             <Border DockPanel.Dock="Top" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" Margin="0,0,0,16">
+                <DockPanel>
+                <ToggleButton DockPanel.Dock="Right" Classes="seg" IsChecked="{Binding IsCopyOpen}" Content="{x:Static res:Strings.CopyFromButton}"
+                              ToolTip.Tip="{x:Static res:Strings.CopyFromTip}" VerticalAlignment="Center" Margin="0,0,0,6" />
                 <StackPanel Orientation="Horizontal" Spacing="4">
                     <Button Classes="tab" Classes.selected="{Binding IsPartsTab}" Command="{Binding ShowTabCommand}" CommandParameter="parts" Content="{x:Static res:Strings.TabParts}" />
                     <Button Classes="tab" Classes.selected="{Binding IsControllersTab}" Command="{Binding ShowTabCommand}" CommandParameter="controllers" Content="{x:Static res:Strings.TabControllers}" />
@@ -20,6 +23,50 @@
                     <Button Classes="tab" Classes.selected="{Binding IsEqTab}" Command="{Binding ShowTabCommand}" CommandParameter="eq">EQ</Button>
                     <Button Classes="tab" Classes.selected="{Binding IsArpTab}" Command="{Binding ShowTabCommand}" CommandParameter="arp" Content="{x:Static res:Strings.ArpTitle}" />
                     <Button Classes="tab" Classes.selected="{Binding IsVocoderTab}" Command="{Binding ShowTabCommand}" CommandParameter="vocoder" Content="{x:Static res:Strings.VocTitle}" />
+                </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- Copy from another program -->
+            <Border DockPanel.Dock="Top" Classes="panel" Margin="0,0,0,16" IsVisible="{Binding IsCopyOpen}">
+                <StackPanel Spacing="12" DataContext="{Binding CopyFrom}" x:DataType="vm:CopyFromViewModel">
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                        <TextBlock Classes="h2" Text="{x:Static res:Strings.CopyFromTitle}" VerticalAlignment="Center" />
+                        <ComboBox Grid.Column="1" ItemsSource="{Binding Sources}" SelectedItem="{Binding Source}" MaxDropDownHeight="420" Width="300" Margin="16,0,0,0" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,24,*">
+                        <StackPanel Spacing="8">
+                            <TextBlock Classes="caption" Text="{x:Static res:Strings.CopyPartCaption}" />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <ComboBox ItemsSource="{x:Static vm:CopyFromViewModel.PartOptions}" SelectedIndex="{Binding FromPart}" Width="110" />
+                                <TextBlock Text="→" VerticalAlignment="Center" Classes="muted" />
+                                <ComboBox ItemsSource="{x:Static vm:CopyFromViewModel.PartOptions}" SelectedIndex="{Binding ToPart}" Width="110" />
+                                <TextBlock Text="{x:Static res:Strings.CopyIntoThis}" VerticalAlignment="Center" Classes="muted" />
+                            </StackPanel>
+                            <WrapPanel ItemSpacing="14">
+                                <CheckBox IsChecked="{Binding ToneAndMix}" Content="{x:Static res:Strings.CopyToneAndMix}" ToolTip.Tip="{x:Static res:Strings.CopyToneAndMixTip}" />
+                                <CheckBox IsChecked="{Binding Zones}" Content="{x:Static res:Strings.CopyZones}" ToolTip.Tip="{x:Static res:Strings.CopyZonesTip}" />
+                                <CheckBox IsChecked="{Binding Eq}" Content="EQ" />
+                                <CheckBox IsChecked="{Binding Mfx}" Content="MFX" />
+                            </WrapPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Spacing="8">
+                            <TextBlock Classes="caption" Text="{x:Static res:Strings.CopyProgramCaption}" />
+                            <WrapPanel ItemSpacing="14" LineSpacing="4">
+                                <CheckBox IsChecked="{Binding Ifx}" Content="IFX" />
+                                <CheckBox IsChecked="{Binding Chorus}" Content="Chorus" />
+                                <CheckBox IsChecked="{Binding Reverb}" Content="Reverb" />
+                                <CheckBox IsChecked="{Binding Arpeggio}" Content="{x:Static res:Strings.ArpTitle}" />
+                                <CheckBox IsChecked="{Binding Vocoder}" Content="{x:Static res:Strings.VocTitle}" ToolTip.Tip="{x:Static res:Strings.CopyVocoderTip}" />
+                                <CheckBox IsChecked="{Binding Controllers}" Content="{x:Static res:Strings.TabControllers}" ToolTip.Tip="{x:Static res:Strings.CopyControllersTip}" />
+                            </WrapPanel>
+                        </StackPanel>
+                    </Grid>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Classes="primary" Command="{Binding CopyCommand}" Content="{x:Static res:Strings.CopyButton}" IsEnabled="{Binding !IsBusy}" />
+                        <TextBlock Classes="muted" Text="{Binding Status}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,12,0" />
+                    </DockPanel>
+                    <TextBlock Classes="muted" FontSize="11" Text="{x:Static res:Strings.CopyHint}" TextWrapping="Wrap" />
                 </StackPanel>
             </Border>
 

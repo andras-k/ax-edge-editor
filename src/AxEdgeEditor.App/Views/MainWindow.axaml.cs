@@ -20,7 +20,9 @@ public partial class MainWindow : Window
         flyout.Opening += (_, _) => (DataContext as MainViewModel)?.RefreshDevicesCommand.Execute(null);
         ConnectionPanel.AddHandler(Button.ClickEvent, (_, e) =>
         {
-            if (e.Source is Button { CommandParameter: ConnectionOption }) flyout.Hide();
+            // Click is raised before the button runs its Command: hiding right away detaches the button (on macOS at
+            // once), its $parent binding loses the command and the click does nothing. Hide once the command started.
+            if (e.Source is Button { CommandParameter: ConnectionOption }) Avalonia.Threading.Dispatcher.UIThread.Post(flyout.Hide);
         });
 
         ProgramListBox.SelectionChanged += async (_, e) =>

@@ -52,11 +52,11 @@ public static class AxEdgeLayout
     public static readonly IReadOnlyList<BlockDef> Program = BuildProgram();
 
     /// <summary>
-    /// What the library shows about a program: name (Common) and, for the 4 parts, which tone plays and whether the
-    /// part is on (Tone 1–4, Zone 1–4) – 9 of the 25 blocks.
+    /// What the library shows about a program: name (Common), for the 4 parts which tone plays and whether the
+    /// part is on (Tone 1–4, Zone 1–4), and the vocoder carrier's tone (Tone 5) – 10 of the 25 blocks.
     /// </summary>
     public static readonly IReadOnlyList<string> ProgramSummaryBlocks =
-        ["Program Common", .. Enumerable.Range(1, 4).Select(i => $"Program Tone {i}"), .. Enumerable.Range(1, 4).Select(i => $"Program Zone {i}")];
+        ["Program Common", .. Enumerable.Range(1, 5).Select(i => $"Program Tone {i}"), .. Enumerable.Range(1, 4).Select(i => $"Program Zone {i}")];
     public static readonly IReadOnlyList<BlockDef> Tone = BuildTone();
 
     private static List<BlockDef> BuildProgram()

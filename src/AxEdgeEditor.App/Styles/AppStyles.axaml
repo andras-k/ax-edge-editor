@@ -142,7 +142,7 @@
         <Setter Property="Foreground" Value="#CFE3FF" />
     </Style>
 
-    <!-- Segmented choice (arpeggio motif, grid …) -->
+    <!-- Segmented choice (arpeggio motif, grid, vocoder envelope …) -->
     <Style Selector="ToggleButton.seg">
         <Setter Property="FontSize" Value="12" />
         <Setter Property="Padding" Value="10,5" />

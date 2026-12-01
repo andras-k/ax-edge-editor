@@ -13,48 +13,7 @@
             </ItemsControl.ItemsPanel>
             <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:PartEqViewModel">
-                    <Border Classes="panel">
-                        <StackPanel Spacing="12">
-                            <Grid ColumnDefinitions="Auto,*,Auto">
-                                <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                                    <Border Width="10" Height="10" CornerRadius="3" Background="{Binding Brush}" />
-                                    <TextBlock Classes="h2" Text="{Binding Title}" TextTrimming="CharacterEllipsis" MaxWidth="260" />
-                                </StackPanel>
-                                <ToggleSwitch Grid.Column="2" IsChecked="{Binding Switch}" OnContent="{x:Static res:Strings.EqOn}" OffContent="{x:Static res:Strings.EqOff}" Margin="0,-6" />
-                            </Grid>
-
-                            <c:EqCurveControl Eq="{Binding Eq}" Stroke="{Binding Brush}" Version="{Binding Version}" />
-
-                            <Grid ColumnDefinitions="64,*,64" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="2">
-                                <TextBlock Text="{x:Static res:Strings.EqInput}" Classes="muted" VerticalAlignment="Center" />
-                                <Slider Grid.Column="1" Minimum="-24" Maximum="24" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding InputGain}" />
-                                <TextBlock Grid.Column="2" Classes="mono" Text="{Binding InputGainLabel}" HorizontalAlignment="Right" VerticalAlignment="Center" />
-
-                                <TextBlock Grid.Row="1" Text="Low" Classes="muted" VerticalAlignment="Center" />
-                                <Slider Grid.Row="1" Grid.Column="1" Minimum="-24" Maximum="24" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding LowGain}" />
-                                <TextBlock Grid.Row="1" Grid.Column="2" Classes="mono" Text="{Binding LowGainLabel}" HorizontalAlignment="Right" VerticalAlignment="Center" />
-
-                                <TextBlock Grid.Row="2" Text="Mid" Classes="muted" VerticalAlignment="Center" />
-                                <Slider Grid.Row="2" Grid.Column="1" Minimum="-24" Maximum="24" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding MidGain}" />
-                                <TextBlock Grid.Row="2" Grid.Column="2" Classes="mono" Text="{Binding MidGainLabel}" HorizontalAlignment="Right" VerticalAlignment="Center" />
-
-                                <TextBlock Grid.Row="3" Text="High" Classes="muted" VerticalAlignment="Center" />
-                                <Slider Grid.Row="3" Grid.Column="1" Minimum="-24" Maximum="24" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding HighGain}" />
-                                <TextBlock Grid.Row="3" Grid.Column="2" Classes="mono" Text="{Binding HighGainLabel}" HorizontalAlignment="Right" VerticalAlignment="Center" />
-                            </Grid>
-
-                            <Grid ColumnDefinitions="*,8,*,8,*,8,*" RowDefinitions="Auto,Auto">
-                                <TextBlock Text="Low freq" Classes="muted" FontSize="11" />
-                                <ComboBox Grid.Row="1" ItemsSource="{x:Static vm:PartEqViewModel.FrequencyOptions}" SelectedIndex="{Binding LowFrequency}" HorizontalAlignment="Stretch" MaxDropDownHeight="320" />
-                                <TextBlock Grid.Column="2" Text="Mid freq" Classes="muted" FontSize="11" />
-                                <ComboBox Grid.Column="2" Grid.Row="1" ItemsSource="{x:Static vm:PartEqViewModel.FrequencyOptions}" SelectedIndex="{Binding MidFrequency}" HorizontalAlignment="Stretch" MaxDropDownHeight="320" />
-                                <TextBlock Grid.Column="4" Text="Mid Q" Classes="muted" FontSize="11" />
-                                <ComboBox Grid.Column="4" Grid.Row="1" ItemsSource="{x:Static vm:PartEqViewModel.QOptions}" SelectedIndex="{Binding MidQ}" HorizontalAlignment="Stretch" />
-                                <TextBlock Grid.Column="6" Text="High freq" Classes="muted" FontSize="11" />
-                                <ComboBox Grid.Column="6" Grid.Row="1" ItemsSource="{x:Static vm:PartEqViewModel.FrequencyOptions}" SelectedIndex="{Binding HighFrequency}" HorizontalAlignment="Stretch" MaxDropDownHeight="320" />
-                            </Grid>
-                        </StackPanel>
-                    </Border>
+                    <ContentControl Content="{Binding}" />
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>

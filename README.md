@@ -34,7 +34,7 @@ dotnet run --project src/AxEdgeEditor.App -- --offline   # virtual unit only, ne
 - **Bluetooth** – turn on Bluetooth on the AX-Edge and click *Search again*. **Don't pair it manually in Windows**: the AX-Edge starts MIDI only on the connection on which it was paired, and after its own pairing Windows closes the idle connection within ~3 s ("MIDI Offline"). So when connecting, the editor removes the old pairing, connects, pairs **on that same connection** and subscribes to MIDI right away (its own BLE-MIDI over GATT, not the Windows MIDI driver). Ready in ~6 s; a whole program is read in ~2.3 s.
 - **Virtual AX-Edge** – offline, on top of the newest backup in `backups/` (or `AXEDGE_BACKUP`, or the first argument). Writes go to memory only; backup files are never changed.
 
-**Starting fast:** the library of the real unit is kept in `%LOCALAPPDATA%\AxEdgeEditor\library-cache.json`, so the editor starts at once and then refreshes it from the unit in the background (status bar): first every program's name (one request each, ~30 s over Bluetooth), then the user tones' names, then which tones the parts play (9 of a program's 25 blocks). A program you open is always read whole and fresh. With no cache yet, the newest backup (next to the app, in the repository's `backups/` or in `Documents\AX Edge Editor\Backups`) is used; with none, the list fills in as the refresh goes.
+**Starting fast:** the library of the real unit is kept in `%LOCALAPPDATA%\AxEdgeEditor\library-cache.json`, so the editor starts at once and then refreshes it from the unit in the background (status bar): first every program's name (one request each, ~30 s over Bluetooth), then the user tones' names, then which tones the parts and the vocoder carrier play (10 of a program's 25 blocks). A program you open is always read whole and fresh. With no cache yet, the newest backup (next to the app, in the repository's `backups/` or in `Documents\AX Edge Editor\Backups`) is used; with none, the list fills in as the refresh goes.
 
 On startup a connected AX-Edge wins; the last choice (USB / Bluetooth / virtual) is remembered in `%APPDATA%\AxEdgeEditor\settings.json`, together with the UI language.
 
@@ -58,11 +58,12 @@ The language button in the sidebar switches between English and Czech. The defau
 - **Program → Effects** – signal path part → MFX → DRY/IFX, editor for MFX 1–4, IFX, Chorus, Reverb
 - **Program → EQ** – 3-band EQ of each part with a response curve
 - **Program → Arpeggio** – on/off, hold, program tempo, motif, grid, octave range, note length, shuffle, velocity and which parts play it, with a piano-roll preview of the pattern for a C–E–G chord
+- **Program → Vocoder** – on/off, character (envelope), level, carrier level, mic sensitivity, mic mix and high-pass, a signal-path overview, and the carrier – the program's fifth part – with its keyboard zone and EQ; while this tab is open the inspector edits the carrier (tone, tuning, playing)
 - **Library → Programs** – the unit's 320 slots next to a second library: a library on the PC (`.axlib` in `Documents\AX Edge Editor\Libraries`, e.g. a setlist or the whole unit saved at once, with the user tones the programs use) or a backup (read only). Programs are dragged between them and within the unit: between rows = insert (the slots below shift down to the nearest empty slot, or the last program drops out), onto a row = replace (from outside) or swap (within the unit), Ctrl = copy; Alt+↑/↓ moves the selected slot. Everything is a plan until *Write to the unit*: the confirmation lists every slot, warns when a user tone in the unit differs from the one the library expects, and each slot is read fresh, backed up, written only if it really changes and verified. PC libraries save their order straight to the file; import and export copy `.axlib` files.
 - **Library → Tones** – user tones with category and "used in", filters for unused / duplicates / empty, and the programs (and parts) that use the selected tone
 - **Backups** – full backup of the unit from the app (all programs, tones, system; ~25 min over Bluetooth), list of backups and of the per-slot safety copies, restoring any program from them into any slot. A new full backup also becomes the library.
 
-Vocoder and System are still missing.
+System is still missing.
 
 ## Probe
 

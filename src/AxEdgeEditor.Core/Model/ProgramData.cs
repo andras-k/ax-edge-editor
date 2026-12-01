@@ -8,8 +8,9 @@ namespace AxEdgeEditor.Core.Model;
 /// </summary>
 public sealed class ProgramData
 {
-    /// <summary>The unit exposes 5 Program Tone/Zone/EQ blocks, but only 4 parts are used by the instrument.</summary>
+    /// <summary>The 4 parts played from the keyboard. The unit's fifth Program Tone/Zone/EQ is the vocoder carrier.</summary>
     public const int PartCount = 4;
+    public const int CarrierPartNumber = 5;
 
     private readonly Dictionary<string, BlockData> _blocks;
 
@@ -34,6 +35,9 @@ public sealed class ProgramData
         Reverb = new ReverbBlock(_blocks["Program Reverb"]);
         Eq = Enumerable.Range(1, PartCount).Select(i => new PartEq(_blocks[$"Program EQ {i}"])).ToList();
         Arpeggio = new ArpeggioBlock(_blocks["Program Arpeggio"]);
+        Carrier = new ProgramPart(CarrierPartNumber, _blocks["Program Tone 5"], _blocks["Program Zone 5"]);
+        CarrierEq = new PartEq(_blocks["Program EQ 5"]);
+        Vocoder = new VocoderBlock(_blocks["Program Vocoder"]);
     }
 
     public ProgramCommon Common { get; }
@@ -44,6 +48,12 @@ public sealed class ProgramData
     public ReverbBlock Reverb { get; }
     public IReadOnlyList<PartEq> Eq { get; }
     public ArpeggioBlock Arpeggio { get; }
+    /// <summary>Part 5: the instrument sound the vocoder shapes with the mic.</summary>
+    public ProgramPart Carrier { get; }
+    public PartEq CarrierEq { get; }
+    public VocoderBlock Vocoder { get; }
+    /// <summary>Parts 1–4 and the carrier – everything that refers to a tone.</summary>
+    public IEnumerable<ProgramPart> AllParts => Parts.Append(Carrier);
 
     public IReadOnlyCollection<BlockData> Blocks => _blocks.Values;
     public BlockData Block(string name) => _blocks[name];

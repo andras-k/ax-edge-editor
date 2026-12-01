@@ -42,8 +42,8 @@ public sealed class Library
             ? UserTone(n)?.Name ?? $"User Tone {n}"
             : tone.PresetToneNumber is { } p ? PresetTone(p)?.Name ?? $"Preset {p:0000}" : tone.ToString();
 
-    /// <summary>Program numbers (1-based) that use User Tone <paramref name="toneNumber"/> in one of their 4 parts.</summary>
+    /// <summary>Program numbers (1-based) that use User Tone <paramref name="toneNumber"/> in one of their parts or the vocoder carrier.</summary>
     public IReadOnlyList<int> ProgramsUsingTone(int toneNumber) =>
-        Programs.Where(p => p.Data.Parts.Any(part => part.Tone.UserToneNumber == toneNumber))
+        Programs.Where(p => p.Data.AllParts.Any(part => part.Tone.UserToneNumber == toneNumber))
             .Select(p => p.Number).ToList();
 }

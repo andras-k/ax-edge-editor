@@ -94,24 +94,4 @@ public sealed partial class ArpeggioViewModel : ViewModelBase
         OnPropertyChanged(string.Empty);
         foreach (var c in MotifChoices.Concat(GridChoices).Concat(ShuffleResolutionChoices)) c.Refresh();
     }
-
-    /// <summary>One button of a segmented choice.</summary>
-    public sealed class Choice(int index, string label, string? tip, Action<int> select, Func<int> current) : ObservableObject
-    {
-        public int Index { get; } = index;
-        public string Label { get; } = label;
-        public string? Tip { get; } = tip;
-
-        public bool IsSelected
-        {
-            get => current() == Index;
-            set
-            {
-                if (value && current() != Index) select(Index);
-                else OnPropertyChanged(); // a click on the selected one keeps it selected
-            }
-        }
-
-        public void Refresh() => OnPropertyChanged(nameof(IsSelected));
-    }
 }

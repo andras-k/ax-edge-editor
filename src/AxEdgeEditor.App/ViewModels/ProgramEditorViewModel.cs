@@ -42,6 +42,8 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
         Effects = new EffectsViewModel(program, Parts, _catalog);
         Eq = new EqViewModel(program, Parts);
         Arpeggio = new ArpeggioViewModel(program, Parts);
+        Carrier = new PartViewModel(program.Carrier, library, toneOptions, toneGroups);
+        Vocoder = new VocoderViewModel(program, Carrier);
         SelectedPart = Parts[0];
 
         Program.Changed += OnProgramChanged;
@@ -54,6 +56,12 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
     public EffectsViewModel Effects { get; private set; }
     public EqViewModel Eq { get; private set; }
     public ArpeggioViewModel Arpeggio { get; private set; }
+    /// <summary>Part 5, the vocoder carrier – edited on the Vocoder tab and in the inspector while that tab is open.</summary>
+    public PartViewModel Carrier { get; }
+    public VocoderViewModel Vocoder { get; private set; }
+
+    /// <summary>What the inspector on the right edits: the carrier on the Vocoder tab, otherwise the selected part.</summary>
+    public PartViewModel? InspectorPart => IsVocoderTab ? Carrier : SelectedPart;
 
     /// <summary>After a language change: rebuilds the tab view-models whose texts are built in code. The program data is untouched.</summary>
     public void Relocalize()
@@ -66,6 +74,7 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
         Effects = effects;
         Eq = new EqViewModel(Program, Parts);
         Arpeggio = new ArpeggioViewModel(Program, Parts);
+        Vocoder = new VocoderViewModel(Program, Carrier);
         Status = null;
         OnPropertyChanged(string.Empty);
     }
@@ -79,6 +88,7 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
     {
         if (oldValue is not null) oldValue.IsSelected = false;
         if (newValue is not null) newValue.IsSelected = true;
+        OnPropertyChanged(nameof(InspectorPart));
     }
 
     [ObservableProperty]
@@ -92,7 +102,8 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
     public bool IsEffectsTab => Tab == "effects";
     public bool IsEqTab => Tab == "eq";
     public bool IsArpTab => Tab == "arp";
-    public bool IsOtherTab => Tab is not ("parts" or "controllers" or "effects" or "eq" or "arp");
+    public bool IsVocoderTab => Tab == "vocoder";
+    public bool IsOtherTab => Tab is not ("parts" or "controllers" or "effects" or "eq" or "arp" or "vocoder");
 
     partial void OnTabChanged(string value)
     {
@@ -101,6 +112,8 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
         OnPropertyChanged(nameof(IsEffectsTab));
         OnPropertyChanged(nameof(IsEqTab));
         OnPropertyChanged(nameof(IsArpTab));
+        OnPropertyChanged(nameof(IsVocoderTab));
+        OnPropertyChanged(nameof(InspectorPart));
         OnPropertyChanged(nameof(IsOtherTab));
     }
 
@@ -159,6 +172,9 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
         if (change.Block == "Program Common") OnPropertyChanged(nameof(Tempo));
         if (change.Block is "Program Common" or "Program Arpeggio" || change.Block.StartsWith("Program Zone", StringComparison.Ordinal))
             Arpeggio?.Refresh();
+        // the carrier is edited both on the Vocoder tab and in the inspector
+        if (change.Block is "Program Vocoder" or "Program Tone 5" or "Program Zone 5" or "Program EQ 5")
+            Vocoder?.Refresh();
         _live?.Enqueue(change);
     }
 
@@ -216,6 +232,8 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
         Effects.Refresh();
         Eq.Refresh();
         Arpeggio.Refresh();
+        Carrier.Refresh();
+        Vocoder.Refresh();
         OnPropertyChanged(string.Empty);
         Status = Strings.Reverted;
     }
@@ -263,7 +281,7 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
                 new ToneOption(ToneRef.Preset(t.Number), $"P{t.Number:0000}  {t.Name}", $"cat:{t.Category:00}")))
             .ToList();
         // keep whatever the program currently uses selectable (INIT slots, presets without a known name)
-        foreach (var part in program.Parts)
+        foreach (var part in program.AllParts)
             if (options.All(o => o.Ref != part.Tone))
                 options.Add(new ToneOption(part.Tone, $"{part.Tone}  {library.ToneDisplayName(part.Tone)}",
                     part.Tone.UserToneNumber is not null ? "user" : "other"));

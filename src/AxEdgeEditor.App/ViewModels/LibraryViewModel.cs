@@ -145,7 +145,8 @@ public sealed partial class LibraryTonesViewModel : ViewModelBase
     public bool HasSelection => SelectedTone is not null;
 
     public IReadOnlyList<ToneUse> Uses => SelectedTone is not { } tone ? [] : _library.Programs
-        .Select(p => (p, parts: p.Data.Parts.Where(part => part.Tone.UserToneNumber == tone.Number).Select(part => part.Number).ToList()))
+        .Select(p => (p, parts: p.Data.AllParts.Where(part => part.Tone.UserToneNumber == tone.Number)
+            .Select(part => part.Number == ProgramData.CarrierPartNumber ? Strings.VocCarrierShort : $"{part.Number}").ToList()))
         .Where(x => x.parts.Count > 0)
         .Select(x => new ToneUse(x.p.Number, x.p.Name, Localization.Format(Strings.LbParts, string.Join(", ", x.parts))))
         .ToList();

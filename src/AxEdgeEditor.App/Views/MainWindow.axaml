@@ -107,7 +107,7 @@
                         <Button Classes="nav" Classes.selected="{Binding IsProgramPage}" Command="{Binding NavigateCommand}" CommandParameter="program" Content="{x:Static res:Strings.NavProgram}" />
                         <Button Classes="nav" Classes.selected="{Binding IsLibraryPage}" Command="{Binding NavigateCommand}" CommandParameter="library" Content="{x:Static res:Strings.NavLibrary}" />
                         <Button Classes="nav" Classes.selected="{Binding IsBackupsPage}" Command="{Binding NavigateCommand}" CommandParameter="backups" Content="{x:Static res:Strings.NavBackups}" />
-                        <Button Classes="nav" Command="{Binding NavigateCommand}" CommandParameter="system" Content="{x:Static res:Strings.NavSystem}" />
+                        <Button Classes="nav" Classes.selected="{Binding IsSystemPage}" Command="{Binding NavigateCommand}" CommandParameter="system" Content="{x:Static res:Strings.NavSystem}" />
                         <TextBlock Classes="caption" Text="{x:Static res:Strings.MyPrograms}" Margin="10,18,0,6" />
                     </StackPanel>
                     <StackPanel DockPanel.Dock="Bottom" Spacing="6" Margin="10,12,0,0">

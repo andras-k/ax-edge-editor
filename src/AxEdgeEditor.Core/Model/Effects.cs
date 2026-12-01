@@ -65,7 +65,7 @@ public sealed class ReverbBlock(BlockData block)
 }
 
 /// <summary>[Program EQ] block (one per part): 3-band EQ with input gain.</summary>
-public sealed class PartEq(BlockData block)
+public sealed class PartEq(BlockData block) : IEqResponse
 {
     /// <summary>Frequency steps of the Low/Mid/High frequency parameters (index 0–29), in Hz.</summary>
     public static readonly int[] Frequencies =

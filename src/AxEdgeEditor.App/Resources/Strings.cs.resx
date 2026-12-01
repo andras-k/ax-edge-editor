@@ -321,4 +321,58 @@
   <data name="VocWarnOff" xml:space="preserve"><value>Vocoder je v tomhle programu vypnutý.</value></data>
   <data name="VocWarnCarrierOff" xml:space="preserve"><value>Part nosného zvuku je vypnutý – zapni ho v panelu vpravo.</value></data>
   <data name="VocWarnSilent" xml:space="preserve"><value>Hlasitost nebo nosný zvuk je na 0 – vocoder nebude slyšet.</value></data>
+  <data name="SysTitle" xml:space="preserve"><value>Systém</value></data>
+  <data name="SysIntro" xml:space="preserve"><value>Nastavení celého nástroje, ne jednoho programu. Změny zůstanou tady, dokud je nezapíšeš; před zápisem se současné nastavení uloží do souboru (vedle bezpečnostních kopií slotů).</value></data>
+  <data name="SysReload" xml:space="preserve"><value>Načíst znovu</value></data>
+  <data name="SysReloadTip" xml:space="preserve"><value>Znovu načte nastavení z nástroje (nezapsané změny se zahodí).</value></data>
+  <data name="SysWrite" xml:space="preserve"><value>Zapsat do nástroje…</value></data>
+  <data name="SysWriteNow" xml:space="preserve"><value>Zapsat</value></data>
+  <data name="SysCancel" xml:space="preserve"><value>Zrušit</value></data>
+  <data name="SysConfirm" xml:space="preserve"><value>Tohle přepíše systémové nastavení nástroje ({0}). Současné nastavení se nejdřív uloží do souboru.</value></data>
+  <data name="SysNotConnected" xml:space="preserve"><value>Nepřipojeno – připoj se k AX-Edge (nebo virtuálnímu nástroji), aby šlo zobrazit jeho systémové nastavení.</value></data>
+  <data name="SysLoading" xml:space="preserve"><value>Načítám systémové nastavení…</value></data>
+  <data name="SysLoaded" xml:space="preserve"><value>Systémové nastavení načteno ({0})</value></data>
+  <data name="SysLoadFailed" xml:space="preserve"><value>Načtení systémového nastavení selhalo: {0}</value></data>
+  <data name="SysSaving" xml:space="preserve"><value>Zapisuji systémové nastavení…</value></data>
+  <data name="SysSaved" xml:space="preserve"><value>Systémové nastavení zapsáno a ověřeno.</value></data>
+  <data name="SysSavedWithBackup" xml:space="preserve"><value>Systémové nastavení zapsáno a ověřeno. Předchozí nastavení je v {0}</value></data>
+  <data name="SysTabGeneral" xml:space="preserve"><value>Obecné</value></data>
+  <data name="SysTabEffects" xml:space="preserve"><value>Chorus a reverb</value></data>
+  <data name="SysTuning" xml:space="preserve"><value>LADĚNÍ</value></data>
+  <data name="SysKeyShift" xml:space="preserve"><value>Transpozice</value></data>
+  <data name="SysScaleTuneTip" xml:space="preserve"><value>Použije ladění stupnice nastavené v nástroji (stupnice se upravuje přímo na nástroji).</value></data>
+  <data name="SysTempoSource" xml:space="preserve"><value>Tempo z</value></data>
+  <data name="SysTempoSystem" xml:space="preserve"><value>Systémové tempo</value></data>
+  <data name="SysTempoPrgTip" xml:space="preserve"><value>Každý program hraje svým tempem.</value></data>
+  <data name="SysTempoSysTip" xml:space="preserve"><value>Všechny programy hrají systémovým tempem.</value></data>
+  <data name="SysKeyboard" xml:space="preserve"><value>KLAVIATURA</value></data>
+  <data name="SysVelocityCurve" xml:space="preserve"><value>Křivka úhozu</value></data>
+  <data name="SysCurveLight" xml:space="preserve"><value>Lehká</value></data>
+  <data name="SysCurveMedium" xml:space="preserve"><value>Střední</value></data>
+  <data name="SysCurveHeavy" xml:space="preserve"><value>Těžká</value></data>
+  <data name="SysCurveOffset" xml:space="preserve"><value>Posun křivky</value></data>
+  <data name="SysCurveOffsetTip" xml:space="preserve"><value>Jemné doladění křivky: vyšší hodnota = klávesy hrají hlasitěji.</value></data>
+  <data name="SysVelocity" xml:space="preserve"><value>Síla úhozu</value></data>
+  <data name="SysVelocityReal" xml:space="preserve"><value>Podle hraní</value></data>
+  <data name="SysNoise" xml:space="preserve"><value>POTLAČENÍ ŠUMU MIKROFONU</value></data>
+  <data name="SysNoiseHint" xml:space="preserve"><value>Ztiší vstup mikrofonu pod prahem – vocoder pak mezi slovy nešumí.</value></data>
+  <data name="SysControllersHint" xml:space="preserve"><value>Používají je programy, které mají u ovladače zdroj Systém (Program → Ovladače).</value></data>
+  <data name="SysPedalPolarity" xml:space="preserve"><value>Polarita pedálu</value></data>
+  <data name="SysMidiChannels" xml:space="preserve"><value>KANÁLY</value></data>
+  <data name="SysProgramChannel" xml:space="preserve"><value>Kanál pro změnu programu</value></data>
+  <data name="SysProgramChannelTip" xml:space="preserve"><value>Program change přijatý na tomto kanálu přepne program nástroje.</value></data>
+  <data name="SysBasicChannel" xml:space="preserve"><value>Základní kanál</value></data>
+  <data name="SysBasicChannelTip" xml:space="preserve"><value>Kanál partu 1; ostatní party jsou na následujících kanálech.</value></data>
+  <data name="SysRemoteTip" xml:space="preserve"><value>Hraní zvuků AX-Edge z externí MIDI klaviatury.</value></data>
+  <data name="SysMidiRxTx" xml:space="preserve"><value>PŘÍJEM / VYSÍLÁNÍ</value></data>
+  <data name="SysRxPc" xml:space="preserve"><value>Přijímat program change</value></data>
+  <data name="SysRxBank" xml:space="preserve"><value>Přijímat bank select</value></data>
+  <data name="SysTxPc" xml:space="preserve"><value>Vysílat program change</value></data>
+  <data name="SysTxBank" xml:space="preserve"><value>Vysílat bank select</value></data>
+  <data name="SysCtrlSourceHint" xml:space="preserve"><value>MIDI ovladače, které zvuky mohou použít jako System Control 1–4 ve své matrix control.</value></data>
+  <data name="SysCtrlSourceSelect" xml:space="preserve"><value>Brát z</value></data>
+  <data name="SysEqHint" xml:space="preserve"><value>Pětipásmový EQ na výstupu celého nástroje.</value></data>
+  <data name="SysCompHint" xml:space="preserve"><value>Třípásmový kompresor na výstupu celého nástroje.</value></data>
+  <data name="SysSplit" xml:space="preserve"><value>Dělení pásem</value></data>
+  <data name="SysEffectsHint" xml:space="preserve"><value>Používají je programy, které mají u chorusu / reverbu zdroj Systém (Program → Efekty).</value></data>
 </root>

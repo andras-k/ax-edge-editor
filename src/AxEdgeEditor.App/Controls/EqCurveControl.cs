@@ -7,11 +7,11 @@ using AxEdgeEditor.Core.Model;
 
 namespace AxEdgeEditor.App.Controls;
 
-/// <summary>Draws the (approximate) frequency response of one part's EQ, 20 Hz – 20 kHz, ±24 dB.</summary>
+/// <summary>Draws the (approximate) frequency response of an EQ (a part's or the master EQ), 20 Hz – 20 kHz, ±24 dB.</summary>
 public sealed class EqCurveControl : Control
 {
-    public static readonly StyledProperty<PartEq?> EqProperty =
-        AvaloniaProperty.Register<EqCurveControl, PartEq?>(nameof(Eq));
+    public static readonly StyledProperty<IEqResponse?> EqProperty =
+        AvaloniaProperty.Register<EqCurveControl, IEqResponse?>(nameof(Eq));
 
     public static readonly StyledProperty<IBrush?> StrokeProperty =
         AvaloniaProperty.Register<EqCurveControl, IBrush?>(nameof(Stroke));
@@ -20,7 +20,7 @@ public sealed class EqCurveControl : Control
     public static readonly StyledProperty<int> VersionProperty =
         AvaloniaProperty.Register<EqCurveControl, int>(nameof(Version));
 
-    public PartEq? Eq { get => GetValue(EqProperty); set => SetValue(EqProperty, value); }
+    public IEqResponse? Eq { get => GetValue(EqProperty); set => SetValue(EqProperty, value); }
     public IBrush? Stroke { get => GetValue(StrokeProperty); set => SetValue(StrokeProperty, value); }
     public int Version { get => GetValue(VersionProperty); set => SetValue(VersionProperty, value); }
 

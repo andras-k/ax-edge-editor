@@ -35,6 +35,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
     private AxEdgeSession? _session;
     private LibraryViewModel? _libraryPage;
     private BackupsViewModel? _backupsPage;
+    private SystemViewModel? _systemPage;
     private EffectCatalog? _catalog;
 
     public ObservableCollection<ProgramListItem> ProgramList { get; } = [];
@@ -76,12 +77,14 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
     public bool IsProgramPage => Page == "program";
     public bool IsLibraryPage => Page == "library";
     public bool IsBackupsPage => Page == "backups";
+    public bool IsSystemPage => Page == "system";
 
     partial void OnPageChanged(string value)
     {
         OnPropertyChanged(nameof(IsProgramPage));
         OnPropertyChanged(nameof(IsLibraryPage));
         OnPropertyChanged(nameof(IsBackupsPage));
+        OnPropertyChanged(nameof(IsSystemPage));
         CurrentPage = value switch
         {
             "library" => _libraryPage ??= _library is null ? null : new LibraryViewModel(_library, n => _ = OpenProgramAsync(n),
@@ -92,6 +95,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
                 (n, data) => OnProgramsWritten(new System.Collections.Generic.Dictionary<int, ProgramData> { [n] = data }),
                 folder => _ = ReloadLibraryAsync(folder),
                 () => _library?.PresetTones ?? [], StatusBar),
+            "system" => _systemPage ??= new SystemViewModel(() => _session, StatusBar, _catalog ??= DataFiles.EffectCatalog()),
             _ => new PlaceholderViewModel(Strings.NavSystem),
         };
     }
@@ -143,6 +147,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
             _session?.Dispose();
             _session = null;
             IsConnected = false;
+            _systemPage = null; // read again from the new connection
 
             if (option.Device is { } device)
             {
@@ -488,6 +493,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
 
     /// <summary>The current library (for tools and tests).</summary>
     public Library? Library => _library;
+    public AxEdgeSession? Session => _session;
 
     /// <summary>Runs the background refresh now and waits for it – on any connection (tests use the virtual unit).</summary>
     public Task RefreshLibraryFromUnitAsync() =>
@@ -524,6 +530,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         Message = null;
         _libraryPage = null;
         Editor?.Relocalize();
+        _systemPage?.Relocalize();
         OnPageChanged(Page);
         OnPropertyChanged(string.Empty);
     }

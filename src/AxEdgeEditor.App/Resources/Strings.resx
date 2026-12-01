@@ -321,4 +321,58 @@
   <data name="VocWarnOff" xml:space="preserve"><value>The vocoder is off in this program.</value></data>
   <data name="VocWarnCarrierOff" xml:space="preserve"><value>The carrier part is off – switch it on in the panel on the right.</value></data>
   <data name="VocWarnSilent" xml:space="preserve"><value>Level or carrier level is 0 – the vocoder is silent.</value></data>
+  <data name="SysTitle" xml:space="preserve"><value>System</value></data>
+  <data name="SysIntro" xml:space="preserve"><value>Settings of the whole instrument, not of one program. Changes stay here until you write them; before writing, the current settings are saved to a file (next to the slot safety copies).</value></data>
+  <data name="SysReload" xml:space="preserve"><value>Reload</value></data>
+  <data name="SysReloadTip" xml:space="preserve"><value>Read the settings from the unit again (unwritten changes are lost).</value></data>
+  <data name="SysWrite" xml:space="preserve"><value>Write to the unit…</value></data>
+  <data name="SysWriteNow" xml:space="preserve"><value>Write</value></data>
+  <data name="SysCancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="SysConfirm" xml:space="preserve"><value>This overwrites the instrument's system settings ({0}). The current settings are saved to a file first.</value></data>
+  <data name="SysNotConnected" xml:space="preserve"><value>Not connected – connect to the AX-Edge (or the virtual unit) to see its system settings.</value></data>
+  <data name="SysLoading" xml:space="preserve"><value>Reading the system settings…</value></data>
+  <data name="SysLoaded" xml:space="preserve"><value>System settings read ({0})</value></data>
+  <data name="SysLoadFailed" xml:space="preserve"><value>Reading the system settings failed: {0}</value></data>
+  <data name="SysSaving" xml:space="preserve"><value>Writing the system settings…</value></data>
+  <data name="SysSaved" xml:space="preserve"><value>System settings written and verified.</value></data>
+  <data name="SysSavedWithBackup" xml:space="preserve"><value>System settings written and verified. The previous settings are in {0}</value></data>
+  <data name="SysTabGeneral" xml:space="preserve"><value>General</value></data>
+  <data name="SysTabEffects" xml:space="preserve"><value>Chorus &amp; reverb</value></data>
+  <data name="SysTuning" xml:space="preserve"><value>TUNING</value></data>
+  <data name="SysKeyShift" xml:space="preserve"><value>Transpose</value></data>
+  <data name="SysScaleTuneTip" xml:space="preserve"><value>Use the scale tuning set on the unit (the scale itself is edited on the unit).</value></data>
+  <data name="SysTempoSource" xml:space="preserve"><value>Tempo from</value></data>
+  <data name="SysTempoSystem" xml:space="preserve"><value>System tempo</value></data>
+  <data name="SysTempoPrgTip" xml:space="preserve"><value>Each program plays at its own tempo.</value></data>
+  <data name="SysTempoSysTip" xml:space="preserve"><value>All programs play at the system tempo.</value></data>
+  <data name="SysKeyboard" xml:space="preserve"><value>KEYBOARD</value></data>
+  <data name="SysVelocityCurve" xml:space="preserve"><value>Velocity curve</value></data>
+  <data name="SysCurveLight" xml:space="preserve"><value>Light</value></data>
+  <data name="SysCurveMedium" xml:space="preserve"><value>Medium</value></data>
+  <data name="SysCurveHeavy" xml:space="preserve"><value>Heavy</value></data>
+  <data name="SysCurveOffset" xml:space="preserve"><value>Curve offset</value></data>
+  <data name="SysCurveOffsetTip" xml:space="preserve"><value>Fine adjustment of the curve: higher values make the keys respond louder.</value></data>
+  <data name="SysVelocity" xml:space="preserve"><value>Velocity</value></data>
+  <data name="SysVelocityReal" xml:space="preserve"><value>As played</value></data>
+  <data name="SysNoise" xml:space="preserve"><value>MIC NOISE SUPPRESSOR</value></data>
+  <data name="SysNoiseHint" xml:space="preserve"><value>Silences the mic input below the threshold – keeps the vocoder quiet between words.</value></data>
+  <data name="SysControllersHint" xml:space="preserve"><value>Used by programs whose controller source is set to System (Program → Controllers).</value></data>
+  <data name="SysPedalPolarity" xml:space="preserve"><value>Pedal polarity</value></data>
+  <data name="SysMidiChannels" xml:space="preserve"><value>CHANNELS</value></data>
+  <data name="SysProgramChannel" xml:space="preserve"><value>Program control channel</value></data>
+  <data name="SysProgramChannelTip" xml:space="preserve"><value>Program changes received on this channel switch the unit's program.</value></data>
+  <data name="SysBasicChannel" xml:space="preserve"><value>Basic channel</value></data>
+  <data name="SysBasicChannelTip" xml:space="preserve"><value>Channel of part 1; the other parts follow on the next channels.</value></data>
+  <data name="SysRemoteTip" xml:space="preserve"><value>Play the AX-Edge's sounds from an external MIDI keyboard.</value></data>
+  <data name="SysMidiRxTx" xml:space="preserve"><value>RECEIVE / TRANSMIT</value></data>
+  <data name="SysRxPc" xml:space="preserve"><value>Receive program change</value></data>
+  <data name="SysRxBank" xml:space="preserve"><value>Receive bank select</value></data>
+  <data name="SysTxPc" xml:space="preserve"><value>Transmit program change</value></data>
+  <data name="SysTxBank" xml:space="preserve"><value>Transmit bank select</value></data>
+  <data name="SysCtrlSourceHint" xml:space="preserve"><value>MIDI controllers the tones can use as System Control 1–4 in their matrix control.</value></data>
+  <data name="SysCtrlSourceSelect" xml:space="preserve"><value>Take from</value></data>
+  <data name="SysEqHint" xml:space="preserve"><value>A 5-band EQ on the whole instrument's output.</value></data>
+  <data name="SysCompHint" xml:space="preserve"><value>A 3-band compressor on the whole instrument's output.</value></data>
+  <data name="SysSplit" xml:space="preserve"><value>Band split</value></data>
+  <data name="SysEffectsHint" xml:space="preserve"><value>Used by programs whose chorus / reverb source is set to System (Program → Effects).</value></data>
 </root>

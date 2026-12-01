@@ -86,6 +86,8 @@ dotnet run --project tools/AxEdgeEditor.Probe -- rename-program 72 "My Bass" --d
 dotnet run --project tools/AxEdgeEditor.Probe -- preset-tones --file docs/preset-tones.json
 ```
 
+`watch` keeps reading the edit buffer and the system area and prints every byte that changes, decoded with the editor's model – change something on the unit's panel and see where it lands (read-only).
+
 `--device <name>` / `--bt` chooses what to talk through. Bluetooth diagnostics: `scan`, `gatt`, `pair`, `unpair`, `pairconnect`, `ble`, `sniff`.
 
 `backup` saves into `backups/AX-Edge <date>/`:

@@ -194,7 +194,6 @@
   <data name="CtrlRibbonPressure" xml:space="preserve"><value>Ribbon – pressure</value></data>
   <data name="CtrlPedal" xml:space="preserve"><value>Pedal</value></data>
   <data name="CtrlButton" xml:space="preserve"><value>Button {0}</value></data>
-  <data name="CtrlVerify" xml:space="preserve"><value>verify</value></data>
   <data name="EffNoCatalog" xml:space="preserve"><value>docs/effects.json with the effect names (from the Roland Parameter Guide) was not found – types and parameters are shown as numbers.</value></data>
   <data name="EffSignalPath" xml:space="preserve"><value>Signal path</value></data>
   <data name="EffClickToEdit" xml:space="preserve"><value>Click an effect to edit it</value></data>

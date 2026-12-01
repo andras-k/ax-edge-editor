@@ -95,7 +95,7 @@ public sealed partial class SystemViewModel : ViewModelBase
         var c = d.Control;
         Controllers =
         [
-            new(Strings.CtrlRibbonPosition, ControllerFunctions.Continuous, () => c.RibbonPositionFunction, v => c.RibbonPositionFunction = v),
+            new(Strings.CtrlRibbonPosition, ControllerFunctions.RibbonPosition, () => c.RibbonPositionFunction, v => c.RibbonPositionFunction = v),
             new(Strings.CtrlRibbonPressure, ControllerFunctions.Continuous, () => c.RibbonPressureFunction, v => c.RibbonPressureFunction = v),
             new("Mod bar", ControllerFunctions.Continuous, () => c.ModBarFunction, v => c.ModBarFunction = v),
             new("Knob", ControllerFunctions.Continuous, () => c.KnobFunction, v => c.KnobFunction = v),

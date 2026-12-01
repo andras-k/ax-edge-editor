@@ -194,7 +194,6 @@
   <data name="CtrlRibbonPressure" xml:space="preserve"><value>Ribbon – tlak</value></data>
   <data name="CtrlPedal" xml:space="preserve"><value>Pedál</value></data>
   <data name="CtrlButton" xml:space="preserve"><value>Tlačítko {0}</value></data>
-  <data name="CtrlVerify" xml:space="preserve"><value>ověřit</value></data>
   <data name="EffNoCatalog" xml:space="preserve"><value>Nenašel jsem docs/effects.json s názvy efektů (z Roland Parameter Guide) – typy a parametry ukazuju čísly.</value></data>
   <data name="EffSignalPath" xml:space="preserve"><value>Signálová cesta</value></data>
   <data name="EffClickToEdit" xml:space="preserve"><value>Klikni na efekt pro úpravu</value></data>

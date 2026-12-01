@@ -410,8 +410,9 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
 
     /// <summary>
     /// Brings the library up to date with the unit in three passes, so it is usable right away and fills in as it goes:
-    /// 1) every program's name (one request each, ~30 s over Bluetooth), 2) the user tones' names, 3) which tones the
-    /// parts play and whether they are on (8 requests per program). Programs read whole this session are skipped in 3.
+    /// 1) every program's name, 2) the user tones' names, 3) which tones the parts play and whether they are on (only
+    /// those bytes – see <see cref="LibrarySummary"/>). Requests are pipelined (~20 ms each over Bluetooth instead of
+    /// ~80 ms), about a minute for a whole unit. Programs read whole this session are skipped in 3.
     /// </summary>
     private async Task SyncLibraryAsync(AxEdgeSession session, Library library, CancellationToken ct)
     {
@@ -424,34 +425,36 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         {
             await Task.Run(() =>
             {
-                // 1) names
-                for (var n = 1; n <= count; n++)
+                const int batch = 32; // programs per UI update
+
+                // 1) names (the whole Program Common, 0x37 B)
+                var commonDef = AxEdgeLayout.Program.Single(d => d.Name == "Program Common");
+                for (var first = 1; first <= count; first += batch)
                 {
-                    ct.ThrowIfCancellationRequested();
-                    var common = session.ReadProgramBlocks(n, ["Program Common"], ct).Block("Program Common").Data;
-                    op.Report(n, count, Localization.Format(Strings.StSyncNames, n, count));
-                    var slot = library.Programs[n - 1];
-                    if (common.AsSpan().SequenceEqual(slot.Data.Block("Program Common").Data)) continue;
-                    changed++;
-                    var data = slot.Data.Clone();
-                    common.CopyTo(data.Block("Program Common").Data, 0);
-                    var number = n;
-                    Ui(() =>
+                    var numbers = Enumerable.Range(first, Math.Min(batch, count - first + 1)).ToList();
+                    var commons = session.ReadPipelined(numbers.Select(n => (AxEdgeMap.UserProgram(n), commonDef.Size)).ToList(), ct: ct);
+                    op.Report(numbers[^1], count, Localization.Format(Strings.StSyncNames, numbers[^1], count));
+                    for (var i = 0; i < numbers.Count; i++)
                     {
-                        slot.Data = data;
-                        slot.IsComplete = false; // the name changed, so the rest may have changed too
-                        ProgramList[number - 1].Name = data.Name;
-                    });
+                        var slot = library.Programs[numbers[i] - 1];
+                        var common = commons[i];
+                        if (common.AsSpan().SequenceEqual(slot.Data.Block("Program Common").Data)) continue;
+                        changed++;
+                        var data = slot.Data.Clone();
+                        common.CopyTo(data.Block("Program Common").Data, 0);
+                        var number = numbers[i];
+                        Ui(() =>
+                        {
+                            slot.Data = data;
+                            slot.IsComplete = false; // the name changed, so the rest may have changed too
+                            ProgramList[number - 1].Name = data.Name;
+                        });
+                    }
                 }
 
                 // 2) user tone names
-                var tones = new System.Collections.Generic.List<ToneInfo>(library.Tones.Count);
-                for (var t = 1; t <= AxEdgeMap.UserToneCount; t++)
-                {
-                    ct.ThrowIfCancellationRequested();
-                    tones.Add(session.ReadToneInfo(t));
-                    op.Report(t, AxEdgeMap.UserToneCount, Localization.Format(Strings.StSyncTones, t, AxEdgeMap.UserToneCount));
-                }
+                var tones = session.ReadToneInfos(Enumerable.Range(1, AxEdgeMap.UserToneCount).ToList(),
+                    (done, total) => op.Report(done, total, Localization.Format(Strings.StSyncTones, done, total)), ct);
                 Ui(() =>
                 {
                     library.Tones = tones;
@@ -459,21 +462,25 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
                     LibraryCache.Save(library);
                 });
 
-                // 3) parts: which tones play, which parts are on
-                for (var n = 1; n <= count; n++)
+                // 3) parts: which tones play, which parts are on – only those bytes
+                var perProgram = LibrarySummary.PartBytes.Count;
+                for (var first = 1; first <= count; first += batch)
                 {
-                    ct.ThrowIfCancellationRequested();
-                    if (_freshThisSession.Contains(n)) continue;
-                    var summary = session.ReadProgramBlocks(n, AxEdgeLayout.ProgramSummaryBlocks, ct);
-                    op.Report(n, count, Localization.Format(Strings.StSyncParts, n, count));
-                    var slot = library.Programs[n - 1];
-                    var same = AxEdgeLayout.ProgramSummaryBlocks.All(b => summary.Block(b).Data.AsSpan().SequenceEqual(slot.Data.Block(b).Data));
-                    if (!same)
+                    var numbers = Enumerable.Range(first, Math.Min(batch, count - first + 1)).Where(n => !_freshThisSession.Contains(n)).ToList();
+                    if (numbers.Count == 0) continue;
+                    var replies = session.ReadPipelined(numbers.SelectMany(LibrarySummary.PartRequests).ToList(), ct: ct);
+                    op.Report(numbers[^1], count, Localization.Format(Strings.StSyncParts, numbers[^1], count));
+                    for (var i = 0; i < numbers.Count; i++)
                     {
+                        var slot = library.Programs[numbers[i] - 1];
+                        var mine = replies.Skip(i * perProgram).Take(perProgram).ToList();
+                        if (!LibrarySummary.Differs(slot.Data, mine)) continue;
                         changed++;
-                        Ui(() => { slot.Data = summary; slot.IsComplete = false; });
+                        var data = slot.Data.Clone();
+                        LibrarySummary.Apply(data, mine);
+                        Ui(() => { slot.Data = data; slot.IsComplete = false; });
                     }
-                    if (n % 32 == 0) Ui(RefreshLibraryPage);
+                    Ui(RefreshLibraryPage);
                 }
             }, ct);
             RefreshLibraryPage();

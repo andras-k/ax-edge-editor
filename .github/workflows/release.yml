@@ -2,7 +2,7 @@ name: Release
 
 # release-please keeps a "chore(master): release x.y.z" pull request up to date from the Conventional Commits on master
 # (feat: → minor, fix: → patch; before 1.0 a feat only bumps the minor). Merging that PR creates the tag and the
-# GitHub release; the job below then builds the Windows app and attaches it to the release.
+# GitHub release; the jobs below then build the Windows and macOS apps and attach them to the release.
 on:
   push:
     branches: [master]
@@ -56,3 +56,32 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh release upload ${{ needs.release-please.outputs.tag_name }} "AX-Edge-Editor-${{ needs.release-please.outputs.version }}-win-x64.zip" --clobber
+
+  macos-app:
+    needs: release-please
+    if: ${{ needs.release-please.outputs.release_created == 'true' }}
+    runs-on: macos-latest
+    strategy:
+      matrix:
+        rid: [osx-arm64, osx-x64] # Apple Silicon, Intel
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.release-please.outputs.tag_name }}
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Publish (self-contained)
+        run: >
+          dotnet publish src/AxEdgeEditor.App -c Release -r ${{ matrix.rid }} --self-contained
+          -p:DebugType=none -p:Version=${{ needs.release-please.outputs.version }}
+          -o publish
+      - name: App bundle (signed ad hoc, not notarized)
+        run: tools/macos/make-app.sh publish "${{ needs.release-please.outputs.version }}" "AX Edge Editor.app"
+      - name: Zip
+        # ditto keeps the signatures that live in extended attributes
+        run: ditto -c -k --keepParent "AX Edge Editor.app" "AX-Edge-Editor-${{ needs.release-please.outputs.version }}-${{ matrix.rid }}.zip"
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload ${{ needs.release-please.outputs.tag_name }} "AX-Edge-Editor-${{ needs.release-please.outputs.version }}-${{ matrix.rid }}.zip" --clobber

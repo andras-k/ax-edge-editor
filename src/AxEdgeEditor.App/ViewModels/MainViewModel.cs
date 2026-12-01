@@ -177,6 +177,9 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
     [ObservableProperty]
     public partial ConnectionOption? CurrentConnection { get; set; }
 
+    /// <summary>The hint under the connection list: Windows pairs over Bluetooth itself, macOS through Audio MIDI Setup.</summary>
+    public string ConnectionHelp => OperatingSystem.IsWindows() ? Strings.ConnectionHelp : Strings.ConnectionHelpMac;
+
     /// <summary>The bar at the bottom of the window: what is happening right now.</summary>
     public StatusBarViewModel StatusBar { get; } = new();
 
@@ -228,7 +231,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
                 _session = new AxEdgeSession(transport, writesEnabled: true);
                 op.Step(Strings.StStepIdentify);
                 var id = await Task.Run(() => _session.Identify());
-                var kind = device.Kind == MidiConnectionKind.Bluetooth ? "Bluetooth" : "USB";
+                var kind = ConnectionOption.KindLabel(device.Kind);
                 SetConnectionText(() => id is null
                     ? $"{device.Name} · {kind} · {Strings.ConnNoResponse}"
                     : $"{device.Name} · {kind} · fw {FormatFirmware(id.SoftwareRevision)}");
@@ -695,7 +698,14 @@ public sealed partial class ConnectionOption : ObservableObject
 
     // texts are computed on read, so they follow the UI language
     public string Name => Device?.Name ?? Strings.VirtualName;
-    public string Kind => Device is null ? "Offline" : Device.Kind == MidiConnectionKind.Bluetooth ? "Bluetooth" : "USB";
+    public string Kind => Device is null ? "Offline" : KindLabel(Device.Kind);
+
+    /// <summary>
+    /// "USB" / "Bluetooth" on Windows. Elsewhere every device is an OS MIDI port (on macOS also an AX-Edge paired over
+    /// Bluetooth in Audio MIDI Setup), so it says "MIDI" rather than claim USB.
+    /// </summary>
+    public static string KindLabel(MidiConnectionKind kind) =>
+        kind == MidiConnectionKind.Bluetooth ? "Bluetooth" : OperatingSystem.IsWindows() ? "USB" : "MIDI";
     public string Detail => Device is { } d
         ? d.Kind == MidiConnectionKind.Bluetooth ? Strings.ConnBluetoothDetail : d.LooksLikeAxEdge ? "AX-Edge" : Strings.ConnOtherDevice
         : Localization.Format(Strings.VirtualDetail, Path.GetFileName(BackupFolder));

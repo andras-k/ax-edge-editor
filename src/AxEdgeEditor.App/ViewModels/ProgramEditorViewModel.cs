@@ -83,6 +83,7 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
         Eq = new EqViewModel(Program, Parts);
         Arpeggio = new ArpeggioViewModel(Program, Parts);
         Vocoder = new VocoderViewModel(Program, Carrier);
+        _fields = null; // names in the new language
         Status = null;
         OnPropertyChanged(string.Empty);
     }
@@ -148,16 +149,25 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
 
     // ---- change tracking ----
 
-    /// <summary>Values that differ from the saved version – counted on the edits even while A/B shows the saved one.</summary>
-    public int ChangeCount => (_edits ?? Program).Blocks.Sum(b =>
-    {
-        var orig = _original.Block(b.Def.Name).Data;
-        var n = 0;
-        for (var i = 0; i < orig.Length; i++) if (orig[i] != b.Data[i]) n++;
-        return n;
-    });
+    /// <summary>The edits – the program itself, or the copy put aside while A/B shows the saved version.</summary>
+    private ProgramData Edited => _edits ?? Program;
 
-    public bool IsDirty => ChangeCount > 0;
+    /// <summary>True when any byte differs from the saved version (counted on the edits even while A/B shows the saved one).</summary>
+    public bool IsDirty => Edited.Blocks.Any(b => !b.Data.AsSpan().SequenceEqual(_original.Block(b.Def.Name).Data));
+
+    /// <summary>Changed parameters – the lines of the change list (at least 1 while anything differs).</summary>
+    public int ChangeCount => IsDirty ? Math.Max(1, Changes.Count) : 0;
+
+    private IReadOnlyList<ParameterField>? _fields;
+    private IReadOnlyList<ParameterField> Fields => _fields ??= ProgramFields.Build(_library, _catalog);
+
+    /// <summary>What differs from the saved version, parameter by parameter, read the way the editor shows it.</summary>
+    public IReadOnlyList<ParameterChange> Changes =>
+        ProgramChanges.Compare(_original, Edited, Fields, n => Localization.Format(Strings.ChgOther, n));
+
+    /// <summary>The change list grouped like the tabs (parts, effects, EQ …) for the popup behind the "Unsaved" badge.</summary>
+    public IReadOnlyList<ChangeGroup> ChangeGroups =>
+        Changes.GroupBy(c => c.Section).Select(g => new ChangeGroup(g.Key, g.ToList())).ToList();
     public string DirtyLabel => ChangeCount == 1 ? Strings.DirtyOne
         : Localization.Format(ChangeCount is >= 2 and <= 4 ? Strings.DirtyFew : Strings.DirtyMany, ChangeCount);
 
@@ -260,6 +270,7 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
         OnPropertyChanged(nameof(ChangeCount));
         OnPropertyChanged(nameof(IsDirty));
         OnPropertyChanged(nameof(DirtyLabel));
+        OnPropertyChanged(nameof(ChangeGroups));
         OnPropertyChanged(nameof(CanCompare));
         // the tempo and the parts' arpeggio switches are edited in more than one place
         if (change.Block == "Program Common") OnPropertyChanged(nameof(Tempo));
@@ -458,3 +469,6 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
         return groups;
     }
 }
+
+/// <summary>One section of the change list (a part, an effect, the arpeggio …) with its changed parameters.</summary>
+public sealed record ChangeGroup(string Section, IReadOnlyList<ParameterChange> Rows);

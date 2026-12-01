@@ -1,6 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:AxEdgeEditor.App.ViewModels"
+        xmlns:model="using:AxEdgeEditor.Core.Model"
         xmlns:res="using:AxEdgeEditor.App.Resources"
         xmlns:services="using:AxEdgeEditor.App.Services"
         x:Class="AxEdgeEditor.App.Views.MainWindow"
@@ -36,10 +37,50 @@
                 </StackPanel>
 
                 <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="12" Margin="14,0,0,0" VerticalAlignment="Center">
-                    <Border Classes="badge" Background="{StaticResource WarnBgBrush}" VerticalAlignment="Center" CornerRadius="13" Padding="10,4"
-                            IsVisible="{Binding Editor.IsDirty, FallbackValue=False}">
-                        <TextBlock Text="{Binding Editor.DirtyLabel}" Foreground="{StaticResource WarnTextBrush}" FontSize="12" FontWeight="Medium" />
-                    </Border>
+                    <!-- "Unsaved · n changes": click for the list of changes, saved value → edit -->
+                    <Button Classes="changes" VerticalAlignment="Center" IsVisible="{Binding Editor.IsDirty, FallbackValue=False}"
+                            ToolTip.Tip="{x:Static res:Strings.ChgTip}">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <TextBlock Text="{Binding Editor.DirtyLabel}" />
+                            <TextBlock Text="▾" FontSize="10" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <Button.Flyout>
+                            <Flyout Placement="BottomEdgeAlignedLeft">
+                                <StackPanel Width="520" Spacing="8" Margin="4">
+                                    <DockPanel>
+                                        <TextBlock DockPanel.Dock="Right" Text="{Binding Editor.DirtyLabel}" Classes="muted" FontSize="12" VerticalAlignment="Center" />
+                                        <TextBlock Classes="h2" Text="{x:Static res:Strings.UnsavedTitle}" VerticalAlignment="Center" />
+                                    </DockPanel>
+                                    <TextBlock Classes="muted" FontSize="11" TextWrapping="Wrap" Text="{x:Static res:Strings.ChgHint}" />
+                                    <ScrollViewer MaxHeight="480" HorizontalScrollBarVisibility="Disabled">
+                                        <ItemsControl ItemsSource="{Binding Editor.ChangeGroups, FallbackValue={x:Null}}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate x:DataType="vm:ChangeGroup">
+                                                    <StackPanel Margin="0,6,12,4" Spacing="2">
+                                                        <TextBlock Text="{Binding Section}" FontWeight="SemiBold" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,2" />
+                                                        <ItemsControl ItemsSource="{Binding Rows}">
+                                                            <ItemsControl.ItemTemplate>
+                                                                <DataTemplate x:DataType="model:ParameterChange">
+                                                                    <Grid ColumnDefinitions="190,*" Margin="8,2,0,2">
+                                                                        <TextBlock Text="{Binding Label}" Classes="muted" FontSize="12" TextWrapping="Wrap" />
+                                                                        <WrapPanel Grid.Column="1" IsVisible="{Binding From, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                                                            <TextBlock Text="{Binding From}" Foreground="{StaticResource MutedBrush}" FontSize="12" TextWrapping="Wrap" />
+                                                                            <TextBlock Text="  →  " Foreground="{StaticResource FaintBrush}" FontSize="12" />
+                                                                            <TextBlock Text="{Binding To}" Foreground="{StaticResource TextBrush}" FontWeight="SemiBold" FontSize="12" TextWrapping="Wrap" />
+                                                                        </WrapPanel>
+                                                                    </Grid>
+                                                                </DataTemplate>
+                                                            </ItemsControl.ItemTemplate>
+                                                        </ItemsControl>
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
+                                </StackPanel>
+                            </Flyout>
+                        </Button.Flyout>
+                    </Button>
                     <CheckBox IsChecked="{Binding Editor.LiveEdit, FallbackValue=False}" IsEnabled="{Binding Editor.CanWrite, FallbackValue=False}"
                               Content="{x:Static res:Strings.Live}" FontSize="12"
                               ToolTip.Tip="{x:Static res:Strings.LiveTip}" />

@@ -23,9 +23,9 @@ public sealed partial class ControllersViewModel : ViewModelBase
     }
 
     /// <summary>Zone controller switches in map order (<see cref="ProgramPart.ControllerNames"/>), in the UI language.</summary>
-    private static IEnumerable<string> RowNames() =>
+    internal static IReadOnlyList<string> RowNames() =>
         new[] { Strings.CtrlRibbonPosition, Strings.CtrlRibbonPressure, "Mod bar", Strings.CtrlPedal, "Knob", "Aftertouch", "Volume knob" }
-            .Concat(Enumerable.Range(1, 7).Select(b => Localization.Format(Strings.CtrlButton, b)));
+            .Concat(Enumerable.Range(1, 7).Select(b => Localization.Format(Strings.CtrlButton, b))).ToList();
 
     public IReadOnlyList<PartViewModel> Parts { get; }
     public ObservableCollection<ControllerRowViewModel> Rows { get; }

@@ -31,6 +31,7 @@
   <data name="TabEffects" xml:space="preserve"><value>Effects</value></data>
   <data name="KeyRange" xml:space="preserve"><value>Key range</value></data>
   <data name="KeyRangeHint" xml:space="preserve"><value>Drag the ends of a bar or the whole bar · click selects the part · play on the unit to see which parts sound</value></data>
+  <data name="KeyOverviewTip" xml:space="preserve"><value>The whole keyboard, C-1 to G9 (what Octave ±3 reaches) · drag the window or click to move · or scroll sideways on the keyboard (trackpad, Shift+wheel)</value></data>
   <data name="Velocity" xml:space="preserve"><value>Velocity</value></data>
   <data name="VelocityHint" xml:space="preserve"><value>Layering by velocity, 1–127</value></data>
   <data name="SectionNotReady" xml:space="preserve"><value>This section isn't finished yet. Its data is read and saved in full, there's just no editor for it yet.</value></data>

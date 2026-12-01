@@ -51,6 +51,17 @@ public abstract class ZoneControlBase : Control
     private DragMode _drag;
     private PartViewModel? _dragPart;
     private int _dragStartValue, _dragStartLow, _dragStartHigh;
+    private double _dragX;
+    private Avalonia.Threading.DispatcherTimer? _edgeTimer;
+
+    /// <summary>A bar end or a bar is being dragged.</summary>
+    protected bool IsDragging => _drag != DragMode.None;
+
+    /// <summary>
+    /// Scrolls the content by <paramref name="dx"/> pixels; false when the control doesn't scroll or is already at that end.
+    /// Dragging a bar near an edge calls it so the range can grow past what is visible.
+    /// </summary>
+    protected virtual bool ScrollBy(double dx) => false;
 
     static ZoneControlBase()
     {
@@ -90,14 +101,22 @@ public abstract class ZoneControlBase : Control
     protected abstract (int Min, int Max) Limits { get; }
     protected virtual bool IsActive(PartViewModel part) => part.IsOn;
 
-    protected Rect LaneRect(int index) => new(0, index * (LaneHeight + LaneGap), Bounds.Width, LaneHeight);
+    /// <summary>Where the lanes start (the key zones put an overview strip above them).</summary>
+    protected virtual double LanesTop => 0;
+
+    protected Rect LaneRect(int index) => new(0, LanesTop + index * (LaneHeight + LaneGap), Bounds.Width, LaneHeight);
+
+    /// <summary>Width of a bar whose range lies entirely outside the visible part: a stub at that edge.</summary>
+    private const double StubWidth = 40;
 
     protected Rect BarRect(int index, PartViewModel part)
     {
         var (low, high) = GetRange(part);
         var (min, max) = Limits;
-        var (l, r) = ValueSpan(Math.Max(low, min), Math.Min(high, max));
         var lane = LaneRect(index);
+        if (high < min) return new Rect(0, lane.Y, StubWidth, LaneHeight);
+        if (low > max) return new Rect(Bounds.Width - StubWidth, lane.Y, StubWidth, LaneHeight);
+        var (l, r) = ValueSpan(Math.Max(low, min), Math.Min(high, max));
         return new Rect(l, lane.Y, Math.Max(r - l, 4), LaneHeight);
     }
 
@@ -190,6 +209,7 @@ public abstract class ZoneControlBase : Control
             var (low, high) = GetRange(part);
             _dragPart = part;
             _dragStartValue = ValueAt(pos.X);
+            _dragX = pos.X;
             (_dragStartLow, _dragStartHigh) = (low, high);
             _drag = Math.Abs(pos.X - bar.X) <= HandleWidth + 3 ? DragMode.Low
                 : Math.Abs(pos.X - bar.Right) <= HandleWidth + 3 ? DragMode.High
@@ -206,7 +226,13 @@ public abstract class ZoneControlBase : Control
     {
         base.OnPointerMoved(e);
         var pos = e.GetPosition(this);
-        if (_drag != DragMode.None) { Apply(pos.X); return; }
+        if (_drag != DragMode.None)
+        {
+            _dragX = pos.X;
+            Apply(pos.X);
+            UpdateEdgeScroll();
+            return;
+        }
         Cursor = new Cursor(HitsHandle(pos) ? StandardCursorType.SizeWestEast : StandardCursorType.Arrow);
     }
 
@@ -215,7 +241,37 @@ public abstract class ZoneControlBase : Control
         base.OnPointerReleased(e);
         _drag = DragMode.None;
         _dragPart = null;
+        _edgeTimer?.Stop();
         e.Pointer.Capture(null);
+    }
+
+    protected override void OnPointerCaptureLost(PointerCaptureLostEventArgs e)
+    {
+        base.OnPointerCaptureLost(e);
+        _drag = DragMode.None;
+        _dragPart = null;
+        _edgeTimer?.Stop();
+    }
+
+    // dragging within EdgeZone of an edge (or past it) keeps scrolling that way, faster the further out
+    private const double EdgeZone = 24;
+
+    private double EdgeSpeed => _dragX < EdgeZone ? -Math.Min(EdgeZone - _dragX, 120) / 3
+        : _dragX > Bounds.Width - EdgeZone ? Math.Min(_dragX - (Bounds.Width - EdgeZone), 120) / 3 : 0;
+
+    private void UpdateEdgeScroll()
+    {
+        if (EdgeSpeed == 0) { _edgeTimer?.Stop(); return; }
+        if (_edgeTimer is null)
+        {
+            _edgeTimer = new Avalonia.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(30) };
+            _edgeTimer.Tick += (_, _) =>
+            {
+                if (_drag == DragMode.None || EdgeSpeed == 0 || !ScrollBy(EdgeSpeed)) { _edgeTimer.Stop(); return; }
+                Apply(_dragX);
+            };
+        }
+        if (!_edgeTimer.IsEnabled) _edgeTimer.Start();
     }
 
     private bool HitsHandle(Point pos)

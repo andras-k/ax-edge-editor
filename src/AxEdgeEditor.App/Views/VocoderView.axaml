@@ -177,7 +177,7 @@
                         <TextBlock Classes="caption" Text="{x:Static res:Strings.VocCarrierKeys}" VerticalAlignment="Center" />
                         <TextBlock Classes="muted" Text="{x:Static res:Strings.VocCarrierKeysHint}" Margin="12,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                     </DockPanel>
-                    <c:KeyZoneControl Parts="{Binding CarrierParts}" SelectedPart="{Binding Carrier, Mode=OneWay}" LowNote="24" HighNote="96" />
+                    <c:KeyZoneControl Parts="{Binding CarrierParts}" SelectedPart="{Binding Carrier, Mode=OneWay}" />
                     <c:VelocityZoneControl Parts="{Binding CarrierParts}" SelectedPart="{Binding Carrier, Mode=OneWay}" />
                 </StackPanel>
             </Border>

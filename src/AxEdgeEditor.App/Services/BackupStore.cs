@@ -22,8 +22,18 @@ public static class BackupStore
     public static List<FullBackup> List()
     {
         var list = new List<FullBackup>();
-        if (!Directory.Exists(Root)) return list;
-        foreach (var dir in Directory.EnumerateDirectories(Root).Where(BackupReader.IsBackupFolder))
+        var root = Root;
+        List<string> folders;
+        try
+        {
+            if (!Directory.Exists(root)) return list;
+            folders = Directory.EnumerateDirectories(root).Where(BackupReader.IsBackupFolder).ToList();
+        }
+        catch (Exception ex) when (ex is UnauthorizedAccessException or IOException)
+        {
+            return list; // a folder we may not read lists no backups instead of taking the page down
+        }
+        foreach (var dir in folders)
         {
             try
             {

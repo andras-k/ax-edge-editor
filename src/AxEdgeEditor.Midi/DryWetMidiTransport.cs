@@ -6,13 +6,14 @@ using Melanchall.DryWetMidi.Multimedia;
 namespace AxEdgeEditor.Midi;
 
 /// <summary>USB (and any OS-visible) MIDI port via DryWetMIDI. Windows + macOS.</summary>
-public sealed class DryWetMidiTransport : IMidiTransport
+public sealed class DryWetMidiTransport : IMidiTransport, IMidiNoteSource
 {
     private readonly InputDevice _input;
     private readonly OutputDevice _output;
 
     public string Name { get; }
     public event Action<byte[]>? SysExReceived;
+    public event Action<MidiChannelMessage>? ChannelMessage;
 
     public DryWetMidiTransport(string inputName, string outputName)
     {
@@ -31,6 +32,12 @@ public sealed class DryWetMidiTransport : IMidiTransport
                 sysEx.Data.CopyTo(msg, 1);
                 SysExReceived?.Invoke(msg);
             }
+            else if (e.Event is NoteOnEvent on)
+                ChannelMessage?.Invoke(new MidiChannelMessage((byte)(0x90 | on.Channel), (byte)on.NoteNumber, (byte)on.Velocity));
+            else if (e.Event is NoteOffEvent off)
+                ChannelMessage?.Invoke(new MidiChannelMessage((byte)(0x80 | off.Channel), (byte)off.NoteNumber, (byte)off.Velocity));
+            else if (e.Event is ControlChangeEvent cc)
+                ChannelMessage?.Invoke(new MidiChannelMessage((byte)(0xB0 | cc.Channel), (byte)cc.ControlNumber, (byte)cc.ControlValue));
         };
         _input.StartEventsListening();
         Log.Info("Midi", $"listening on {Name}");

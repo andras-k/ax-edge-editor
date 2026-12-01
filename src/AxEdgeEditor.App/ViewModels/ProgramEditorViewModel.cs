@@ -53,6 +53,7 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
             OnPropertyChanged(nameof(CanUndo));
             OnPropertyChanged(nameof(CanRedo));
         };
+        if (session is not null) session.ChannelMessage += OnChannelMessage;
     }
 
     public int Number { get; }
@@ -233,9 +234,26 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
         });
     }
 
+    // ---- what is being played on the unit (read-only) ----
+
+    private readonly HeldNotes _held = new();
+
+    /// <summary>Notes held on the unit right now: note → velocity. The zone controls mark which parts sound.</summary>
+    public IReadOnlyDictionary<int, int> PlayedNotes => _held.Notes;
+
+    [ObservableProperty]
+    public partial int PlayedVersion { get; set; }
+
+    private void OnChannelMessage(MidiChannelMessage message) =>
+        Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+        {
+            if (_held.Apply(message)) PlayedVersion++;
+        });
+
     /// <summary>Stops live edit (when another program is opened).</summary>
     public void Close()
     {
+        if (_session is not null) _session.ChannelMessage -= OnChannelMessage;
         _live?.Dispose();
         _live = null;
     }

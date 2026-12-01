@@ -64,6 +64,19 @@ public static class BleMidiCodec
 
         public event Action<byte[]>? SysEx;
         public event Action<byte>? OtherMessage;
+        /// <summary>Note on/off, control change … (status 80–EF with its data bytes).</summary>
+        public event Action<MidiChannelMessage>? ChannelMessage;
+
+        private void Channel(byte status, ReadOnlySpan<byte> packet, int dataStart)
+        {
+            if (status is < 0x80 or >= 0xF0) return;
+            var length = DataLength(status);
+            if (dataStart + length > packet.Length) return;
+            var d1 = length > 0 ? packet[dataStart] : (byte)0;
+            var d2 = length > 1 ? packet[dataStart + 1] : (byte)0;
+            if (d1 >= 0x80 || d2 >= 0x80) return;
+            ChannelMessage?.Invoke(new MidiChannelMessage(status, d1, d2));
+        }
 
         public void Feed(ReadOnlySpan<byte> packet)
         {
@@ -114,15 +127,18 @@ public static class BleMidiCodec
                     {
                         if (s < 0xF0) _runningStatus = s;
                         OtherMessage?.Invoke(s);
+                        Channel(s, packet, i + 1);
                         i += 1 + DataLength(s);
                         continue;
                     }
                     // running status data after a timestamp
+                    Channel(_runningStatus, packet, i);
                     i += DataLength(_runningStatus);
                     continue;
                 }
 
                 // running status data without timestamp
+                Channel(_runningStatus, packet, i);
                 i += Math.Max(DataLength(_runningStatus), 1);
             }
         }

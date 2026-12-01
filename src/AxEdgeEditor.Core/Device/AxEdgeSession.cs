@@ -17,13 +17,19 @@ public sealed class AxEdgeSession : IDisposable
 
     public string Name => _transport.Name;
     public bool IsVirtual => _transport is VirtualAxEdge;
+    /// <summary>The simulated unit behind a virtual session (tools and tests drive it, e.g. to "play" notes).</summary>
+    public VirtualAxEdge? VirtualUnit => _transport as VirtualAxEdge;
 
     /// <summary>When false every write method throws <see cref="WriteBlockedException"/>.</summary>
     public bool WritesEnabled { get; set; }
 
+    /// <summary>Notes and controllers the unit sends (what is being played) – when the connection reports them.</summary>
+    public event Action<MidiChannelMessage>? ChannelMessage;
+
     public AxEdgeSession(IMidiTransport transport, bool writesEnabled)
     {
         _transport = transport;
+        if (transport is IMidiNoteSource notes) notes.ChannelMessage += m => ChannelMessage?.Invoke(m);
         _reader = new AxEdgeReader(transport);
         WritesEnabled = writesEnabled;
     }

@@ -23,11 +23,38 @@ public partial class MainWindow : Window
             if (e.Source is Button { CommandParameter: ConnectionOption }) flyout.Hide();
         });
 
-        ProgramListBox.SelectionChanged += (_, e) =>
+        ProgramListBox.SelectionChanged += async (_, e) =>
         {
-            if (DataContext is MainViewModel vm && e.AddedItems.Count > 0 && e.AddedItems[0] is ProgramListItem item)
-                _ = vm.OpenProgramAsync(item.Number);
+            if (_restoringSelection || DataContext is not MainViewModel vm || e.AddedItems.Count == 0 || e.AddedItems[0] is not ProgramListItem item)
+                return;
+            await vm.OpenProgramAsync(item.Number);
+            // "Stay" (or a failed save): the list goes back to the program that is still open
+            if (vm.Editor is { } editor && editor.Number != item.Number)
+            {
+                _restoringSelection = true;
+                ProgramListBox.SelectedItem = vm.ProgramList.FirstOrDefault(p => p.Number == editor.Number);
+                _restoringSelection = false;
+            }
         };
+
+        DataContextChanged += (_, _) =>
+        {
+            if (DataContext is MainViewModel vm)
+                vm.ConfirmUnsaved = prompt => new UnsavedChangesDialog(prompt).ShowDialog<UnsavedChoice>(this);
+        };
+    }
+
+    private bool _restoringSelection;
+    private bool _closeConfirmed;
+
+    protected override async void OnClosing(WindowClosingEventArgs e)
+    {
+        base.OnClosing(e);
+        if (_keepViewModel || _closeConfirmed || DataContext is not MainViewModel vm) return;
+        e.Cancel = true; // ask first; close again once the edits are saved or discarded
+        if (!await vm.ConfirmCloseAsync()) return;
+        _closeConfirmed = true;
+        Close();
     }
 
     private bool _keepViewModel;

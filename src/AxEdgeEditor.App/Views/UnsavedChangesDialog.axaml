@@ -1,0 +1,16 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:res="using:AxEdgeEditor.App.Resources"
+        x:Class="AxEdgeEditor.App.Views.UnsavedChangesDialog"
+        Title="AX Edge Editor" Width="460" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <StackPanel Margin="22,20" Spacing="18">
+        <TextBlock Classes="h2" Text="{x:Static res:Strings.UnsavedTitle}" />
+        <TextBlock x:Name="MessageText" TextWrapping="Wrap" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+            <Button x:Name="StayButton" Classes="ghost" Content="{x:Static res:Strings.UnsavedStay}" IsCancel="True" />
+            <Button x:Name="DiscardButton" Classes="ghost" Content="{x:Static res:Strings.UnsavedDiscard}" />
+            <Button x:Name="SaveButton" Classes="primary" Content="{x:Static res:Strings.UnsavedSave}" IsDefault="True" />
+        </StackPanel>
+    </StackPanel>
+</Window>

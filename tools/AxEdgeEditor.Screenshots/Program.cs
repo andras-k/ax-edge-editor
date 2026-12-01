@@ -215,6 +215,7 @@ vm.RedoCommand.Execute(null);
 Console.WriteLine($"undo: steps {stepsAfterEdits}, after 1 undo key low {afterOneUndo.Item1} level {afterOneUndo.Item2}, clean after 2 undos {cleanAfterUndo}, redo level {vm.Editor.Parts[0].Level}, can redo {vm.Editor.CanRedo}");
 vm.Editor.RevertCommand.Execute(null);
 // keyboard shortcuts, pressed for real on the window
+var commandKey = OperatingSystem.IsMacOS() ? Avalonia.Input.RawInputModifiers.Meta : Avalonia.Input.RawInputModifiers.Control;
 void Press(Avalonia.Input.Key key, Avalonia.Input.RawInputModifiers mods = Avalonia.Input.RawInputModifiers.None)
 {
     window.KeyPress(key, mods, Avalonia.Input.PhysicalKey.None, null);
@@ -228,13 +229,13 @@ Press(Avalonia.Input.Key.PageDown);
 var afterPgDn = vm.Editor!.Number;
 Press(Avalonia.Input.Key.PageUp);
 var afterPgUp = vm.Editor!.Number;
-Press(Avalonia.Input.Key.D2, Avalonia.Input.RawInputModifiers.Control);
+Press(Avalonia.Input.Key.D2, commandKey);
 var pageAfterCtrl2 = vm.Page;
-Press(Avalonia.Input.Key.D1, Avalonia.Input.RawInputModifiers.Control);
+Press(Avalonia.Input.Key.D1, commandKey);
 vm.Editor.Parts[0].Level = 55;
-Press(Avalonia.Input.Key.S, Avalonia.Input.RawInputModifiers.Control);
+Press(Avalonia.Input.Key.S, commandKey);
 Pump(Task.Run(async () => { for (var i = 0; i < 200 && vm.Editor.IsDirty; i++) await Task.Delay(20); }));
-Console.WriteLine($"keys: PgDn P{afterPgDn:000}, PgUp P{afterPgUp:000}, Ctrl+2 page '{pageAfterCtrl2}', Ctrl+1 page '{vm.Page}', Ctrl+S saved {!vm.Editor.IsDirty} (unit level {vm.Session!.ReadProgram(6).Parts[0].Level})");
+Console.WriteLine($"keys: PgDn P{afterPgDn:000}, PgUp P{afterPgUp:000}, cmd+2 page '{pageAfterCtrl2}', cmd+1 page '{vm.Page}', cmd+S saved {!vm.Editor.IsDirty} (unit level {vm.Session!.ReadProgram(6).Parts[0].Level})");
 Pump(vm.OpenProgramAsync(1));
 
 vm.NavigateCommand.Execute("system");

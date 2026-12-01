@@ -188,6 +188,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
     {
         using var op = StatusBar.Begin(Strings.StSearching);
         var devices = await MidiDevices.FindAllAsync();
+        Log.Info("App", $"devices found: {(devices.Count == 0 ? "none" : string.Join(", ", devices.Select(d => $"{d.Name} ({d.Kind})")))}");
         op.Complete(Localization.Format(Strings.StFound, devices.Count));
         Connections.Clear();
         foreach (var d in devices) Connections.Add(ConnectionOption.ForDevice(d));
@@ -200,7 +201,28 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
     {
         // reconnecting reloads the open program and the system settings
         if (!await ConfirmLeaveProgramAsync() || !await ConfirmLeaveSystemAsync()) return;
+        Log.Info("App", $"connect clicked: {option.Name}");
         await ConnectAsync(option);
+        if (_library is null)
+        {
+            // started without a unit and without a backup: nothing is loaded yet, so load it now
+            if (_session is null) return;
+            IsBusy = true;
+            try
+            {
+                await LoadLibraryAsync();
+            }
+            catch (Exception ex)
+            {
+                Message = Localization.Format(Strings.StartupFailed, ex.Message);
+                Log.Error("App", "loading the library after connecting failed", ex);
+            }
+            finally
+            {
+                IsBusy = false;
+            }
+            return;
+        }
         if (Editor is not null) await OpenProgramAsync(Editor.Number, confirmed: true);
         if (_session is { IsVirtual: false }) StartLibrarySync();
     }
@@ -210,6 +232,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         _syncCts?.Cancel(); // the background refresh talks to the old connection
         IsBusy = true;
         using var op = StatusBar.Begin(Localization.Format(Strings.StConnecting, option.Name));
+        Log.Info("App", $"connecting to {option.Name}");
         try
         {
             _session?.Dispose();
@@ -230,6 +253,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
                 })));
                 _session = new AxEdgeSession(transport, writesEnabled: true);
                 op.Step(Strings.StStepIdentify);
+                Log.Info("App", $"identifying {device.Name}");
                 var id = await Task.Run(() => _session.Identify());
                 var kind = ConnectionOption.KindLabel(device.Kind);
                 SetConnectionText(() => id is null
@@ -294,35 +318,10 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
                          ?? axEdge.FirstOrDefault()
                          ?? Connections.FirstOrDefault(c => c.Key == _settings.LastConnection)
                          ?? Connections.FirstOrDefault(c => c.IsVirtual);
+            Log.Info("App", $"startup: {Connections.Count} connection(s), choice: {choice?.Name ?? "none"}");
             if (choice is not null) await ConnectAsync(choice);
             IsBusy = true;
-
-            // The real unit: the library it had last time (instant), refreshed from the unit in the background.
-            // The virtual unit: the backup it plays.
-            var real = _session is { IsVirtual: false };
-            if (real) _library = await Task.Run(LibraryCache.Load);
-            if (_library is null && _backupFolder is not null)
-            {
-                var name = Path.GetFileName(_backupFolder);
-                using var op = StatusBar.Begin(Localization.Format(Strings.StLoadingLibrary, name));
-                _library = await Task.Run(() => BackupReader.LoadLibrary(_backupFolder));
-                op.Complete(Localization.Format(Strings.StLibraryLoaded, name, op.Seconds));
-            }
-            if (_library is null && _session is not null) _library = EmptyLibrary(); // the sync fills it in
-
-            if (_library is not null) _library.PresetTones = DataFiles.PresetTones();
-
-            if (_library is null)
-            {
-                Message = Strings.NoUnitNoBackup;
-                return;
-            }
-
-            ProgramList.Clear();
-            foreach (var slot in _library.Programs)
-                ProgramList.Add(new ProgramListItem(slot.Number, slot.Name.Length > 0 ? slot.Name : "…"));
-            await OpenProgramAsync(1);
-            if (real) StartLibrarySync();
+            await LoadLibraryAsync();
         }
         catch (Exception ex)
         {
@@ -332,6 +331,41 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         {
             IsBusy = false;
         }
+    }
+
+    /// <summary>
+    /// Loads the library for the current connection (or the backup when there is none), fills the program list,
+    /// opens P001 and, for the real unit, starts the background sync. Without a unit or a backup it only says so.
+    /// </summary>
+    private async Task LoadLibraryAsync()
+    {
+        // The real unit: the library it had last time (instant), refreshed from the unit in the background.
+        // The virtual unit: the backup it plays.
+        var real = _session is { IsVirtual: false };
+        if (real) _library = await Task.Run(LibraryCache.Load);
+        if (_library is null && _backupFolder is not null)
+        {
+            var name = Path.GetFileName(_backupFolder);
+            using var op = StatusBar.Begin(Localization.Format(Strings.StLoadingLibrary, name));
+            _library = await Task.Run(() => BackupReader.LoadLibrary(_backupFolder));
+            op.Complete(Localization.Format(Strings.StLibraryLoaded, name, op.Seconds));
+        }
+        if (_library is null && _session is not null) _library = EmptyLibrary(); // the sync fills it in
+
+        if (_library is not null) _library.PresetTones = DataFiles.PresetTones();
+
+        if (_library is null)
+        {
+            Message = Strings.NoUnitNoBackup;
+            return;
+        }
+        if (Message == Strings.NoUnitNoBackup) Message = null;
+
+        ProgramList.Clear();
+        foreach (var slot in _library.Programs)
+            ProgramList.Add(new ProgramListItem(slot.Number, slot.Name.Length > 0 ? slot.Name : "…"));
+        await OpenProgramAsync(1);
+        if (real) StartLibrarySync();
     }
 
     private static string FormatFirmware(byte[] rev) => rev.Length == 4 ? $"{rev[1]}.{rev[3]:00}" : Convert.ToHexString(rev);

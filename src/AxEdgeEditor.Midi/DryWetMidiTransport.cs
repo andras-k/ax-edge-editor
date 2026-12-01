@@ -1,4 +1,5 @@
 ﻿using AxEdgeEditor.Core.Device;
+using AxEdgeEditor.Core.Diagnostics;
 using Melanchall.DryWetMidi.Core;
 using Melanchall.DryWetMidi.Multimedia;
 
@@ -15,9 +16,10 @@ public sealed class DryWetMidiTransport : IMidiTransport
 
     public DryWetMidiTransport(string inputName, string outputName)
     {
+        Name = $"in='{inputName}' out='{outputName}'";
+        Log.Info("Midi", $"opening {Name}");
         _input = InputDevice.GetByName(inputName);
         _output = OutputDevice.GetByName(outputName);
-        Name = $"in='{inputName}' out='{outputName}'";
 
         _input.EventReceived += (_, e) =>
         {
@@ -31,6 +33,7 @@ public sealed class DryWetMidiTransport : IMidiTransport
             }
         };
         _input.StartEventsListening();
+        Log.Info("Midi", $"listening on {Name}");
     }
 
     public void SendSysEx(byte[] message)

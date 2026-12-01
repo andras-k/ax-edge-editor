@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.0](https://github.com/andras-k/ax-edge-editor/compare/v0.4.0...v0.5.0) (2026-12-01)
+
+
+### Features
+
+* first library load in about a minute instead of five ([#14](https://github.com/andras-k/ax-edge-editor/issues/14)) ([b59ea67](https://github.com/andras-k/ax-edge-editor/commit/b59ea67fb3a65f4787d0de87b1c5854643156a0c))
+* open programs in about a second, instantly when cached ([#16](https://github.com/andras-k/ax-edge-editor/issues/16)) ([ce15820](https://github.com/andras-k/ax-edge-editor/commit/ce158208fc8619dacf1341011b4bed3d55f07d6a))
+
 ## [0.4.0](https://github.com/andras-k/ax-edge-editor/compare/v0.3.0...v0.4.0) (2026-12-01)
 
 

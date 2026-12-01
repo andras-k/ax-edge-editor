@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.7.0](https://github.com/andras-k/ax-edge-editor/compare/v0.6.0...v0.7.0) (2026-12-01)
+
+
+### Features
+
+* build and run on macOS ([#27](https://github.com/andras-k/ax-edge-editor/issues/27)) ([fd2027f](https://github.com/andras-k/ax-edge-editor/commit/fd2027fc1751d646540537f2600a3e0b0338324d))
+
+
+### Bug Fixes
+
+* connecting from the connection menu did nothing ([#26](https://github.com/andras-k/ax-edge-editor/issues/26)) ([41021b0](https://github.com/andras-k/ax-edge-editor/commit/41021b01e24cb41136425196bc149eebafec3dc8))
+
 ## [0.6.0](https://github.com/andras-k/ax-edge-editor/compare/v0.5.0...v0.6.0) (2026-12-01)
 
 

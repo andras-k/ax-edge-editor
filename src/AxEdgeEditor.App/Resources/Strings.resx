@@ -391,4 +391,6 @@
   <data name="UnsavedStay" xml:space="preserve"><value>Stay</value></data>
   <data name="UndoTip" xml:space="preserve"><value>Undo ({0})</value></data>
   <data name="RedoTip" xml:space="preserve"><value>Redo ({0})</value></data>
+  <data name="PrevProgramTip" xml:space="preserve"><value>Previous program (PgUp)</value></data>
+  <data name="NextProgramTip" xml:space="preserve"><value>Next program (PgDn)</value></data>
 </root>

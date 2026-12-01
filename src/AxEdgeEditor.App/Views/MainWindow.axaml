@@ -10,6 +10,18 @@
         Width="1440" Height="900" MinWidth="1180" MinHeight="720"
         WindowStartupLocation="CenterScreen">
 
+    <Window.KeyBindings>
+        <KeyBinding Gesture="Ctrl+S" Command="{Binding SaveShortcutCommand}" />
+        <KeyBinding Gesture="PageUp" Command="{Binding StepProgramCommand}" CommandParameter="previous" />
+        <KeyBinding Gesture="PageDown" Command="{Binding StepProgramCommand}" CommandParameter="next" />
+        <KeyBinding Gesture="Ctrl+PageUp" Command="{Binding StepProgramCommand}" CommandParameter="previous" />
+        <KeyBinding Gesture="Ctrl+PageDown" Command="{Binding StepProgramCommand}" CommandParameter="next" />
+        <KeyBinding Gesture="Ctrl+D1" Command="{Binding NavigateCommand}" CommandParameter="program" />
+        <KeyBinding Gesture="Ctrl+D2" Command="{Binding NavigateCommand}" CommandParameter="library" />
+        <KeyBinding Gesture="Ctrl+D3" Command="{Binding NavigateCommand}" CommandParameter="backups" />
+        <KeyBinding Gesture="Ctrl+D4" Command="{Binding NavigateCommand}" CommandParameter="system" />
+    </Window.KeyBindings>
+
     <Grid RowDefinitions="56,*,Auto">
 
         <!-- ===== Top bar ===== -->
@@ -21,7 +33,7 @@
                 </StackPanel>
 
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" IsVisible="{Binding Editor, Converter={x:Static ObjectConverters.IsNotNull}}">
-                    <Button Classes="ghost" Padding="10,6" Command="{Binding PreviousProgramCommand}" ToolTip.Tip="{x:Static res:Strings.PrevProgram}">‹</Button>
+                    <Button Classes="ghost" Padding="10,6" Command="{Binding PreviousProgramCommand}" ToolTip.Tip="{x:Static res:Strings.PrevProgramTip}">‹</Button>
                     <Border Background="{StaticResource FieldBrush}" BorderBrush="{StaticResource FieldBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,0" Height="36" MinWidth="300">
                         <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
                             <TextBlock Classes="mono" Foreground="{StaticResource MutedBrush}" Text="{Binding Editor.NumberLabel}" VerticalAlignment="Center" />
@@ -32,7 +44,7 @@
                             <TextBlock Text="BPM" Classes="muted" VerticalAlignment="Center" />
                         </StackPanel>
                     </Border>
-                    <Button Classes="ghost" Padding="10,6" Command="{Binding NextProgramCommand}" ToolTip.Tip="{x:Static res:Strings.NextProgram}">›</Button>
+                    <Button Classes="ghost" Padding="10,6" Command="{Binding NextProgramCommand}" ToolTip.Tip="{x:Static res:Strings.NextProgramTip}">›</Button>
                 </StackPanel>
 
                 <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="12" Margin="14,0,0,0" VerticalAlignment="Center">
@@ -99,7 +111,7 @@
                 <Button Classes="ghost" Command="{Binding Editor.RevertCommand, FallbackValue={x:Null}}"
                         IsEnabled="{Binding Editor.IsDirty, FallbackValue=False}" Content="{x:Static res:Strings.Revert}" />
                 </StackPanel>
-                <Button Grid.Column="6" Classes="primary" Command="{Binding Editor.SaveCommand, FallbackValue={x:Null}}"
+                <Button Grid.Column="6" Classes="primary" Command="{Binding Editor.SaveCommand, FallbackValue={x:Null}}" ToolTip.Tip="Ctrl+S"
                         Content="{Binding SaveLabel}" />
             </Grid>
         </Border>
@@ -111,10 +123,10 @@
             <Border Background="{StaticResource SidebarBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0" Padding="10,14">
                 <DockPanel>
                     <StackPanel DockPanel.Dock="Top" Spacing="2">
-                        <Button Classes="nav" Classes.selected="{Binding IsProgramPage}" Command="{Binding NavigateCommand}" CommandParameter="program" Content="{x:Static res:Strings.NavProgram}" />
-                        <Button Classes="nav" Classes.selected="{Binding IsLibraryPage}" Command="{Binding NavigateCommand}" CommandParameter="library" Content="{x:Static res:Strings.NavLibrary}" />
-                        <Button Classes="nav" Classes.selected="{Binding IsBackupsPage}" Command="{Binding NavigateCommand}" CommandParameter="backups" Content="{x:Static res:Strings.NavBackups}" />
-                        <Button Classes="nav" Classes.selected="{Binding IsSystemPage}" Command="{Binding NavigateCommand}" CommandParameter="system" Content="{x:Static res:Strings.NavSystem}" />
+                        <Button Classes="nav" Classes.selected="{Binding IsProgramPage}" Command="{Binding NavigateCommand}" CommandParameter="program" Content="{x:Static res:Strings.NavProgram}" ToolTip.Tip="Ctrl+1" />
+                        <Button Classes="nav" Classes.selected="{Binding IsLibraryPage}" Command="{Binding NavigateCommand}" CommandParameter="library" Content="{x:Static res:Strings.NavLibrary}" ToolTip.Tip="Ctrl+2" />
+                        <Button Classes="nav" Classes.selected="{Binding IsBackupsPage}" Command="{Binding NavigateCommand}" CommandParameter="backups" Content="{x:Static res:Strings.NavBackups}" ToolTip.Tip="Ctrl+3" />
+                        <Button Classes="nav" Classes.selected="{Binding IsSystemPage}" Command="{Binding NavigateCommand}" CommandParameter="system" Content="{x:Static res:Strings.NavSystem}" ToolTip.Tip="Ctrl+4" />
                         <!-- a newer release is out: stays here after the dialog was closed -->
                         <Button Classes="update" Command="{Binding OpenReleaseCommand}" IsVisible="{Binding HasUpdate}" ToolTip.Tip="{Binding UpdateTip}" Margin="0,8,0,0">
                             <StackPanel Orientation="Horizontal" Spacing="8">

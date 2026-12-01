@@ -135,7 +135,6 @@ Nalezené cestou, zatím se neřeší. Ověřovat jde vždy jen čtením přes `
 - [ ] **Poznámky a štítky k programům** v PC knihovnách (`.axlib`): píseň, tónina, „úvod / refrén“ – hodí se k setlistům.
 - [ ] **Porovnání se zálohou.** Co se v nástroji změnilo od poslední zálohy – po programech a sekcích (jména, zvuky partů, efekty …).
 - [ ] **Automatická záloha** před prvním zápisem daného dne (celá záloha dnes trvá ~11 min, šla by na pozadí).
-- [ ] **Kontrola nové verze** při startu (GitHub releases) s odkazem ke stažení.
 - [ ] **Import ze Zenology** – potřebuju ukázkový exportovaný soubor.
 - [ ] **Distribuce:** winget manifest, podepsaný exe (SignPath Foundation).
 

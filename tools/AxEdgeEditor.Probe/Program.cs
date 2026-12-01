@@ -523,6 +523,41 @@ try
                 Console.WriteLine($"Note: unit uses device ID {id.DeviceId:X2}; pass --dev {id.DeviceId:X2}");
             break;
         }
+        case "library":
+        {
+            // Read-only: the app's first-load reads (names, tone names, part bytes of every program), timed.
+            await Task.Run(() =>
+            {
+                using var session = new AxEdgeSession(transport, writesEnabled: false);
+                var common = AxEdgeLayout.Program.Single(d => d.Name == "Program Common");
+                var total = System.Diagnostics.Stopwatch.StartNew();
+                var sw = System.Diagnostics.Stopwatch.StartNew();
+                var names = session.ReadPipelined(Enumerable.Range(1, AxEdgeMap.UserProgramCount)
+                    .Select(n => (AxEdgeMap.UserProgram(n), common.Size)).ToList());
+                Console.WriteLine($"1) {names.Length} program names   {sw.Elapsed.TotalSeconds,5:0.0} s   e.g. P001 '{AxEdgeMap.DecodeName(names[0])}', P320 '{AxEdgeMap.DecodeName(names[^1])}'");
+                sw.Restart();
+                var tones = session.ReadToneInfos(Enumerable.Range(1, AxEdgeMap.UserToneCount).ToList());
+                Console.WriteLine($"2) {tones.Count} tone names      {sw.Elapsed.TotalSeconds,5:0.0} s   e.g. T001 '{tones[0].Name}'");
+                sw.Restart();
+                var parts = session.ReadPipelined(Enumerable.Range(1, AxEdgeMap.UserProgramCount).SelectMany(AxEdgeEditor.Core.Model.LibrarySummary.PartRequests).ToList());
+                Console.WriteLine($"3) {parts.Length} part reads     {sw.Elapsed.TotalSeconds,5:0.0} s");
+                Console.WriteLine($"   total {total.Elapsed.TotalSeconds:0.0} s");
+
+                // spot check against reading whole blocks the old way
+                foreach (var n in new[] { 1, 160, 320 })
+                {
+                    var whole = session.ReadProgram(n);
+                    var mine = parts.Skip((n - 1) * AxEdgeEditor.Core.Model.LibrarySummary.PartBytes.Count).Take(AxEdgeEditor.Core.Model.LibrarySummary.PartBytes.Count).ToList();
+                    var nameOk = whole.Name == AxEdgeMap.DecodeName(names[n - 1]);
+                    Console.WriteLine($"   P{n:000} check: name {(nameOk ? "OK" : "DIFFERS")}, parts {(AxEdgeEditor.Core.Model.LibrarySummary.Differs(whole, mine) ? "DIFFER" : "OK")} ({string.Join(", ", whole.AllParts.Select(p => p.Tone))})");
+                }
+            });
+            break;
+        }
+        case "speed":
+            // Read-only: compares ways of reading what the library needs on first load (RQ1 only).
+            await Task.Run(() => SpeedTest(transport, reader, int.TryParse(Option("--count"), out var sc) ? sc : 20));
+            break;
         case "watch":
         {
             // Read-only: polls the edit buffer (Temporary Program) and the system area and prints every change,
@@ -692,4 +727,144 @@ static void PrintDecoded(Dictionary<string, byte[]> blocks, string stamp)
     Console.WriteLine($"          MEQ  sw {eq.Switch} in {eq.InputGain} gains {string.Join(",", Enumerable.Range(0, 5).Select(eq.Gain))} freqs {string.Join(",", Enumerable.Range(0, 5).Select(b => AxEdgeEditor.Core.Model.PartEq.Frequencies[eq.Frequency(b)]))} q {eq.MidQ(1)},{eq.MidQ(2)},{eq.MidQ(3)}");
     Console.WriteLine($"          MCMP sw {comp.Switch} split {AxEdgeEditor.Core.Model.MasterComp.SplitFrequencies[comp.SplitLow]}/{AxEdgeEditor.Core.Model.MasterComp.SplitFrequencies[comp.SplitHigh]} " +
         string.Join(" | ", Enumerable.Range(0, 3).Select(b => { var x = comp.Band(b); return $"thr {x.Threshold} ratio {AxEdgeEditor.Core.Model.MasterComp.RatioLabels[x.Ratio]} att {x.Attack} rel {x.Release} knee {x.Knee} gain {x.GainHalfDb / 2.0:0.0}"; })));
+}
+
+static void SpeedTest(IMidiTransport transport, AxEdgeReader reader, int count)
+{
+    var send = new ReadOnlyTransport(transport); // can only send RQ1 / identity
+    var inbox = new System.Collections.Concurrent.BlockingCollection<(long Ms, byte[] Msg)>();
+    var clock = System.Diagnostics.Stopwatch.StartNew();
+    transport.SysExReceived += m => inbox.Add((clock.ElapsedMilliseconds, m));
+    void Drain() { while (inbox.TryTake(out _)) { } }
+
+    // Collects DT1 replies until `want` bytes arrived or nothing came for `quietMs`.
+    List<(long Ms, RolandAddress Address, int Length)> Collect(int want, int quietMs)
+    {
+        var got = new List<(long, RolandAddress, int)>();
+        var bytes = 0;
+        while (bytes < want && inbox.TryTake(out var item, quietMs))
+        {
+            if (!RolandSysEx.TryParseDt1(item.Msg, out var dt1, out _)) continue;
+            got.Add((item.Ms, dt1!.Address, dt1.Data.Length));
+            bytes += dt1.Data.Length;
+        }
+        return got;
+    }
+
+    void Report(string name, long ms, int requests, int ok)
+        => Console.WriteLine($"{name,-58} {ms,6} ms  {(double)ms / Math.Max(requests, 1),6:0} ms/req  ok {ok}/{requests}");
+
+    var nameSize = new RolandAddress(AxEdgeMap.NameLength);
+
+    // A: what the app does today for the name pass – one RQ1 of Program Common (0x37 B), wait, next
+    var t = clock.ElapsedMilliseconds;
+    var okA = 0;
+    for (var n = 1; n <= count; n++) { try { reader.Read(AxEdgeMap.UserProgram(n), AxEdgeMap.ProgramCommonSize); okA++; } catch (TimeoutException) { } }
+    Report($"A  sequential, whole Common (0x37 B) x{count}", clock.ElapsedMilliseconds - t, count, okA);
+
+    // B: only the 16-byte name
+    t = clock.ElapsedMilliseconds;
+    var okB = 0;
+    for (var n = 1; n <= count; n++) { try { reader.Read(AxEdgeMap.UserProgram(n), nameSize); okB++; } catch (TimeoutException) { } }
+    Report($"B  sequential, name only (16 B) x{count}", clock.ElapsedMilliseconds - t, count, okB);
+
+    // C: pipelined – all name requests sent back to back, then collect
+    foreach (var batch in new[] { 4, count })
+    {
+        Drain();
+        t = clock.ElapsedMilliseconds;
+        var okC = 0;
+        for (var start = 1; start <= count; start += batch)
+        {
+            var end = Math.Min(count, start + batch - 1);
+            for (var n = start; n <= end; n++) send.SendSysEx(RolandSysEx.BuildRq1(AxEdgeMap.UserProgram(n), nameSize, reader.DeviceId));
+            var replies = Collect((end - start + 1) * AxEdgeMap.NameLength, 1500);
+            okC += replies.Select(r => r.Address).Distinct().Count();
+        }
+        Report($"C  pipelined names, {batch} requests in flight x{count}", clock.ElapsedMilliseconds - t, count, okC);
+    }
+
+    // D/E/F: one RQ1 spanning several blocks – does the unit answer with every block in the range?
+    void Span(string name, RolandAddress start, RolandAddress size, int expectBlocks)
+    {
+        Drain();
+        var t0 = clock.ElapsedMilliseconds;
+        send.SendSysEx(RolandSysEx.BuildRq1(start, size, reader.DeviceId));
+        var replies = Collect(int.MaxValue, 1500);
+        var took = replies.Count > 0 ? replies[^1].Ms - t0 : 0;
+        Console.WriteLine($"{name,-58} {took,6} ms  {replies.Count} DT1, {replies.Sum(r => r.Length)} B (expected {expectBlocks} blocks)");
+        foreach (var g in replies.GroupBy(r => r.Address.Value & ~0x7F).Take(30))
+            Console.WriteLine($"      {g.First().Address}  {g.Sum(r => r.Length)} B in {g.Count()} DT1");
+    }
+
+    var p1 = AxEdgeMap.UserProgram(1);
+    var tone = AxEdgeLayout.Program.Single(d => d.Name == "Program Tone 1");
+    var tone5 = AxEdgeLayout.Program.Single(d => d.Name == "Program Tone 5");
+    var vocoder = AxEdgeLayout.Program.Single(d => d.Name == "Program Vocoder");
+    Span("D  one RQ1: Tone 1..5 of P001", p1 + tone.Offset, RolandAddress.FromBytes(0, 0, 4, 0) + tone5.Size, 5);
+    Span("E  one RQ1: whole P001 (00 00 00 .. Vocoder)", p1, vocoder.Offset + vocoder.Size, AxEdgeLayout.Program.Count);
+    Span("F  one RQ1: names of P001 + P002 (spans two programs)", p1, RolandAddress.FromBytes(0, 1, 0, 0x10), 2);
+
+    // H: names of many programs pipelined in windows – does anything get lost when more is in flight?
+    foreach (var window in new[] { 8, 32, 64 })
+    {
+        Drain();
+        var total = Math.Min(160, AxEdgeMap.UserProgramCount);
+        t = clock.ElapsedMilliseconds;
+        var seen = new HashSet<int>();
+        for (var start = 1; start <= total; start += window)
+        {
+            var end = Math.Min(total, start + window - 1);
+            for (var n = start; n <= end; n++) send.SendSysEx(RolandSysEx.BuildRq1(AxEdgeMap.UserProgram(n), nameSize, reader.DeviceId));
+            foreach (var r in Collect((end - start + 1) * AxEdgeMap.NameLength, 1500)) seen.Add(r.Address.Value);
+        }
+        Report($"H  names P001-P{total:000}, windows of {window}", clock.ElapsedMilliseconds - t, total, seen.Count);
+    }
+
+    // I: the library summary (Common, Tone 1-5, Zone 1-4) of 20 programs, sequential vs pipelined
+    var summary = AxEdgeLayout.Program.Where(d => AxEdgeLayout.ProgramSummaryBlocks.Contains(d.Name)).ToList();
+    t = clock.ElapsedMilliseconds;
+    for (var n = 1; n <= count; n++) foreach (var d in summary) reader.Read(AxEdgeMap.UserProgram(n) + d.Offset, d.Size);
+    Report($"I  summary ({summary.Count} blocks) x{count} programs, sequential", clock.ElapsedMilliseconds - t, count * summary.Count, count * summary.Count);
+    Drain();
+    t = clock.ElapsedMilliseconds;
+    var summaryBytes = summary.Sum(d => d.Length);
+    var okI = 0;
+    for (var start = 1; start <= count; start += 4)
+    {
+        var end = Math.Min(count, start + 3);
+        for (var n = start; n <= end; n++)
+            foreach (var d in summary) send.SendSysEx(RolandSysEx.BuildRq1(AxEdgeMap.UserProgram(n) + d.Offset, d.Size, reader.DeviceId));
+        okI += Collect((end - start + 1) * summaryBytes, 1500).Count;
+    }
+    Report($"I  summary x{count} programs, pipelined 4 programs at a time", clock.ElapsedMilliseconds - t, count * summary.Count, okI);
+
+        // J: only the bytes the library list needs – name (16 B), each tone's bank/PC (3 B), each zone's on/off (1 B)
+    var tiny = new List<(RolandAddress Offset, int Size)> { (new RolandAddress(0), AxEdgeMap.NameLength) };
+    tiny.AddRange(AxEdgeLayout.Program.Where(d => d.Name.StartsWith("Program Tone ")).Select(d => (d.Offset, 3)));
+    tiny.AddRange(AxEdgeLayout.Program.Where(d => d.Name.StartsWith("Program Zone ") && d.Name != "Program Zone 5").Select(d => (d.Offset, 1)));
+    var tinyBytes = tiny.Sum(x => x.Size);
+    foreach (var programsAtOnce in new[] { 4, 8 })
+    {
+        Drain();
+        t = clock.ElapsedMilliseconds;
+        var okJ = 0;
+        var mismatch = 0;
+        for (var start = 1; start <= count; start += programsAtOnce)
+        {
+            var end = Math.Min(count, start + programsAtOnce - 1);
+            for (var n = start; n <= end; n++)
+                foreach (var (off, size) in tiny) send.SendSysEx(RolandSysEx.BuildRq1(AxEdgeMap.UserProgram(n) + off, new RolandAddress(size), reader.DeviceId));
+            var replies = Collect((end - start + 1) * tinyBytes, 1500);
+            okJ += replies.Count;
+            mismatch += replies.Count(r => tiny.All(x => x.Size != r.Length));
+        }
+        Report($"J  library bytes only ({tiny.Count} tiny RQ1) x{count}, {programsAtOnce} programs at once", clock.ElapsedMilliseconds - t, count * tiny.Count, okJ);
+        if (mismatch > 0) Console.WriteLine($"      {mismatch} replies had an unexpected length");
+    }
+
+        // baseline for E: the 25 blocks one by one, as the app reads a program today
+    t = clock.ElapsedMilliseconds;
+    reader.ReadBlocks(p1, AxEdgeLayout.Program);
+    Report("G  sequential, whole P001 block by block (25 RQ1)", clock.ElapsedMilliseconds - t, AxEdgeLayout.Program.Count, AxEdgeLayout.Program.Count);
 }

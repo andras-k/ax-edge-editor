@@ -34,7 +34,7 @@ dotnet run --project src/AxEdgeEditor.App -- --offline   # virtual unit only, ne
 - **Bluetooth** – turn on Bluetooth on the AX-Edge and click *Search again*. **Don't pair it manually in Windows**: the AX-Edge starts MIDI only on the connection on which it was paired, and after its own pairing Windows closes the idle connection within ~3 s ("MIDI Offline"). So when connecting, the editor removes the old pairing, connects, pairs **on that same connection** and subscribes to MIDI right away (its own BLE-MIDI over GATT, not the Windows MIDI driver). Ready in ~6 s; a whole program is read in ~2.3 s.
 - **Virtual AX-Edge** – offline, on top of the newest backup in `backups/` (or `AXEDGE_BACKUP`, or the first argument). Writes go to memory only; backup files are never changed.
 
-**Starting fast:** the library of the real unit is kept in `%LOCALAPPDATA%\AxEdgeEditor\library-cache.json`, so the editor starts at once and then refreshes it from the unit in the background (status bar): first every program's name (one request each, ~30 s over Bluetooth), then the user tones' names, then which tones the parts and the vocoder carrier play (10 of a program's 25 blocks). A program you open is always read whole and fresh. With no cache yet, the newest backup (next to the app, in the repository's `backups/` or in `Documents\AX Edge Editor\Backups`) is used; with none, the list fills in as the refresh goes.
+**Starting fast:** the library of the real unit is kept in `%LOCALAPPDATA%\AxEdgeEditor\library-cache.json`, so the editor starts at once and then refreshes it from the unit in the background (status bar): first every program's name (~12 s over Bluetooth), then the user tones' names (~6 s), then which tones the parts and the vocoder carrier play and which parts are on (only those bytes, ~45 s) – about a minute for the whole unit. The requests are pipelined: up to 32 are sent without waiting for each reply, which the AX-Edge handles without losing any (anything missing is read again). A program you open is always read whole and fresh. With no cache yet, the newest backup (next to the app, in the repository's `backups/` or in `Documents\AX Edge Editor\Backups`) is used; with none, the list fills in as the refresh goes.
 
 On startup a connected AX-Edge wins; the last choice (USB / Bluetooth / virtual) is remembered in `%APPDATA%\AxEdgeEditor\settings.json`, together with the UI language.
 
@@ -87,6 +87,8 @@ dotnet run --project tools/AxEdgeEditor.Probe -- preset-tones --file docs/preset
 ```
 
 `watch` keeps reading the edit buffer and the system area and prints every byte that changes, decoded with the editor's model – change something on the unit's panel and see where it lands (read-only).
+
+`speed` compares ways of reading (one request at a time, pipelined, partial and multi-block requests) and `library` times the app's first-load reads and spot-checks them against whole-block reads – both read-only.
 
 `--device <name>` / `--bt` chooses what to talk through. Bluetooth diagnostics: `scan`, `gatt`, `pair`, `unpair`, `pairconnect`, `ble`, `sniff`.
 

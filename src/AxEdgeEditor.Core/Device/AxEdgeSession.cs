@@ -104,6 +104,37 @@ public sealed class AxEdgeSession : IDisposable
         return tone;
     }
 
+    /// <summary>How many requests are sent at once by <see cref="ReadPipelined"/> (no losses seen with 64 on the unit).</summary>
+    public int PipelineWindow { get; set; } = 32;
+
+    /// <summary>
+    /// Many small reads, sent <see cref="PipelineWindow"/> at a time without waiting for each reply (see
+    /// <see cref="AxEdgeReader.ReadMany"/>). The MIDI line is held per window, so live edit can slip in between.
+    /// </summary>
+    /// <param name="progress">(requests done, total) after each window.</param>
+    public byte[][] ReadPipelined(IReadOnlyList<(RolandAddress Address, RolandAddress Size)> requests,
+        Action<int, int>? progress = null, CancellationToken ct = default)
+    {
+        var result = new byte[requests.Count][];
+        for (var start = 0; start < requests.Count; start += PipelineWindow)
+        {
+            ct.ThrowIfCancellationRequested();
+            var window = requests.Skip(start).Take(PipelineWindow).ToList();
+            byte[][] part;
+            lock (_gate) part = _reader.ReadMany(window);
+            part.CopyTo(result, start);
+            progress?.Invoke(start + window.Count, requests.Count);
+        }
+        return result;
+    }
+
+    /// <summary>Name and category of the given user tones, pipelined.</summary>
+    public List<ToneInfo> ReadToneInfos(IReadOnlyList<int> numbers, Action<int, int>? progress = null, CancellationToken ct = default)
+    {
+        var data = ReadPipelined(numbers.Select(n => (AxEdgeMap.UserTone(n), AxEdgeMap.ToneNameAndCategorySize)).ToList(), progress, ct);
+        return numbers.Select((n, i) => new ToneInfo(n, AxEdgeMap.DecodeName(data[i]), data[i][AxEdgeMap.NameLength])).ToList();
+    }
+
     public ToneInfo ReadToneInfo(int number)
     {
         lock (_gate)

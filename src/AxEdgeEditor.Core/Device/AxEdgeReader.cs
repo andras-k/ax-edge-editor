@@ -83,6 +83,53 @@ public sealed class AxEdgeReader : IDisposable
         return buffer;
     }
 
+    /// <summary>
+    /// Several reads at once: sends all RQ1 back to back, then collects the DT1 replies (the AX-Edge answers them in
+    /// order). Over Bluetooth this takes ~20 ms per small request instead of ~80 ms when waiting for each reply.
+    /// Anything that did not arrive is read again the normal way, so the result is always complete.
+    /// </summary>
+    public byte[][] ReadMany(IReadOnlyList<(RolandAddress Address, RolandAddress Size)> requests)
+    {
+        Drain();
+        foreach (var (address, size) in requests) _transport.SendSysEx(RolandSysEx.BuildRq1(address, size, DeviceId));
+
+        var buffers = requests.Select(r => new byte[r.Size.Value]).ToArray();
+        var filled = requests.Select(r => new bool[r.Size.Value]).ToArray();
+        var missing = requests.Sum(r => r.Size.Value);
+        var deadline = DateTime.UtcNow + Timeout;
+        while (missing > 0 && TryTake(deadline, out var msg))
+        {
+            if (RolandSysEx.GetRolandCommand(msg) != RolandSysEx.CommandDt1) continue;
+            if (!RolandSysEx.TryParseDt1(msg, out var dt1, out var error))
+            {
+                Warning?.Invoke($"Ignored DT1: {error}");
+                continue;
+            }
+            for (var r = 0; r < requests.Count; r++)
+            {
+                var offset = dt1!.Address.Value - requests[r].Address.Value;
+                if (offset < 0 || offset >= requests[r].Size.Value) continue;
+                for (var i = 0; i < dt1.Data.Length && offset + i < buffers[r].Length; i++)
+                {
+                    if (filled[r][offset + i]) continue;
+                    buffers[r][offset + i] = dt1.Data[i];
+                    filled[r][offset + i] = true;
+                    missing--;
+                }
+                break;
+            }
+            deadline = DateTime.UtcNow + Timeout; // more replies follow
+        }
+
+        for (var r = 0; r < requests.Count; r++)
+        {
+            if (filled[r].All(f => f)) continue;
+            Warning?.Invoke($"Pipelined read of {requests[r].Address} incomplete – reading it again");
+            buffers[r] = Read(requests[r].Address, requests[r].Size);
+        }
+        return buffers;
+    }
+
     /// <summary>Reads every block of a layout under <paramref name="baseAddress"/>, in order.</summary>
     public IReadOnlyList<ReadBlock> ReadBlocks(RolandAddress baseAddress, IEnumerable<BlockDef> layout) =>
         layout.Select(def => new ReadBlock(def, baseAddress + def.Offset, Read(baseAddress + def.Offset, def.Size))).ToList();

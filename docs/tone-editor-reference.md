@@ -212,7 +212,7 @@ Generováno z `ScriptZeTnPS.xml` + MIDI Implementation + `ZenCoreToneMap.json`. 
 | T1 VELOCITY SENS | barSlider | Pitch Env T1 Velocity Sens | Partial Pitch Env 1 +4 | -100 - +100 | 0x2BA | ano |
 | T4 VELOCITY SENS | barSlider | Pitch Env T4 Velocity Sens | Partial Pitch Env 1 +6 | -100 - +100 | 0x2BB | ano |
 | TIME KEYFOLLOW | barSlider | Pitch Env Time Keyfollow | Tone Partial 1 +74 | -100 - +100 | 0x0FE | ano |
-| VELOCITY CURVE | barSlider | Pitch Env Velocity Curve* | Partial Pitch Env 1 +44 | FIXED, 1 - 7 | 0x2CE | ano |
+| VELOCITY CURVE | barSlider | Pitch Env Velocity Curve | Partial Pitch Env 1 +44 | FIXED, 1 - 7 | 0x2CE | ano |
 | LFO TRIGGER SW | latchButton | PENV LFO Trigger Switch | Synth Partial 1 +24 | OFF, ON | 0x5E3 | ano |
 | T1/ATTACK | barSlider | Pitch Env Time1 | Partial Pitch Env 1 +8 | 0 - 1023 | 0x2BC | ano |
 | T2 | barSlider | Pitch Env Time2 | Partial Pitch Env 1 +12 | 0 - 1023 | 0x2BE | ano |
@@ -473,10 +473,10 @@ Poznámky ke kap. 5:
   v kap. 6). Zenology je nezobrazuje, proto je nešlo nastavit testovacím zápisem. V zenologických zvucích mají
   nejspíš vždy výchozí hodnotu.
 - Chorus Send partialu (a MFX Chorus Send) Zenology nemá, protože nemá chorus tónu; v AX-Edge existují.
-- `Pitch Env Velocity Curve*`: MIDI Implementation ho uvádí jako Filter Env +0x2C (a Filter Env má podle ní 0x2D B,
-  Pitch Env 0x2C B). Skutečná jednotka i Zenology ho mají v **Pitch Env +0x2C** – to je „nezdokumentovaný“ 45. bajt
-  z `docs/zenology-svz.md` (ve všech vzorcích 1 = křivka 1). V mapě se zatím jmenuje `UNDOCUMENTED +0x2C` s rozsahem
-  0–127; stačí ho přejmenovat a dát rozsah 0–7 (0 = FIXED). Ověřit jedním zápisem VELOCITY CURVE v PITCH ENV.
+- `Pitch Env Velocity Curve`: MIDI Implementation ho uvádí jako Filter Env +0x2C (a velikosti bloků má prohozené:
+  Pitch Env 0x2C, Filter Env 0x2D). Jednotka odpovídá 0x2D / 0x2C (ověřeno na hardwaru, viz `AxEdgeLayout`) a parametr
+  je v **Pitch Env +0x2C** – dřívější „nezdokumentovaný“ 45. bajt (ve všech vzorcích 1 = křivka 1). V mapě je od
+  2026-12-02 pojmenovaný a má rozsah 0–7 (0 = FIXED). Zbývá ho potvrdit jedním zápisem VELOCITY CURVE v PITCH ENV.
 
 ## 6. MFX (obrazovka FX → MFX)
 

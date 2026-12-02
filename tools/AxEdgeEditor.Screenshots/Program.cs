@@ -150,6 +150,55 @@ void ToneShots()
         eqCurve?.GetVisualAncestors().OfType<Avalonia.Controls.ScrollViewer>().FirstOrDefault()?.ScrollToEnd();
         ToneShot("42e-tone-visual-eq");
     }
+    // LFO 1 of partial 2: a sine fading in after a delay, then the STEP waveform with a few steps and curves
+    {
+        var lfo = AxEdgeEditor.Core.Model.LfoShape.Lfo1;
+        void ShowLfo(string name)
+        {
+            for (var i = 0; i < 5; i++) { Dispatcher.UIThread.RunJobs(); AvaloniaHeadlessPlatform.ForceRenderTimerTick(); }
+            var graph = editor.GetVisualDescendants().OfType<AxEdgeEditor.App.Controls.LfoGraphControl>()
+                .FirstOrDefault(c => c.IsEffectivelyVisible && c.Lfo == lfo);
+            var scroll = graph?.GetVisualAncestors().OfType<Avalonia.Controls.ScrollViewer>().FirstOrDefault();
+            if (graph is null || scroll?.Content is not Visual content) { Console.WriteLine("visual: LFO graph not found"); return; }
+            var top = graph.TranslatePoint(new Point(0, 0), content)?.Y ?? 0;
+            scroll.Offset = new Vector(0, Math.Max(0, top - 50));
+            ToneShot(name);
+        }
+        lfo.Waveform.Set(te.Tone, 0, 2);
+        lfo.TempoSync.Set(te.Tone, 0, 2);
+        lfo.Rate.Set(te.Tone, 620, 2);
+        lfo.FadeMode.Set(te.Tone, 0, 2);
+        var lfoGraph = editor.GetVisualDescendants().OfType<AxEdgeEditor.App.Controls.LfoGraphControl>().FirstOrDefault(c => c.IsEffectivelyVisible && c.Lfo == lfo);
+        if (lfoGraph is not null)
+        {
+            var w = lfoGraph.Bounds.Width - 28;
+            lfoGraph.DragTo(1, new Point(14 + w * AxEdgeEditor.Core.Model.LfoShape.SlotWidth * 0.5, 0));
+            lfoGraph.DragTo(2, new Point(14 + w * AxEdgeEditor.Core.Model.LfoShape.SlotWidth * 1.3, 0));
+        }
+        Console.WriteLine($"visual: LFO 1 delay {lfo.Delay.Get(te.Tone, 2)}, fade {lfo.FadeTime.Get(te.Tone, 2)}");
+        ShowLfo("42f-tone-visual-lfo");
+        lfo.Waveform.Set(te.Tone, 10, 2);
+        lfo.SetStepCount(te.Tone, 2, 8);
+        int[] values = [72, 36, -24, 0, 60, -60, 48, 12];
+        int[] curves = [1, 7, 33, 0, 34, 20, 9, 36];
+        for (var i = 0; i < values.Length; i++)
+        {
+            lfo.SetStepValue(te.Tone, 2, i, values[i]);
+            lfo.SetCurve(te.Tone, 2, i, curves[i]);
+        }
+        lfo.Rate.Set(te.Tone, 250, 2);
+        ShowLfo("42g-tone-visual-step-lfo");
+        // click the number of step 3: the curve picker opens
+        var steps = editor.GetVisualDescendants().OfType<AxEdgeEditor.App.Controls.StepLfoControl>().FirstOrDefault(c => c.IsEffectivelyVisible && c.Lfo == lfo);
+        if (steps?.TranslatePoint(new Point(14 + (steps.Bounds.Width - 28) / 16 * 2.5, steps.Bounds.Height - 10), editor) is { } at)
+        {
+            editor.MouseDown(at, Avalonia.Input.MouseButton.Left);
+            editor.MouseUp(at, Avalonia.Input.MouseButton.Left);
+            ToneShot("42h-tone-visual-step-curves");
+            editor.KeyPress(Avalonia.Input.Key.Escape, Avalonia.Input.RawInputModifiers.None, Avalonia.Input.PhysicalKey.Escape, null);
+        }
+        te.RevertCommand.Execute(null);
+    }
     te.IsVisual = false;
     ToneShot("42-tone-common");
     foreach (var (key, name) in new[] { ("OSC", "43-tone-osc"), ("FILTER", "44-tone-filter"), ("STEP LFO", "45-tone-step-lfo"),

@@ -13,12 +13,12 @@ public class ToneVisualTests
     }
 
     [Fact]
-    public void Visual_mode_shows_four_panels_of_the_selected_partial()
+    public void Visual_mode_shows_the_panels_of_the_selected_partial()
     {
         var vm = Editor();
         vm.IsVisual = true;
-        Assert.Equal(["OSC", "PITCH", "FILTER", "FILTER ENV", "AMP", "EQ"], vm.VisualPanels.Select(p => p.Title));
-        Assert.Equal([false, true, true, true, true, true], vm.VisualPanels.Select(p => p.HasGraph));
+        Assert.Equal(["OSC", "PITCH", "LFO 1", "LFO 2", "FILTER", "FILTER ENV", "AMP", "EQ"], vm.VisualPanels.Select(p => p.Title));
+        Assert.Equal([false, true, true, true, true, true, true, true], vm.VisualPanels.Select(p => p.HasGraph));
         Assert.All(vm.VisualPanels, p => Assert.Equal(1, p.Partial));
 
         vm.SelectPartialCommand.Execute(3);
@@ -76,5 +76,28 @@ public class ToneVisualTests
         filter.Values.Single(v => v.Label == "FILTER TYPE").SelectedIndex = 1; // VCF
         Assert.True(filter.Values.Single(v => v.Label == "HPF CUTOFF").IsApplicable);
         Assert.False(filter.Values.Single(v => v.Label == "TVF FILTER TYPE").IsApplicable);
+    }
+
+    [Fact]
+    public void Lfo_panel_shows_the_step_editor_only_for_the_step_waveform()
+    {
+        var vm = Editor();
+        vm.SelectPartialCommand.Execute(2);
+        var panel = vm.VisualPanels.Single(p => p.Title == "LFO 2");
+        Assert.Same(LfoShape.Lfo2, panel.Lfo);
+        Assert.Contains(panel.Values, v => v.Label == "WAVEFORM");
+        Assert.False(panel.IsStepLfo);
+        Assert.False(panel.Values.Single(v => v.Label == "STEP LENGTH").IsApplicable);
+        Assert.False(panel.Values.Single(v => v.Label == "RATE NOTE").IsApplicable);
+
+        panel.Values.Single(v => v.Label == "WAVEFORM").Raw = 10; // STEP
+
+        Assert.True(panel.IsStepLfo);
+        Assert.True(panel.Values.Single(v => v.Label == "STEP LENGTH").IsApplicable);
+        Assert.False(vm.VisualPanels.Single(p => p.Title == "LFO 1").IsStepLfo);
+
+        LfoShape.Lfo2.SetCurve(vm.Tone, 2, 4, 34);
+        Assert.True(vm.IsDirty);
+        Assert.Equal(34, ToneParameters.All.Single(p => p.Label == "LFO 2 STEP 5 CURVE").Get(vm.Tone, 2));
     }
 }

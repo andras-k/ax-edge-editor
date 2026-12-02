@@ -175,13 +175,15 @@ public sealed partial class ToneEditorViewModel : ViewModelBase, IDisposable
         ("PITCH", EnvelopeShape.Pitch, "#7FB2FF",
             [("PITCH", "COARSE TUNE"), ("PITCH", "FINE TUNE"), ("PITCH", "RANDOM DEPTH"), ("PITCH ENV", "DEPTH"),
              ("LFO", "LFO 1 PITCH DEPTH"), ("LFO", "LFO 2 PITCH DEPTH")]),
+        ("LFO 1", null, "#F78C6C", LfoParams(LfoShape.Lfo1)),
+        ("LFO 2", null, "#F78C6C", LfoParams(LfoShape.Lfo2)),
         ("FILTER", null, "#FFB86B",
             [("FILTER", "FILTER TYPE"), ("FILTER", "TVF FILTER TYPE"), ("FILTER", "VCF TYPE"), ("FILTER", "FILTER SLOPE"),
              ("FILTER", "CUTOFF"), ("FILTER", "RESONANCE"), ("FILTER", "CUTOFF KEYFOLLOW"), ("FILTER", "CUTOFF VEL SENS"),
              ("FILTER", "HPF CUTOFF")]),
         ("FILTER ENV", EnvelopeShape.Filter, "#FFB86B",
             [("FILTER ENV", "DEPTH"), ("FILTER ENV", "VELOCITY SENS"), ("FILTER ENV", "TIME KEYFOLLOW"),
-             ("LFO", "LFO 1 FILTER DEPTH"), ("LFO", "LFO 2 FITER DEPTH")]),
+             ("LFO", "LFO 1 FILTER DEPTH"), ("LFO", "LFO 2 FILTER DEPTH")]),
         ("AMP", EnvelopeShape.Amp, "#6BD38C",
             [("AMP", "LEVEL"), ("AMP", "PAN"), ("AMP", "VELOCITY SENS"), ("AMP ENV", "TIME KEYFOLLOW"),
              ("LFO", "LFO 1 AMP DEPTH"), ("LFO", "LFO 2 AMP DEPTH")]),
@@ -190,11 +192,21 @@ public sealed partial class ToneEditorViewModel : ViewModelBase, IDisposable
              ("EQ", "HIGH GAIN"), ("EQ", "HIGH FREQUENCY")]),
     ];
 
+    private static (string Section, string Label)[] LfoParams(LfoShape lfo) =>
+        new[] { lfo.Waveform, lfo.TempoSync, lfo.Rate, lfo.RateNote, lfo.Offset, lfo.KeyTrigger, lfo.Phase, lfo.Delay, lfo.FadeMode,
+            lfo.FadeTime, lfo.StepLength }.Select(p => (p.Section, p.Label)).ToArray();
+
+    /// <summary>The label inside a panel: "ENV DEPTH" for an envelope value in another panel, "RATE" in the LFO 1 panel.</summary>
+    private static string? PanelLabel(string title, string section, string label) =>
+        section.EndsWith(" ENV") && section != title ? "ENV " + label
+        : title.StartsWith("LFO ", StringComparison.Ordinal) && label.StartsWith(title + " ", StringComparison.Ordinal) ? label[(title.Length + 1)..]
+        : null;
+
     private void UpdateVisualPanels() =>
         VisualPanels = PanelDefs.Select(d => new VisualPanel(d.Title, d.Shape, new SolidColorBrush(Color.Parse(d.Color)), Tone,
             VisualPartial, d.Params.Select(x => new ToneValueViewModel(Param(x.Section, x.Label), Tone, VisualPartial, _catalog,
                 WaveFields.IsWave(Param(x.Section, x.Label)) ? PickWaveAsync : null,
-                label: x.Section.EndsWith(" ENV") && x.Section != d.Title ? "ENV " + x.Label : null)).ToList())).ToList();
+                label: PanelLabel(d.Title, x.Section, x.Label))).ToList())).ToList();
 
     private void RefreshVisual()
     {
@@ -394,7 +406,11 @@ public sealed partial class VisualPanel(string title, EnvelopeShape? shape, IBru
     public bool HasEnvelope => Shape is not null;
     public bool HasFilterCurve => Title == "FILTER";
     public bool HasEqCurve => Title == "EQ";
-    public bool HasGraph => HasEnvelope || HasFilterCurve || HasEqCurve;
+    public LfoShape? Lfo { get; } = title switch { "LFO 1" => LfoShape.Lfo1, "LFO 2" => LfoShape.Lfo2, _ => null };
+    public bool HasLfo => Lfo is not null;
+    /// <summary>The LFO plays its steps (waveform STEP): the step editor shows under its graph.</summary>
+    public bool IsStepLfo => Lfo?.IsStep(Tone, Partial) == true;
+    public bool HasGraph => HasEnvelope || HasFilterCurve || HasEqCurve || HasLfo;
     public PartialEqResponse Eq { get; } = new(tone, partial);
     public IBrush Accent { get; } = accent;
     public ToneData Tone { get; } = tone;
@@ -408,6 +424,7 @@ public sealed partial class VisualPanel(string title, EnvelopeShape? shape, IBru
     public void Refresh()
     {
         Version++;
+        OnPropertyChanged(nameof(IsStepLfo));
         foreach (var v in Values) v.Refresh();
     }
 }

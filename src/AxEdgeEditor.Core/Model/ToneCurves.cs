@@ -94,7 +94,8 @@ public sealed class FilterResponse(ToneData tone, int partial) : IEqResponse
 
 /// <summary>
 /// Which parameters mean something for a partial's current settings: e.g. WAVE L only for a PCM oscillator, VCF TYPE
-/// only for the VCF filter. The editor dims (Detail) or hides (Visual) the others; their values stay as they are.
+/// only for the VCF filter, the STEP values only for the STEP waveform. The editor dims (Detail) or hides (Visual) the
+/// others; their values stay as they are.
 /// </summary>
 public static class ToneRelevance
 {
@@ -126,6 +127,14 @@ public static class ToneRelevance
                     => vcf || FilterResponse.TvfType.Get(tone, partial) != 0,
                 _ => true,
             };
+        }
+        if (p.Section is "LFO" or "STEP LFO" && LfoShape.Of(p) is { } lfo)
+        {
+            if (p.Section == "STEP LFO") return lfo.IsStep(tone, partial);
+            if (p == lfo.RateNote) return lfo.IsSynced(tone, partial);
+            if (p == lfo.Rate) return !lfo.IsSynced(tone, partial);
+            // the start phase only matters when the key restarts the LFO, and not for the random waveforms
+            if (p == lfo.Phase) return lfo.KeyTrigger.Get(tone, partial) != 0 && lfo.Waveform.Get(tone, partial) is not (5 or 7 or 8);
         }
         return true;
     }

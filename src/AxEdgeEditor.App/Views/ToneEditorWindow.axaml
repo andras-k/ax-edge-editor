@@ -79,6 +79,10 @@
                                                                  Partial="{Binding Partial}" Stroke="{Binding Accent}" Version="{Binding Version}" Height="170" />
                                     <controls:EqCurveControl IsVisible="{Binding HasEqCurve}" Eq="{Binding Eq}" Stroke="{Binding Accent}"
                                                              Version="{Binding Version}" Height="170" />
+                                    <controls:LfoGraphControl IsVisible="{Binding HasLfo}" Lfo="{Binding Lfo}" Tone="{Binding Tone}"
+                                                              Partial="{Binding Partial}" Stroke="{Binding Accent}" Version="{Binding Version}" Height="140" />
+                                    <controls:StepLfoControl IsVisible="{Binding IsStepLfo}" Lfo="{Binding Lfo}" Tone="{Binding Tone}"
+                                                             Partial="{Binding Partial}" Stroke="{Binding Accent}" Version="{Binding Version}" Height="160" />
                                     <ItemsControl ItemsSource="{Binding Values}">
                                         <ItemsControl.Styles>
                                             <!-- hide the whole cell, so the grid closes up -->

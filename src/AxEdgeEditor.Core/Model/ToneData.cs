@@ -34,6 +34,23 @@ public sealed class ToneData
                 : throw new InvalidDataException($"Missing tone block {def.Name} at offset {def.Offset}.")));
     }
 
+    /// <summary>Independent copy (the blocks' <see cref="BlockData.Changed"/> subscribers are not copied).</summary>
+    public ToneData Clone() =>
+        new(AxEdgeLayout.Tone.Select(def => new BlockData(def, (byte[])_blocks[def.Name].Data.Clone())));
+
+    /// <summary>Copies every byte of <paramref name="source"/> into this tone (raises the blocks' change events).</summary>
+    public void CopyFrom(ToneData source)
+    {
+        foreach (var def in AxEdgeLayout.Tone) _blocks[def.Name].CopyFrom(source._blocks[def.Name].Data);
+    }
+
+    /// <summary>Address and bytes of one changed range, for a tone stored at <paramref name="baseAddress"/>.</summary>
+    public (RolandAddress Address, byte[] Data) Slice(RolandAddress baseAddress, ByteChange change)
+    {
+        var block = _blocks[change.Block];
+        return (baseAddress + block.Def.Offset + change.Offset, block.Data.AsSpan(change.Offset, change.Length).ToArray());
+    }
+
     public IEnumerable<(RolandAddress Address, byte[] Data)> ToMessages(RolandAddress baseAddress) =>
         AxEdgeLayout.Tone.Select(def => (baseAddress + def.Offset, (byte[])_blocks[def.Name].Data.Clone()));
 }

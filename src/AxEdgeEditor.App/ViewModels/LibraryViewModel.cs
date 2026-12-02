@@ -14,9 +14,9 @@ namespace AxEdgeEditor.App.ViewModels;
 public sealed partial class LibraryViewModel : ViewModelBase
 {
     public LibraryViewModel(Library library, Action<int> openProgram, Func<AxEdgeSession?> session,
-        Action<IReadOnlyDictionary<int, ProgramData>> programsWritten, StatusBarViewModel status)
+        Action<IReadOnlyDictionary<int, ProgramData>> programsWritten, StatusBarViewModel status, Action<int> editTone)
     {
-        Tones = new LibraryTonesViewModel(library, openProgram);
+        Tones = new LibraryTonesViewModel(library, openProgram, editTone);
         Programs = new LibraryProgramsViewModel(library, session, written =>
         {
             programsWritten(written);
@@ -73,13 +73,15 @@ public sealed partial class LibraryTonesViewModel : ViewModelBase
 {
     private readonly Library _library;
     private readonly Action<int> _openProgram;
+    private readonly Action<int> _editTone;
     private List<ToneRow> _allTones = [];
     private HashSet<int> _initTones = [];
 
-    public LibraryTonesViewModel(Library library, Action<int> openProgram)
+    public LibraryTonesViewModel(Library library, Action<int> openProgram, Action<int>? editTone = null)
     {
         _library = library;
         _openProgram = openProgram;
+        _editTone = editTone ?? (_ => { });
         Rebuild();
         SelectedFilter = Filters[0];
     }
@@ -159,4 +161,10 @@ public sealed partial class LibraryTonesViewModel : ViewModelBase
 
     [RelayCommand]
     private void OpenProgram(ToneUse use) => _openProgram(use.Number);
+
+    [RelayCommand]
+    private void EditTone()
+    {
+        if (SelectedTone is { } tone) _editTone(tone.Number);
+    }
 }

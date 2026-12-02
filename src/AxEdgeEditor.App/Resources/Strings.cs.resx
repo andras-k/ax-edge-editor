@@ -467,4 +467,16 @@
   <data name="AboutDevBuild" xml:space="preserve"><value>Vývojová verze</value></data>
   <data name="AboutDescription" xml:space="preserve"><value>Neoficiální editor pro keytar Roland AX-Edge: programy, efekty, knihovna a zálohy. Není spojen se společností Roland Corporation.</value></data>
   <data name="AboutGuide" xml:space="preserve"><value>Příručka</value></data>
+  <data name="TeTitle" xml:space="preserve"><value>Editor zvuku</value></data>
+  <data name="TeSectionAxEdge" xml:space="preserve"><value>JEN AX-EDGE</value></data>
+  <data name="TePartialN" xml:space="preserve"><value>PARTIAL {0}</value></data>
+  <data name="TeAudition" xml:space="preserve"><value>Přehrávat na AX-Edge</value></data>
+  <data name="TeAuditionTip" xml:space="preserve"><value>Úpravy hned uslyšíš na nástroji: part 1 aktuálního programu hraje tento zvuk. Nic se neukládá, dokud neuložíš; vypnutím (nebo zavřením okna) se part 1 vrátí.</value></data>
+  <data name="TeAuditionOn" xml:space="preserve"><value>Part 1 aktuálního programu teď hraje tento zvuk i s úpravami.</value></data>
+  <data name="TeNameTip" xml:space="preserve"><value>Jméno zvuku (16 znaků)</value></data>
+  <data name="TeUnsaved" xml:space="preserve"><value>{0} {1} má neuložené změny. Uložit je nejdřív do nástroje?</value></data>
+  <data name="TeEditTone" xml:space="preserve"><value>Upravit zvuk</value></data>
+  <data name="TeEditToneTip" xml:space="preserve"><value>Otevřít editor tohoto uživatelského zvuku</value></data>
+  <data name="TeNeedsUnit" xml:space="preserve"><value>Pro úpravy zvuků se připoj k AX-Edge (nebo otevři virtuální nástroj).</value></data>
+  <data name="StLoadingTone" xml:space="preserve"><value>Načítám zvuk {0}</value></data>
 </root>

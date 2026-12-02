@@ -6,6 +6,8 @@
     <TargetFramework Condition="!$([MSBuild]::IsOSPlatform('Windows'))">net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- the .exe icon (Windows); macOS gets its .icns in tools/macos/make-app.sh. Both drawn by tools/icon/make-icon.py -->
+    <ApplicationIcon Condition="$([MSBuild]::IsOSPlatform('Windows'))">Assets\app-icon.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>

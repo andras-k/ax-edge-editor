@@ -14,6 +14,17 @@ cp -R "$publish"/. "$app/Contents/MacOS/"
 # the Windows builds of the MIDI library and debug symbols are not needed
 rm -f "$app"/Contents/MacOS/Melanchall_DryWetMidi_Native*.dll "$app"/Contents/MacOS/*.pdb
 
+# Finder / Dock icon from the 1024 px drawing (tools/icon/make-icon.py)
+iconset="$(mktemp -d)/AppIcon.iconset"
+mkdir -p "$iconset"
+source_icon="$(dirname "$0")/../icon/app-icon-1024.png"
+for size in 16 32 128 256 512; do
+  sips -z $size $size "$source_icon" --out "$iconset/icon_${size}x${size}.png" >/dev/null
+  sips -z $((size * 2)) $((size * 2)) "$source_icon" --out "$iconset/icon_${size}x${size}@2x.png" >/dev/null
+done
+iconutil -c icns "$iconset" -o "$app/Contents/Resources/AppIcon.icns"
+rm -rf "$(dirname "$iconset")"
+
 cat > "$app/Contents/Info.plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -23,6 +34,11 @@ cat > "$app/Contents/Info.plist" <<EOF
   <key>CFBundleDisplayName</key><string>AX Edge Editor</string>
   <key>CFBundleIdentifier</key><string>io.github.andras-k.ax-edge-editor</string>
   <key>CFBundleExecutable</key><string>AxEdgeEditor.App</string>
+  <key>CFBundleIconFile</key><string>AppIcon</string>
+  <key>CFBundleDevelopmentRegion</key><string>en</string>
+  <key>CFBundleLocalizations</key><array><string>en</string><string>cs</string></array>
+  <key>LSApplicationCategoryType</key><string>public.app-category.music</string>
+  <key>NSHumanReadableCopyright</key><string>© 2026 Kryštof Andráš · MIT License</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleVersion</key><string>${version}</string>
   <key>CFBundleShortVersionString</key><string>${version}</string>

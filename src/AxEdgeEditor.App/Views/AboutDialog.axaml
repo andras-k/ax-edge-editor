@@ -1,0 +1,21 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:res="using:AxEdgeEditor.App.Resources"
+        x:Class="AxEdgeEditor.App.Views.AboutDialog"
+        Title="{x:Static res:Strings.MenuAbout}" Width="420" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <StackPanel Margin="28,26,28,22" Spacing="14">
+        <Image Source="/Assets/app-icon.png" Width="88" Height="88" HorizontalAlignment="Center" />
+        <StackPanel Spacing="4" HorizontalAlignment="Center">
+            <TextBlock Text="AX Edge Editor" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" />
+            <TextBlock x:Name="VersionText" Classes="muted" HorizontalAlignment="Center" />
+        </StackPanel>
+        <TextBlock Text="{x:Static res:Strings.AboutDescription}" TextWrapping="Wrap" TextAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" />
+        <TextBlock x:Name="CopyrightText" Classes="muted" FontSize="11" HorizontalAlignment="Center" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="8" Margin="0,4,0,0">
+            <Button x:Name="GuideButton" Classes="ghost" Content="{x:Static res:Strings.AboutGuide}" />
+            <Button x:Name="ProjectButton" Classes="ghost" Content="GitHub" />
+            <Button x:Name="CloseButton" Classes="primary" Content="{x:Static res:Strings.UpdateClose}" IsDefault="True" IsCancel="True" />
+        </StackPanel>
+    </StackPanel>
+</Window>

@@ -442,4 +442,20 @@
   <data name="ChgController" xml:space="preserve"><value>Controller: {0}</value></data>
   <data name="ChgOnOff" xml:space="preserve"><value>On / off</value></data>
   <data name="ChgType" xml:space="preserve"><value>Type</value></data>
+  <data name="MenuAbout" xml:space="preserve"><value>About AX Edge Editor</value></data>
+  <data name="MenuEdit" xml:space="preserve"><value>Edit</value></data>
+  <data name="MenuUndo" xml:space="preserve"><value>Undo</value></data>
+  <data name="MenuRedo" xml:space="preserve"><value>Redo</value></data>
+  <data name="MenuCompare" xml:space="preserve"><value>Compare A/B</value></data>
+  <data name="MenuView" xml:space="preserve"><value>View</value></data>
+  <data name="MenuWindow" xml:space="preserve"><value>Window</value></data>
+  <data name="MenuMinimize" xml:space="preserve"><value>Minimize</value></data>
+  <data name="MenuZoom" xml:space="preserve"><value>Zoom</value></data>
+  <data name="MenuHelp" xml:space="preserve"><value>Help</value></data>
+  <data name="MenuGuide" xml:space="preserve"><value>AX Edge Editor User Guide</value></data>
+  <data name="MenuReportProblem" xml:space="preserve"><value>Report a Problem</value></data>
+  <data name="AboutVersion" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="AboutDevBuild" xml:space="preserve"><value>Development build</value></data>
+  <data name="AboutDescription" xml:space="preserve"><value>An unofficial editor for the Roland AX-Edge keytar: programs, effects, the library and backups. Not affiliated with Roland Corporation.</value></data>
+  <data name="AboutGuide" xml:space="preserve"><value>User Guide</value></data>
 </root>

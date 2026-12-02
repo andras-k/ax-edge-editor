@@ -191,10 +191,10 @@ public sealed class VirtualAxEdge : IMidiTransport, IMidiNoteSource
                 var record = new byte[ListQueries.ToneRecordSize];
                 record[0] = data[0];
                 ListQueries.Nibbles(slot, 2).CopyTo(record, 1);
-                record[3] = (byte)Math.Max(0, tone.Category);
                 record[4] = (byte)tone.Tone.Msb;
                 record[5] = (byte)tone.Tone.Lsb;
                 record[6] = (byte)tone.Tone.Pc;
+                record[7] = (byte)Math.Max(0, tone.Category);
                 Ascii(tone.Name, 16).CopyTo(record, 8);
                 Reply(ListQueries.ToneNameReply, record);
             }

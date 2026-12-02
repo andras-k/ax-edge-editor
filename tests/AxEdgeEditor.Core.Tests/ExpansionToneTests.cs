@@ -61,10 +61,11 @@ public class ExpansionToneTests
     [Fact]
     public void Parses_a_tone_record()
     {
-        byte[] record = [2, 0, 1, 24, 93, 0, 5, 0, .. "Full Strings    "u8.ToArray()];
+        // as the unit sent it for EXZ009 tone 1 (slot 1 here)
+        byte[] record = [2, 0, 1, 0, 0x5D, 0x03, 0x00, 0x18, .. "Epic Strings    "u8.ToArray()];
         var tone = ListQueries.ParseTone(record)!.Value;
-        Assert.Equal((2, 1, 24, new ToneRef(93, 0, 5), "Full Strings"), (tone.Group, tone.Slot, tone.Category, tone.Tone, tone.Name));
-        record[3] = 0x7F;
+        Assert.Equal((2, 1, 24, new ToneRef(93, 3, 0), "Epic Strings"), (tone.Group, tone.Slot, tone.Category, tone.Tone, tone.Name));
+        record[7] = 0x7F;
         Assert.Null(ListQueries.ParseTone(record)!.Value.Category); // not a category: shown without one
         Assert.Null(ListQueries.ParseTone(new byte[ListQueries.ToneRecordSize]));
     }

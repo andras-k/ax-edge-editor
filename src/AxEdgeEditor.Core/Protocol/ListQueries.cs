@@ -88,13 +88,13 @@ public static class ListQueries
     }
 
     /// <summary>
-    /// One tone: group, slot, the byte Roland's app marks as the category (not confirmed – null when it can't be one),
-    /// Bank Select MSB/LSB and Program Change as plain bytes, 16-character name.
+    /// One tone: group, slot, Bank Select MSB/LSB and Program Change as plain bytes, the category (byte 7; null when it
+    /// can't be one), 16-character name. Checked on the unit: EXZ009 "Epic Strings" = 5D 03 00, category 24.
     /// </summary>
     public static (int Group, int Slot, int? Category, Model.ToneRef Tone, string Name)? ParseTone(byte[] data)
     {
         if (data.Length < ToneRecordSize || IsEndRecord(data)) return null;
-        int? category = data[3] < 50 ? data[3] : null;
+        int? category = data[7] < 50 ? data[7] : null;
         return (data[0], FromNibbles(data, 1, 2), category, new Model.ToneRef(data[4], data[5], data[6]), Ascii(data, 8, 16));
     }
 

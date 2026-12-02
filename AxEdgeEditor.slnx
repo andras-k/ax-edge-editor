@@ -5,6 +5,7 @@
     <Project Path="src/AxEdgeEditor.Midi/AxEdgeEditor.Midi.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/AxEdgeEditor.App.Tests/AxEdgeEditor.App.Tests.csproj" />
     <Project Path="tests/AxEdgeEditor.Core.Tests/AxEdgeEditor.Core.Tests.csproj" />
   </Folder>
   <Folder Name="/tools/">

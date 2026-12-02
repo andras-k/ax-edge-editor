@@ -60,14 +60,28 @@ public sealed partial class PartViewModel : ViewModelBase
 
     partial void OnSelectedToneGroupChanged(ToneGroup? value)
     {
+        _filteredToneOptions = null;
         OnPropertyChanged(nameof(FilteredToneOptions));
         OnPropertyChanged(nameof(SelectedTone));
     }
 
-    /// <summary>Tones of the chosen group; the current tone stays in the list so the picker never shows it empty.</summary>
-    public IReadOnlyList<ToneOption> FilteredToneOptions => SelectedToneGroup is not { Key: not "all" } group
-        ? ToneOptions
-        : ToneOptions.Where(o => o.Group == group.Key || o.Ref == Part.Tone).ToList();
+    private IReadOnlyList<ToneOption>? _filteredToneOptions;
+
+    /// <summary>
+    /// Tones of the chosen group; the current tone stays in the list so the picker never shows it empty.
+    /// The list is kept while it still holds the current tone: every edit refreshes all bindings, and a new list
+    /// instance would reset the tone ComboBox in the middle of its own selection, so the chosen tone did not take.
+    /// </summary>
+    public IReadOnlyList<ToneOption> FilteredToneOptions
+    {
+        get
+        {
+            if (SelectedToneGroup is not { Key: not "all" } group) return ToneOptions;
+            if (_filteredToneOptions is null || _filteredToneOptions.All(o => o.Ref != Part.Tone))
+                _filteredToneOptions = ToneOptions.Where(o => o.Group == group.Key || o.Ref == Part.Tone).ToList();
+            return _filteredToneOptions;
+        }
+    }
 
     private ToneGroup? GroupOfCurrentTone()
     {

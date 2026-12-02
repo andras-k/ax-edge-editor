@@ -479,4 +479,23 @@
   <data name="TeEditToneTip" xml:space="preserve"><value>Otevřít editor tohoto uživatelského zvuku</value></data>
   <data name="TeNeedsUnit" xml:space="preserve"><value>Pro úpravy zvuků se připoj k AX-Edge (nebo otevři virtuální nástroj).</value></data>
   <data name="StLoadingTone" xml:space="preserve"><value>Načítám zvuk {0}</value></data>
+  <data name="WbTitleL" xml:space="preserve"><value>Wave L – partial {0}</value></data>
+  <data name="WbTitleR" xml:space="preserve"><value>Wave R – partial {0}</value></data>
+  <data name="WbButtonTip" xml:space="preserve"><value>Vybrat wave: banky AX-Edge, podle kategorie, s hledáním</value></data>
+  <data name="WbBanks" xml:space="preserve"><value>BANKY WAVES</value></data>
+  <data name="WbCategoriesTip" xml:space="preserve"><value>AX-Edge posílá jen názvy; kategorie jsou podle nich odhadnuté</value></data>
+  <data name="WbInternal" xml:space="preserve"><value>Interní</value></data>
+  <data name="WbSearch" xml:space="preserve"><value>Hledat název nebo číslo wave…</value></data>
+  <data name="WbHint" xml:space="preserve"><value>Dvojklikem wave použiješ</value></data>
+  <data name="WbUse" xml:space="preserve"><value>Použít wave</value></data>
+  <data name="WbNow" xml:space="preserve"><value>Teď: {0}</value></data>
+  <data name="WbReload" xml:space="preserve"><value>Načíst znovu z AX-Edge</value></data>
+  <data name="WbReloadTip" xml:space="preserve"><value>Načte názvy waves z AX-Edge znovu (po instalaci expanze)</value></data>
+  <data name="WbReading" xml:space="preserve"><value>Načítám názvy waves z AX-Edge…</value></data>
+  <data name="WbReadingProgress" xml:space="preserve"><value>Načítám názvy waves z AX-Edge… {0}/{1}</value></data>
+  <data name="WbReadFailed" xml:space="preserve"><value>Načtení názvů waves selhalo: {0}</value></data>
+  <data name="WbNeedsUnit" xml:space="preserve"><value>Názvy waves se berou z AX-Edge. Stačí ho jednou připojit a editor si je zapamatuje.</value></data>
+  <data name="WbNoList" xml:space="preserve"><value>Názvy waves zatím chybí – použij „Načíst znovu z AX-Edge“.</value></data>
+  <data name="WbNoMatch" xml:space="preserve"><value>Žádná wave neodpovídá.</value></data>
+  <data name="StLoadingWaves" xml:space="preserve"><value>Načítám názvy waves</value></data>
 </root>

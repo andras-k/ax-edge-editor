@@ -6,7 +6,8 @@ namespace AxEdgeEditor.Core.Device;
 public sealed class WriteBlockedException(string message) : InvalidOperationException(message);
 
 /// <summary>
-/// Safety wrapper: lets through ONLY the Identity Request and Roland RQ1 (data request).
+/// Safety wrapper: lets through ONLY the Identity Request, Roland RQ1 (data request) and the unit's list queries
+/// (<see cref="ListQueries"/>: DT1 to a command address that only makes the unit send a list).
 /// Everything else — DT1 writes, Program Change, CCs, any other SysEx — is refused before it reaches the wire.
 /// </summary>
 public sealed class ReadOnlyTransport(IMidiTransport inner) : IMidiTransport
@@ -32,6 +33,8 @@ public sealed class ReadOnlyTransport(IMidiTransport inner) : IMidiTransport
         if (message.SequenceEqual(RolandSysEx.BuildIdentityRequest()) ||
             message.SequenceEqual(RolandSysEx.BuildIdentityRequest(RolandSysEx.DefaultDeviceId)))
             return true;
+
+        if (ListQueries.IsListQuery(message)) return true;
 
         // RQ1 has a fixed length: F0 41 dev m m m m 11 a a a a s s s s sum F7 = 18 bytes
         return message.Length == 18

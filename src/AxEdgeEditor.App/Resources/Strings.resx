@@ -479,4 +479,23 @@
   <data name="TeEditToneTip" xml:space="preserve"><value>Open the tone editor for this user tone</value></data>
   <data name="TeNeedsUnit" xml:space="preserve"><value>Connect to the AX-Edge (or open the virtual unit) to edit tones.</value></data>
   <data name="StLoadingTone" xml:space="preserve"><value>Loading tone {0}</value></data>
+  <data name="WbTitleL" xml:space="preserve"><value>Wave L – partial {0}</value></data>
+  <data name="WbTitleR" xml:space="preserve"><value>Wave R – partial {0}</value></data>
+  <data name="WbButtonTip" xml:space="preserve"><value>Choose the wave: banks of the AX-Edge, by category, with search</value></data>
+  <data name="WbBanks" xml:space="preserve"><value>WAVE BANKS</value></data>
+  <data name="WbCategoriesTip" xml:space="preserve"><value>The AX-Edge sends only names; the categories are guessed from them</value></data>
+  <data name="WbInternal" xml:space="preserve"><value>Internal</value></data>
+  <data name="WbSearch" xml:space="preserve"><value>Search wave name or number…</value></data>
+  <data name="WbHint" xml:space="preserve"><value>Double-click a wave to use it</value></data>
+  <data name="WbUse" xml:space="preserve"><value>Use wave</value></data>
+  <data name="WbNow" xml:space="preserve"><value>Now: {0}</value></data>
+  <data name="WbReload" xml:space="preserve"><value>Read again from the AX-Edge</value></data>
+  <data name="WbReloadTip" xml:space="preserve"><value>Reads the wave names from the AX-Edge again (after installing an expansion)</value></data>
+  <data name="WbReading" xml:space="preserve"><value>Reading wave names from the AX-Edge…</value></data>
+  <data name="WbReadingProgress" xml:space="preserve"><value>Reading wave names from the AX-Edge… {0}/{1}</value></data>
+  <data name="WbReadFailed" xml:space="preserve"><value>Reading the wave names failed: {0}</value></data>
+  <data name="WbNeedsUnit" xml:space="preserve"><value>The wave names come from the AX-Edge. Connect it once and the editor will remember them.</value></data>
+  <data name="WbNoList" xml:space="preserve"><value>No wave names yet – use "Read again from the AX-Edge".</value></data>
+  <data name="WbNoMatch" xml:space="preserve"><value>No wave matches.</value></data>
+  <data name="StLoadingWaves" xml:space="preserve"><value>Reading wave names</value></data>
 </root>

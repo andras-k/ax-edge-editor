@@ -34,6 +34,7 @@ void Pump(Task task, int seconds = 60)
 
 Environment.SetEnvironmentVariable("AXEDGE_NO_UPDATE_CHECK", "1"); // no network from the tool; the update UI is simulated below
 Environment.SetEnvironmentVariable("AXEDGE_CACHE", Path.Combine(Path.GetTempPath(), "axedge-screenshots-cache-" + Guid.NewGuid().ToString("N") + ".json"));
+Environment.SetEnvironmentVariable("AXEDGE_WAVES", Path.Combine(Path.GetTempPath(), "axedge-screenshots-waves-" + Guid.NewGuid().ToString("N") + ".json"));
 Environment.SetEnvironmentVariable("AXEDGE_LIBRARIES", Path.Combine(Path.GetTempPath(), "axedge-screenshots-libraries-" + Guid.NewGuid().ToString("N")));
 var lang = Environment.GetEnvironmentVariable("AXEDGE_LANG") is "cs" ? "cs" : "en";
 Localization.Apply(lang);
@@ -124,6 +125,29 @@ void ToneShots()
         te.SelectedSection = te.Sections.First(s => s.Key == key);
         ToneShot(name);
     }
+
+    // wave browser for WAVE L of partial 1 (names of the virtual unit's made-up sample list)
+    te.SelectedSection = te.Sections.First(s => s.Key == "OSC");
+    Pump(Task.Delay(300));
+    var waveCell = te.Rows.First(r => r.Parameter == WaveFields.Left).Cells[0];
+    te.ShowWaveBrowser = async b =>
+    {
+        var w = new WaveBrowserWindow(b) { Width = 1000, Height = 640 };
+        w.Show(editor);
+        for (var i = 0; i < 300 && (b.IsReading || b.Banks.Count == 0); i++) await Task.Delay(10);
+        ShotWindow(w, "43a-wave-browser");
+        b.SelectedBank = b.Banks.First(x => x.Label == "INT-B");
+        b.SelectedCategory = b.Categories.First(c => c.Category == AxEdgeEditor.Core.Model.WaveCategories.Piano);
+        b.SelectedWave = b.Waves.First();
+        ShotWindow(w, "43b-wave-browser-category");
+        var pick = b.Result;
+        w.Close();
+        return pick;
+    };
+    Pump(waveCell.PickWaveCommand.ExecuteAsync(null));
+    Console.WriteLine($"wave browser: P1 wave {WaveFields.Of(te.Tone, 1, false)}, R {WaveFields.Right.Get(te.Tone, 1)}, shown '{waveCell.WaveName}'");
+    ToneShot("43c-tone-wave-picked");
+    te.RevertCommand.Execute(null);
 
     // live edit: cutoff of partial 1 goes to Temporary Tone 1, the user tone stays as it was until Save
     var cutoff = AxEdgeEditor.Core.Model.ToneParameters.All.Single(p => p.Section == "FILTER" && p.Label == "CUTOFF");

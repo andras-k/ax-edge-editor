@@ -130,6 +130,33 @@ public sealed class AxEdgeReader : IDisposable
         return buffers;
     }
 
+    /// <summary>
+    /// Sends one of the unit's <see cref="ListQueries"/> and collects the DT1 records it answers with at
+    /// <paramref name="replyAddress"/>, until <paramref name="isLast"/> says so or the unit stays silent for
+    /// <see cref="Timeout"/>. An empty list means no answer.
+    /// </summary>
+    public List<byte[]> Query(byte[] query, RolandAddress replyAddress, Func<byte[], List<byte[]>, bool> isLast)
+    {
+        Drain();
+        _transport.SendSysEx(query);
+        var records = new List<byte[]>();
+        var deadline = DateTime.UtcNow + Timeout;
+        while (TryTake(deadline, out var msg))
+        {
+            if (RolandSysEx.GetRolandCommand(msg) != RolandSysEx.CommandDt1) continue;
+            if (!RolandSysEx.TryParseDt1(msg, out var dt1, out var error))
+            {
+                Warning?.Invoke($"Ignored DT1: {error}");
+                continue;
+            }
+            if (dt1!.Address != replyAddress) continue;
+            records.Add(dt1.Data);
+            if (isLast(dt1.Data, records)) break;
+            deadline = DateTime.UtcNow + Timeout; // more records follow
+        }
+        return records;
+    }
+
     /// <summary>Reads every block of a layout under <paramref name="baseAddress"/>, in order.</summary>
     public IReadOnlyList<ReadBlock> ReadBlocks(RolandAddress baseAddress, IEnumerable<BlockDef> layout) =>
         layout.Select(def => new ReadBlock(def, baseAddress + def.Offset, Read(baseAddress + def.Offset, def.Size))).ToList();

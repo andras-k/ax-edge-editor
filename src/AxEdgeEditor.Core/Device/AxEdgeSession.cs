@@ -176,6 +176,88 @@ public sealed class AxEdgeSession : IDisposable
         };
     }
 
+    /// <summary>Names of the installed expansions ("EXZ009:SymphStr|EXZ013:GrandPno"), to tell whether a cached
+    /// <see cref="WaveList"/> is still current. Works in read-only mode (list queries change nothing).</summary>
+    public string ReadExpansionSignature() => string.Join("|", ReadExpansions().Select(e => $"{e.Id}:{e.ShortName}"));
+
+    private List<(int Slot, string Id, string ShortName, string LongName)> ReadExpansions()
+    {
+        lock (_gate)
+        {
+            var count = _reader.Query(ListQueries.SlotCount(), ListQueries.SlotCountReply, (_, _) => true)
+                .Select(ListQueries.ParseSlotCount).FirstOrDefault();
+            if (count == 0) return [];
+            return _reader.Query(ListQueries.SlotNames(count), ListQueries.SlotNameReply,
+                    (d, all) => ListQueries.IsEndRecord(d) || all.Count >= count)
+                .Select(ListQueries.ParseSlot).OfType<(int, string, string, string)>().ToList();
+        }
+    }
+
+    /// <summary>
+    /// Every PCM wave the unit has – INT-A, INT-B, INT-C and the installed expansions – with names, the way Roland's
+    /// own editor app asks for them. About 2000 names; over Bluetooth this takes a little while.
+    /// </summary>
+    /// <param name="progress">(waves read, waves total).</param>
+    public WaveList ReadWaveList(Action<int, int>? progress = null, CancellationToken ct = default)
+    {
+        var expansions = ReadExpansions();
+        var sources = new List<(bool Expansion, int Slot, string Label, string Description, int FallbackType, int FallbackId)>
+        {
+            (false, 0, "INT-A", "", WaveBank.Internal, 10),
+            (false, 1, "INT-B", "", WaveBank.Internal, 8),
+            (false, 2, "INT-C", "", WaveBank.Internal, 11),
+        };
+        foreach (var e in expansions)
+            sources.Add((true, e.Slot, $"{e.Id}", $"{e.ShortName} – {e.LongName}".Trim(' ', '–'), WaveBank.Expansion,
+                int.TryParse(e.Id.AsSpan(3), out var n) ? 1000 + n : 1000));
+
+        // the unit answers a name request for the bank it was last asked to count, so count right before the names
+        // (and once up front, for the progress total)
+        int Count((bool Expansion, int Slot, string, string, int, int) source)
+        {
+            lock (_gate)
+                return _reader.Query(ListQueries.WaveCount(source.Expansion, source.Slot), ListQueries.WaveCountReply, (_, _) => true)
+                    .Select(ListQueries.ParseWaveCount).FirstOrDefault();
+        }
+        var counts = sources.Select(s => { ct.ThrowIfCancellationRequested(); return Count(s); }).ToList();
+
+        var total = counts.Sum();
+        var done = 0;
+        var banks = new List<WaveBank>();
+        for (var i = 0; i < sources.Count; i++)
+        {
+            var source = sources[i];
+            var count = counts[i];
+            if (count == 0) continue;
+            var waves = new Dictionary<int, (int GroupId, string Name)>();
+            // over Bluetooth a record can get lost now and then: ask again for the bank and fill the gaps
+            for (var attempt = 0; attempt < 3 && waves.Count < count; attempt++)
+            {
+                ct.ThrowIfCancellationRequested();
+                if (attempt > 0 || i > 0) Count(source);
+                var before = waves.Count;
+                List<byte[]> records;
+                lock (_gate)
+                    records = _reader.Query(ListQueries.WaveNames(source.Expansion, source.Slot, count), ListQueries.WaveNameReply,
+                        (d, all) =>
+                        {
+                            if (attempt == 0) progress?.Invoke(done + all.Count, total);
+                            return ListQueries.IsEndRecord(d) || all.Count >= count;
+                        });
+                foreach (var w in records.Select(ListQueries.ParseWave).OfType<(int Group, int Slot, int GroupId, int Index, string Name)>())
+                    waves.TryAdd(w.Index + 1, (w.GroupId, w.Name));
+                if (waves.Count < count)
+                    Diagnostics.Log.Warn("Session", $"wave list {source.Label}: {waves.Count} of {count} names (attempt {attempt + 1}, +{waves.Count - before})");
+            }
+            var groupId = waves.Count > 0 ? waves.Values.First().GroupId : source.FallbackId;
+            banks.Add(new WaveBank(source.FallbackType, groupId, source.Label, source.Description,
+                waves.OrderBy(w => w.Key).Select(w => new WaveEntry(w.Key, w.Value.Name)).ToList()));
+            done += count;
+            progress?.Invoke(done, total);
+        }
+        return new WaveList(banks, string.Join("|", expansions.Select(e => $"{e.Id}:{e.ShortName}")));
+    }
+
     public const int PresetToneCount = 1296;
 
     /// <summary>

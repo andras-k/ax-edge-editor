@@ -88,18 +88,23 @@ public sealed class AxEdgeSession : IDisposable
     private readonly Dictionary<int, ToneData> _toneCache = [];
 
     /// <summary>
-    /// All blocks of User Tone <paramref name="number"/>. The editor never writes tones, so a tone read once in this
-    /// session is served from memory afterwards (tones are 33 blocks – about 3 s each over Bluetooth).
+    /// All blocks of User Tone <paramref name="number"/>. Tones only change through this session
+    /// (<see cref="SaveToneVerified"/> updates the cache), so a tone read once is served from memory afterwards
+    /// (tones are 33 blocks – about 3 s each over Bluetooth). Returns a copy the caller may edit.
     /// </summary>
     public ToneData ReadTone(int number, Action<int, int>? progress = null)
     {
         lock (_toneCache)
-            if (_toneCache.TryGetValue(number, out var cached)) return cached;
+            if (_toneCache.TryGetValue(number, out var cached)) return cached.Clone();
         var blocks = ReadLayout(AxEdgeMap.UserTone(number), AxEdgeLayout.Tone, progress);
         var tone = new ToneData(blocks);
         lock (_toneCache) _toneCache[number] = tone;
-        return tone;
+        return tone.Clone();
     }
+
+    /// <summary>The tone part <paramref name="part"/> (1–5) of the Temporary Program currently plays, with any unsaved edits.</summary>
+    public ToneData ReadTemporaryTone(int part, Action<int, int>? progress = null) =>
+        new(ReadLayout(AxEdgeMap.TemporaryTone(part), AxEdgeLayout.Tone, progress));
 
     /// <summary>How many requests are sent at once by <see cref="ReadPipelined"/> (no losses seen with 64 on the unit).</summary>
     public int PipelineWindow { get; set; } = 32;
@@ -237,6 +242,37 @@ public sealed class AxEdgeSession : IDisposable
     {
         var (address, data) = program.Slice(AxEdgeMap.TemporaryProgram, change);
         Write(address, data);
+    }
+
+    /// <summary>Live edit of a tone: sends the changed bytes to the Temporary Tone of <paramref name="part"/> (audible, not stored).</summary>
+    public void WriteTemporaryTone(int part, ToneData tone, ByteChange change)
+    {
+        var (address, data) = tone.Slice(AxEdgeMap.TemporaryTone(part), change);
+        Write(address, data);
+    }
+
+    /// <summary>
+    /// Stores a tone into User Tone <paramref name="number"/> and reads it back; throws <see cref="IOException"/> when a
+    /// block differs. The caller is responsible for backing up the slot first.
+    /// </summary>
+    /// <param name="progress">(done, total) over writing and reading back all blocks.</param>
+    public void SaveToneVerified(int number, ToneData tone, Action<int, int>? progress = null)
+    {
+        var count = AxEdgeLayout.Tone.Count;
+        var written = 0;
+        foreach (var (address, data) in tone.ToMessages(AxEdgeMap.UserTone(number)))
+        {
+            Write(address, data);
+            progress?.Invoke(++written, count * 2);
+        }
+        lock (_toneCache) _toneCache.Remove(number);
+        var check = ReadTone(number, (done, _) => progress?.Invoke(count + done, count * 2));
+        foreach (var block in tone.Blocks)
+            if (!block.Data.AsSpan().SequenceEqual(check.Block(block.Def.Name).Data))
+            {
+                lock (_toneCache) _toneCache.Remove(number);
+                throw new IOException($"T{number:000}: verification after writing failed in block {block.Def.Name}");
+            }
     }
 
     /// <summary>Writes only the 16-byte name of User Program <paramref name="number"/> (Program Common 00 00–00 0F).</summary>

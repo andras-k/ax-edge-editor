@@ -169,6 +169,9 @@ public sealed partial class ToneEditorViewModel : ViewModelBase, IDisposable
 
     private static readonly (string Title, EnvelopeShape? Shape, string Color, (string Section, string Label)[] Params)[] PanelDefs =
     [
+        ("OSC", null, "#C792EA",
+            [("OSC", "OSC TYPE"), ("OSC", "GAIN"), ("OSC", "WAVE L"), ("OSC", "WAVE R"), ("OSC", "VA WAVEFORM"), ("OSC", "VA INVERT SW"),
+             ("OSC", "PULSE WIDTH"), ("OSC", "PWM DEPTH"), ("OSC", "PCM SYNC WAVE NAME"), ("OSC", "SUPER SAW DETUNE"), ("OSC", "FAT")]),
         ("PITCH", EnvelopeShape.Pitch, "#7FB2FF",
             [("PITCH", "COARSE TUNE"), ("PITCH", "FINE TUNE"), ("PITCH", "RANDOM DEPTH"), ("PITCH ENV", "DEPTH"),
              ("LFO", "LFO 1 PITCH DEPTH"), ("LFO", "LFO 2 PITCH DEPTH")]),
@@ -182,11 +185,15 @@ public sealed partial class ToneEditorViewModel : ViewModelBase, IDisposable
         ("AMP", EnvelopeShape.Amp, "#6BD38C",
             [("AMP", "LEVEL"), ("AMP", "PAN"), ("AMP", "VELOCITY SENS"), ("AMP ENV", "TIME KEYFOLLOW"),
              ("LFO", "LFO 1 AMP DEPTH"), ("LFO", "LFO 2 AMP DEPTH")]),
+        ("EQ", null, "#5FD3D3",
+            [("EQ", "SW"), ("EQ", "MID Q"), ("EQ", "LOW GAIN"), ("EQ", "LOW FREQUENCY"), ("EQ", "MID GAIN"), ("EQ", "MID FREQUENCY"),
+             ("EQ", "HIGH GAIN"), ("EQ", "HIGH FREQUENCY")]),
     ];
 
     private void UpdateVisualPanels() =>
         VisualPanels = PanelDefs.Select(d => new VisualPanel(d.Title, d.Shape, new SolidColorBrush(Color.Parse(d.Color)), Tone,
             VisualPartial, d.Params.Select(x => new ToneValueViewModel(Param(x.Section, x.Label), Tone, VisualPartial, _catalog,
+                WaveFields.IsWave(Param(x.Section, x.Label)) ? PickWaveAsync : null,
                 label: x.Section.EndsWith(" ENV") && x.Section != d.Title ? "ENV " + x.Label : null)).ToList())).ToList();
 
     private void RefreshVisual()
@@ -268,8 +275,8 @@ public sealed partial class ToneEditorViewModel : ViewModelBase, IDisposable
         Avalonia.Threading.Dispatcher.UIThread.Post(() =>
         {
             _refreshQueued = false;
-            foreach (var rows in _rows.Values)
-                foreach (var row in rows.Where(r => WaveFields.IsWave(r.Parameter))) row.Refresh();
+            // one value can change what others mean (OSC TYPE, FILTER TYPE): refresh the visible section
+            if (IsDetail) foreach (var row in Rows) row.Refresh();
             OnPropertyChanged(nameof(PartialHeaders));
             if (IsVisual) RefreshVisual();
             OnPropertyChanged(nameof(Name));
@@ -384,7 +391,11 @@ public sealed partial class VisualPanel(string title, EnvelopeShape? shape, IBru
 {
     public string Title { get; } = title;
     public EnvelopeShape? Shape { get; } = shape;
-    public bool HasGraph => Shape is not null;
+    public bool HasEnvelope => Shape is not null;
+    public bool HasFilterCurve => Title == "FILTER";
+    public bool HasEqCurve => Title == "EQ";
+    public bool HasGraph => HasEnvelope || HasFilterCurve || HasEqCurve;
+    public PartialEqResponse Eq { get; } = new(tone, partial);
     public IBrush Accent { get; } = accent;
     public ToneData Tone { get; } = tone;
     public int Partial { get; } = partial;
@@ -489,6 +500,10 @@ public sealed partial class ToneValueViewModel(ToneParameter parameter, ToneData
     }
 
     public string Label => label ?? parameter.Label;
+
+    /// <summary>The parameter means something for the partial's current settings (see <see cref="ToneRelevance"/>).</summary>
+    public bool IsApplicable => ToneRelevance.Applies(parameter, tone, partial);
+    public double Opacity => IsApplicable ? 1 : 0.35;
 
     public string Tip => IsWave ? $"{parameter.Label} · {Raw} · {Strings.WbButtonTip}" : $"{parameter.Label} · {parameter.Format(parameter.Min, catalog)} … {parameter.Format(parameter.Max, catalog)}";
 

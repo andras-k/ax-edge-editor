@@ -524,4 +524,17 @@
   <data name="BkTabTones" xml:space="preserve"><value>Zvuky ({0})</value></data>
   <data name="BkConfirmRestoreTone" xml:space="preserve"><value>{0} {1} ze zálohy přepíše uživatelský zvuk {2} ({3}) v nástroji. Každý program, který {2} používá, bude znít jinak. Zvuk se nejdřív zazálohuje.</value></data>
   <data name="BkToneMissing" xml:space="preserve"><value>Záloha neobsahuje soubor pro {0}.</value></data>
+  <data name="TeUndone" xml:space="preserve"><value>Vráceno zpět.</value></data>
+  <data name="TeRedone" xml:space="preserve"><value>Znovu provedeno.</value></data>
+  <data name="TePartialCopyTitle" xml:space="preserve"><value>Partial</value></data>
+  <data name="TePartialTo" xml:space="preserve"><value>do / s</value></data>
+  <data name="TePartialCopy" xml:space="preserve"><value>Kopírovat</value></data>
+  <data name="TePartialCopyTip" xml:space="preserve"><value>Všechna nastavení prvního partialu nahradí druhý (jeho vypínač zůstane). Zpět to vrátí.</value></data>
+  <data name="TePartialSwap" xml:space="preserve"><value>Prohodit</value></data>
+  <data name="TePartialSwapTip" xml:space="preserve"><value>Oba partialy si vymění místo, i s vypínači. Zpět to vrátí.</value></data>
+  <data name="TePartialCopied" xml:space="preserve"><value>Partial {0} zkopírován do partialu {1}.</value></data>
+  <data name="TePartialsSwapped" xml:space="preserve"><value>Partialy {0} a {1} prohozeny.</value></data>
+  <data name="TeTools" xml:space="preserve"><value>Nástroje…</value></data>
+  <data name="TeToolsTip" xml:space="preserve"><value>Import tónu ze ZENOLOGY, kopírování a prohození partialů</value></data>
+  <data name="TePartialsCaption" xml:space="preserve"><value>KOPÍROVAT / PROHODIT PARTIALY</value></data>
 </root>

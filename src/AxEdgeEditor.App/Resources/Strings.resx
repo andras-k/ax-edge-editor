@@ -524,4 +524,17 @@
   <data name="BkTabTones" xml:space="preserve"><value>Tones ({0})</value></data>
   <data name="BkConfirmRestoreTone" xml:space="preserve"><value>{0} {1} from the backup will overwrite user tone {2} ({3}) on the unit. Every program that uses {2} will sound different. The tone is backed up first.</value></data>
   <data name="BkToneMissing" xml:space="preserve"><value>The backup has no file for {0}.</value></data>
+  <data name="TeUndone" xml:space="preserve"><value>Undone.</value></data>
+  <data name="TeRedone" xml:space="preserve"><value>Redone.</value></data>
+  <data name="TePartialCopyTitle" xml:space="preserve"><value>Partial</value></data>
+  <data name="TePartialTo" xml:space="preserve"><value>to / with</value></data>
+  <data name="TePartialCopy" xml:space="preserve"><value>Copy</value></data>
+  <data name="TePartialCopyTip" xml:space="preserve"><value>Every setting of the first partial replaces the second one (its on/off switch stays). Undo takes it back.</value></data>
+  <data name="TePartialSwap" xml:space="preserve"><value>Swap</value></data>
+  <data name="TePartialSwapTip" xml:space="preserve"><value>The two partials change places, their switches too. Undo takes it back.</value></data>
+  <data name="TePartialCopied" xml:space="preserve"><value>Partial {0} copied to partial {1}.</value></data>
+  <data name="TePartialsSwapped" xml:space="preserve"><value>Partials {0} and {1} swapped.</value></data>
+  <data name="TeTools" xml:space="preserve"><value>Tools…</value></data>
+  <data name="TeToolsTip" xml:space="preserve"><value>Import a tone from ZENOLOGY, copy or swap partials</value></data>
+  <data name="TePartialsCaption" xml:space="preserve"><value>COPY / SWAP PARTIALS</value></data>
 </root>

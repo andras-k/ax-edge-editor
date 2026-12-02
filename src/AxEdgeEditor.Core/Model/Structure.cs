@@ -1,3 +1,5 @@
+using AxEdgeEditor.Core.Protocol;
+
 namespace AxEdgeEditor.Core.Model;
 
 /// <summary>
@@ -143,4 +145,52 @@ public static class ToneRouting
 
     /// <summary>A partial's own sends only count on the DRY path; through the MFX the MFX's sends do.</summary>
     public static bool SendsCount(ToneData tone, int partial) => !ToMfx(tone, partial);
+}
+
+/// <summary>
+/// Copying and swapping whole partials, like Zenology's partial COPY / EXCHANGE: every block of the partial (OSC,
+/// filter, amp, envelopes, LFOs, EQ, AX-Edge settings) plus its key and velocity ranges in Tone PMT.
+/// </summary>
+public static class TonePartials
+{
+    private static readonly string[] BlockNames = AxEdgeLayout.Tone
+        .Where(d => d.Name.EndsWith(" 1", StringComparison.Ordinal))
+        .Select(d => d.Name[..^2])
+        .ToArray();
+
+    // KEY/VEL RANGE and FADE (strided per partial in Tone PMT)
+    private static readonly ToneParameter[] PmtValues = ToneParameters.All.Where(p => p.Stride > 0).ToArray();
+
+    /// <summary>The partial's switch (PARTIAL n SW) is left alone: a copy into a switched-off partial stays silent.</summary>
+    public static void Copy(ToneData tone, int from, int to)
+    {
+        if (from == to) return;
+        foreach (var name in BlockNames)
+            tone.Block($"{name} {to}").CopyFrom(tone.Block($"{name} {from}").Data);
+        foreach (var p in PmtValues) p.Set(tone, p.Get(tone, from), to);
+    }
+
+    /// <summary>Exchanges two partials, their switches included, so the tone sounds the same with the partials renumbered
+    /// (unless a STRUCTURE pair changes who modulates whom).</summary>
+    public static void Swap(ToneData tone, int a, int b)
+    {
+        if (a == b) return;
+        foreach (var name in BlockNames)
+        {
+            var first = (byte[])tone.Block($"{name} {a}").Data.Clone();
+            tone.Block($"{name} {a}").CopyFrom(tone.Block($"{name} {b}").Data);
+            tone.Block($"{name} {b}").CopyFrom(first);
+        }
+        foreach (var p in PmtValues)
+        {
+            var va = p.Get(tone, a);
+            p.Set(tone, p.Get(tone, b), a);
+            p.Set(tone, va, b);
+        }
+        var sa = ToneStructure.Switches[a - 1];
+        var sb = ToneStructure.Switches[b - 1];
+        var on = sa.Get(tone);
+        sa.Set(tone, sb.Get(tone));
+        sb.Set(tone, on);
+    }
 }

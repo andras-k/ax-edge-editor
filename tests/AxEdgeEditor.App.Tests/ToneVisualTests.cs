@@ -188,4 +188,37 @@ public class ToneVisualTests
         Assert.True(vm.IsStructure);
         Assert.Equal(4, vm.VisualPartial);
     }
+
+    [Fact]
+    public void Undo_redo_and_partial_copy_in_the_tone_editor()
+    {
+        var vm = Editor();
+        var cutoff = ToneParameters.All.Single(p => p.Section == "FILTER" && p.Label == "CUTOFF");
+        Assert.False(vm.CanUndo);
+
+        cutoff.Set(vm.Tone, 700, 1);
+        Assert.True(vm.CanUndo);
+        vm.VisualPartial = 1;
+        vm.PreparePartialTools();
+        Assert.Equal((1, 2), (vm.PartialSource, vm.PartialTarget));
+        vm.PartialTarget = 4;
+        Thread.Sleep(EditHistory.SameAction + TimeSpan.FromMilliseconds(30)); // a separate action
+        vm.CopyPartialCommand.Execute(null);
+        Assert.Equal(700, cutoff.Get(vm.Tone, 4));
+        Assert.Contains("4", vm.Status);
+
+        vm.UndoCommand.Execute(null);
+        Assert.Equal(0, cutoff.Get(vm.Tone, 4));
+        Assert.Equal(700, cutoff.Get(vm.Tone, 1));
+        Assert.True(vm.CanRedo);
+        vm.RedoCommand.Execute(null);
+        Assert.Equal(700, cutoff.Get(vm.Tone, 4));
+
+        vm.PartialTarget = 1;
+        Assert.False(vm.CanCopyPartial);
+
+        vm.RevertCommand.Execute(null);
+        Assert.False(vm.IsDirty);
+        Assert.False(vm.CanUndo); // revert starts afresh
+    }
 }

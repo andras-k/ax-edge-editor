@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Data.Converters;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -44,6 +45,15 @@ public partial class ToneEditorWindow : Window
         DataContext = vm;
         vm.ShowWaveBrowser = browser => new WaveBrowserWindow(browser).ShowDialog<WavePick?>(this);
         vm.PickZenologyFile = PickZenologyFileAsync;
+        if (ToolsButton.Flyout is FlyoutBase tools) tools.Opened += (_, _) => vm.PreparePartialTools();
+        // ⌘Z / Ctrl+Z undo the tone edits (a text field being typed in handles the keys itself first)
+        var mac = System.OperatingSystem.IsMacOS();
+        var command = mac ? KeyModifiers.Meta : KeyModifiers.Control;
+        KeyBindings.Add(new KeyBinding { Gesture = new KeyGesture(Key.Z, command), Command = vm.UndoCommand });
+        KeyBindings.Add(new KeyBinding { Gesture = new KeyGesture(Key.Z, command | KeyModifiers.Shift), Command = vm.RedoCommand });
+        if (!mac) KeyBindings.Add(new KeyBinding { Gesture = new KeyGesture(Key.Y, command), Command = vm.RedoCommand });
+        ToolTip.SetTip(UndoButton, Localization.Format(Strings.UndoTip, mac ? "⌘Z" : "Ctrl+Z"));
+        ToolTip.SetTip(RedoButton, Localization.Format(Strings.RedoTip, mac ? "⇧⌘Z" : "Ctrl+Y"));
         vm.ShowZenologyPicker = picker => new ZenologyPickerWindow(picker).ShowDialog<ZenologyToneRow?>(this);
     }
 

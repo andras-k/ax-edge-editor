@@ -1,0 +1,51 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AxEdgeEditor.App.ViewModels"
+        xmlns:res="using:AxEdgeEditor.App.Resources"
+        x:Class="AxEdgeEditor.App.Views.ZenologyPickerWindow"
+        x:DataType="vm:ZenologyPickerViewModel"
+        Title="{Binding Title}" Width="720" Height="600" MinWidth="520" MinHeight="380"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+
+    <!-- The tones of a ZENOLOGY bank or export: search on top, the list, OK / Cancel below. -->
+    <DockPanel Margin="18,16">
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="*,260" Margin="0,0,0,14">
+            <TextBlock Classes="h2" Text="{Binding FileName}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+            <TextBox Grid.Column="1" x:Name="SearchBox" Text="{Binding Search}" PlaceholderText="{x:Static res:Strings.ZpSearch}" />
+        </Grid>
+
+        <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto" Margin="0,14,0,0">
+            <StackPanel VerticalAlignment="Center" Spacing="2">
+                <TextBlock Classes="muted" Text="{Binding Hint}" TextWrapping="Wrap" />
+                <TextBlock Text="{Binding Status}" Foreground="{StaticResource WarnTextBrush}" TextWrapping="Wrap" IsVisible="{Binding Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" Margin="12,0,0,0">
+                <Button x:Name="CancelButton" Classes="ghost" Content="{x:Static res:Strings.Cancel}" IsCancel="True" />
+                <Button x:Name="OkButton" Classes="primary" Content="{x:Static res:Strings.ZpUse}" IsDefault="True" IsEnabled="{Binding CanAccept}" />
+            </StackPanel>
+        </Grid>
+
+        <Border Classes="panel" Padding="0">
+            <DockPanel>
+                <Border DockPanel.Dock="Top" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" Padding="14,12,14,8">
+                    <Grid ColumnDefinitions="60,*,200">
+                        <TextBlock Classes="caption" Text="#" />
+                        <TextBlock Grid.Column="1" Classes="caption" Text="{x:Static res:Strings.LibName}" />
+                        <TextBlock Grid.Column="2" Classes="caption" Text="{x:Static res:Strings.LbCategory}" />
+                    </Grid>
+                </Border>
+                <ListBox x:Name="ToneList" ItemsSource="{Binding Tones}" SelectedItem="{Binding SelectedTone}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ZenologyToneRow">
+                            <Grid ColumnDefinitions="60,*,200" Margin="14,5" Opacity="{Binding Opacity}">
+                                <TextBlock Classes="mono" Foreground="{StaticResource FaintBrush}" Text="{Binding NumberLabel}" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" Text="{Binding Name}" FontWeight="Medium" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="2" Text="{Binding Category}" Classes="muted" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+    </DockPanel>
+</Window>

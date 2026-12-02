@@ -2,6 +2,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\AxEdgeEditor.App\AxEdgeEditor.App.csproj" />
+    <!-- synthetic Zenology bank for the import shots (never the owner's sounds) -->
+    <Compile Include="..\..\tests\AxEdgeEditor.Core.Tests\ZenologyFiles.cs" Link="ZenologyFiles.cs" />
   </ItemGroup>
 
   <ItemGroup>

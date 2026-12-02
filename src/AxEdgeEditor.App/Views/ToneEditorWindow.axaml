@@ -37,7 +37,11 @@
 
                 <ToggleSwitch Grid.Column="3" IsChecked="{Binding IsAuditioning}" IsEnabled="{Binding CanAudition}" VerticalAlignment="Center" Margin="0,0,16,0"
                               OnContent="{x:Static res:Strings.TeAudition}" OffContent="{x:Static res:Strings.TeAudition}" ToolTip.Tip="{x:Static res:Strings.TeAuditionTip}" />
-                <Button Grid.Column="4" Classes="ghost" Content="{x:Static res:Strings.Revert}" Command="{Binding RevertCommand}" IsEnabled="{Binding IsDirty}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="8" Margin="0,0,8,0" VerticalAlignment="Center">
+                    <Button Classes="ghost" Content="{x:Static res:Strings.TeImportZenology}" Command="{Binding ImportZenologyCommand}"
+                            ToolTip.Tip="{x:Static res:Strings.TeImportZenologyTip}" />
+                    <Button Classes="ghost" Content="{x:Static res:Strings.Revert}" Command="{Binding RevertCommand}" IsEnabled="{Binding IsDirty}" />
+                </StackPanel>
                 <Button Grid.Column="5" Classes="primary" Content="{x:Static res:Strings.Save}" Command="{Binding SaveCommand}" IsEnabled="{Binding IsDirty}" VerticalAlignment="Center" />
             </Grid>
         </Border>

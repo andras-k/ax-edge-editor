@@ -286,6 +286,36 @@ void ToneShots()
     ToneShot("43c-tone-wave-picked");
     te.RevertCommand.Execute(null);
 
+    // import from ZENOLOGY: a made-up bank built from this tone under other names and categories
+    {
+        var zen = AxEdgeEditor.Core.Tests.ZenologyFiles.Bank([.. new[] { ("Glass Pad", "Synth Pad/Strings"), ("Warm Strings", "Ensemble Strings"),
+            ("Saw Lead", "Synth Lead"), ("Sub Bass", "Synth Bass"), ("INITIAL TONE", "No assign"), ("Bell Keys", "Bell") }.Select(x =>
+        {
+            var r = AxEdgeEditor.Core.Tests.ZenologyFiles.Named(AxEdgeEditor.Core.Files.ZenologyToneCodec.Encode(te.Tone), x.Item1);
+            var category = Enumerable.Range(0, 50).FirstOrDefault(c => AxEdgeEditor.Core.Model.ToneCategories.Name(c) == x.Item2);
+            AxEdgeEditor.Core.Tests.ZenologyFiles.Set(r, "Tone Common", "Category", category);
+            return r;
+        })]);
+        var zenPath = Path.Combine(Path.GetTempPath(), "My sounds.bin");
+        File.WriteAllBytes(zenPath, zen);
+        te.ShowZenologyPicker = async picker =>
+        {
+            var w = new ZenologyPickerWindow(picker) { Width = 720, Height = 520 };
+            w.Show(editor);
+            picker.SelectedTone = picker.Tones.First(t => t.Name == "Saw Lead");
+            ShotWindow(w, "43d-zenology-picker");
+            var pick = picker.Result;
+            w.Close();
+            await Task.Yield();
+            return pick;
+        };
+        Pump(te.ImportZenologyAsync(zenPath));
+        File.Delete(zenPath);
+        Console.WriteLine($"zenology: imported '{te.Name}', dirty {te.IsDirty}, status '{te.Status}'");
+        ToneShot("43e-tone-zenology-imported");
+        te.RevertCommand.Execute(null);
+    }
+
     // live edit: cutoff of partial 1 goes to Temporary Tone 1, the user tone stays as it was until Save
     var cutoff = AxEdgeEditor.Core.Model.ToneParameters.All.Single(p => p.Section == "FILTER" && p.Label == "CUTOFF");
     te.IsAuditioning = true;

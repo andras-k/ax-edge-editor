@@ -355,13 +355,65 @@ public sealed partial class ToneEditorViewModel : ViewModelBase, IDisposable
     [RelayCommand]
     private void Revert()
     {
-        Tone.CopyFrom(_saved);
+        Replace(_saved);
+        Status = Strings.Reverted;
+    }
+
+    /// <summary>Puts every value of <paramref name="source"/> into the edited tone and shows it.</summary>
+    private void Replace(ToneData source)
+    {
+        Tone.CopyFrom(source);
+        _refreshQueued = false;
         foreach (var rows in _rows.Values)
             foreach (var row in rows) row.Refresh();
         Mfx.Refresh();
         RefreshVisual();
         OnPropertyChanged(string.Empty);
-        Status = Strings.Reverted;
+    }
+
+    // ---------------- import from Zenology ----------------
+
+    /// <summary>Asks for a Zenology file (set by the window); null when cancelled.</summary>
+    public Func<Task<string?>>? PickZenologyFile { get; set; }
+
+    /// <summary>Shows the tones of a Zenology file and returns the chosen one (set by the window).</summary>
+    public Func<ZenologyPickerViewModel, Task<ZenologyToneRow?>>? ShowZenologyPicker { get; set; }
+
+    [RelayCommand]
+    private async Task ImportZenologyAsync()
+    {
+        if (PickZenologyFile is null || await PickZenologyFile() is not { } path) return;
+        await ImportZenologyAsync(path);
+    }
+
+    /// <summary>
+    /// Loads a tone of a Zenology bank or export into the editor (one tone: at once, more: the picker). Nothing is
+    /// written to the unit: the imported tone is an unsaved edit until Save (with its safety copy), or Revert.
+    /// </summary>
+    public async Task ImportZenologyAsync(string path)
+    {
+        IReadOnlyList<Core.Files.ZenologyTone> tones;
+        try { tones = Core.Files.ZenologyFile.Read(path); }
+        catch (Exception ex) when (ex is System.IO.IOException or System.IO.InvalidDataException or UnauthorizedAccessException)
+        {
+            Status = Localization.Format(Strings.ZpReadFailed, ex.Message);
+            return;
+        }
+        var fileName = System.IO.Path.GetFileName(path);
+        if (tones.Count == 0) { Status = Localization.Format(Strings.ZpNoTones, fileName); return; }
+        var picker = new ZenologyPickerViewModel(fileName, tones, NumberLabel);
+        ZenologyToneRow? chosen;
+        if (tones.Count == 1) chosen = picker.Tones[0];
+        else if (ShowZenologyPicker is null) return;
+        else chosen = await ShowZenologyPicker(picker);
+        if (chosen is null) return;
+        if (chosen.Data is not { } data)
+        {
+            Status = Localization.Format(Strings.ZpCannotUse, chosen.Error);
+            return;
+        }
+        Replace(data);
+        Status = Localization.Format(Strings.ZpImported, chosen.Name, fileName, NumberLabel);
     }
 
     [RelayCommand]

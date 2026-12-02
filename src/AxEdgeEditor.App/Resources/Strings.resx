@@ -507,4 +507,16 @@
   <data name="TeStructureTip" xml:space="preserve"><value>How the partials are paired, their key and velocity ranges</value></data>
   <data name="TeStructureHint" xml:space="preserve"><value>Click a partial to edit it, drag the edges of a range, a level or a send</value></data>
   <data name="TeRoutingDry" xml:space="preserve"><value>own CHO/REV sends</value></data>
+  <data name="TeImportZenology" xml:space="preserve"><value>Import from ZENOLOGY…</value></data>
+  <data name="TeImportZenologyTip" xml:space="preserve"><value>Load a tone from a ZENOLOGY bank (.bin) or tone export (.svz) into this tone. Nothing is written to the AX-Edge until you click Save.</value></data>
+  <data name="ZpFileType" xml:space="preserve"><value>ZENOLOGY bank or tone export</value></data>
+  <data name="ZpTitle" xml:space="preserve"><value>ZENOLOGY tones – {0}</value></data>
+  <data name="ZpHint" xml:space="preserve"><value>The chosen tone replaces the edited {0}; Save stores it, Revert undoes it</value></data>
+  <data name="ZpUse" xml:space="preserve"><value>Use tone</value></data>
+  <data name="ZpSearch" xml:space="preserve"><value>Search name or category</value></data>
+  <data name="ZpUnreadable" xml:space="preserve"><value>cannot be read</value></data>
+  <data name="ZpCannotUse" xml:space="preserve"><value>This tone cannot be used: {0}</value></data>
+  <data name="ZpReadFailed" xml:space="preserve"><value>Cannot read the ZENOLOGY file: {0}</value></data>
+  <data name="ZpNoTones" xml:space="preserve"><value>{0} contains no tones (empty bank slots are skipped).</value></data>
+  <data name="ZpImported" xml:space="preserve"><value>Imported “{0}” from {1} – click Save to store it in {2}.</value></data>
 </root>

@@ -29,13 +29,15 @@ public sealed record BackupSource(string Key, BackupStore.FullBackup? Full, int 
         : Localization.Format(Strings.BkSafetySubtitle, SafetyCount);
 }
 
-/// <summary>One program inside a backup, restorable into any slot.</summary>
-public sealed record BackupEntry(int Number, string Name, string Detail, Func<ProgramData> Load)
+/// <summary>One program or user tone inside a backup, restorable into any slot of its kind.</summary>
+public sealed record BackupEntry(int Number, string Name, string Detail, Func<ProgramData>? Load, Func<ToneData>? LoadTone = null)
 {
-    public string NumberLabel => $"P{Number:000}";
+    public bool IsTone => LoadTone is not null;
+    public string NumberLabel => SlotLabel(IsTone, Number);
+    public static string SlotLabel(bool tone, int number) => tone ? $"T{number:000}" : $"P{number:000}";
 }
 
-/// <summary>Screen "Backups": full backups of the unit, safety copies of slots, restoring a program.</summary>
+/// <summary>Screen "Backups": full backups of the unit, safety copies of slots, restoring a program or a user tone.</summary>
 public sealed partial class BackupsViewModel : ViewModelBase
 {
     private readonly Func<AxEdgeSession?> _session;
@@ -43,13 +45,17 @@ public sealed partial class BackupsViewModel : ViewModelBase
     private readonly Action<int, ProgramData> _programWritten;
     private readonly Action<string> _backupCreated;
     private readonly Func<IReadOnlyList<ToneInfo>> _presetTones;
+    private readonly Func<int, string?> _currentToneName;
+    private readonly Action<int, ToneData> _toneWritten;
     private readonly StatusBarViewModel _statusBar;
     private CancellationTokenSource? _backupCts;
 
     public BackupsViewModel(Func<AxEdgeSession?> session, Func<int, string?> currentName,
         Action<int, ProgramData> programWritten, Action<string> backupCreated, Func<IReadOnlyList<ToneInfo>>? presetTones = null,
-        StatusBarViewModel? statusBar = null)
+        StatusBarViewModel? statusBar = null, Func<int, string?>? currentToneName = null, Action<int, ToneData>? toneWritten = null)
     {
+        _currentToneName = currentToneName ?? (_ => null);
+        _toneWritten = toneWritten ?? ((_, _) => { });
         _statusBar = statusBar ?? new StatusBarViewModel();
         _presetTones = presetTones ?? (() => []);
         _session = session;
@@ -70,7 +76,11 @@ public sealed partial class BackupsViewModel : ViewModelBase
     {
         _entries = value is null ? [] : LoadEntries(value);
         SelectedEntry = null;
+        // safety copies may hold only tones (or only programs): show the kind that is there
+        if (_entries.Count > 0 && _entries.All(e => e.IsTone != ShowingTones)) ShowingTones = !ShowingTones;
         OnPropertyChanged(nameof(Entries));
+        OnPropertyChanged(nameof(ProgramsTab));
+        OnPropertyChanged(nameof(TonesTab));
     }
 
     private List<BackupEntry> _entries = [];
@@ -80,10 +90,34 @@ public sealed partial class BackupsViewModel : ViewModelBase
 
     partial void OnSearchChanged(string value) => OnPropertyChanged(nameof(Entries));
 
-    public IReadOnlyList<BackupEntry> Entries => string.IsNullOrWhiteSpace(Search)
-        ? _entries
-        : _entries.Where(e => e.Name.Contains(Search.Trim(), StringComparison.OrdinalIgnoreCase)
-                              || e.NumberLabel.Contains(Search.Trim(), StringComparison.OrdinalIgnoreCase)).ToList();
+    /// <summary>The list shows the backup's user tones instead of its programs.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowingPrograms), nameof(Entries), nameof(TargetMax), nameof(RestoreLabel))]
+    public partial bool ShowingTones { get; set; }
+
+    public bool ShowingPrograms => !ShowingTones;
+
+    partial void OnShowingTonesChanged(bool value)
+    {
+        SelectedEntry = null;
+        if (TargetSlot > TargetMax) TargetSlot = TargetMax;
+    }
+
+    [RelayCommand]
+    private void ShowPrograms() => ShowingTones = false;
+
+    [RelayCommand]
+    private void ShowTones() => ShowingTones = true;
+
+    public string ProgramsTab => Localization.Format(Strings.BkTabPrograms, _entries.Count(e => !e.IsTone));
+    public string TonesTab => Localization.Format(Strings.BkTabTones, _entries.Count(e => e.IsTone));
+
+    public IReadOnlyList<BackupEntry> Entries => _entries
+        .Where(e => e.IsTone == ShowingTones)
+        .Where(e => string.IsNullOrWhiteSpace(Search)
+                    || e.Name.Contains(Search.Trim(), StringComparison.OrdinalIgnoreCase)
+                    || e.NumberLabel.Contains(Search.Trim(), StringComparison.OrdinalIgnoreCase))
+        .ToList();
 
     [ObservableProperty]
     public partial BackupEntry? SelectedEntry { get; set; }
@@ -107,7 +141,10 @@ public sealed partial class BackupsViewModel : ViewModelBase
         OnPropertyChanged(nameof(RestoreLabel));
     }
 
-    public string RestoreLabel => Localization.Format(Strings.BkRestoreTo, $"P{(int)TargetSlot:000}");
+    public string RestoreLabel => Localization.Format(Strings.BkRestoreTo, BackupEntry.SlotLabel(ShowingTones, (int)TargetSlot));
+
+    /// <summary>The last slot of the kind shown: 320 programs, 256 user tones.</summary>
+    public decimal TargetMax => ShowingTones ? AxEdgeMap.UserToneCount : AxEdgeMap.UserProgramCount;
 
     [ObservableProperty]
     public partial bool IsConfirming { get; set; }
@@ -145,14 +182,20 @@ public sealed partial class BackupsViewModel : ViewModelBase
                 // tone names as the backup knows them (user tones) + preset names
                 var library = BackupReader.LoadLibrary(full.Folder);
                 library.PresetTones = _presetTones();
+                var manifest = BackupReader.ReadManifest(full.Folder);
                 return library.Programs
                     .Select(p => new BackupEntry(p.Number, p.Name,
                         string.Join(" · ", p.Data.Parts.Where(part => part.KeyboardSwitch).Select(part => library.ToneDisplayName(part.Tone))),
                         () => p.Data.Clone()))
+                    .Concat(library.Tones.Select(t => new BackupEntry(t.Number, t.Name, ToneCategories.Name(t.Category), null,
+                        () => BackupReader.LoadTone(full.Folder, manifest, t.Number)
+                              ?? throw new FileNotFoundException(Localization.Format(Strings.BkToneMissing, $"T{t.Number:000}")))))
                     .ToList();
             }
             return SlotBackups.List()
-                .Select(e => new BackupEntry(e.Number, e.Name, e.TakenAt.ToString("g", Strings.Culture), () => SlotBackups.Load(e)))
+                .Select(e => e.IsTone
+                    ? new BackupEntry(e.Number, e.Name, e.TakenAt.ToString("g", Strings.Culture), null, () => SlotBackups.LoadTone(e))
+                    : new BackupEntry(e.Number, e.Name, e.TakenAt.ToString("g", Strings.Culture), () => SlotBackups.Load(e)))
                 .ToList();
         }
         catch (Exception ex)
@@ -185,8 +228,8 @@ public sealed partial class BackupsViewModel : ViewModelBase
         if (SelectedEntry is not { } entry) return;
         if (!CanWrite) { Status = Strings.WritesDisabled; return; }
         var slot = (int)TargetSlot;
-        ConfirmText = Localization.Format(Strings.BkConfirmRestore, entry.NumberLabel, entry.Name, $"P{slot:000}",
-            _currentName(slot) ?? "?");
+        ConfirmText = Localization.Format(entry.IsTone ? Strings.BkConfirmRestoreTone : Strings.BkConfirmRestore, entry.NumberLabel,
+            entry.Name, BackupEntry.SlotLabel(entry.IsTone, slot), (entry.IsTone ? _currentToneName(slot) : _currentName(slot)) ?? "?");
         IsConfirming = true;
     }
 
@@ -199,23 +242,34 @@ public sealed partial class BackupsViewModel : ViewModelBase
         IsConfirming = false;
         if (SelectedEntry is not { } entry || _session() is not { } session) return;
         var slot = (int)TargetSlot;
+        var target = BackupEntry.SlotLabel(entry.IsTone, slot);
         IsWorking = true;
-        using var op = _statusBar.Begin(Localization.Format(Strings.StRestoring, entry.NumberLabel, $"P{slot:000}"));
+        using var op = _statusBar.Begin(Localization.Format(Strings.StRestoring, entry.NumberLabel, target));
         try
         {
-            Status = Localization.Format(Strings.Saving, $"P{slot:000}");
-            var data = entry.Load();
-            var backup = await Task.Run(() => ProgramSaver.Save(session, slot, data, (done, total) => op.Report(done, total)));
-            _programWritten(slot, data);
+            Status = Localization.Format(Strings.Saving, target);
+            string? backup;
+            if (entry.LoadTone is { } loadTone)
+            {
+                var tone = await Task.Run(loadTone);
+                backup = await Task.Run(() => ToneSaver.Save(session, slot, tone, (done, total) => op.Report(done, total)));
+                _toneWritten(slot, tone);
+            }
+            else
+            {
+                var data = entry.Load!();
+                backup = await Task.Run(() => ProgramSaver.Save(session, slot, data, (done, total) => op.Report(done, total)));
+                _programWritten(slot, data);
+            }
             Status = backup is null
-                ? Localization.Format(Strings.BkRestored, entry.Name, $"P{slot:000}")
-                : Localization.Format(Strings.BkRestoredWithBackup, entry.Name, $"P{slot:000}", backup);
+                ? Localization.Format(Strings.BkRestored, entry.Name, target)
+                : Localization.Format(Strings.BkRestoredWithBackup, entry.Name, target, backup);
             if (backup is not null) Reload();
-            op.Complete(Localization.Format(Strings.BkRestored, entry.Name, $"P{slot:000}"));
+            op.Complete(Localization.Format(Strings.BkRestored, entry.Name, target));
         }
         catch (Exception ex)
         {
-            Log.Error("Backups", $"restoring {entry.NumberLabel} to P{slot:000} failed", ex);
+            Log.Error("Backups", $"restoring {entry.NumberLabel} to {target} failed", ex);
             Status = Localization.Format(Strings.SaveFailed, ex.Message);
             op.Fail(Status);
         }

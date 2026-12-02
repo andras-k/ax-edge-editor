@@ -68,7 +68,6 @@
   <data name="BkOpenFolder" xml:space="preserve"><value>Open folder</value></data>
   <data name="BkRefresh" xml:space="preserve"><value>Refresh</value></data>
   <data name="BkNone" xml:space="preserve"><value>No backups yet. Create one with the button above.</value></data>
-  <data name="BkProgramsInBackup" xml:space="preserve"><value>Programs in the backup</value></data>
   <data name="BkSearch" xml:space="preserve"><value>Search…</value></data>
   <data name="BkTargetSlot" xml:space="preserve"><value>Restore into slot</value></data>
   <data name="BkWrite" xml:space="preserve"><value>Write</value></data>
@@ -521,4 +520,8 @@
   <data name="ZpImported" xml:space="preserve"><value>Imported “{0}” from {1} – click Save to store it in {2}.</value></data>
   <data name="TeEditPartToneTip" xml:space="preserve"><value>Open this user tone in the tone editor. Saving it changes every program that uses it.</value></data>
   <data name="TePresetNotEditable" xml:space="preserve"><value>Preset tones can’t be edited. To change the sound, choose a user tone (e.g. one imported from ZENOLOGY).</value></data>
+  <data name="BkTabPrograms" xml:space="preserve"><value>Programs ({0})</value></data>
+  <data name="BkTabTones" xml:space="preserve"><value>Tones ({0})</value></data>
+  <data name="BkConfirmRestoreTone" xml:space="preserve"><value>{0} {1} from the backup will overwrite user tone {2} ({3}) on the unit. Every program that uses {2} will sound different. The tone is backed up first.</value></data>
+  <data name="BkToneMissing" xml:space="preserve"><value>The backup has no file for {0}.</value></data>
 </root>

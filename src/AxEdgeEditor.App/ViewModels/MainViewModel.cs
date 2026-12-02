@@ -95,7 +95,9 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
                 n => _library is { } lib && n <= lib.Programs.Count ? lib.Programs[n - 1].Name : null,
                 (n, data) => OnProgramsWritten(new System.Collections.Generic.Dictionary<int, ProgramData> { [n] = data }),
                 folder => _ = ReloadLibraryAsync(folder),
-                () => _library?.PresetTones ?? [], StatusBar),
+                () => _library?.PresetTones ?? [], StatusBar,
+                n => _library is { } lib && n <= lib.Tones.Count ? lib.Tones[n - 1].Name : null,
+                OnToneSaved),
             "system" => _systemPage ??= new SystemViewModel(() => _session, StatusBar, _catalog ??= DataFiles.EffectCatalog()),
             _ => new PlaceholderViewModel(Strings.NavSystem),
         };

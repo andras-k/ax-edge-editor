@@ -442,4 +442,20 @@
   <data name="ChgController" xml:space="preserve"><value>Ovladač: {0}</value></data>
   <data name="ChgOnOff" xml:space="preserve"><value>Zap. / vyp.</value></data>
   <data name="ChgType" xml:space="preserve"><value>Typ</value></data>
+  <data name="MenuAbout" xml:space="preserve"><value>O aplikaci AX Edge Editor</value></data>
+  <data name="MenuEdit" xml:space="preserve"><value>Úpravy</value></data>
+  <data name="MenuUndo" xml:space="preserve"><value>Zpět</value></data>
+  <data name="MenuRedo" xml:space="preserve"><value>Znovu</value></data>
+  <data name="MenuCompare" xml:space="preserve"><value>Porovnat A/B</value></data>
+  <data name="MenuView" xml:space="preserve"><value>Zobrazení</value></data>
+  <data name="MenuWindow" xml:space="preserve"><value>Okno</value></data>
+  <data name="MenuMinimize" xml:space="preserve"><value>Minimalizovat</value></data>
+  <data name="MenuZoom" xml:space="preserve"><value>Zvětšit</value></data>
+  <data name="MenuHelp" xml:space="preserve"><value>Nápověda</value></data>
+  <data name="MenuGuide" xml:space="preserve"><value>Uživatelská příručka AX Edge Editoru</value></data>
+  <data name="MenuReportProblem" xml:space="preserve"><value>Nahlásit problém</value></data>
+  <data name="AboutVersion" xml:space="preserve"><value>Verze {0}</value></data>
+  <data name="AboutDevBuild" xml:space="preserve"><value>Vývojová verze</value></data>
+  <data name="AboutDescription" xml:space="preserve"><value>Neoficiální editor pro keytar Roland AX-Edge: programy, efekty, knihovna a zálohy. Není spojen se společností Roland Corporation.</value></data>
+  <data name="AboutGuide" xml:space="preserve"><value>Příručka</value></data>
 </root>

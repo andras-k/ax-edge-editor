@@ -6,7 +6,7 @@
         xmlns:services="using:AxEdgeEditor.App.Services"
         x:Class="AxEdgeEditor.App.Views.MainWindow"
         x:DataType="vm:MainViewModel"
-        Icon="/Assets/avalonia-logo.ico"
+        Icon="/Assets/app-icon.png"
         Title="AX Edge Editor"
         Width="1440" Height="900" MinWidth="1180" MinHeight="720"
         WindowStartupLocation="CenterScreen">

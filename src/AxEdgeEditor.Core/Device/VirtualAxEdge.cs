@@ -106,6 +106,24 @@ public sealed class VirtualAxEdge : IMidiTransport, IMidiNoteSource
         Sample(WaveBank.Expansion, 1001, "EXZ001", "Demo Str L", "Demo Str R", "Demo Pad"),
     ], "EXZ001:DemoExp");
 
+    /// <summary>
+    /// What the unit answers to the tone list query for its expansions (index = expansion slot, as in
+    /// <see cref="Waves"/>). Made-up names, like the sample waves.
+    /// </summary>
+    public IReadOnlyList<ExpansionToneBank> ExpansionTones { get; set; } = SampleExpansionTones;
+
+    public static IReadOnlyList<ExpansionToneBank> SampleExpansionTones { get; } =
+    [
+        new("EXZ001", "DemoExp", "Demo Expansion",
+        [
+            new(1, new ToneRef(93, 0, 0), "Demo Strings", 24),
+            new(2, new ToneRef(93, 0, 1), "Demo Orchestra", 25),
+            new(3, new ToneRef(93, 0, 2), "Demo Pad", 36),
+            new(4, new ToneRef(93, 0, 3), "Demo Choir", 32),
+            new(5, new ToneRef(93, 0, 4), "Demo Pizzicato", 24),
+        ]),
+    ];
+
     private static WaveBank Sample(int type, int id, string label, params string[] names) =>
         new(type, id, label, type == WaveBank.Expansion ? "DemoExp – Demo Expansion" : "",
             names.Select((n, i) => new WaveEntry(i + 1, n)).ToList());
@@ -157,6 +175,30 @@ public sealed class VirtualAxEdge : IMidiTransport, IMidiNoteSource
                 Reply(ListQueries.WaveNameReply, record);
             }
             Reply(ListQueries.WaveNameReply, new byte[ListQueries.WaveRecordSize]);
+        }
+        else if (query.Address == ListQueries.ToneQuery)
+        {
+            // only the expansions are emulated; user and preset lists come back empty
+            var slot = ListQueries.FromNibbles(data, 1, 2);
+            var tones = data[0] == ListQueries.ExpansionTones ? ExpansionTones.ElementAtOrDefault(slot)?.Tones ?? [] : [];
+            if (ListQueries.FromNibbles(data, 7, 4) == 0)
+            {
+                Reply(ListQueries.ToneCountReply, [data[0], .. ListQueries.Nibbles(slot, 2), .. ListQueries.Nibbles(tones.Count, 4)]);
+                return;
+            }
+            foreach (var tone in tones)
+            {
+                var record = new byte[ListQueries.ToneRecordSize];
+                record[0] = data[0];
+                ListQueries.Nibbles(slot, 2).CopyTo(record, 1);
+                record[3] = (byte)Math.Max(0, tone.Category);
+                record[4] = (byte)tone.Tone.Msb;
+                record[5] = (byte)tone.Tone.Lsb;
+                record[6] = (byte)tone.Tone.Pc;
+                Ascii(tone.Name, 16).CopyTo(record, 8);
+                Reply(ListQueries.ToneNameReply, record);
+            }
+            Reply(ListQueries.ToneNameReply, new byte[ListQueries.ToneRecordSize]);
         }
     }
 

@@ -258,6 +258,60 @@ public sealed class AxEdgeSession : IDisposable
         return new WaveList(banks, string.Join("|", expansions.Select(e => $"{e.Id}:{e.ShortName}")));
     }
 
+    /// <summary>
+    /// The tones of every installed expansion (EXZ), with the Bank Select/Program Change a part uses to play them, the
+    /// way Roland's own editor app lists them. A list query: works in read-only mode and changes nothing.
+    /// </summary>
+    /// <param name="progress">(tones read, tones total).</param>
+    public ExpansionToneList ReadExpansionTones(Action<int, int>? progress = null, CancellationToken ct = default)
+    {
+        var expansions = ReadExpansions();
+
+        // like the wave list: the unit answers a name request for the bank it was last asked to count
+        int Count(int slot)
+        {
+            lock (_gate)
+                return _reader.Query(ListQueries.ToneCount(ListQueries.ExpansionTones, slot), ListQueries.ToneCountReply, (_, _) => true)
+                    .Select(ListQueries.ParseToneCount).FirstOrDefault();
+        }
+        var counts = expansions.Select(e => { ct.ThrowIfCancellationRequested(); return Count(e.Slot); }).ToList();
+
+        var total = counts.Sum();
+        var done = 0;
+        var banks = new List<ExpansionToneBank>();
+        for (var i = 0; i < expansions.Count; i++)
+        {
+            var e = expansions[i];
+            var count = counts[i];
+            var tones = new Dictionary<ToneRef, (string Name, int? Category)>();
+            for (var attempt = 0; attempt < 3 && tones.Count < count; attempt++)
+            {
+                ct.ThrowIfCancellationRequested();
+                if (attempt > 0 || i > 0) Count(e.Slot);
+                List<byte[]> records;
+                lock (_gate)
+                    records = _reader.Query(ListQueries.ToneNames(ListQueries.ExpansionTones, e.Slot, count), ListQueries.ToneNameReply,
+                        (d, all) =>
+                        {
+                            if (attempt == 0) progress?.Invoke(done + all.Count, total);
+                            return ListQueries.IsEndRecord(d) || all.Count >= count;
+                        });
+                if (attempt == 0 && records.FirstOrDefault() is { } first)
+                    Diagnostics.Log.Info("Session", $"expansion tone list {e.Id}: {count} tones, first record {Convert.ToHexString(first)}");
+                foreach (var t in records.Select(ListQueries.ParseTone).OfType<(int Group, int Slot, int? Category, ToneRef Tone, string Name)>())
+                    tones.TryAdd(t.Tone, (t.Name, t.Category));
+                if (tones.Count < count)
+                    Diagnostics.Log.Warn("Session", $"expansion tone list {e.Id}: {tones.Count} of {count} names (attempt {attempt + 1})");
+            }
+            var list = tones.OrderBy(t => t.Key.Msb).ThenBy(t => t.Key.Lsb).ThenBy(t => t.Key.Pc)
+                .Select((t, n) => new ExpansionTone(n + 1, t.Key, t.Value.Name, t.Value.Category ?? -1)).ToList();
+            banks.Add(new ExpansionToneBank(e.Id, e.ShortName, e.LongName, list));
+            done += count;
+            progress?.Invoke(done, total);
+        }
+        return new ExpansionToneList(banks, string.Join("|", expansions.Select(e => $"{e.Id}:{e.ShortName}")));
+    }
+
     public const int PresetToneCount = 1296;
 
     /// <summary>

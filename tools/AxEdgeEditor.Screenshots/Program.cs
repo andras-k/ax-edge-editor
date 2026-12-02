@@ -35,6 +35,7 @@ void Pump(Task task, int seconds = 60)
 Environment.SetEnvironmentVariable("AXEDGE_NO_UPDATE_CHECK", "1"); // no network from the tool; the update UI is simulated below
 Environment.SetEnvironmentVariable("AXEDGE_CACHE", Path.Combine(Path.GetTempPath(), "axedge-screenshots-cache-" + Guid.NewGuid().ToString("N") + ".json"));
 Environment.SetEnvironmentVariable("AXEDGE_WAVES", Path.Combine(Path.GetTempPath(), "axedge-screenshots-waves-" + Guid.NewGuid().ToString("N") + ".json"));
+Environment.SetEnvironmentVariable("AXEDGE_EXPANSION_TONES", Path.Combine(Path.GetTempPath(), "axedge-screenshots-exp-tones-" + Guid.NewGuid().ToString("N") + ".json"));
 Environment.SetEnvironmentVariable("AXEDGE_LIBRARIES", Path.Combine(Path.GetTempPath(), "axedge-screenshots-libraries-" + Guid.NewGuid().ToString("N")));
 var lang = Environment.GetEnvironmentVariable("AXEDGE_LANG") is "cs" ? "cs" : "en";
 Localization.Apply(lang);
@@ -409,6 +410,34 @@ browserVm.Search = "lead";
 browserVm.SelectedTone = browserVm.Tones.FirstOrDefault();
 Pump(Task.Delay(100));
 ShotWindow(browser, "43-tone-browser-search");
+// the tones of an installed expansion (the virtual unit's made-up Demo Expansion)
+if (browserVm.Libraries.FirstOrDefault(l => l.Kind == AxEdgeEditor.Core.Model.ToneLibraryKind.Expansion) is { } expansion)
+{
+    var search = browserVm.Search;
+    browserVm.Search = "";
+    browserVm.SelectedLibrary = expansion;
+    browserVm.SelectedCategory = browserVm.Categories[0];
+    browserVm.SelectedTone = browserVm.Tones.ElementAtOrDefault(1);
+    Pump(Task.Delay(100));
+    ShotWindow(browser, "43i-tone-browser-expansion");
+    var expansionPick = browserVm.SelectedTone?.Ref;
+    browserVm.SelectedLibrary = browserVm.Libraries[0];
+    browserVm.Search = search;
+    browserVm.SelectedTone = browserVm.Tones.FirstOrDefault();
+    if (expansionPick is { } exp)
+    {
+        var part = vm.Editor.Parts[1];
+        var previousTone = part.Tone;
+        var selected = vm.Editor.SelectedPart;
+        part.Tone = exp;
+        vm.Editor.SelectedPart = part;
+        Pump(Task.Delay(100));
+        Shot("43j-part-expansion-tone");
+        part.Tone = previousTone;
+        vm.Editor.SelectedPart = selected;
+    }
+}
+else Console.WriteLine("tone browser: no expansion library (expansion tones not read yet)");
 // "Use tone": the pick goes through the part's setter (one undo step, live edit)
 var before = vm.Editor.Parts[3].Part.Tone;
 if (browserVm.SelectedTone is { } pick)

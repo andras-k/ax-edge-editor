@@ -35,5 +35,5 @@ public static class ToneCategories
     ];
 
     public static string Name(int category) =>
-        category >= 0 && category < Names.Length ? Names[category] : $"Category {category}";
+        category < 0 ? "" : category < Names.Length ? Names[category] : $"Category {category}";
 }

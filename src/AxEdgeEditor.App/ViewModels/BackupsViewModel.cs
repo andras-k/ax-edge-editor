@@ -182,6 +182,7 @@ public sealed partial class BackupsViewModel : ViewModelBase
                 // tone names as the backup knows them (user tones) + preset names
                 var library = BackupReader.LoadLibrary(full.Folder);
                 library.PresetTones = _presetTones();
+                library.ExpansionTones = ExpansionToneLibrary.Cached;
                 var manifest = BackupReader.ReadManifest(full.Folder);
                 return library.Programs
                     .Select(p => new BackupEntry(p.Number, p.Name,

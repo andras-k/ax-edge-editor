@@ -31,6 +31,9 @@ public sealed class Library
         number >= 1 && number <= PresetTones.Count && PresetTones[number - 1].Number == number
             ? PresetTones[number - 1]
             : PresetTones.FirstOrDefault(t => t.Number == number);
+    /// <summary>Tones of the installed expansions (read from the unit by the app); empty when unknown.</summary>
+    public ExpansionToneList ExpansionTones { get; set; } = ExpansionToneList.Empty;
+
     public string Source { get; set; } = "";
     public string? Firmware { get; init; }
 
@@ -40,7 +43,8 @@ public sealed class Library
     public string ToneDisplayName(ToneRef tone) =>
         tone.UserToneNumber is { } n
             ? UserTone(n)?.Name ?? $"User Tone {n}"
-            : tone.PresetToneNumber is { } p ? PresetTone(p)?.Name ?? $"Preset {p:0000}" : tone.ToString();
+            : tone.PresetToneNumber is { } p ? PresetTone(p)?.Name ?? $"Preset {p:0000}"
+            : ExpansionTones.Find(tone)?.Tone.Name ?? tone.ToString();
 
     /// <summary>Program numbers (1-based) that use User Tone <paramref name="toneNumber"/> in one of their parts or the vocoder carrier.</summary>
     public IReadOnlyList<int> ProgramsUsingTone(int toneNumber) =>

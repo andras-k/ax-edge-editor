@@ -458,4 +458,16 @@
   <data name="AboutDevBuild" xml:space="preserve"><value>Development build</value></data>
   <data name="AboutDescription" xml:space="preserve"><value>An unofficial editor for the Roland AX-Edge keytar: programs, effects, the library and backups. Not affiliated with Roland Corporation.</value></data>
   <data name="AboutGuide" xml:space="preserve"><value>User Guide</value></data>
+  <data name="TeTitle" xml:space="preserve"><value>Tone editor</value></data>
+  <data name="TeSectionAxEdge" xml:space="preserve"><value>AX-EDGE ONLY</value></data>
+  <data name="TePartialN" xml:space="preserve"><value>PARTIAL {0}</value></data>
+  <data name="TeAudition" xml:space="preserve"><value>Play on the AX-Edge</value></data>
+  <data name="TeAuditionTip" xml:space="preserve"><value>Hear your edits on the unit right away: part 1 of the current program plays this tone. Nothing is stored until you save; switching this off (or closing the window) puts part 1 back.</value></data>
+  <data name="TeAuditionOn" xml:space="preserve"><value>Part 1 of the current program now plays this tone with your edits.</value></data>
+  <data name="TeNameTip" xml:space="preserve"><value>Tone name (16 characters)</value></data>
+  <data name="TeUnsaved" xml:space="preserve"><value>{0} {1} has unsaved changes. Save them to the unit first?</value></data>
+  <data name="TeEditTone" xml:space="preserve"><value>Edit tone</value></data>
+  <data name="TeEditToneTip" xml:space="preserve"><value>Open the tone editor for this user tone</value></data>
+  <data name="TeNeedsUnit" xml:space="preserve"><value>Connect to the AX-Edge (or open the virtual unit) to edit tones.</value></data>
+  <data name="StLoadingTone" xml:space="preserve"><value>Loading tone {0}</value></data>
 </root>

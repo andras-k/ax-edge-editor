@@ -92,10 +92,11 @@ public sealed class AxEdgeSession : IDisposable
     /// (<see cref="SaveToneVerified"/> updates the cache), so a tone read once is served from memory afterwards
     /// (tones are 33 blocks – about 3 s each over Bluetooth). Returns a copy the caller may edit.
     /// </summary>
-    public ToneData ReadTone(int number, Action<int, int>? progress = null)
+    /// <param name="fromUnit">Skip the cache (e.g. for the safety copy before a tone is overwritten).</param>
+    public ToneData ReadTone(int number, Action<int, int>? progress = null, bool fromUnit = false)
     {
         lock (_toneCache)
-            if (_toneCache.TryGetValue(number, out var cached)) return cached.Clone();
+            if (!fromUnit && _toneCache.TryGetValue(number, out var cached)) return cached.Clone();
         var blocks = ReadLayout(AxEdgeMap.UserTone(number), AxEdgeLayout.Tone, progress);
         var tone = new ToneData(blocks);
         lock (_toneCache) _toneCache[number] = tone;
@@ -265,8 +266,7 @@ public sealed class AxEdgeSession : IDisposable
             Write(address, data);
             progress?.Invoke(++written, count * 2);
         }
-        lock (_toneCache) _toneCache.Remove(number);
-        var check = ReadTone(number, (done, _) => progress?.Invoke(count + done, count * 2));
+        var check = ReadTone(number, (done, _) => progress?.Invoke(count + done, count * 2), fromUnit: true);
         foreach (var block in tone.Blocks)
             if (!block.Data.AsSpan().SequenceEqual(check.Block(block.Def.Name).Data))
             {

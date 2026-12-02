@@ -87,6 +87,76 @@ if (btTest)
     return;
 }
 
+// tone editor (own window per tone): sections of the Detail mode, MFX, a live edit on the virtual unit, saving
+void ToneShots()
+{
+    vm.NavigateCommand.Execute("library");
+    var library = (LibraryViewModel)vm.CurrentPage!;
+    library.ShowTabCommand.Execute("tones");
+    var tones = library.Tones;
+    tones.SelectedTone = tones.Tones.FirstOrDefault(t => t.UsedIn.Count > 0) ?? tones.Tones[0];
+    Shot("41-library-tone-edit-button");
+    var number = tones.SelectedTone!.Number;
+    tones.EditToneCommand.Execute(null);
+    var deadline = DateTime.UtcNow.AddSeconds(30);
+    ToneEditorWindow? editor = null;
+    while (editor is null && DateTime.UtcNow < deadline)
+    {
+        Dispatcher.UIThread.RunJobs();
+        Thread.Sleep(10);
+        editor = window.OwnedWindows.OfType<ToneEditorWindow>().FirstOrDefault();
+    }
+    if (editor is null) { Console.WriteLine("tone editor: no window"); return; }
+    editor.Width = 1280;
+    editor.Height = 820;
+    var te = (ToneEditorViewModel)editor.DataContext!;
+    void ToneShot(string name)
+    {
+        for (var i = 0; i < 5; i++) { Dispatcher.UIThread.RunJobs(); AvaloniaHeadlessPlatform.ForceRenderTimerTick(); }
+        var path = Path.Combine(outDir, name + ".png");
+        editor.CaptureRenderedFrame()?.Save(path);
+        Console.WriteLine($"saved {Path.GetFullPath(path)}");
+    }
+    ToneShot("42-tone-common");
+    foreach (var (key, name) in new[] { ("OSC", "43-tone-osc"), ("FILTER", "44-tone-filter"), ("STEP LFO", "45-tone-step-lfo"),
+                                        ("MATRIX CONTROL", "46-tone-matrix"), ("MFX", "47-tone-mfx"), ("AX-EDGE", "48-tone-ax-edge") })
+    {
+        te.SelectedSection = te.Sections.First(s => s.Key == key);
+        ToneShot(name);
+    }
+
+    // live edit: cutoff of partial 1 goes to Temporary Tone 1, the user tone stays as it was until Save
+    var cutoff = AxEdgeEditor.Core.Model.ToneParameters.All.Single(p => p.Section == "FILTER" && p.Label == "CUTOFF");
+    te.IsAuditioning = true;
+    Pump(Task.Delay(400));
+    te.SelectedSection = te.Sections.First(s => s.Key == "FILTER");
+    var newCutoff = cutoff.Get(te.Tone, 1) == 600 ? 601 : 600;
+    te.Rows.First(r => r.Parameter == cutoff).Cells[0].Text = newCutoff.ToString();
+    Pump(Task.Delay(400));
+    var heard = cutoff.Get(vm.Session!.ReadTemporaryTone(1), 1);
+    var stored = cutoff.Get(vm.Session.ReadTone(number, fromUnit: true), 1);
+    Console.WriteLine($"tone editor: T{number:000} '{te.Name}', dirty {te.IsDirty}, temporary tone cutoff {heard} (set {newCutoff}), stored {stored}; status '{te.Status}'");
+    ToneShot("49-tone-edited-live");
+
+    te.Name = "Edited " + te.Name;
+    Pump(te.SaveCommand.ExecuteAsync(null));
+    var after = vm.Session.ReadTone(number, fromUnit: true);
+    Console.WriteLine($"tone editor: saved → stored cutoff {cutoff.Get(after, 1)}, name '{after.Name.Trim()}', library '{vm.Library!.Tones[number - 1].Name.Trim()}', dirty {te.IsDirty}; status '{te.Status}'");
+    te.IsAuditioning = false;
+    Pump(Task.Delay(300));
+    Console.WriteLine($"tone editor: part 1 plays {vm.Session.ReadTemporaryProgram().Parts[0].Tone} after playing stopped");
+    editor.Close();
+    Dispatcher.UIThread.RunJobs();
+}
+
+if (Environment.GetEnvironmentVariable("AXEDGE_SHOTS") == "tone")
+{
+    ToneShots();
+    window.Close();
+    Dispatcher.UIThread.RunJobs();
+    return;
+}
+
 Shot("01-program-parts");
 
 vm.Editor!.SelectedPart = vm.Editor.Parts[1];

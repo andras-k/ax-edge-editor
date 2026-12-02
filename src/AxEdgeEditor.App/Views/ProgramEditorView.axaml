@@ -185,6 +185,9 @@
                         <TextBlock Classes="mono" FontSize="11" Foreground="{StaticResource FaintBrush}">
                             <Run Text="{Binding ToneId}" /><Run Text=" · " /><Run Text="{Binding ToneKind}" />
                         </TextBlock>
+                        <Button Classes="ghost" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Content="{x:Static res:Strings.TeEditTone}"
+                                Command="{Binding EditToneCommand}" IsVisible="{Binding ShowEditTone}" ToolTip.Tip="{x:Static res:Strings.TeEditPartToneTip}" />
+                        <TextBlock Classes="muted" FontSize="11" TextWrapping="Wrap" Text="{x:Static res:Strings.TePresetNotEditable}" IsVisible="{Binding ShowPresetHint}" />
                     </StackPanel>
 
                     <StackPanel Spacing="8">

@@ -519,4 +519,6 @@
   <data name="ZpReadFailed" xml:space="preserve"><value>Soubor ZENOLOGY nejde přečíst: {0}</value></data>
   <data name="ZpNoTones" xml:space="preserve"><value>{0} neobsahuje žádné tóny (prázdné pozice banky se přeskakují).</value></data>
   <data name="ZpImported" xml:space="preserve"><value>Importován „{0}“ z {1} – kliknutím na Uložit ho uložíš do {2}.</value></data>
+  <data name="TeEditPartToneTip" xml:space="preserve"><value>Otevře tento uživatelský zvuk v editoru zvuku. Uložení změní každý program, který ho používá.</value></data>
+  <data name="TePresetNotEditable" xml:space="preserve"><value>Preset zvuky nejde upravovat. Pro jiný zvuk vyber uživatelský zvuk (třeba importovaný ze ZENOLOGY).</value></data>
 </root>

@@ -519,4 +519,6 @@
   <data name="ZpReadFailed" xml:space="preserve"><value>Cannot read the ZENOLOGY file: {0}</value></data>
   <data name="ZpNoTones" xml:space="preserve"><value>{0} contains no tones (empty bank slots are skipped).</value></data>
   <data name="ZpImported" xml:space="preserve"><value>Imported “{0}” from {1} – click Save to store it in {2}.</value></data>
+  <data name="TeEditPartToneTip" xml:space="preserve"><value>Open this user tone in the tone editor. Saving it changes every program that uses it.</value></data>
+  <data name="TePresetNotEditable" xml:space="preserve"><value>Preset tones can’t be edited. To change the sound, choose a user tone (e.g. one imported from ZENOLOGY).</value></data>
 </root>

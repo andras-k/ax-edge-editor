@@ -35,12 +35,12 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
         _session = session;
         _catalog = catalog ?? EffectCatalog.Empty;
 
-        Parts = new ObservableCollection<PartViewModel>(program.Parts.Select(p => new PartViewModel(p, library)));
+        Parts = new ObservableCollection<PartViewModel>(program.Parts.Select(p => new PartViewModel(p, library, OpenToneEditor)));
         Controllers = new ControllersViewModel(program, Parts);
         Effects = new EffectsViewModel(program, Parts, _catalog);
         Eq = new EqViewModel(program, Parts);
         Arpeggio = new ArpeggioViewModel(program, Parts);
-        Carrier = new PartViewModel(program.Carrier, library);
+        Carrier = new PartViewModel(program.Carrier, library, OpenToneEditor);
         Vocoder = new VocoderViewModel(program, Carrier);
         SelectedPart = Parts[0];
 
@@ -57,6 +57,18 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
 
     public int Number { get; }
     public ProgramData Program { get; }
+
+    /// <summary>Opens the tone editor for a user tone (set by the main window's view-model).</summary>
+    public System.Action<int>? EditTone { get; set; }
+
+    private void OpenToneEditor(int number) => EditTone?.Invoke(number);
+
+    /// <summary>After a tone was saved elsewhere: the parts show its new name.</summary>
+    public void RefreshToneNames()
+    {
+        foreach (var part in Parts) part.Refresh();
+        Carrier.Refresh();
+    }
     public ObservableCollection<PartViewModel> Parts { get; }
     public ControllersViewModel Controllers { get; private set; }
     public EffectsViewModel Effects { get; private set; }

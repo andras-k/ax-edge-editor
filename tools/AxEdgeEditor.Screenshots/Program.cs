@@ -394,6 +394,21 @@ if (browserVm.SelectedTone is { } pick)
 else browser.Close(null);
 Console.WriteLine($"tone browser: part 4 {before} -> {vm.Editor.Parts[3].Part.Tone}, can undo {vm.Editor.CanUndo}");
 Shot("44-part-tone-picked");
+// "Edit tone" under the part's tone opens that user tone in its own editor window
+if (vm.Editor.Parts[3].ShowEditTone)
+{
+    vm.Editor.Parts[3].EditToneCommand.Execute(null);
+    ToneEditorWindow? partTone = null;
+    for (var i = 0; i < 3000 && partTone is null; i++)
+    {
+        Dispatcher.UIThread.RunJobs();
+        Thread.Sleep(10);
+        partTone = window.OwnedWindows.OfType<ToneEditorWindow>().FirstOrDefault();
+    }
+    Console.WriteLine($"edit tone from part: {(partTone?.DataContext as ToneEditorViewModel)?.NumberLabel ?? "no window"} for {vm.Editor.Parts[3].Part.Tone}");
+    partTone?.Close();
+    Dispatcher.UIThread.RunJobs();
+}
 vm.Editor.UndoCommand.Execute(null);
 Console.WriteLine($"after undo: part 4 {vm.Editor.Parts[3].Part.Tone}");
 vm.Editor.SelectedPart = vm.Editor.Parts[1];

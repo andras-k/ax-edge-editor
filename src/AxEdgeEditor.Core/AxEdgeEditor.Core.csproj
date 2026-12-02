@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Files\ZenCoreToneMap.json" LogicalName="AxEdgeEditor.Core.ZenCoreToneMap.json" />
+    <EmbeddedResource Include="Model\ToneParameters.json" LogicalName="AxEdgeEditor.Core.ToneParameters.json" />
   </ItemGroup>
 
 </Project>

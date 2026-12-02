@@ -87,22 +87,124 @@ if (btTest)
     return;
 }
 
+// tone editor (own window per tone): sections of the Detail mode, MFX, a live edit on the virtual unit, saving
+void ToneShots()
+{
+    vm.NavigateCommand.Execute("library");
+    var library = (LibraryViewModel)vm.CurrentPage!;
+    library.ShowTabCommand.Execute("tones");
+    var tones = library.Tones;
+    tones.SelectedTone = tones.Tones.FirstOrDefault(t => t.UsedIn.Count > 0) ?? tones.Tones[0];
+    Shot("41-library-tone-edit-button");
+    var number = tones.SelectedTone!.Number;
+    tones.EditToneCommand.Execute(null);
+    var deadline = DateTime.UtcNow.AddSeconds(30);
+    ToneEditorWindow? editor = null;
+    while (editor is null && DateTime.UtcNow < deadline)
+    {
+        Dispatcher.UIThread.RunJobs();
+        Thread.Sleep(10);
+        editor = window.OwnedWindows.OfType<ToneEditorWindow>().FirstOrDefault();
+    }
+    if (editor is null) { Console.WriteLine("tone editor: no window"); return; }
+    editor.Width = 1280;
+    editor.Height = 820;
+    var te = (ToneEditorViewModel)editor.DataContext!;
+    void ToneShot(string name)
+    {
+        for (var i = 0; i < 5; i++) { Dispatcher.UIThread.RunJobs(); AvaloniaHeadlessPlatform.ForceRenderTimerTick(); }
+        var path = Path.Combine(outDir, name + ".png");
+        editor.CaptureRenderedFrame()?.Save(path);
+        Console.WriteLine($"saved {Path.GetFullPath(path)}");
+    }
+    ToneShot("42-tone-common");
+    foreach (var (key, name) in new[] { ("OSC", "43-tone-osc"), ("FILTER", "44-tone-filter"), ("STEP LFO", "45-tone-step-lfo"),
+                                        ("MATRIX CONTROL", "46-tone-matrix"), ("MFX", "47-tone-mfx"), ("AX-EDGE", "48-tone-ax-edge") })
+    {
+        te.SelectedSection = te.Sections.First(s => s.Key == key);
+        ToneShot(name);
+    }
+
+    // live edit: cutoff of partial 1 goes to Temporary Tone 1, the user tone stays as it was until Save
+    var cutoff = AxEdgeEditor.Core.Model.ToneParameters.All.Single(p => p.Section == "FILTER" && p.Label == "CUTOFF");
+    te.IsAuditioning = true;
+    Pump(Task.Delay(400));
+    te.SelectedSection = te.Sections.First(s => s.Key == "FILTER");
+    var newCutoff = cutoff.Get(te.Tone, 1) == 600 ? 601 : 600;
+    te.Rows.First(r => r.Parameter == cutoff).Cells[0].Text = newCutoff.ToString();
+    Pump(Task.Delay(400));
+    var heard = cutoff.Get(vm.Session!.ReadTemporaryTone(1), 1);
+    var stored = cutoff.Get(vm.Session.ReadTone(number, fromUnit: true), 1);
+    Console.WriteLine($"tone editor: T{number:000} '{te.Name}', dirty {te.IsDirty}, temporary tone cutoff {heard} (set {newCutoff}), stored {stored}; status '{te.Status}'");
+    ToneShot("49-tone-edited-live");
+
+    te.Name = "Edited " + te.Name;
+    Pump(te.SaveCommand.ExecuteAsync(null));
+    var after = vm.Session.ReadTone(number, fromUnit: true);
+    Console.WriteLine($"tone editor: saved → stored cutoff {cutoff.Get(after, 1)}, name '{after.Name.Trim()}', library '{vm.Library!.Tones[number - 1].Name.Trim()}', dirty {te.IsDirty}; status '{te.Status}'");
+    te.IsAuditioning = false;
+    Pump(Task.Delay(300));
+    Console.WriteLine($"tone editor: part 1 plays {vm.Session.ReadTemporaryProgram().Parts[0].Tone} after playing stopped");
+    editor.Close();
+    Dispatcher.UIThread.RunJobs();
+}
+
+if (Environment.GetEnvironmentVariable("AXEDGE_SHOTS") == "tone")
+{
+    ToneShots();
+    window.Close();
+    Dispatcher.UIThread.RunJobs();
+    return;
+}
+
 Shot("01-program-parts");
 
 vm.Editor!.SelectedPart = vm.Editor.Parts[1];
 Shot("02-program-part2");
 
-// part 4 plays a preset: its name, category and the preset tone picker
+// part 4 plays a preset: its name and category on the tone button, then the tone browser on that preset
 vm.Editor.SelectedPart = vm.Editor.Parts[3];
-var toneCombos = window.GetVisualDescendants().OfType<Avalonia.Controls.ComboBox>()
-    .Where(c => c.ItemsSource == vm.Editor.Parts[3].FilteredToneOptions).ToList();
-Dispatcher.UIThread.RunJobs();
-toneCombos = window.GetVisualDescendants().OfType<Avalonia.Controls.ComboBox>()
-    .Where(c => c.ItemsSource is IEnumerable<ToneOption>).ToList();
-if (toneCombos.FirstOrDefault() is { } toneCombo) toneCombo.IsDropDownOpen = true;
+Shot("13-part-tone-button");
+void ShotWindow(Avalonia.Controls.Window w, string name)
+{
+    for (var i = 0; i < 5; i++)
+    {
+        Dispatcher.UIThread.RunJobs();
+        AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+    }
+    var frame = w.CaptureRenderedFrame();
+    var path = Path.Combine(outDir, name + ".png");
+    frame?.Save(path);
+    Console.WriteLine(frame is null ? $"{name}: no frame" : $"saved {Path.GetFullPath(path)}");
+}
+var browserVm = vm.Editor.Parts[3].CreateToneBrowser();
+var browser = new ToneBrowserWindow(browserVm);
+_ = browser.ShowDialog<AxEdgeEditor.Core.Model.ToneRef?>(window);
 Pump(Task.Delay(300));
-Shot("13-part-preset-picker");
-if (toneCombos.FirstOrDefault() is { } open) open.IsDropDownOpen = false;
+ShotWindow(browser, "41-tone-browser-preset");
+// user tones, one category, a search
+browserVm.SelectedLibrary = browserVm.Libraries[0];
+browserVm.SelectedCategory = browserVm.Categories.FirstOrDefault(c => c.Count > 0 && c.Category is not null and not 0) ?? browserVm.Categories[0];
+Pump(Task.Delay(100));
+ShotWindow(browser, "42-tone-browser-user-category");
+browserVm.SelectedCategory = browserVm.Categories[0];
+browserVm.Search = "lead";
+browserVm.SelectedTone = browserVm.Tones.FirstOrDefault();
+Pump(Task.Delay(100));
+ShotWindow(browser, "43-tone-browser-search");
+// "Use tone": the pick goes through the part's setter (one undo step, live edit)
+var before = vm.Editor.Parts[3].Part.Tone;
+if (browserVm.SelectedTone is { } pick)
+{
+    browser.Close(pick.Ref);
+    Pump(Task.Delay(100));
+    vm.Editor.Parts[3].Tone = pick.Ref;
+}
+else browser.Close(null);
+Console.WriteLine($"tone browser: part 4 {before} -> {vm.Editor.Parts[3].Part.Tone}, can undo {vm.Editor.CanUndo}");
+Shot("44-part-tone-picked");
+vm.Editor.UndoCommand.Execute(null);
+Console.WriteLine($"after undo: part 4 {vm.Editor.Parts[3].Part.Tone}");
 vm.Editor.SelectedPart = vm.Editor.Parts[1];
 
 vm.Editor.ShowTabCommand.Execute("controllers");

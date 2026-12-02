@@ -118,6 +118,24 @@ void ToneShots()
         editor.CaptureRenderedFrame()?.Save(path);
         Console.WriteLine($"saved {Path.GetFullPath(path)}");
     }
+    // Visual mode (opens by default): graphs of partial 1, then a drag of the amp envelope's T1 point on partial 2
+    te.IsVisual = true;
+    ToneShot("42a-tone-visual");
+    te.VisualPartial = 2;
+    ToneShot("42b-tone-visual-partial2");
+    var graphs = editor.GetVisualDescendants().OfType<AxEdgeEditor.App.Controls.EnvelopeGraphControl>().ToList();
+    var ampGraph = graphs.FirstOrDefault(g => g.Shape == AxEdgeEditor.Core.Model.EnvelopeShape.Amp);
+    if (ampGraph is not null)
+    {
+        var t1 = AxEdgeEditor.Core.Model.EnvelopeShape.Amp.Times[0];
+        var before = t1.Get(te.Tone, 2);
+        ampGraph.Drag(1, new Point(14 + (ampGraph.Bounds.Width - 28) * AxEdgeEditor.Core.Model.EnvelopeShape.SlotWidth * 0.6, 40));
+        Console.WriteLine($"visual: {graphs.Count} graphs, amp T1 of partial 2 {before} -> {t1.Get(te.Tone, 2)}, dirty {te.IsDirty}");
+        ToneShot("42c-tone-visual-dragged");
+        te.RevertCommand.Execute(null);
+    }
+    else Console.WriteLine($"visual: amp graph not found ({graphs.Count} graphs)");
+    te.IsVisual = false;
     ToneShot("42-tone-common");
     foreach (var (key, name) in new[] { ("OSC", "43-tone-osc"), ("FILTER", "44-tone-filter"), ("STEP LFO", "45-tone-step-lfo"),
                                         ("MATRIX CONTROL", "46-tone-matrix"), ("MFX", "47-tone-mfx"), ("AX-EDGE", "48-tone-ax-edge") })

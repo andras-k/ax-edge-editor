@@ -498,4 +498,9 @@
   <data name="WbNoList" xml:space="preserve"><value>Názvy waves zatím chybí – použij „Načíst znovu z AX-Edge“.</value></data>
   <data name="WbNoMatch" xml:space="preserve"><value>Žádná wave neodpovídá.</value></data>
   <data name="StLoadingWaves" xml:space="preserve"><value>Načítám názvy waves</value></data>
+  <data name="TeVisual" xml:space="preserve"><value>Visual</value></data>
+  <data name="TeDetail" xml:space="preserve"><value>Detail</value></data>
+  <data name="TeVisualTip" xml:space="preserve"><value>Grafy jednoho partialu: tahej body obálek (jako VISUAL EDIT v Zenology)</value></data>
+  <data name="TeDetailTip" xml:space="preserve"><value>Všechny parametry všech čtyř partialů po sekcích (jako PRO EDIT v Zenology)</value></data>
+  <data name="TeVisualHint" xml:space="preserve"><value>Táhni bod: do strany = čas, nahoru/dolů = úroveň</value></data>
 </root>

@@ -606,6 +606,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
             var tone = await Task.Run(() => session.ReadTone(number, (done, total) => op.Report(done, total)));
             _catalog ??= DataFiles.EffectCatalog();
             var editor = new ToneEditorViewModel(number, tone, session, _catalog, StatusBar);
+            editor.ToneNameOf = n => _library is { } lib && n <= lib.Tones.Count ? lib.Tones[n - 1].Name : null;
             editor.Saved += OnToneSaved;
             op.Complete();
             if (ActivateToneEditor?.Invoke(number) == true) { editor.Dispose(); return; }

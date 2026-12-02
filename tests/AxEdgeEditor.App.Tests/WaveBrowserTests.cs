@@ -7,6 +7,7 @@ using AxEdgeEditor.Core.Protocol;
 
 namespace AxEdgeEditor.App.Tests;
 
+[Collection("WaveLibrary")] // AXEDGE_WAVES and the loaded list are global
 public class WaveBrowserTests
 {
     private static readonly WaveList Sample = new(

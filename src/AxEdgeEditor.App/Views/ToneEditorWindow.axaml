@@ -73,6 +73,8 @@
                             <Border Classes="panel" Padding="14,12">
                                 <StackPanel Spacing="10">
                                     <TextBlock Classes="caption" Text="{Binding Title}" Foreground="{Binding Accent}" />
+                                    <controls:OscShapeControl IsVisible="{Binding HasOscShape}" Tone="{Binding Tone}"
+                                                              Partial="{Binding Partial}" Stroke="{Binding Accent}" Version="{Binding Version}" Height="130" />
                                     <controls:EnvelopeGraphControl IsVisible="{Binding HasEnvelope}" Shape="{Binding Shape}" Tone="{Binding Tone}"
                                                                    Partial="{Binding Partial}" Stroke="{Binding Accent}" Version="{Binding Version}" Height="170" />
                                     <controls:FilterCurveControl IsVisible="{Binding HasFilterCurve}" Tone="{Binding Tone}"

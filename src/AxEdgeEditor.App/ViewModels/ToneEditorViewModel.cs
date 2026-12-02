@@ -171,7 +171,8 @@ public sealed partial class ToneEditorViewModel : ViewModelBase, IDisposable
     [
         ("OSC", null, "#C792EA",
             [("OSC", "OSC TYPE"), ("OSC", "GAIN"), ("OSC", "WAVE L"), ("OSC", "WAVE R"), ("OSC", "VA WAVEFORM"), ("OSC", "VA INVERT SW"),
-             ("OSC", "PULSE WIDTH"), ("OSC", "PWM DEPTH"), ("OSC", "PCM SYNC WAVE NAME"), ("OSC", "SUPER SAW DETUNE"), ("OSC", "FAT")]),
+             ("OSC", "PULSE WIDTH"), ("OSC", "PWM DEPTH"), ("OSC", "PCM SYNC WAVE NAME"), ("OSC", "SUPER SAW DETUNE"), ("OSC", "FAT"),
+             ("OSC", "CLICK TYPE")]),
         ("PITCH", EnvelopeShape.Pitch, "#7FB2FF",
             [("PITCH", "COARSE TUNE"), ("PITCH", "FINE TUNE"), ("PITCH", "RANDOM DEPTH"), ("PITCH ENV", "DEPTH"),
              ("LFO", "LFO 1 PITCH DEPTH"), ("LFO", "LFO 2 PITCH DEPTH")]),
@@ -410,7 +411,9 @@ public sealed partial class VisualPanel(string title, EnvelopeShape? shape, IBru
     public bool HasLfo => Lfo is not null;
     /// <summary>The LFO plays its steps (waveform STEP): the step editor shows under its graph.</summary>
     public bool IsStepLfo => Lfo?.IsStep(Tone, Partial) == true;
-    public bool HasGraph => HasEnvelope || HasFilterCurve || HasEqCurve || HasLfo;
+    /// <summary>The OSC panel draws the oscillator (VA, SuperSAW, Noise; a PCM wave has no picture).</summary>
+    public bool HasOscShape => Title == "OSC" && OscillatorShape.HasShape(Tone, Partial);
+    public bool HasGraph => HasEnvelope || HasFilterCurve || HasEqCurve || HasLfo || HasOscShape;
     public PartialEqResponse Eq { get; } = new(tone, partial);
     public IBrush Accent { get; } = accent;
     public ToneData Tone { get; } = tone;
@@ -425,6 +428,8 @@ public sealed partial class VisualPanel(string title, EnvelopeShape? shape, IBru
     {
         Version++;
         OnPropertyChanged(nameof(IsStepLfo));
+        OnPropertyChanged(nameof(HasOscShape));
+        OnPropertyChanged(nameof(HasGraph));
         foreach (var v in Values) v.Refresh();
     }
 }

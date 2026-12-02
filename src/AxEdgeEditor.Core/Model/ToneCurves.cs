@@ -102,11 +102,12 @@ public static class ToneRelevance
     private static ToneParameter P(string section, string label) => ToneParameters.All.Single(p => p.Section == section && p.Label == label);
 
     private static readonly ToneParameter OscType = P("OSC", "OSC TYPE"); // PCM, VA, PCM-Sync, SuperSAW, Noise
+    private static readonly ToneParameter DelaySync = P("OSC", "DELAY TIME SYNC");
 
     private static readonly Dictionary<string, int[]> OscOnly = new()
     {
         ["WAVE GROUP"] = [0], ["WAVE GROUP ID"] = [0], ["WAVE L"] = [0], ["WAVE R"] = [0], ["WAVE TEMPO SYNC"] = [0], ["GAIN"] = [0],
-        ["VA WAVEFORM"] = [1], ["VA INVERT SW"] = [1], ["PULSE WIDTH"] = [1], ["PWM DEPTH"] = [1],
+        ["VA WAVEFORM"] = [1], ["VA INVERT SW"] = [1], ["PULSE WIDTH"] = [1], ["PWM DEPTH"] = [1], ["CLICK TYPE"] = [1], ["FAT"] = [1],
         ["PCM SYNC WAVE NAME"] = [2],
         ["SUPER SAW DETUNE"] = [3],
     };
@@ -116,6 +117,9 @@ public static class ToneRelevance
         if (!p.PerPartial) return true;
         if (p.Section == "OSC" && OscOnly.TryGetValue(p.Label, out var types))
             return types.Contains(OscType.Get(tone, partial));
+        // partial delay: a note value with DELAY TIME SYNC, otherwise a time
+        if (p.Section == "OSC" && p.Label is "DELAY TIME (NOTE)" or "DELAY TIME")
+            return DelaySync.Get(tone, partial) != 0 == (p.Label == "DELAY TIME (NOTE)");
         if (p.Section == "FILTER")
         {
             var vcf = FilterResponse.Kind.Get(tone, partial) == 1;

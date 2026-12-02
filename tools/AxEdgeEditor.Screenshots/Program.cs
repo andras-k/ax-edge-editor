@@ -239,6 +239,18 @@ void ToneShots()
         // clicking a partial's row opens its tab
         structure?.Click(structure.RowPoint(4));
         Console.WriteLine($"visual: structure opens partial {te.VisualPartial}, structure tab {te.IsStructure}");
+        // ROUTING below: partials 1 and 3 through the MFX, partial 2 dry with its own sends
+        te.ShowStructureCommand.Execute(null);
+        var tone42 = te.Tone;
+        AxEdgeEditor.Core.Model.ToneRouting.MfxSwitch.Set(tone42, 1);
+        foreach (var n in new[] { 1, 2, 3 }) if (AxEdgeEditor.Core.Model.ToneRouting.ToMfx(tone42, n) != (n != 2)) AxEdgeEditor.Core.Model.ToneRouting.ToggleAssign(tone42, n);
+        AxEdgeEditor.Core.Model.ToneRouting.ChorusSend.Set(tone42, 40, 2);
+        for (var i = 0; i < 5; i++) { Dispatcher.UIThread.RunJobs(); AvaloniaHeadlessPlatform.ForceRenderTimerTick(); }
+        var routing = editor.GetVisualDescendants().OfType<AxEdgeEditor.App.Controls.RoutingControl>().FirstOrDefault(c => c.IsEffectivelyVisible);
+        routing?.DragTo(2, AxEdgeEditor.App.Controls.RoutingControl.Bar.Reverb, routing.BarX(2, AxEdgeEditor.App.Controls.RoutingControl.Bar.Reverb, 90));
+        routing?.GetVisualAncestors().OfType<Avalonia.Controls.ScrollViewer>().FirstOrDefault()?.ScrollToEnd();
+        Console.WriteLine($"visual: routing P1 MFX {AxEdgeEditor.Core.Model.ToneRouting.ToMfx(tone42, 1)}, P2 reverb {AxEdgeEditor.Core.Model.ToneRouting.ReverbSend.Get(tone42, 2)}");
+        ToneShot("42l-tone-visual-routing");
         te.RevertCommand.Execute(null);
         te.SelectPartialCommand.Execute(2);
     }

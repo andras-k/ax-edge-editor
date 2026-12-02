@@ -117,6 +117,7 @@ public static class ToneRelevance
         if (p.Section == "STRUCTURE") return ToneStructure.StructureParameterApplies(p, tone);
         if (!p.PerPartial) return true;
         if (!ToneStructure.CountsFor(p, tone, partial)) return false;
+        if (p == ToneRouting.ReverbSend || p == ToneRouting.ChorusSend) return ToneRouting.SendsCount(tone, partial);
         if (p.Section == "OSC" && OscOnly.TryGetValue(p.Label, out var types))
             return types.Contains(OscType.Get(tone, partial));
         // partial delay: a note value with DELAY TIME SYNC, otherwise a time

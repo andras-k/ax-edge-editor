@@ -505,5 +505,6 @@
   <data name="TeVisualHint" xml:space="preserve"><value>Drag a point: sideways = time, up/down = level</value></data>
   <data name="TeStructureTab" xml:space="preserve"><value>STRUCTURE</value></data>
   <data name="TeStructureTip" xml:space="preserve"><value>How the partials are paired, their key and velocity ranges</value></data>
-  <data name="TeStructureHint" xml:space="preserve"><value>Click a partial to edit it, drag the edges of a range</value></data>
+  <data name="TeStructureHint" xml:space="preserve"><value>Click a partial to edit it, drag the edges of a range, a level or a send</value></data>
+  <data name="TeRoutingDry" xml:space="preserve"><value>own CHO/REV sends</value></data>
 </root>

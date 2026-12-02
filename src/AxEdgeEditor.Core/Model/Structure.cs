@@ -117,3 +117,30 @@ public sealed class PartialRange
         }
     }
 }
+
+/// <summary>
+/// Where the partials' sound goes (Zenology's ROUTING, AX-Edge Parameter Guide p. 5): each partial at its LEVEL either
+/// DRY – with its own chorus and reverb send – or through the tone's MFX, whose own sends then count; both meet at the
+/// tone's LEVEL. Chorus and reverb are the program's effects.
+/// </summary>
+public static class ToneRouting
+{
+    private static ToneParameter P(string section, string label) => ToneParameters.All.Single(p => p.Section == section && p.Label == label);
+
+    public static readonly ToneParameter Level = P("AMP", "LEVEL");
+    public static readonly ToneParameter Assign = P("OUTPUT", "OUTPUT ASSIGN"); // DRY, MFX
+    public static readonly ToneParameter ReverbSend = P("OUTPUT", "REVERB SEND");
+    public static readonly ToneParameter ChorusSend = P("AX-EDGE", "CHORUS SEND");
+    public static readonly ToneParameter MfxSwitch = P("MFX", "MFX SW");
+    public static readonly ToneParameter MfxType = P("MFX", "MFX TYPE");
+    public static readonly ToneParameter MfxChorus = P("MFX", "CHORUS SEND");
+    public static readonly ToneParameter MfxReverb = P("MFX", "REVERB SEND");
+    public static readonly ToneParameter ToneLevel = P("COMMON", "LEVEL");
+
+    public static bool ToMfx(ToneData tone, int partial) => Assign.Get(tone, partial) == 1;
+
+    public static void ToggleAssign(ToneData tone, int partial) => Assign.Set(tone, ToMfx(tone, partial) ? 0 : 1, partial);
+
+    /// <summary>A partial's own sends only count on the DRY path; through the MFX the MFX's sends do.</summary>
+    public static bool SendsCount(ToneData tone, int partial) => !ToMfx(tone, partial);
+}

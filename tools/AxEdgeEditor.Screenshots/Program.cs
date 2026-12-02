@@ -230,14 +230,17 @@ void ToneShots()
         key.FadeLower.Set(te.Tone, 6, 3);
         vel.Lower.Set(te.Tone, 90, 3);
         vel.FadeLower.Set(te.Tone, 20, 3);
+        te.ShowStructureCommand.Execute(null);
+        te.VisualPartial = 3;
         for (var i = 0; i < 5; i++) { Dispatcher.UIThread.RunJobs(); AvaloniaHeadlessPlatform.ForceRenderTimerTick(); }
         var structure = editor.GetVisualDescendants().OfType<AxEdgeEditor.App.Controls.StructureControl>().FirstOrDefault(c => c.IsEffectivelyVisible);
-        structure?.Click(structure.RowPoint(3));
-        Console.WriteLine($"visual: structure selects partial {te.VisualPartial}");
         structure?.GetVisualAncestors().OfType<Avalonia.Controls.ScrollViewer>().FirstOrDefault()?.ScrollToHome();
         ToneShot("42k-tone-visual-structure");
+        // clicking a partial's row opens its tab
+        structure?.Click(structure.RowPoint(4));
+        Console.WriteLine($"visual: structure opens partial {te.VisualPartial}, structure tab {te.IsStructure}");
         te.RevertCommand.Execute(null);
-        te.VisualPartial = 2;
+        te.SelectPartialCommand.Execute(2);
     }
     te.IsVisual = false;
     ToneShot("42-tone-common");

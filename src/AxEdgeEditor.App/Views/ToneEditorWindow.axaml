@@ -105,6 +105,7 @@
                         </DataTemplate>
             </DockPanel.Resources>
             <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*" Margin="0,0,0,12">
+                <StackPanel Orientation="Horizontal" Spacing="4">
                 <ItemsControl ItemsSource="{Binding PartialTabs}">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="4" /></ItemsPanelTemplate>
@@ -121,17 +122,23 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
+                <Border Width="1" Margin="8,6" Background="#2A2F38" />
+                <Button Classes="tab" Classes.selected="{Binding IsStructure}" Command="{Binding ShowStructureCommand}"
+                        Content="{x:Static res:Strings.TeStructureTab}" ToolTip.Tip="{x:Static res:Strings.TeStructureTip}" />
+                </StackPanel>
                 <TextBlock Grid.Column="1" Classes="muted" Text="{x:Static res:Strings.TeVisualHint}" VerticalAlignment="Center"
-                           HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" Margin="16,0,0,0" />
+                           IsVisible="{Binding IsPartialView}" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" Margin="16,0,0,0" />
+                <TextBlock Grid.Column="1" Classes="muted" Text="{x:Static res:Strings.TeStructureHint}" VerticalAlignment="Center"
+                           IsVisible="{Binding IsStructure}" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" Margin="16,0,0,0" />
             </Grid>
             <ScrollViewer HorizontalScrollBarVisibility="Disabled">
                 <StackPanel Spacing="14">
-                <!-- all four partials: how they are paired, their key and velocity ranges -->
-                <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+                <!-- STRUCTURE tab: all four partials, how they are paired, their key and velocity ranges -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="14" IsVisible="{Binding IsStructure}">
                     <ContentControl Content="{Binding StructurePanel}" ContentTemplate="{StaticResource VisualPanelTemplate}" />
                     <ContentControl Grid.Column="1" Content="{Binding RangePanel}" ContentTemplate="{StaticResource VisualPanelTemplate}" />
                 </Grid>
-                <ItemsControl ItemsSource="{Binding VisualPanels}">
+                <ItemsControl ItemsSource="{Binding VisualPanels}" IsVisible="{Binding IsPartialView}">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate><UniformGrid Columns="2" ColumnSpacing="14" RowSpacing="14" /></ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>

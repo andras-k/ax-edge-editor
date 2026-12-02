@@ -113,7 +113,7 @@ public class ToneVisualTests
         osc.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
 
         osc.Values.Single(v => v.Label == "OSC TYPE").Raw = OscillatorShape.SuperSaw;
-        Avalonia.Threading.Dispatcher.UIThread.RunJobs(); // the editor refreshes once per burst of changes
+        vm.FlushPendingRefresh(); // the editor refreshes once per burst of changes
 
         Assert.True(osc.HasOscShape);
         Assert.Contains(nameof(VisualPanel.HasOscShape), changed);
@@ -122,21 +122,36 @@ public class ToneVisualTests
     }
 
     [Fact]
-    public void Structure_and_range_select_the_partial_shown_below()
+    public void Structure_tab_shows_all_partials_and_opens_one()
     {
         var vm = Editor();
         vm.IsVisual = true;
+        Assert.False(vm.IsStructure);
+        vm.ShowStructureCommand.Execute(null);
+        Assert.True(vm.IsStructure);
+        Assert.False(vm.IsPartialView);
+        Assert.DoesNotContain(vm.PartialTabs, t => t.IsSelected);
         Assert.Equal(["STRUCTURE 1-2", "STRUCTURE 3-4", "PHASE LOCK"],
             vm.StructurePanel.Values.Where(v => v.IsApplicable).Select(v => v.Label));
+
+        // a range only highlights its partial, the tab stays
+        vm.RangePanel.SelectedPartial = 2;
+        Assert.True(vm.IsStructure);
+        Assert.Equal(2, vm.StructurePanel.SelectedPartial);
+
+        // a click on a partial in the diagram opens its panels
         var changed = new List<string?>();
         vm.RangePanel.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
-
         vm.StructurePanel.SelectedPartial = 3;
-
+        Assert.False(vm.IsStructure);
         Assert.Equal(3, vm.VisualPartial);
         Assert.All(vm.VisualPanels, p => Assert.Equal(3, p.Partial));
-        Assert.Equal(3, vm.RangePanel.SelectedPartial);
+        Assert.True(vm.PartialTabs.Single(t => t.Number == 3).IsSelected);
         Assert.Contains(nameof(VisualPanel.SelectedPartial), changed);
+
+        vm.ShowStructureCommand.Execute(null);
+        vm.SelectPartialCommand.Execute(3); // the same partial's tab still leaves STRUCTURE
+        Assert.False(vm.IsStructure);
     }
 
     [Fact]
@@ -145,7 +160,7 @@ public class ToneVisualTests
         var vm = Editor();
         vm.IsVisual = true;
         vm.StructurePanel.Values.Single(v => v.Label == "STRUCTURE 1-2").Raw = ToneStructure.Ring;
-        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+        vm.FlushPendingRefresh();
         Assert.True(vm.StructurePanel.Values.Single(v => v.Label == "RING 1-2 LEVEL").IsApplicable);
         Assert.False(vm.StructurePanel.Values.Single(v => v.Label == "RING 3-4 LEVEL").IsApplicable);
         Assert.True(vm.IsDirty);

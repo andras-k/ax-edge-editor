@@ -157,11 +157,25 @@ public sealed partial class ToneEditorViewModel : ViewModelBase, IDisposable
     }
 
     [RelayCommand]
-    private void SelectPartial(int partial) => VisualPartial = partial;
+    private void SelectPartial(int partial)
+    {
+        IsStructure = false;
+        VisualPartial = partial;
+    }
+
+    /// <summary>Visual shows the STRUCTURE tab (all four partials: structure and ranges) instead of one partial.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsPartialView), nameof(PartialTabs))]
+    public partial bool IsStructure { get; set; }
+
+    public bool IsPartialView => !IsStructure;
+
+    [RelayCommand]
+    private void ShowStructure() => IsStructure = true;
 
     public IReadOnlyList<PartialTab> PartialTabs => Enumerable.Range(1, 4).Select(n =>
-        new PartialTab(n, Localization.Format(Strings.TePartialN, n), PartialSwitches[n - 1].Get(Tone) != 0, n == VisualPartial,
-            SelectPartialCommand)).ToList();
+        new PartialTab(n, Localization.Format(Strings.TePartialN, n), PartialSwitches[n - 1].Get(Tone) != 0,
+            n == VisualPartial && !IsStructure, SelectPartialCommand)).ToList();
 
     [ObservableProperty]
     public partial IReadOnlyList<VisualPanel> VisualPanels { get; private set; } = [];
@@ -221,20 +235,21 @@ public sealed partial class ToneEditorViewModel : ViewModelBase, IDisposable
         ("STRUCTURE", "PHASE LOCK"),
     ];
 
-    private VisualPanel CommonPanel(string title, string color, (string Section, string Label)[] parameters) =>
+    private VisualPanel CommonPanel(string title, string color, (string Section, string Label)[] parameters, Action<int> select) =>
         new(title, null, new SolidColorBrush(Color.Parse(color)), Tone, 1,
             parameters.Select(x => new ToneValueViewModel(Param(x.Section, x.Label), Tone, 1, _catalog)).ToList())
         {
             GetSelectedPartial = () => VisualPartial,
-            SetSelectedPartial = n => VisualPartial = n,
+            SetSelectedPartial = select,
         };
 
-    /// <summary>The four partials and how they are paired (above the partial's panels in Visual).</summary>
-    public VisualPanel StructurePanel => field ??= CommonPanel("STRUCTURE", "#C9CED6", StructureParams);
+    /// <summary>The four partials and how they are paired (the STRUCTURE tab); clicking a partial opens its tab.</summary>
+    public VisualPanel StructurePanel => field ??= CommonPanel("STRUCTURE", "#C9CED6", StructureParams, SelectPartial);
 
     /// <summary>Key and velocity ranges of all four partials.</summary>
+    /// <remarks>Clicking or dragging a range only highlights its partial; the STRUCTURE tab stays.</remarks>
     public VisualPanel RangePanel => field ??= CommonPanel("RANGE", "#C792EA",
-        [("KEYBOARD", "VELOCITY CONTROL"), ("KEYBOARD", "PMT LEVEL CURVE")]);
+        [("KEYBOARD", "VELOCITY CONTROL"), ("KEYBOARD", "PMT LEVEL CURVE")], n => VisualPartial = n);
 
     private void RefreshVisual()
     {
@@ -314,17 +329,21 @@ public sealed partial class ToneEditorViewModel : ViewModelBase, IDisposable
         if (_refreshQueued) return;
         _refreshQueued = true;
         // one value can move others' display (partial switches → headers); refresh once per burst
-        Avalonia.Threading.Dispatcher.UIThread.Post(() =>
-        {
-            _refreshQueued = false;
-            // one value can change what others mean (OSC TYPE, FILTER TYPE): refresh the visible section
-            if (IsDetail) foreach (var row in Rows) row.Refresh();
-            OnPropertyChanged(nameof(PartialHeaders));
-            if (IsVisual) RefreshVisual();
-            OnPropertyChanged(nameof(Name));
-            OnPropertyChanged(nameof(Category));
-            OnPropertyChanged(nameof(Title));
-        });
+        Avalonia.Threading.Dispatcher.UIThread.Post(FlushPendingRefresh);
+    }
+
+    /// <summary>Applies the refresh queued after a change right away (the UI thread does it on its own; tests call it).</summary>
+    public void FlushPendingRefresh()
+    {
+        if (!_refreshQueued) return;
+        _refreshQueued = false;
+        // one value can change what others mean (OSC TYPE, FILTER TYPE): refresh the visible section
+        if (IsDetail) foreach (var row in Rows) row.Refresh();
+        OnPropertyChanged(nameof(PartialHeaders));
+        if (IsVisual) RefreshVisual();
+        OnPropertyChanged(nameof(Name));
+        OnPropertyChanged(nameof(Category));
+        OnPropertyChanged(nameof(Title));
     }
 
     [RelayCommand]

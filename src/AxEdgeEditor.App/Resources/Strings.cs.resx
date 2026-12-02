@@ -503,4 +503,7 @@
   <data name="TeVisualTip" xml:space="preserve"><value>Grafy jednoho partialu: tahej body obálek (jako VISUAL EDIT v Zenology)</value></data>
   <data name="TeDetailTip" xml:space="preserve"><value>Všechny parametry všech čtyř partialů po sekcích (jako PRO EDIT v Zenology)</value></data>
   <data name="TeVisualHint" xml:space="preserve"><value>Táhni bod: do strany = čas, nahoru/dolů = úroveň</value></data>
+  <data name="TeStructureTab" xml:space="preserve"><value>STRUCTURE</value></data>
+  <data name="TeStructureTip" xml:space="preserve"><value>Jak jsou partialy spárované a jejich rozsahy kláves a velocity</value></data>
+  <data name="TeStructureHint" xml:space="preserve"><value>Klikni na partial a uprav ho, táhni okraje rozsahu</value></data>
 </root>

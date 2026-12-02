@@ -59,6 +59,7 @@ public class ToneVisualTests
     public void Fields_that_dont_apply_hide_and_come_back()
     {
         var vm = Editor();
+        vm.IsVisual = true;
         var osc = vm.VisualPanels.Single(p => p.Title == "OSC");
         var type = osc.Values.Single(v => v.Label == "OSC TYPE");
         var waveL = osc.Values.Single(v => v.Label == "WAVE L");
@@ -99,5 +100,24 @@ public class ToneVisualTests
         LfoShape.Lfo2.SetCurve(vm.Tone, 2, 4, 34);
         Assert.True(vm.IsDirty);
         Assert.Equal(34, ToneParameters.All.Single(p => p.Label == "LFO 2 STEP 5 CURVE").Get(vm.Tone, 2));
+    }
+
+    [Fact]
+    public void Osc_panel_draws_va_and_supersaw_but_not_pcm()
+    {
+        var vm = Editor();
+        vm.IsVisual = true;
+        var osc = vm.VisualPanels.Single(p => p.Title == "OSC");
+        Assert.False(osc.HasOscShape);
+        var changed = new List<string?>();
+        osc.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+
+        osc.Values.Single(v => v.Label == "OSC TYPE").Raw = OscillatorShape.SuperSaw;
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs(); // the editor refreshes once per burst of changes
+
+        Assert.True(osc.HasOscShape);
+        Assert.Contains(nameof(VisualPanel.HasOscShape), changed);
+        Assert.True(osc.Values.Single(v => v.Label == "SUPER SAW DETUNE").IsApplicable);
+        Assert.False(osc.Values.Single(v => v.Label == "WAVE L").IsApplicable);
     }
 }

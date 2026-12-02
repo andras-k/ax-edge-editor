@@ -199,6 +199,23 @@ void ToneShots()
         }
         te.RevertCommand.Execute(null);
     }
+    // OSC of partial 2: a VA square with PWM, then a SuperSAW
+    {
+        var osc = AxEdgeEditor.Core.Model.OscillatorShape.Type;
+        osc.Set(te.Tone, AxEdgeEditor.Core.Model.OscillatorShape.Va, 2);
+        AxEdgeEditor.Core.Model.OscillatorShape.VaWave.Set(te.Tone, 1, 2);
+        AxEdgeEditor.Core.Model.OscillatorShape.PwmDepth.Set(te.Tone, 64 + 20, 2);
+        for (var i = 0; i < 5; i++) { Dispatcher.UIThread.RunJobs(); AvaloniaHeadlessPlatform.ForceRenderTimerTick(); }
+        var shape = editor.GetVisualDescendants().OfType<AxEdgeEditor.App.Controls.OscShapeControl>().FirstOrDefault(c => c.IsEffectivelyVisible);
+        shape?.DragTo(new Point(14 + (shape.Bounds.Width - 28) / 2 * 0.3, 60));
+        Console.WriteLine($"visual: OSC of partial 2 pulse width {AxEdgeEditor.Core.Model.OscillatorShape.PulseWidth.Get(te.Tone, 2)}");
+        shape?.GetVisualAncestors().OfType<Avalonia.Controls.ScrollViewer>().FirstOrDefault()?.ScrollToHome();
+        ToneShot("42i-tone-visual-osc-va");
+        osc.Set(te.Tone, AxEdgeEditor.Core.Model.OscillatorShape.SuperSaw, 2);
+        AxEdgeEditor.Core.Model.OscillatorShape.Detune.Set(te.Tone, 90, 2);
+        ToneShot("42j-tone-visual-osc-supersaw");
+        te.RevertCommand.Execute(null);
+    }
     te.IsVisual = false;
     ToneShot("42-tone-common");
     foreach (var (key, name) in new[] { ("OSC", "43-tone-osc"), ("FILTER", "44-tone-filter"), ("STEP LFO", "45-tone-step-lfo"),

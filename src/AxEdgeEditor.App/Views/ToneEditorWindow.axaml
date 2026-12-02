@@ -1,0 +1,113 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AxEdgeEditor.App.ViewModels"
+        xmlns:views="using:AxEdgeEditor.App.Views"
+        xmlns:res="using:AxEdgeEditor.App.Resources"
+        x:Class="AxEdgeEditor.App.Views.ToneEditorWindow"
+        x:DataType="vm:ToneEditorViewModel"
+        Icon="/Assets/app-icon.png"
+        Title="{Binding Title}"
+        Width="1280" Height="820" MinWidth="1000" MinHeight="560"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid RowDefinitions="56,*,Auto">
+
+        <!-- ===== Top bar: tone, name, category, play, revert, save ===== -->
+        <Border Background="{StaticResource TopBarBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
+            <Grid ColumnDefinitions="Auto,Auto,*,Auto,Auto,Auto" Margin="20,0">
+                <Border Background="{StaticResource FieldBrush}" BorderBrush="{StaticResource FieldBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,0" Height="36">
+                    <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                        <TextBlock Classes="mono" Foreground="{StaticResource MutedBrush}" Text="{Binding NumberLabel}" VerticalAlignment="Center" />
+                        <TextBox Text="{Binding Name}" MaxLength="16" Width="170" FontWeight="SemiBold" FontSize="14"
+                                 Background="Transparent" BorderThickness="0" Padding="0" VerticalContentAlignment="Center" ToolTip.Tip="{x:Static res:Strings.TeNameTip}" />
+                    </StackPanel>
+                </Border>
+                <ComboBox Grid.Column="1" ItemsSource="{Binding Categories}" SelectedIndex="{Binding Category}" Width="190" Margin="12,0,0,0"
+                          VerticalAlignment="Center" MaxDropDownHeight="420" ToolTip.Tip="{x:Static res:Strings.LbCategory}" />
+
+                <ToggleSwitch Grid.Column="3" IsChecked="{Binding IsAuditioning}" IsEnabled="{Binding CanAudition}" VerticalAlignment="Center" Margin="0,0,16,0"
+                              OnContent="{x:Static res:Strings.TeAudition}" OffContent="{x:Static res:Strings.TeAudition}" ToolTip.Tip="{x:Static res:Strings.TeAuditionTip}" />
+                <Button Grid.Column="4" Classes="ghost" Content="{x:Static res:Strings.Revert}" Command="{Binding RevertCommand}" IsEnabled="{Binding IsDirty}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                <Button Grid.Column="5" Classes="primary" Content="{x:Static res:Strings.Save}" Command="{Binding SaveCommand}" IsEnabled="{Binding IsDirty}" VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" ColumnDefinitions="180,*" Margin="16">
+
+            <!-- ===== Sections (PRO EDIT order) ===== -->
+            <ListBox ItemsSource="{Binding Sections}" SelectedItem="{Binding SelectedSection}" Margin="0,0,14,0">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ToneSectionItem">
+                        <TextBlock Text="{Binding Label}" FontSize="12" FontWeight="Medium" Padding="4,2" />
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <Border Grid.Column="1" Classes="panel" Padding="0">
+                <Panel>
+                    <DockPanel IsVisible="{Binding !IsMfx}">
+                        <Border DockPanel.Dock="Top" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" Padding="16,10">
+                            <Grid ColumnDefinitions="210,*">
+                                <TextBlock Classes="h2" Text="{Binding SelectedSection.Label, FallbackValue=''}" VerticalAlignment="Center" />
+                                <ItemsControl Grid.Column="1" ItemsSource="{Binding PartialHeaders}" IsVisible="{Binding HasPartialColumns}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate><UniformGrid Columns="4" ColumnSpacing="14" /></ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:PartialHeader">
+                                            <StackPanel Orientation="Horizontal" Spacing="6" Opacity="{Binding IsOn, Converter={x:Static views:ToneEditorWindow.OnOpacity}}">
+                                                <Border Width="8" Height="8" CornerRadius="4" VerticalAlignment="Center"
+                                                        Background="{Binding IsOn, Converter={x:Static views:ToneEditorWindow.OnBrush}}" />
+                                                <TextBlock Classes="caption" Text="{Binding Label}" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </Grid>
+                        </Border>
+                        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+                            <ItemsControl ItemsSource="{Binding Rows}" Margin="16,6,16,12">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:ToneRowViewModel">
+                                        <Border BorderBrush="#1E2228" BorderThickness="0,0,0,1" Padding="0,4">
+                                            <Grid ColumnDefinitions="210,*">
+                                                <TextBlock Text="{Binding Label}" Classes="muted" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                                <ItemsControl Grid.Column="1" ItemsSource="{Binding Cells}">
+                                                    <ItemsControl.ItemsPanel>
+                                                        <ItemsPanelTemplate><UniformGrid Columns="4" ColumnSpacing="14" /></ItemsPanelTemplate>
+                                                    </ItemsControl.ItemsPanel>
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate x:DataType="vm:ToneValueViewModel">
+                                                            <Panel ToolTip.Tip="{Binding Tip}">
+                                                                <ComboBox IsVisible="{Binding IsList}" ItemsSource="{Binding Options}" SelectedIndex="{Binding SelectedIndex}"
+                                                                          HorizontalAlignment="Stretch" MaxDropDownHeight="360" FontSize="12" MinHeight="0" Height="30" Padding="10,0" />
+                                                                <Grid IsVisible="{Binding IsNumber}" ColumnDefinitions="*,76">
+                                                                    <Slider Minimum="{Binding Minimum}" Maximum="{Binding Maximum}" Value="{Binding SliderValue}" VerticalAlignment="Center" Margin="0,-10" />
+                                                                    <TextBox Grid.Column="1" Classes="mono value" Text="{Binding Text, UpdateSourceTrigger=LostFocus}"
+                                                                             HorizontalContentAlignment="Right" VerticalContentAlignment="Center" Margin="8,0,0,0" FontSize="12"
+                                                                             MinHeight="0" Height="30" Padding="8,0" />
+                                                                </Grid>
+                                                            </Panel>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </DockPanel>
+
+                    <ScrollViewer IsVisible="{Binding IsMfx}">
+                        <views:EffectEditorView DataContext="{Binding Mfx}" />
+                    </ScrollViewer>
+                </Panel>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="2" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="20,8">
+            <TextBlock Classes="status" Text="{Binding Status}" TextTrimming="CharacterEllipsis" />
+        </Border>
+    </Grid>
+</Window>

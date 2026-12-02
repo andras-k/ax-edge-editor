@@ -9,7 +9,8 @@ namespace AxEdgeEditor.App.Services;
 
 /// <summary>
 /// Copies of a slot taken right before the editor overwrites it on the unit
-/// (%LOCALAPPDATA%\AxEdgeEditor\slot-backups\P072 Deep Bass 2026-11-30 152810.syx).
+/// (%LOCALAPPDATA%\AxEdgeEditor\slot-backups\P072 Deep Bass 2026-11-30 152810.syx; user tones as T###).
+/// <see cref="List"/> only lists programs.
 /// </summary>
 public static class SlotBackups
 {
@@ -47,6 +48,14 @@ public static class SlotBackups
         Directory.CreateDirectory(Folder);
         var file = Path.Combine(Folder, $"P{number:000} {BackupWriter.SafeFileName(program.Name)} {DateTime.Now:yyyy-MM-dd HHmmss}.syx");
         SysExFile.Write(file, program.ToMessages(AxEdgeMap.UserProgram(number)));
+        return file;
+    }
+
+    public static string SaveTone(int number, ToneData tone)
+    {
+        Directory.CreateDirectory(Folder);
+        var file = Path.Combine(Folder, $"T{number:000} {BackupWriter.SafeFileName(tone.Name)} {DateTime.Now:yyyy-MM-dd HHmmss}.syx");
+        SysExFile.Write(file, tone.ToMessages(AxEdgeMap.UserTone(number)));
         return file;
     }
 }

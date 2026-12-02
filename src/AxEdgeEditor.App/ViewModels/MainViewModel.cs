@@ -89,7 +89,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         CurrentPage = value switch
         {
             "library" => _libraryPage ??= _library is null ? null : new LibraryViewModel(_library, n => _ = OpenProgramAsync(n),
-                () => _session, OnProgramsWritten, StatusBar),
+                () => _session, OnProgramsWritten, StatusBar, n => _ = OpenToneEditorAsync(n)),
             "program" => Editor,
             "backups" => _backupsPage ??= new BackupsViewModel(() => _session,
                 n => _library is { } lib && n <= lib.Programs.Count ? lib.Programs[n - 1].Name : null,
@@ -577,6 +577,52 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         _library.Programs[number - 1].IsComplete = true;
         ProgramList[number - 1].Name = data.Name;
         _libraryPage = null; // rebuilt on next visit
+        if (_session is { IsVirtual: false }) LibraryCache.Save(_library);
+    }
+
+    // ---------------- tone editor (own window per user tone) ----------------
+
+    /// <summary>Brings an already open editor of the tone forward; false when there is none.</summary>
+    public Func<int, bool>? ActivateToneEditor { get; set; }
+
+    /// <summary>Opens the window for a new tone editor (set by the main window).</summary>
+    public Action<ToneEditorViewModel>? ShowToneEditor { get; set; }
+
+    public async Task OpenToneEditorAsync(int number)
+    {
+        if (ActivateToneEditor?.Invoke(number) == true) return;
+        if (_session is not { } session)
+        {
+            Message = Strings.TeNeedsUnit;
+            return;
+        }
+        var label = $"T{number:000}";
+        using var op = StatusBar.Begin(Localization.Format(Strings.StLoadingTone, label));
+        try
+        {
+            var tone = await Task.Run(() => session.ReadTone(number, (done, total) => op.Report(done, total)));
+            _catalog ??= DataFiles.EffectCatalog();
+            var editor = new ToneEditorViewModel(number, tone, session, _catalog, StatusBar);
+            editor.Saved += OnToneSaved;
+            op.Complete();
+            if (ActivateToneEditor?.Invoke(number) == true) { editor.Dispose(); return; }
+            ShowToneEditor?.Invoke(editor);
+        }
+        catch (Exception ex)
+        {
+            Log.Error("App", $"loading {label} failed", ex);
+            op.Fail(ex.Message);
+            Message = ex.Message;
+        }
+    }
+
+    private void OnToneSaved(int number, ToneData tone)
+    {
+        if (_library is null || number > _library.Tones.Count) return;
+        var tones = _library.Tones.ToList();
+        tones[number - 1] = tones[number - 1] with { Name = tone.Name, Category = tone.Category };
+        _library.Tones = tones;
+        _libraryPage?.Tones.Rebuild();
         if (_session is { IsVirtual: false }) LibraryCache.Save(_library);
     }
 

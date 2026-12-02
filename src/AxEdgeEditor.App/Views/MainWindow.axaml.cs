@@ -47,6 +47,14 @@ public partial class MainWindow : Window
             if (DataContext is MainViewModel vm)
             {
                 vm.ConfirmUnsaved = prompt => new UnsavedChangesDialog(prompt).ShowDialog<UnsavedChoice>(this);
+                vm.ActivateToneEditor = number =>
+                {
+                    var open = OwnedWindows.OfType<ToneEditorWindow>()
+                        .FirstOrDefault(w => w.DataContext is ToneEditorViewModel t && t.Number == number);
+                    open?.Activate();
+                    return open is not null;
+                };
+                vm.ShowToneEditor = editor => new ToneEditorWindow(editor).Show(this);
                 AddShortcuts(vm);
             }
         };

@@ -81,10 +81,14 @@
                 <Panel>
                     <TextBlock Classes="muted" Text="{x:Static res:Strings.LbPickTone}" IsVisible="{Binding !HasSelection}" TextWrapping="Wrap" />
                     <StackPanel Spacing="14" IsVisible="{Binding HasSelection}">
-                        <StackPanel Orientation="Horizontal" Spacing="10">
-                            <TextBlock Classes="mono" Foreground="{StaticResource FaintBrush}" Text="{Binding SelectedTone.NumberLabel, FallbackValue=''}" VerticalAlignment="Center" />
-                            <TextBlock Classes="h2" Text="{Binding SelectedTone.Name, FallbackValue=''}" />
-                        </StackPanel>
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <TextBlock Classes="mono" Foreground="{StaticResource FaintBrush}" Text="{Binding SelectedTone.NumberLabel, FallbackValue=''}" VerticalAlignment="Center" />
+                                <TextBlock Classes="h2" Text="{Binding SelectedTone.Name, FallbackValue=''}" />
+                            </StackPanel>
+                            <Button Grid.Column="2" Classes="primary" Content="{x:Static res:Strings.TeEditTone}" Command="{Binding EditToneCommand}"
+                                    ToolTip.Tip="{x:Static res:Strings.TeEditToneTip}" />
+                        </Grid>
                         <WrapPanel ItemSpacing="8" LineSpacing="6">
                             <Border Classes="badge" Background="{StaticResource NavSelectedBrush}">
                                 <TextBlock Text="{Binding SelectedTone.CategoryName, FallbackValue=''}" FontSize="11" />

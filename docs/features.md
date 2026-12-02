@@ -116,6 +116,8 @@ AX-Edge má: 7 Assignable buttonů, Modulation bar, Ribbon (pozice + tlak), Assi
 
 ## 4. Editor zvuků [3] – nice to have
 - partials, filtry, obálky, LFO; data už umíme číst (33 bloků na zvuk), UI zatím neřešíme
+- referenční přehled všeho, co umí editor tónu v Zenology (VISUAL EDIT, PRO EDIT, MFX) a jak to odpovídá
+  parametrům AX-Edge: `docs/tone-editor-reference.md`
 
 ## 5. Systémová nastavení [3]
 - System Common/Control (MIDI kanály, Tx/Rx, velocity křivka, tempo…), Master EQ, Master Comp, systémový Chorus/Reverb

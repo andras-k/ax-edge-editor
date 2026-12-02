@@ -5,13 +5,13 @@ namespace AxEdgeEditor.Core.Device;
 
 /// <summary>
 /// Live edit without flooding the unit: changes are collected per block and sent to the Temporary Program
-/// at most every <see cref="Interval"/>, always with the latest values. Dragging a slider through 60 values
+/// (or a Temporary Tone) at most every <see cref="Interval"/>, always with the latest values. Dragging a slider through 60 values
 /// becomes a handful of messages instead of 60 (over Bluetooth the flood made Windows stop sending at all).
 /// </summary>
 public sealed class LiveEditSender : IDisposable
 {
-    private readonly AxEdgeSession _session;
-    private readonly ProgramData _program;
+    private readonly Action<ByteChange> _send;
+    private readonly IEnumerable<BlockData> _blocks;
     private readonly Dictionary<string, (int Start, int End)> _pending = [];
     private readonly SemaphoreSlim _signal = new(0);
     private readonly CancellationTokenSource _stop = new();
@@ -23,9 +23,22 @@ public sealed class LiveEditSender : IDisposable
     public event Action<Exception>? Failed;
 
     public LiveEditSender(AxEdgeSession session, ProgramData program)
+        : this(change => session.WriteTemporary(program, change), program.Blocks)
     {
-        _session = session;
-        _program = program;
+    }
+
+    /// <summary>Live edit of a tone: changes go to the Temporary Tone of <paramref name="part"/> (1–5).</summary>
+    public LiveEditSender(AxEdgeSession session, ToneData tone, int part)
+        : this(change => session.WriteTemporaryTone(part, tone, change), tone.Blocks)
+    {
+    }
+
+    /// <param name="send">Writes one changed range (called on a background thread).</param>
+    /// <param name="blocks">Everything <see cref="EnqueueAll"/> sends.</param>
+    public LiveEditSender(Action<ByteChange> send, IEnumerable<BlockData> blocks)
+    {
+        _send = send;
+        _blocks = blocks;
         _loop = Task.Run(LoopAsync);
     }
 
@@ -41,10 +54,10 @@ public sealed class LiveEditSender : IDisposable
         if (_signal.CurrentCount == 0) _signal.Release();
     }
 
-    /// <summary>Queues the whole program (after switching live edit on or reverting).</summary>
+    /// <summary>Queues every block (after switching live edit on or reverting).</summary>
     public void EnqueueAll()
     {
-        foreach (var block in _program.Blocks)
+        foreach (var block in _blocks)
             Enqueue(new ByteChange(block.Def.Name, 0, block.Def.Length));
     }
 
@@ -88,7 +101,7 @@ public sealed class LiveEditSender : IDisposable
                 {
                     try
                     {
-                        _session.WriteTemporary(_program, change);
+                        _send(change);
                     }
                     catch (Exception ex)
                     {

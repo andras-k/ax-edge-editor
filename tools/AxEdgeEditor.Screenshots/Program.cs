@@ -209,12 +209,35 @@ void ToneShots()
         var shape = editor.GetVisualDescendants().OfType<AxEdgeEditor.App.Controls.OscShapeControl>().FirstOrDefault(c => c.IsEffectivelyVisible);
         shape?.DragTo(new Point(14 + (shape.Bounds.Width - 28) / 2 * 0.3, 60));
         Console.WriteLine($"visual: OSC of partial 2 pulse width {AxEdgeEditor.Core.Model.OscillatorShape.PulseWidth.Get(te.Tone, 2)}");
-        shape?.GetVisualAncestors().OfType<Avalonia.Controls.ScrollViewer>().FirstOrDefault()?.ScrollToHome();
+        if (shape?.GetVisualAncestors().OfType<Avalonia.Controls.ScrollViewer>().FirstOrDefault() is { Content: Visual oscContent } oscScroll)
+            oscScroll.Offset = new Vector(0, Math.Max(0, (shape.TranslatePoint(new Point(0, 0), oscContent)?.Y ?? 0) - 50));
         ToneShot("42i-tone-visual-osc-va");
         osc.Set(te.Tone, AxEdgeEditor.Core.Model.OscillatorShape.SuperSaw, 2);
         AxEdgeEditor.Core.Model.OscillatorShape.Detune.Set(te.Tone, 90, 2);
         ToneShot("42j-tone-visual-osc-supersaw");
         te.RevertCommand.Execute(null);
+    }
+    // STRUCTURE and RANGE: partials 1+2 as RING, 3+4 as XMOD, a split keyboard and a velocity layer
+    {
+        AxEdgeEditor.Core.Model.ToneStructure.Pair12.Set(te.Tone, AxEdgeEditor.Core.Model.ToneStructure.Ring);
+        AxEdgeEditor.Core.Model.ToneStructure.Pair34.Set(te.Tone, AxEdgeEditor.Core.Model.ToneStructure.XMod);
+        AxEdgeEditor.Core.Model.ToneStructure.Switches[2].Set(te.Tone, 1);
+        var key = AxEdgeEditor.Core.Model.PartialRange.Key;
+        var vel = AxEdgeEditor.Core.Model.PartialRange.Velocity;
+        key.Upper.Set(te.Tone, 59, 1);
+        key.FadeUpper.Set(te.Tone, 6, 1);
+        key.Lower.Set(te.Tone, 54, 3);
+        key.FadeLower.Set(te.Tone, 6, 3);
+        vel.Lower.Set(te.Tone, 90, 3);
+        vel.FadeLower.Set(te.Tone, 20, 3);
+        for (var i = 0; i < 5; i++) { Dispatcher.UIThread.RunJobs(); AvaloniaHeadlessPlatform.ForceRenderTimerTick(); }
+        var structure = editor.GetVisualDescendants().OfType<AxEdgeEditor.App.Controls.StructureControl>().FirstOrDefault(c => c.IsEffectivelyVisible);
+        structure?.Click(structure.RowPoint(3));
+        Console.WriteLine($"visual: structure selects partial {te.VisualPartial}");
+        structure?.GetVisualAncestors().OfType<Avalonia.Controls.ScrollViewer>().FirstOrDefault()?.ScrollToHome();
+        ToneShot("42k-tone-visual-structure");
+        te.RevertCommand.Execute(null);
+        te.VisualPartial = 2;
     }
     te.IsVisual = false;
     ToneShot("42-tone-common");

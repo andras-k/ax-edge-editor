@@ -94,7 +94,7 @@ public sealed class FilterResponse(ToneData tone, int partial) : IEqResponse
 
 /// <summary>
 /// Which parameters mean something for a partial's current settings: e.g. WAVE L only for a PCM oscillator, VCF TYPE
-/// only for the VCF filter, the STEP values only for the STEP waveform. The editor dims (Detail) or hides (Visual) the
+/// only for the VCF filter, the STEP values only for the STEP waveform, RING levels only for the RING structure. The editor dims (Detail) or hides (Visual) the
 /// others; their values stay as they are.
 /// </summary>
 public static class ToneRelevance
@@ -114,7 +114,9 @@ public static class ToneRelevance
 
     public static bool Applies(ToneParameter p, ToneData tone, int partial)
     {
+        if (p.Section == "STRUCTURE") return ToneStructure.StructureParameterApplies(p, tone);
         if (!p.PerPartial) return true;
+        if (!ToneStructure.CountsFor(p, tone, partial)) return false;
         if (p.Section == "OSC" && OscOnly.TryGetValue(p.Label, out var types))
             return types.Contains(OscType.Get(tone, partial));
         // partial delay: a note value with DELAY TIME SYNC, otherwise a time

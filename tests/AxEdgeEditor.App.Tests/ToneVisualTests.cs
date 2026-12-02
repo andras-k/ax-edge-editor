@@ -120,4 +120,34 @@ public class ToneVisualTests
         Assert.True(osc.Values.Single(v => v.Label == "SUPER SAW DETUNE").IsApplicable);
         Assert.False(osc.Values.Single(v => v.Label == "WAVE L").IsApplicable);
     }
+
+    [Fact]
+    public void Structure_and_range_select_the_partial_shown_below()
+    {
+        var vm = Editor();
+        vm.IsVisual = true;
+        Assert.Equal(["STRUCTURE 1-2", "STRUCTURE 3-4", "PHASE LOCK"],
+            vm.StructurePanel.Values.Where(v => v.IsApplicable).Select(v => v.Label));
+        var changed = new List<string?>();
+        vm.RangePanel.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+
+        vm.StructurePanel.SelectedPartial = 3;
+
+        Assert.Equal(3, vm.VisualPartial);
+        Assert.All(vm.VisualPanels, p => Assert.Equal(3, p.Partial));
+        Assert.Equal(3, vm.RangePanel.SelectedPartial);
+        Assert.Contains(nameof(VisualPanel.SelectedPartial), changed);
+    }
+
+    [Fact]
+    public void Structure_values_follow_the_pair_mode()
+    {
+        var vm = Editor();
+        vm.IsVisual = true;
+        vm.StructurePanel.Values.Single(v => v.Label == "STRUCTURE 1-2").Raw = ToneStructure.Ring;
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+        Assert.True(vm.StructurePanel.Values.Single(v => v.Label == "RING 1-2 LEVEL").IsApplicable);
+        Assert.False(vm.StructurePanel.Values.Single(v => v.Label == "RING 3-4 LEVEL").IsApplicable);
+        Assert.True(vm.IsDirty);
+    }
 }

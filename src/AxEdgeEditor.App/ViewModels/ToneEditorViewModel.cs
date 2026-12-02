@@ -152,6 +152,8 @@ public sealed partial class ToneEditorViewModel : ViewModelBase, IDisposable
     {
         UpdateVisualPanels();
         OnPropertyChanged(nameof(PartialTabs));
+        StructurePanel.SelectedPartialChanged();
+        RangePanel.SelectedPartialChanged();
     }
 
     [RelayCommand]
@@ -209,8 +211,35 @@ public sealed partial class ToneEditorViewModel : ViewModelBase, IDisposable
                 WaveFields.IsWave(Param(x.Section, x.Label)) ? PickWaveAsync : null,
                 label: PanelLabel(d.Title, x.Section, x.Label))).ToList())).ToList();
 
+    private static readonly (string Section, string Label)[] StructureParams =
+    [
+        ("STRUCTURE", "STRUCTURE 1-2"), ("STRUCTURE", "STRUCTURE 3-4"),
+        ("STRUCTURE", "RING 1-2 LEVEL"), ("STRUCTURE", "RING OSC 1 LEVEL"), ("STRUCTURE", "RING OSC 2 LEVEL"),
+        ("STRUCTURE", "XMOD 1-2 DEPTH"), ("STRUCTURE", "XMOD 2 1-2 DEPTH"), ("STRUCTURE", "XMOD OSC 1 LEVEL"), ("STRUCTURE", "XMOD OSC 2 LEVEL"),
+        ("STRUCTURE", "RING 3-4 LEVEL"), ("STRUCTURE", "RING OSC 3 LEVEL"), ("STRUCTURE", "RING OSC 4 LEVEL"),
+        ("STRUCTURE", "XMOD 3-4 DEPTH"), ("STRUCTURE", "XMOD 2 3-4 DEPTH"), ("STRUCTURE", "XMOD OSC 3 LEVEL"), ("STRUCTURE", "XMOD OSC 4 LEVEL"),
+        ("STRUCTURE", "PHASE LOCK"),
+    ];
+
+    private VisualPanel CommonPanel(string title, string color, (string Section, string Label)[] parameters) =>
+        new(title, null, new SolidColorBrush(Color.Parse(color)), Tone, 1,
+            parameters.Select(x => new ToneValueViewModel(Param(x.Section, x.Label), Tone, 1, _catalog)).ToList())
+        {
+            GetSelectedPartial = () => VisualPartial,
+            SetSelectedPartial = n => VisualPartial = n,
+        };
+
+    /// <summary>The four partials and how they are paired (above the partial's panels in Visual).</summary>
+    public VisualPanel StructurePanel => field ??= CommonPanel("STRUCTURE", "#C9CED6", StructureParams);
+
+    /// <summary>Key and velocity ranges of all four partials.</summary>
+    public VisualPanel RangePanel => field ??= CommonPanel("RANGE", "#C792EA",
+        [("KEYBOARD", "VELOCITY CONTROL"), ("KEYBOARD", "PMT LEVEL CURVE")]);
+
     private void RefreshVisual()
     {
+        StructurePanel.Refresh();
+        RangePanel.Refresh();
         foreach (var panel in VisualPanels) panel.Refresh();
         OnPropertyChanged(nameof(PartialTabs));
     }
@@ -413,7 +442,26 @@ public sealed partial class VisualPanel(string title, EnvelopeShape? shape, IBru
     public bool IsStepLfo => Lfo?.IsStep(Tone, Partial) == true;
     /// <summary>The OSC panel draws the oscillator (VA, SuperSAW, Noise; a PCM wave has no picture).</summary>
     public bool HasOscShape => Title == "OSC" && OscillatorShape.HasShape(Tone, Partial);
-    public bool HasGraph => HasEnvelope || HasFilterCurve || HasEqCurve || HasLfo || HasOscShape;
+    public bool HasStructure => Title == "STRUCTURE";
+    public bool HasRanges => Title == "RANGE";
+    public bool HasGraph => HasEnvelope || HasFilterCurve || HasEqCurve || HasLfo || HasOscShape || HasStructure || HasRanges;
+
+    /// <summary>The partial the editor shows below (STRUCTURE and RANGE select it); set by the editor.</summary>
+    public Func<int>? GetSelectedPartial { get; init; }
+    public Action<int>? SetSelectedPartial { get; init; }
+
+    public int SelectedPartial
+    {
+        get => GetSelectedPartial?.Invoke() ?? Partial;
+        set
+        {
+            if (value == SelectedPartial) return;
+            SetSelectedPartial?.Invoke(value);
+            OnPropertyChanged();
+        }
+    }
+
+    public void SelectedPartialChanged() => OnPropertyChanged(nameof(SelectedPartial));
     public PartialEqResponse Eq { get; } = new(tone, partial);
     public IBrush Accent { get; } = accent;
     public ToneData Tone { get; } = tone;

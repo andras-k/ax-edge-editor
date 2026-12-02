@@ -434,6 +434,8 @@ test-results/
 
 # Icon must end with two \r
 Icon
+# …but it also matches tools/icon/ (case-insensitive on macOS/Windows), where the app icon is drawn
+!tools/icon/
 
 
 # Thumbnails

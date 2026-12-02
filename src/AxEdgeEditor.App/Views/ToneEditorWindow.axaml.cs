@@ -45,7 +45,7 @@ public partial class ToneEditorWindow : Window
         DataContext = vm;
         vm.ShowWaveBrowser = browser => new WaveBrowserWindow(browser).ShowDialog<WavePick?>(this);
         vm.PickZenologyFile = PickZenologyFileAsync;
-        if (ToolsButton.Flyout is FlyoutBase tools) tools.Opened += (_, _) => vm.PreparePartialTools();
+        if (ToolsButton.Flyout is FlyoutBase tools) tools.Opened += (_, _) => { vm.PreparePartialTools(); vm.PrepareSaveCopy(); };
         // ⌘Z / Ctrl+Z undo the tone edits (a text field being typed in handles the keys itself first)
         var mac = System.OperatingSystem.IsMacOS();
         var command = mac ? KeyModifiers.Meta : KeyModifiers.Control;

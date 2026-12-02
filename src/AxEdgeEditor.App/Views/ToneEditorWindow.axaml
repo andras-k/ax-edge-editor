@@ -60,6 +60,23 @@
                                         <Button Classes="primary" Content="{x:Static res:Strings.TePartialCopy}" Command="{Binding CopyPartialCommand}"
                                                 IsEnabled="{Binding CanCopyPartial}" ToolTip.Tip="{x:Static res:Strings.TePartialCopyTip}" />
                                     </StackPanel>
+                                    <!-- the edited tone into another slot; this window stays on its own tone -->
+                                    <TextBlock Classes="caption" Text="{x:Static res:Strings.TeSaveCopyCaption}" Margin="0,6,0,0" />
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <NumericUpDown Value="{Binding CopyTarget}" Minimum="1" Maximum="256" Increment="1" FormatString="0" Width="110" />
+                                        <TextBlock Text="{Binding CopyTargetName}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="170" />
+                                    </StackPanel>
+                                    <Button Classes="ghost" HorizontalAlignment="Right" Content="{Binding SaveCopyLabel}" Command="{Binding SaveCopyCommand}"
+                                            IsEnabled="{Binding CanSaveCopy}" ToolTip.Tip="{x:Static res:Strings.TeSaveCopyTip}" />
+                                    <Border Background="{StaticResource WarnBgBrush}" CornerRadius="8" Padding="10,8" IsVisible="{Binding IsConfirmingCopy}">
+                                        <StackPanel Spacing="8">
+                                            <TextBlock Text="{Binding SaveCopyConfirm}" Foreground="{StaticResource WarnTextBrush}" TextWrapping="Wrap" />
+                                            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                                                <Button Classes="ghost" Content="{x:Static res:Strings.Cancel}" Command="{Binding CancelSaveCopyCommand}" />
+                                                <Button Classes="primary" Content="{x:Static res:Strings.BkWrite}" Command="{Binding ConfirmSaveCopyCommand}" />
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Border>
                                 </StackPanel>
                             </Flyout>
                         </Button.Flyout>

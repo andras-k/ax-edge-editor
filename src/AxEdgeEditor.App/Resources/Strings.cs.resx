@@ -537,4 +537,10 @@
   <data name="TeTools" xml:space="preserve"><value>Nástroje…</value></data>
   <data name="TeToolsTip" xml:space="preserve"><value>Import tónu ze ZENOLOGY, kopírování a prohození partialů</value></data>
   <data name="TePartialsCaption" xml:space="preserve"><value>KOPÍROVAT / PROHODIT PARTIALY</value></data>
+  <data name="TeSaveCopyCaption" xml:space="preserve"><value>ULOŽIT KOPII DO SLOTU</value></data>
+  <data name="TeSaveCopyTo" xml:space="preserve"><value>Uložit kopii do {0}…</value></data>
+  <data name="TeSaveCopyTip" xml:space="preserve"><value>Zapíše tón v současné podobě do jiného slotu uživatelského zvuku (nejdřív ho zazálohuje). Toto okno zůstane u svého tónu a jeho úpravy zůstanou neuložené.</value></data>
+  <data name="TeSaveCopyConfirm" xml:space="preserve"><value>„{0}“ přepíše uživatelský zvuk {1} ({2}) v nástroji. Každý program, který {1} používá, bude znít jinak. Slot se nejdřív zazálohuje.</value></data>
+  <data name="TeCopySaved" xml:space="preserve"><value>Kopie uložena do {0}.</value></data>
+  <data name="TeCopySavedWithBackup" xml:space="preserve"><value>Kopie uložena do {0} a ověřena. Předchozí zvuk je v {1}</value></data>
 </root>

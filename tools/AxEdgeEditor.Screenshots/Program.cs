@@ -330,6 +330,16 @@ void ToneShots()
     editor.Width = editor.MinWidth;
     ToneShot("43g-tone-min-width");
     editor.Width = 1280;
+    // Tools…: import, copy / swap partials, save a copy into another slot (asked, not written)
+    var toolsButton = editor.GetVisualDescendants().OfType<Avalonia.Controls.Button>().First(b => b.Name == "ToolsButton");
+    te.ToneNameOf = n => vm.Library is { } lib && n <= lib.Tones.Count ? lib.Tones[n - 1].Name : null;
+    toolsButton.Flyout?.ShowAt(toolsButton);
+    te.CopyTarget = 12;
+    te.SaveCopyCommand.Execute(null);
+    Console.WriteLine($"save copy: {te.SaveCopyLabel}, confirming {te.IsConfirmingCopy}: {te.SaveCopyConfirm}");
+    ToneShot("43h-tone-tools");
+    te.CancelSaveCopyCommand.Execute(null);
+    toolsButton.Flyout?.Hide();
     te.RevertCommand.Execute(null);
 
     // live edit: cutoff of partial 1 goes to Temporary Tone 1, the user tone stays as it was until Save

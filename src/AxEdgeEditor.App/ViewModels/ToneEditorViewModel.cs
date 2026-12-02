@@ -520,6 +520,80 @@ public sealed partial class ToneEditorViewModel : ViewModelBase, IDisposable
         }
     }
 
+    // ---------------- saving a copy into another slot ----------------
+
+    /// <summary>The name of a user tone slot as the library knows it (set by the main window's view-model).</summary>
+    public Func<int, string?>? ToneNameOf { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CopyTargetLabel), nameof(CopyTargetName), nameof(CanSaveCopy), nameof(SaveCopyLabel))]
+    public partial decimal CopyTarget { get; set; } = 1;
+
+    partial void OnCopyTargetChanged(decimal value) => IsConfirmingCopy = false;
+
+    public int CopyTargetNumber => (int)Math.Clamp(CopyTarget, 1, AxEdgeMap.UserToneCount);
+    public string CopyTargetLabel => $"T{CopyTargetNumber:000}";
+    public string CopyTargetName => ToneNameOf?.Invoke(CopyTargetNumber)?.Trim() is { Length: > 0 } name ? name : "?";
+    public bool CanSaveCopy => CopyTargetNumber != Number && _session is not null;
+    public string SaveCopyLabel => Localization.Format(Strings.TeSaveCopyTo, CopyTargetLabel);
+
+    /// <summary>Asked before writing: "… overwrites T012 (name)".</summary>
+    [ObservableProperty]
+    public partial bool IsConfirmingCopy { get; set; }
+
+    public string SaveCopyConfirm => Localization.Format(Strings.TeSaveCopyConfirm, Name, CopyTargetLabel, CopyTargetName);
+
+    /// <summary>Opens the tools on the next slot after this one.</summary>
+    public void PrepareSaveCopy()
+    {
+        IsConfirmingCopy = false;
+        if (CopyTargetNumber == Number) CopyTarget = Number % AxEdgeMap.UserToneCount + 1;
+        OnPropertyChanged(nameof(CopyTargetName));
+        OnPropertyChanged(nameof(SaveCopyLabel));
+    }
+
+    [RelayCommand]
+    private void SaveCopy()
+    {
+        if (!CanSaveCopy) return;
+        OnPropertyChanged(nameof(SaveCopyConfirm));
+        IsConfirmingCopy = true;
+    }
+
+    [RelayCommand]
+    private void CancelSaveCopy() => IsConfirmingCopy = false;
+
+    /// <summary>
+    /// Writes the edited tone, as it is now, into another user tone slot (with that slot's safety copy). This editor
+    /// stays on its own tone; its unsaved edits stay unsaved.
+    /// </summary>
+    [RelayCommand]
+    private async Task ConfirmSaveCopyAsync()
+    {
+        IsConfirmingCopy = false;
+        if (!CanSaveCopy || _session is not { } session) return;
+        var snapshot = Tone.Clone();
+        var number = CopyTargetNumber;
+        var label = CopyTargetLabel;
+        using var op = _statusBar.Begin(Localization.Format(Strings.Saving, label));
+        try
+        {
+            Status = Localization.Format(Strings.Saving, label);
+            var backup = await Task.Run(() => ToneSaver.Save(session, number, snapshot, (done, total) => op.Report(done, total)));
+            Status = backup is null
+                ? Localization.Format(Strings.TeCopySaved, label)
+                : Localization.Format(Strings.TeCopySavedWithBackup, label, backup);
+            op.Complete(Localization.Format(Strings.TeCopySaved, label));
+            Saved?.Invoke(number, snapshot.Clone());
+            OnPropertyChanged(nameof(CopyTargetName));
+        }
+        catch (Exception ex)
+        {
+            Status = Localization.Format(Strings.SaveFailed, ex.Message);
+            op.Fail(Status);
+        }
+    }
+
     // ---------------- playing the edits on the unit ----------------
 
     public bool CanAudition => _session is not null;

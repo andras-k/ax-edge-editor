@@ -537,4 +537,10 @@
   <data name="TeTools" xml:space="preserve"><value>Tools…</value></data>
   <data name="TeToolsTip" xml:space="preserve"><value>Import a tone from ZENOLOGY, copy or swap partials</value></data>
   <data name="TePartialsCaption" xml:space="preserve"><value>COPY / SWAP PARTIALS</value></data>
+  <data name="TeSaveCopyCaption" xml:space="preserve"><value>SAVE A COPY INTO SLOT</value></data>
+  <data name="TeSaveCopyTo" xml:space="preserve"><value>Save copy to {0}…</value></data>
+  <data name="TeSaveCopyTip" xml:space="preserve"><value>Writes the tone as it is now into another user tone slot (backed up first). This window stays on its own tone, and its edits stay unsaved.</value></data>
+  <data name="TeSaveCopyConfirm" xml:space="preserve"><value>“{0}” will overwrite user tone {1} ({2}) on the unit. Every program that uses {1} will sound different. The slot is backed up first.</value></data>
+  <data name="TeCopySaved" xml:space="preserve"><value>Copy saved to {0}.</value></data>
+  <data name="TeCopySavedWithBackup" xml:space="preserve"><value>Copy saved to {0} and verified. Its previous tone is in {1}</value></data>
 </root>

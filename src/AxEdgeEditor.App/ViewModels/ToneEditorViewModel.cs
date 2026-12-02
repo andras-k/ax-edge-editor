@@ -42,6 +42,8 @@ public sealed partial class ToneEditorViewModel : ViewModelBase, IDisposable
         if (session is not null) _ = LoadWaveNamesAsync(session);
         Sections = ToneParameters.Sections.Select(s => new ToneSectionItem(s, s == "AX-EDGE" ? Strings.TeSectionAxEdge : s)).ToList();
         SelectedSection = Sections[0];
+        IsVisual = _lastVisual;
+        UpdateVisualPanels();
     }
 
     public int Number { get; }
@@ -117,6 +119,81 @@ public sealed partial class ToneEditorViewModel : ViewModelBase, IDisposable
     public IReadOnlyList<PartialHeader> PartialHeaders =>
         Enumerable.Range(1, 4).Select(n => new PartialHeader(Localization.Format(Strings.TePartialN, n),
             PartialSwitches[n - 1].Get(Tone) != 0)).ToList();
+
+    // ---------------- Visual mode (Zenology's VISUAL EDIT) ----------------
+
+    private static bool _lastVisual = true; // the mode used last, while the app runs
+
+    /// <summary>Visual: graphs of one partial; otherwise Detail (every parameter, PRO EDIT).</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsDetail))]
+    public partial bool IsVisual { get; set; }
+
+    public bool IsDetail => !IsVisual;
+
+    partial void OnIsVisualChanged(bool value)
+    {
+        _lastVisual = value;
+        if (value) RefreshVisual();
+        else foreach (var row in Rows) row.Refresh();
+    }
+
+    [RelayCommand]
+    private void ShowVisual() => IsVisual = true;
+
+    [RelayCommand]
+    private void ShowDetail() => IsVisual = false;
+
+    /// <summary>The partial the Visual mode shows (1–4).</summary>
+    [ObservableProperty]
+    public partial int VisualPartial { get; set; } = 1;
+
+    partial void OnVisualPartialChanged(int value)
+    {
+        UpdateVisualPanels();
+        OnPropertyChanged(nameof(PartialTabs));
+    }
+
+    [RelayCommand]
+    private void SelectPartial(int partial) => VisualPartial = partial;
+
+    public IReadOnlyList<PartialTab> PartialTabs => Enumerable.Range(1, 4).Select(n =>
+        new PartialTab(n, Localization.Format(Strings.TePartialN, n), PartialSwitches[n - 1].Get(Tone) != 0, n == VisualPartial,
+            SelectPartialCommand)).ToList();
+
+    [ObservableProperty]
+    public partial IReadOnlyList<VisualPanel> VisualPanels { get; private set; } = [];
+
+    private static ToneParameter Param(string section, string label) =>
+        ToneParameters.All.Single(p => p.Section == section && p.Label == label);
+
+    private static readonly (string Title, EnvelopeShape? Shape, string Color, (string Section, string Label)[] Params)[] PanelDefs =
+    [
+        ("PITCH", EnvelopeShape.Pitch, "#7FB2FF",
+            [("PITCH", "COARSE TUNE"), ("PITCH", "FINE TUNE"), ("PITCH", "RANDOM DEPTH"), ("PITCH ENV", "DEPTH"),
+             ("LFO", "LFO 1 PITCH DEPTH"), ("LFO", "LFO 2 PITCH DEPTH")]),
+        ("FILTER", null, "#FFB86B",
+            [("FILTER", "FILTER TYPE"), ("FILTER", "TVF FILTER TYPE"), ("FILTER", "VCF TYPE"), ("FILTER", "FILTER SLOPE"),
+             ("FILTER", "CUTOFF"), ("FILTER", "RESONANCE"), ("FILTER", "CUTOFF KEYFOLLOW"), ("FILTER", "CUTOFF VEL SENS"),
+             ("FILTER", "HPF CUTOFF")]),
+        ("FILTER ENV", EnvelopeShape.Filter, "#FFB86B",
+            [("FILTER ENV", "DEPTH"), ("FILTER ENV", "VELOCITY SENS"), ("FILTER ENV", "TIME KEYFOLLOW"),
+             ("LFO", "LFO 1 FILTER DEPTH"), ("LFO", "LFO 2 FITER DEPTH")]),
+        ("AMP", EnvelopeShape.Amp, "#6BD38C",
+            [("AMP", "LEVEL"), ("AMP", "PAN"), ("AMP", "VELOCITY SENS"), ("AMP ENV", "TIME KEYFOLLOW"),
+             ("LFO", "LFO 1 AMP DEPTH"), ("LFO", "LFO 2 AMP DEPTH")]),
+    ];
+
+    private void UpdateVisualPanels() =>
+        VisualPanels = PanelDefs.Select(d => new VisualPanel(d.Title, d.Shape, new SolidColorBrush(Color.Parse(d.Color)), Tone,
+            VisualPartial, d.Params.Select(x => new ToneValueViewModel(Param(x.Section, x.Label), Tone, VisualPartial, _catalog,
+                label: x.Section.EndsWith(" ENV") && x.Section != d.Title ? "ENV " + x.Label : null)).ToList())).ToList();
+
+    private void RefreshVisual()
+    {
+        foreach (var panel in VisualPanels) panel.Refresh();
+        OnPropertyChanged(nameof(PartialTabs));
+    }
 
     // ---------------- PCM waves ----------------
 
@@ -194,6 +271,7 @@ public sealed partial class ToneEditorViewModel : ViewModelBase, IDisposable
             foreach (var rows in _rows.Values)
                 foreach (var row in rows.Where(r => WaveFields.IsWave(r.Parameter))) row.Refresh();
             OnPropertyChanged(nameof(PartialHeaders));
+            if (IsVisual) RefreshVisual();
             OnPropertyChanged(nameof(Name));
             OnPropertyChanged(nameof(Category));
             OnPropertyChanged(nameof(Title));
@@ -207,6 +285,7 @@ public sealed partial class ToneEditorViewModel : ViewModelBase, IDisposable
         foreach (var rows in _rows.Values)
             foreach (var row in rows) row.Refresh();
         Mfx.Refresh();
+        RefreshVisual();
         OnPropertyChanged(string.Empty);
         Status = Strings.Reverted;
     }
@@ -297,6 +376,31 @@ public sealed partial class ToneEditorViewModel : ViewModelBase, IDisposable
 
 public sealed record ToneSectionItem(string Key, string Label);
 
+public sealed record PartialTab(int Number, string Label, bool IsOn, bool IsSelected, System.Windows.Input.ICommand Select);
+
+/// <summary>A panel of the Visual mode: a graph (envelope) of one partial and the main values below it.</summary>
+public sealed partial class VisualPanel(string title, EnvelopeShape? shape, IBrush accent, ToneData tone, int partial,
+    IReadOnlyList<ToneValueViewModel> values) : ViewModelBase
+{
+    public string Title { get; } = title;
+    public EnvelopeShape? Shape { get; } = shape;
+    public bool HasGraph => Shape is not null;
+    public IBrush Accent { get; } = accent;
+    public ToneData Tone { get; } = tone;
+    public int Partial { get; } = partial;
+    public IReadOnlyList<ToneValueViewModel> Values { get; } = values;
+
+    /// <summary>Bumped after every change, so the graph redraws.</summary>
+    [ObservableProperty]
+    public partial int Version { get; private set; }
+
+    public void Refresh()
+    {
+        Version++;
+        foreach (var v in Values) v.Refresh();
+    }
+}
+
 public sealed record PartialHeader(string Label, bool IsOn);
 
 /// <summary>One parameter: a label and one value (common) or four (one per partial).</summary>
@@ -317,7 +421,7 @@ public sealed class ToneRowViewModel(ToneParameter parameter, ToneData tone, Eff
 
 /// <summary>One value of a parameter: a combo box for lists, otherwise a slider plus a text field ("+12", "C4", "-6.5 dB").</summary>
 public sealed partial class ToneValueViewModel(ToneParameter parameter, ToneData tone, int partial, EffectCatalog catalog,
-    Func<ToneValueViewModel, Task>? pickWave = null) : ViewModelBase
+    Func<ToneValueViewModel, Task>? pickWave = null, string? label = null) : ViewModelBase
 {
     private IReadOnlyList<string>? _options;
 
@@ -383,6 +487,8 @@ public sealed partial class ToneValueViewModel(ToneParameter parameter, ToneData
             else OnPropertyChanged();
         }
     }
+
+    public string Label => label ?? parameter.Label;
 
     public string Tip => IsWave ? $"{parameter.Label} · {Raw} · {Strings.WbButtonTip}" : $"{parameter.Label} · {parameter.Format(parameter.Min, catalog)} … {parameter.Format(parameter.Max, catalog)}";
 

@@ -498,4 +498,9 @@
   <data name="WbNoList" xml:space="preserve"><value>No wave names yet – use "Read again from the AX-Edge".</value></data>
   <data name="WbNoMatch" xml:space="preserve"><value>No wave matches.</value></data>
   <data name="StLoadingWaves" xml:space="preserve"><value>Reading wave names</value></data>
+  <data name="TeVisual" xml:space="preserve"><value>Visual</value></data>
+  <data name="TeDetail" xml:space="preserve"><value>Detail</value></data>
+  <data name="TeVisualTip" xml:space="preserve"><value>Graphs of one partial: drag the envelope points (like Zenology's VISUAL EDIT)</value></data>
+  <data name="TeDetailTip" xml:space="preserve"><value>Every parameter of all four partials, section by section (like Zenology's PRO EDIT)</value></data>
+  <data name="TeVisualHint" xml:space="preserve"><value>Drag a point: sideways = time, up/down = level</value></data>
 </root>

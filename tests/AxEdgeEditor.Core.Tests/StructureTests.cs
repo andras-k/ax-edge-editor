@@ -91,4 +91,26 @@ public class StructureTests
         Assert.Equal(0, vel.FadeUpper.Get(tone, 2));
         Assert.Equal(1, vel.Min);
     }
+
+    [Fact]
+    public void Routing_toggles_dry_and_mfx_and_hides_the_partials_sends()
+    {
+        var tone = ToneParameterTests.EmptyTone();
+        Assert.Equal("REVERB SEND", ToneRouting.ReverbSend.Label);
+        Assert.False(ToneRouting.ToMfx(tone, 3));
+        Assert.True(ToneRelevance.Applies(ToneRouting.ReverbSend, tone, 3));
+        Assert.True(ToneRelevance.Applies(ToneRouting.ChorusSend, tone, 3));
+
+        ToneRouting.ToggleAssign(tone, 3);
+        Assert.True(ToneRouting.ToMfx(tone, 3));
+        Assert.False(ToneRouting.ToMfx(tone, 1));
+        // through the MFX only the MFX's own sends count
+        Assert.False(ToneRelevance.Applies(ToneRouting.ReverbSend, tone, 3));
+        Assert.False(ToneRelevance.Applies(ToneRouting.ChorusSend, tone, 3));
+        Assert.True(ToneRelevance.Applies(ToneRouting.ReverbSend, tone, 1));
+        Assert.True(ToneRelevance.Applies(ToneRouting.Level, tone, 3));
+
+        ToneRouting.ToggleAssign(tone, 3);
+        Assert.False(ToneRouting.ToMfx(tone, 3));
+    }
 }

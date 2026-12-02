@@ -241,6 +241,7 @@ public sealed partial class ToneEditorViewModel : ViewModelBase, IDisposable
         {
             GetSelectedPartial = () => VisualPartial,
             SetSelectedPartial = select,
+            Effects = _catalog,
         };
 
     /// <summary>The four partials and how they are paired (the STRUCTURE tab); clicking a partial opens its tab.</summary>
@@ -251,10 +252,15 @@ public sealed partial class ToneEditorViewModel : ViewModelBase, IDisposable
     public VisualPanel RangePanel => field ??= CommonPanel("RANGE", "#C792EA",
         [("KEYBOARD", "VELOCITY CONTROL"), ("KEYBOARD", "PMT LEVEL CURVE")], n => VisualPartial = n);
 
+    /// <summary>Where the partials' sound goes: their levels, DRY or MFX, the sends, the MFX and the tone's level.</summary>
+    public VisualPanel RoutingPanel => field ??= CommonPanel("ROUTING", "#82AAFF",
+        [("COMMON", "LEVEL"), ("MFX", "MFX SW"), ("MFX", "MFX TYPE"), ("MFX", "CHORUS SEND"), ("MFX", "REVERB SEND")], n => VisualPartial = n);
+
     private void RefreshVisual()
     {
         StructurePanel.Refresh();
         RangePanel.Refresh();
+        RoutingPanel.Refresh();
         foreach (var panel in VisualPanels) panel.Refresh();
         OnPropertyChanged(nameof(PartialTabs));
     }
@@ -463,7 +469,11 @@ public sealed partial class VisualPanel(string title, EnvelopeShape? shape, IBru
     public bool HasOscShape => Title == "OSC" && OscillatorShape.HasShape(Tone, Partial);
     public bool HasStructure => Title == "STRUCTURE";
     public bool HasRanges => Title == "RANGE";
-    public bool HasGraph => HasEnvelope || HasFilterCurve || HasEqCurve || HasLfo || HasOscShape || HasStructure || HasRanges;
+    public bool HasRouting => Title == "ROUTING";
+    public bool HasGraph => HasEnvelope || HasFilterCurve || HasEqCurve || HasLfo || HasOscShape || HasStructure || HasRanges || HasRouting;
+
+    /// <summary>Names the MFX type in the ROUTING graph.</summary>
+    public EffectCatalog? Effects { get; init; }
 
     /// <summary>The partial the editor shows below (STRUCTURE and RANGE select it); set by the editor.</summary>
     public Func<int>? GetSelectedPartial { get; init; }

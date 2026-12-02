@@ -165,4 +165,27 @@ public class ToneVisualTests
         Assert.False(vm.StructurePanel.Values.Single(v => v.Label == "RING 3-4 LEVEL").IsApplicable);
         Assert.True(vm.IsDirty);
     }
+
+    [Fact]
+    public void Routing_panel_sits_in_the_structure_tab_and_redraws_on_changes()
+    {
+        var vm = Editor();
+        vm.IsVisual = true;
+        var routing = vm.RoutingPanel;
+        Assert.True(routing.HasRouting);
+        Assert.True(routing.HasGraph);
+        Assert.NotNull(routing.Effects);
+        Assert.Equal(["LEVEL", "MFX SW", "MFX TYPE", "CHORUS SEND", "REVERB SEND"], routing.Values.Select(v => v.Label));
+
+        var version = routing.Version;
+        ToneRouting.ToggleAssign(vm.Tone, 2);
+        vm.FlushPendingRefresh();
+        Assert.True(routing.Version > version);
+
+        // the range or routing graph only highlights a partial, the STRUCTURE tab stays
+        vm.ShowStructureCommand.Execute(null);
+        routing.SelectedPartial = 4;
+        Assert.True(vm.IsStructure);
+        Assert.Equal(4, vm.VisualPartial);
+    }
 }

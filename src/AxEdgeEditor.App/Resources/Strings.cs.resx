@@ -505,5 +505,6 @@
   <data name="TeVisualHint" xml:space="preserve"><value>Táhni bod: do strany = čas, nahoru/dolů = úroveň</value></data>
   <data name="TeStructureTab" xml:space="preserve"><value>STRUCTURE</value></data>
   <data name="TeStructureTip" xml:space="preserve"><value>Jak jsou partialy spárované a jejich rozsahy kláves a velocity</value></data>
-  <data name="TeStructureHint" xml:space="preserve"><value>Klikni na partial a uprav ho, táhni okraje rozsahu</value></data>
+  <data name="TeStructureHint" xml:space="preserve"><value>Klikni na partial a uprav ho, táhni okraje rozsahu, hlasitost nebo send</value></data>
+  <data name="TeRoutingDry" xml:space="preserve"><value>vlastní CHO/REV sendy</value></data>
 </root>

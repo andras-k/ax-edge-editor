@@ -55,6 +55,8 @@
                                                            SelectedPartial="{Binding SelectedPartial}" Stroke="{Binding Accent}" Version="{Binding Version}" />
                                     <controls:RangeControl IsVisible="{Binding HasRanges}" Range="{x:Static model:PartialRange.Velocity}" Tone="{Binding Tone}"
                                                            SelectedPartial="{Binding SelectedPartial}" Stroke="{Binding Accent}" Version="{Binding Version}" />
+                                    <controls:RoutingControl IsVisible="{Binding HasRouting}" Tone="{Binding Tone}" Effects="{Binding Effects}"
+                                                             Stroke="{Binding Accent}" Version="{Binding Version}" />
                                     <controls:OscShapeControl IsVisible="{Binding HasOscShape}" Tone="{Binding Tone}"
                                                               Partial="{Binding Partial}" Stroke="{Binding Accent}" Version="{Binding Version}" Height="130" />
                                     <controls:EnvelopeGraphControl IsVisible="{Binding HasEnvelope}" Shape="{Binding Shape}" Tone="{Binding Tone}"
@@ -134,9 +136,11 @@
             <ScrollViewer HorizontalScrollBarVisibility="Disabled">
                 <StackPanel Spacing="14">
                 <!-- STRUCTURE tab: all four partials, how they are paired, their key and velocity ranges -->
-                <Grid ColumnDefinitions="*,*" ColumnSpacing="14" IsVisible="{Binding IsStructure}">
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="14" RowSpacing="14" IsVisible="{Binding IsStructure}">
                     <ContentControl Content="{Binding StructurePanel}" ContentTemplate="{StaticResource VisualPanelTemplate}" />
                     <ContentControl Grid.Column="1" Content="{Binding RangePanel}" ContentTemplate="{StaticResource VisualPanelTemplate}" />
+                    <!-- ROUTING: levels, DRY/MFX, sends -->
+                    <ContentControl Grid.Row="1" Grid.ColumnSpan="2" Content="{Binding RoutingPanel}" ContentTemplate="{StaticResource VisualPanelTemplate}" />
                 </Grid>
                 <ItemsControl ItemsSource="{Binding VisualPanels}" IsVisible="{Binding IsPartialView}">
                     <ItemsControl.ItemsPanel>

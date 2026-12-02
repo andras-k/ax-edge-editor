@@ -372,6 +372,7 @@ Generováno z `ScriptZeTnPS.xml` + MIDI Implementation + `ZenCoreToneMap.json`. 
 | LFO 2 STEP 14 | barSlider | Step | Partial LFO 1 +136 | -72 - +72 | 0x40D | ano |
 | LFO 2 STEP 15 | barSlider | Step | Partial LFO 1 +138 | -72 - +72 | 0x40E | ano |
 | LFO 2 STEP 16 | barSlider | Step | Partial LFO 1 +140 | -72 - +72 | 0x40F | ano |
+| LFO 1/2 STEP 1–16 CURVE | ikony | Step Curve | Partial LFO 1 +63…+78 / +142…+157 | 0 - 36 | 0x3DC… / 0x410… | ano |
 
 ### EQ
 
@@ -515,7 +516,12 @@ potřeba převzít (z MIDI Implementation, sloupec Hodnoty v kap. 4, a `ScriptRe
   X-Mod Wave 1–5, Sync Saw, Sync Squ, Sync Pulse, Sync Tri, Sync Sine, Organ Wave, Lead Wave 1, Lead Wave 2,
   Engine Nz 1–4, MG Tri Saw, SH-101 SubOS, JP-8 Tri, JP-8 Sine, JX-8P Pulse.
 - **Velocity Curve** (obálky, cutoff, level): FIXED, 1–7 (u TVF/TVA 0–7 bez FIXED). Křivky jsou v Zenology ikony.
-- **Step Curve** 0–36: tvar přechodu kroku step LFO, v Zenology ikony (význam čísel bez ikon neznáme, kap. 8).
+- **Step Curve** 0–36 (Partial LFO +63…+78, LFO 2 +142…+157): tvar kroku step LFO podle ikon Zenology (`ilSlfo.png`,
+  37 křivek × 4 stavy po 26 px): 0 „0“, 1 rovně, 2–6 obdélníkové varianty (vysoko→nízko, nízko→vysoko, zářez, puls,
+  krátká špička), 7–10 rostoucí pila 1–4× za krok, 11–14 klesající pila 1–4×, 15 špička s rychlým poklesem, 16–19
+  rostoucí exponenciála 1–4×, 20–23 klesající exponenciála, 24–27 rostoucí nabíjecí křivka, 28–31 klesající nabíjecí,
+  32/33 S-křivka nahoru/dolů, 34 trojúhelník, 35 špička, 36 oblouk. Jak přesně se tvar násobí hodnotou kroku, Roland
+  nepíše; editor (`LfoShape.CurveShape`) bere tvar 0–1 krát hodnota kroku a křivku 0 kreslí jako 1.
 - **EQ**: Gain −24.0…+24.0 dB po 0.1, Frequency 20–16000 Hz, Mid Q 0.5–16.0 (tabulky `eqGain`, `eqQ`); v MIDI jsou
   to indexy – převod je v MIDI Implementation (EQGAIN, EQFREQ, EQQ).
 - **Noty pro Rate / Delay Time** (Tempo Sync): 1/64T, 1/64, 1/32T, 1/32, 1/16T, 1/32., 1/16, 1/8T, 1/16., 1/8,
@@ -538,8 +544,8 @@ potřeba převzít (z MIDI Implementation, sloupec Hodnoty v kap. 4, a `ScriptRe
     PCM Sync Wave Name). V tónu je číslo vlny o 1 větší (0 = OFF).
   - kategorie jednotka neposílá; editor je odhaduje ze jména (`WaveCategories`). Načtení všech ~2100 jmen přes
     Bluetooth trvá ~30 s, editor je proto drží v cache (`wave-list.json`).
-- **Tvary Step Curve 0–36 a Velocity Curve 1–7**: jen ikony v Zenology (`Script/*.png`); pro grafy je případně
-  překreslit podle ikon.
+- **Tvary Velocity Curve 1–7**: jen ikony v Zenology (`Script/*.png`); pro grafy je případně překreslit podle ikon.
+  Step Curve je překreslená (kap. 7), jen rozdíl mezi křivkou 0 a 1 neznáme.
 - **Převod hodnot na čas/Hz** (Time 0–1023 → ms, Cutoff 0–1023 → Hz): Roland ho nedokumentuje. Grafy obálek a filtru
   budou v jednotkách MIDI (stejně to dělá Zenology), ne v sekundách/Hz.
 - **Wave Group EXP**: AX-Edge umí expanze (EXZ, Wave Group EXP, ID 1000 + číslo expanze, např. EXZ009 = 1009), ale

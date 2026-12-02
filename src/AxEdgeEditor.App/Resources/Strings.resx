@@ -47,7 +47,7 @@
   <data name="TbHint" xml:space="preserve"><value>Double-click a tone to use it</value></data>
   <data name="TbUse" xml:space="preserve"><value>Use tone</value></data>
   <data name="TbNoMatch" xml:space="preserve"><value>No tone matches.</value></data>
-  <data name="TbNoPresets" xml:space="preserve"><value>The names of the preset tones are not known yet. Read them from the unit first.</value></data>
+  <data name="TbNoPresets" xml:space="preserve"><value>The preset tone names are missing (preset-tones.json was not found). A preset the part already has stays – its number is shown on the tone button.</value></data>
   <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
   <data name="OpenProgramOverwritten" xml:space="preserve"><value>{0} was overwritten on the unit, but it has unsaved edits here. Saving them would overwrite it again.</value></data>
   <data name="BkSafetyTitle" xml:space="preserve"><value>Safety copies of slots</value></data>

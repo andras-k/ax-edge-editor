@@ -47,7 +47,7 @@
   <data name="TbHint" xml:space="preserve"><value>Dvojklikem zvuk použiješ</value></data>
   <data name="TbUse" xml:space="preserve"><value>Použít zvuk</value></data>
   <data name="TbNoMatch" xml:space="preserve"><value>Žádný zvuk neodpovídá.</value></data>
-  <data name="TbNoPresets" xml:space="preserve"><value>Názvy presetových zvuků zatím nejsou známé. Nejdřív je načti z nástroje.</value></data>
+  <data name="TbNoPresets" xml:space="preserve"><value>Chybí názvy presetových zvuků (nenašel se soubor preset-tones.json). Preset, který part už má, zůstane – na tlačítku zvuku je jeho číslo.</value></data>
   <data name="Cancel" xml:space="preserve"><value>Zrušit</value></data>
   <data name="OpenProgramOverwritten" xml:space="preserve"><value>{0} se v nástroji přepsal, ale tady má neuložené změny. Uložením bys ho přepsal znovu.</value></data>
   <data name="BkSafetyTitle" xml:space="preserve"><value>Pojistné kopie slotů</value></data>

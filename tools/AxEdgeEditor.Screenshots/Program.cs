@@ -316,6 +316,22 @@ void ToneShots()
         te.RevertCommand.Execute(null);
     }
 
+    // partials: copy partial 1 over partial 3 (one undo step), then the window at its minimum width
+    te.IsVisual = true;
+    te.VisualPartial = 1;
+    te.PreparePartialTools();
+    te.PartialTarget = 3;
+    te.CopyPartialCommand.Execute(null);
+    te.VisualPartial = 3;
+    Console.WriteLine($"partials: {te.Status} can undo {te.CanUndo}");
+    ToneShot("43f-tone-partial-copied");
+    te.UndoCommand.Execute(null);
+    Console.WriteLine($"partials: after undo '{te.Status}', dirty {te.IsDirty}, can redo {te.CanRedo}");
+    editor.Width = editor.MinWidth;
+    ToneShot("43g-tone-min-width");
+    editor.Width = 1280;
+    te.RevertCommand.Execute(null);
+
     // live edit: cutoff of partial 1 goes to Temporary Tone 1, the user tone stays as it was until Save
     var cutoff = AxEdgeEditor.Core.Model.ToneParameters.All.Single(p => p.Section == "FILTER" && p.Label == "CUTOFF");
     te.IsAuditioning = true;

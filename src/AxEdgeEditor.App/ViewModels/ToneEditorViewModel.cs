@@ -44,6 +44,12 @@ public sealed partial class ToneEditorViewModel : ViewModelBase, IDisposable
         SelectedSection = Sections[0];
         IsVisual = _lastVisual;
         UpdateVisualPanels();
+        History = new ToneHistory(tone);
+        History.StateChanged += () =>
+        {
+            OnPropertyChanged(nameof(CanUndo));
+            OnPropertyChanged(nameof(CanRedo));
+        };
     }
 
     public int Number { get; }
@@ -356,13 +362,85 @@ public sealed partial class ToneEditorViewModel : ViewModelBase, IDisposable
     private void Revert()
     {
         Replace(_saved);
+        History.Reset();
         Status = Strings.Reverted;
+    }
+
+    // ---------------- undo / redo ----------------
+
+    /// <summary>Every edit of this window, one step per action; Revert starts afresh.</summary>
+    public ToneHistory History { get; }
+
+    public bool CanUndo => History.CanUndo;
+    public bool CanRedo => History.CanRedo;
+
+    [RelayCommand]
+    private void Undo()
+    {
+        if (History.Undo().Count == 0) return;
+        RefreshAll();
+        Status = Strings.TeUndone;
+    }
+
+    [RelayCommand]
+    private void Redo()
+    {
+        if (History.Redo().Count == 0) return;
+        RefreshAll();
+        Status = Strings.TeRedone;
+    }
+
+    // ---------------- copying and swapping partials ----------------
+
+    public IReadOnlyList<int> PartialNumbers { get; } = [1, 2, 3, 4];
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanCopyPartial))]
+    public partial int PartialSource { get; set; } = 1;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanCopyPartial))]
+    public partial int PartialTarget { get; set; } = 2;
+
+    public bool CanCopyPartial => PartialSource != PartialTarget;
+
+    /// <summary>Opens the partial tools on the partial shown (Visual) and the next one.</summary>
+    public void PreparePartialTools()
+    {
+        PartialSource = VisualPartial;
+        if (PartialTarget == PartialSource) PartialTarget = PartialSource % 4 + 1;
+    }
+
+    /// <summary>Copies everything of one partial over another (its switch stays); one undo step.</summary>
+    [RelayCommand]
+    private void CopyPartial()
+    {
+        if (!CanCopyPartial) return;
+        TonePartials.Copy(Tone, PartialSource, PartialTarget);
+        RefreshAll();
+        Status = Localization.Format(Strings.TePartialCopied, PartialSource, PartialTarget);
+    }
+
+    /// <summary>Exchanges two partials, switches included; one undo step.</summary>
+    [RelayCommand]
+    private void SwapPartials()
+    {
+        if (!CanCopyPartial) return;
+        TonePartials.Swap(Tone, PartialSource, PartialTarget);
+        RefreshAll();
+        Status = Localization.Format(Strings.TePartialsSwapped, PartialSource, PartialTarget);
     }
 
     /// <summary>Puts every value of <paramref name="source"/> into the edited tone and shows it.</summary>
     private void Replace(ToneData source)
     {
         Tone.CopyFrom(source);
+        RefreshAll();
+    }
+
+    /// <summary>Shows the tone again after many values changed at once.</summary>
+    private void RefreshAll()
+    {
         _refreshQueued = false;
         foreach (var rows in _rows.Values)
             foreach (var row in rows) row.Refresh();

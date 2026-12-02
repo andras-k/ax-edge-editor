@@ -113,4 +113,72 @@ public class StructureTests
         ToneRouting.ToggleAssign(tone, 3);
         Assert.False(ToneRouting.ToMfx(tone, 3));
     }
+
+    [Fact]
+    public void Copying_a_partial_takes_its_blocks_and_ranges_but_not_its_switch()
+    {
+        var tone = ToneParameterTests.EmptyTone();
+        var cutoff = P("FILTER", "CUTOFF");
+        var lfoRate = P("LFO", "LFO 1 RATE");
+        var keyLower = P("KEYBOARD", "KEY RANGE LOWER");
+        cutoff.Set(tone, 600, 1);
+        lfoRate.Set(tone, 90, 1);
+        keyLower.Set(tone, 48, 1);
+        ToneStructure.Switches[0].Set(tone, 1);
+
+        TonePartials.Copy(tone, 1, 3);
+
+        Assert.Equal(600, cutoff.Get(tone, 3));
+        Assert.Equal(90, lfoRate.Get(tone, 3));
+        Assert.Equal(48, keyLower.Get(tone, 3));
+        Assert.False(ToneStructure.IsOn(tone, 3));
+        Assert.Equal(0, cutoff.Get(tone, 2));
+        Assert.True(tone.Block("Tone Partial 3").Data.AsSpan().SequenceEqual(tone.Block("Tone Partial 1").Data));
+    }
+
+    [Fact]
+    public void Swapping_partials_exchanges_everything_and_their_switches()
+    {
+        var tone = ToneParameterTests.EmptyTone();
+        var cutoff = P("FILTER", "CUTOFF");
+        var velUpper = P("KEYBOARD", "VEL RANGE UPPER");
+        cutoff.Set(tone, 600, 1);
+        cutoff.Set(tone, 200, 4);
+        velUpper.Set(tone, 100, 1);
+        velUpper.Set(tone, 64, 4);
+        ToneStructure.Switches[0].Set(tone, 1);
+
+        TonePartials.Swap(tone, 1, 4);
+
+        Assert.Equal((200, 600), (cutoff.Get(tone, 1), cutoff.Get(tone, 4)));
+        Assert.Equal((64, 100), (velUpper.Get(tone, 1), velUpper.Get(tone, 4)));
+        Assert.False(ToneStructure.IsOn(tone, 1));
+        Assert.True(ToneStructure.IsOn(tone, 4));
+    }
+
+    [Fact]
+    public void Tone_undo_puts_values_back_and_raises_change_events()
+    {
+        var tone = ToneParameterTests.EmptyTone();
+        var now = DateTime.UtcNow;
+        var history = new ToneHistory(tone, () => now);
+        var cutoff = P("FILTER", "CUTOFF");
+        cutoff.Set(tone, 500, 2);
+        now += TimeSpan.FromSeconds(5);
+        TonePartials.Copy(tone, 2, 3); // many blocks at once: one step
+        Assert.Equal(2, history.UndoCount);
+
+        var events = new List<ByteChange>();
+        foreach (var b in tone.Blocks) b.Changed += events.Add;
+        history.Undo();
+        Assert.Equal(0, cutoff.Get(tone, 3));
+        Assert.Equal(500, cutoff.Get(tone, 2));
+        Assert.NotEmpty(events);
+        history.Undo();
+        Assert.Equal(0, cutoff.Get(tone, 2));
+        history.Redo();
+        history.Redo();
+        Assert.Equal(500, cutoff.Get(tone, 3));
+        Assert.False(history.CanRedo);
+    }
 }

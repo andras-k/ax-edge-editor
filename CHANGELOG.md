@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.0](https://github.com/andras-k/ax-edge-editor/compare/v0.8.0...v0.9.0) (2026-12-01)
+
+
+### Features
+
+* A/B – hear the saved version against your edits ([#36](https://github.com/andras-k/ax-edge-editor/issues/36)) ([c580d75](https://github.com/andras-k/ax-edge-editor/commit/c580d753534bc83911151a0424b4f29fa7ef3357))
+* list of unsaved changes, saved value → edit ([#38](https://github.com/andras-k/ax-edge-editor/issues/38)) ([875c548](https://github.com/andras-k/ax-edge-editor/commit/875c54842f4e549c6a0a9601a0b781b53ddcfc52))
+
 ## [0.8.0](https://github.com/andras-k/ax-edge-editor/compare/v0.7.1...v0.8.0) (2026-12-01)
 
 

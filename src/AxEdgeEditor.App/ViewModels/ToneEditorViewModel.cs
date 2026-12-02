@@ -152,14 +152,30 @@ public sealed partial class ToneEditorViewModel : ViewModelBase, IDisposable
     {
         UpdateVisualPanels();
         OnPropertyChanged(nameof(PartialTabs));
+        StructurePanel.SelectedPartialChanged();
+        RangePanel.SelectedPartialChanged();
     }
 
     [RelayCommand]
-    private void SelectPartial(int partial) => VisualPartial = partial;
+    private void SelectPartial(int partial)
+    {
+        IsStructure = false;
+        VisualPartial = partial;
+    }
+
+    /// <summary>Visual shows the STRUCTURE tab (all four partials: structure and ranges) instead of one partial.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsPartialView), nameof(PartialTabs))]
+    public partial bool IsStructure { get; set; }
+
+    public bool IsPartialView => !IsStructure;
+
+    [RelayCommand]
+    private void ShowStructure() => IsStructure = true;
 
     public IReadOnlyList<PartialTab> PartialTabs => Enumerable.Range(1, 4).Select(n =>
-        new PartialTab(n, Localization.Format(Strings.TePartialN, n), PartialSwitches[n - 1].Get(Tone) != 0, n == VisualPartial,
-            SelectPartialCommand)).ToList();
+        new PartialTab(n, Localization.Format(Strings.TePartialN, n), PartialSwitches[n - 1].Get(Tone) != 0,
+            n == VisualPartial && !IsStructure, SelectPartialCommand)).ToList();
 
     [ObservableProperty]
     public partial IReadOnlyList<VisualPanel> VisualPanels { get; private set; } = [];
@@ -209,8 +225,36 @@ public sealed partial class ToneEditorViewModel : ViewModelBase, IDisposable
                 WaveFields.IsWave(Param(x.Section, x.Label)) ? PickWaveAsync : null,
                 label: PanelLabel(d.Title, x.Section, x.Label))).ToList())).ToList();
 
+    private static readonly (string Section, string Label)[] StructureParams =
+    [
+        ("STRUCTURE", "STRUCTURE 1-2"), ("STRUCTURE", "STRUCTURE 3-4"),
+        ("STRUCTURE", "RING 1-2 LEVEL"), ("STRUCTURE", "RING OSC 1 LEVEL"), ("STRUCTURE", "RING OSC 2 LEVEL"),
+        ("STRUCTURE", "XMOD 1-2 DEPTH"), ("STRUCTURE", "XMOD 2 1-2 DEPTH"), ("STRUCTURE", "XMOD OSC 1 LEVEL"), ("STRUCTURE", "XMOD OSC 2 LEVEL"),
+        ("STRUCTURE", "RING 3-4 LEVEL"), ("STRUCTURE", "RING OSC 3 LEVEL"), ("STRUCTURE", "RING OSC 4 LEVEL"),
+        ("STRUCTURE", "XMOD 3-4 DEPTH"), ("STRUCTURE", "XMOD 2 3-4 DEPTH"), ("STRUCTURE", "XMOD OSC 3 LEVEL"), ("STRUCTURE", "XMOD OSC 4 LEVEL"),
+        ("STRUCTURE", "PHASE LOCK"),
+    ];
+
+    private VisualPanel CommonPanel(string title, string color, (string Section, string Label)[] parameters, Action<int> select) =>
+        new(title, null, new SolidColorBrush(Color.Parse(color)), Tone, 1,
+            parameters.Select(x => new ToneValueViewModel(Param(x.Section, x.Label), Tone, 1, _catalog)).ToList())
+        {
+            GetSelectedPartial = () => VisualPartial,
+            SetSelectedPartial = select,
+        };
+
+    /// <summary>The four partials and how they are paired (the STRUCTURE tab); clicking a partial opens its tab.</summary>
+    public VisualPanel StructurePanel => field ??= CommonPanel("STRUCTURE", "#C9CED6", StructureParams, SelectPartial);
+
+    /// <summary>Key and velocity ranges of all four partials.</summary>
+    /// <remarks>Clicking or dragging a range only highlights its partial; the STRUCTURE tab stays.</remarks>
+    public VisualPanel RangePanel => field ??= CommonPanel("RANGE", "#C792EA",
+        [("KEYBOARD", "VELOCITY CONTROL"), ("KEYBOARD", "PMT LEVEL CURVE")], n => VisualPartial = n);
+
     private void RefreshVisual()
     {
+        StructurePanel.Refresh();
+        RangePanel.Refresh();
         foreach (var panel in VisualPanels) panel.Refresh();
         OnPropertyChanged(nameof(PartialTabs));
     }
@@ -285,17 +329,21 @@ public sealed partial class ToneEditorViewModel : ViewModelBase, IDisposable
         if (_refreshQueued) return;
         _refreshQueued = true;
         // one value can move others' display (partial switches → headers); refresh once per burst
-        Avalonia.Threading.Dispatcher.UIThread.Post(() =>
-        {
-            _refreshQueued = false;
-            // one value can change what others mean (OSC TYPE, FILTER TYPE): refresh the visible section
-            if (IsDetail) foreach (var row in Rows) row.Refresh();
-            OnPropertyChanged(nameof(PartialHeaders));
-            if (IsVisual) RefreshVisual();
-            OnPropertyChanged(nameof(Name));
-            OnPropertyChanged(nameof(Category));
-            OnPropertyChanged(nameof(Title));
-        });
+        Avalonia.Threading.Dispatcher.UIThread.Post(FlushPendingRefresh);
+    }
+
+    /// <summary>Applies the refresh queued after a change right away (the UI thread does it on its own; tests call it).</summary>
+    public void FlushPendingRefresh()
+    {
+        if (!_refreshQueued) return;
+        _refreshQueued = false;
+        // one value can change what others mean (OSC TYPE, FILTER TYPE): refresh the visible section
+        if (IsDetail) foreach (var row in Rows) row.Refresh();
+        OnPropertyChanged(nameof(PartialHeaders));
+        if (IsVisual) RefreshVisual();
+        OnPropertyChanged(nameof(Name));
+        OnPropertyChanged(nameof(Category));
+        OnPropertyChanged(nameof(Title));
     }
 
     [RelayCommand]
@@ -413,7 +461,26 @@ public sealed partial class VisualPanel(string title, EnvelopeShape? shape, IBru
     public bool IsStepLfo => Lfo?.IsStep(Tone, Partial) == true;
     /// <summary>The OSC panel draws the oscillator (VA, SuperSAW, Noise; a PCM wave has no picture).</summary>
     public bool HasOscShape => Title == "OSC" && OscillatorShape.HasShape(Tone, Partial);
-    public bool HasGraph => HasEnvelope || HasFilterCurve || HasEqCurve || HasLfo || HasOscShape;
+    public bool HasStructure => Title == "STRUCTURE";
+    public bool HasRanges => Title == "RANGE";
+    public bool HasGraph => HasEnvelope || HasFilterCurve || HasEqCurve || HasLfo || HasOscShape || HasStructure || HasRanges;
+
+    /// <summary>The partial the editor shows below (STRUCTURE and RANGE select it); set by the editor.</summary>
+    public Func<int>? GetSelectedPartial { get; init; }
+    public Action<int>? SetSelectedPartial { get; init; }
+
+    public int SelectedPartial
+    {
+        get => GetSelectedPartial?.Invoke() ?? Partial;
+        set
+        {
+            if (value == SelectedPartial) return;
+            SetSelectedPartial?.Invoke(value);
+            OnPropertyChanged();
+        }
+    }
+
+    public void SelectedPartialChanged() => OnPropertyChanged(nameof(SelectedPartial));
     public PartialEqResponse Eq { get; } = new(tone, partial);
     public IBrush Accent { get; } = accent;
     public ToneData Tone { get; } = tone;

@@ -1,0 +1,119 @@
+namespace AxEdgeEditor.Core.Model;
+
+/// <summary>
+/// How the four partials work together (STRUCTURE): partials 1+2 and 3+4 can be paired, the second one (modulator)
+/// then changes the first (carrier) – SYNC resets its oscillator, RING multiplies the two, XMOD / XMOD2 feed the
+/// modulator into the carrier's pitch. From the Parameter Guide: in a pair only the carrier's key and velocity ranges,
+/// partial switch, partial delay and a few control settings count.
+/// </summary>
+public static class ToneStructure
+{
+    private static ToneParameter P(string section, string label) => ToneParameters.All.Single(p => p.Section == section && p.Label == label);
+
+    public static readonly ToneParameter Pair12 = P("STRUCTURE", "STRUCTURE 1-2");
+    public static readonly ToneParameter Pair34 = P("STRUCTURE", "STRUCTURE 3-4");
+
+    public const int Off = 0, Sync = 1, Ring = 2, XMod = 3, XMod2 = 4;
+
+    public static IReadOnlyList<ToneParameter> Switches { get; } =
+        Enumerable.Range(1, 4).Select(n => P("COMMON", $"PARTIAL {n} SW")).ToList();
+
+    public static bool IsOn(ToneData tone, int partial) => Switches[partial - 1].Get(tone) != 0;
+
+    /// <summary>The STRUCTURE parameter of the pair a partial belongs to.</summary>
+    public static ToneParameter PairOf(int partial) => partial <= 2 ? Pair12 : Pair34;
+
+    public static int Mode(ToneData tone, int partial) => PairOf(partial).Get(tone);
+
+    /// <summary>Partial 2 or 4 in a pair: it modulates partial 1 or 3.</summary>
+    public static bool IsModulator(ToneData tone, int partial) => partial is 2 or 4 && Mode(tone, partial) != Off;
+
+    /// <summary>The modulator only feeds the carrier, its own filter and amp aren't heard (XMOD, XMOD2).</summary>
+    public static bool IsModulatorOnly(ToneData tone, int partial) => IsModulator(tone, partial) && Mode(tone, partial) is XMod or XMod2;
+
+    /// <summary>The partial is heard: it is switched on, or it is a modulator whose carrier is on.</summary>
+    public static bool Sounds(ToneData tone, int partial) =>
+        IsModulator(tone, partial) ? IsOn(tone, partial - 1) : IsOn(tone, partial);
+
+    // parameters where only the carrier's setting counts in a pair (Parameter Guide, STRUCTURE)
+    private static readonly HashSet<(string Section, string Label)> CarrierOnly =
+    [
+        ("KEYBOARD", "KEY RANGE LOWER"), ("KEYBOARD", "KEY RANGE UPPER"), ("KEYBOARD", "KEY FADE LOWER"), ("KEYBOARD", "KEY FADE UPPER"),
+        ("KEYBOARD", "VEL RANGE LOWER"), ("KEYBOARD", "VEL RANGE UPPER"), ("KEYBOARD", "VEL FADE LOWER"), ("KEYBOARD", "VEL FADE UPPER"),
+        ("OSC", "DELAY MODE"), ("OSC", "DELAY TIME SYNC"), ("OSC", "DELAY TIME (NOTE)"), ("OSC", "DELAY TIME"),
+        ("CONTROL", "ENV MODE"), ("CONTROL", "RECEIVE HOLD-1"), ("CONTROL", "REDAMP SW"), ("CONTROL", "DAMPER FREE NOTE"),
+    ];
+
+    /// <summary>False when the parameter is ignored because the partial is a modulator (see <see cref="CarrierOnly"/>).</summary>
+    public static bool CountsFor(ToneParameter p, ToneData tone, int partial) =>
+        !(IsModulator(tone, partial) && CarrierOnly.Contains((p.Section, p.Label)));
+
+    /// <summary>Whether a STRUCTURE parameter does something with the current pair modes (RING levels only for RING …).</summary>
+    public static bool StructureParameterApplies(ToneParameter p, ToneData tone)
+    {
+        var pair = p.Label.Contains("3-4", StringComparison.Ordinal) || p.Label.Contains("OSC 3", StringComparison.Ordinal) ||
+                   p.Label.Contains("OSC 4", StringComparison.Ordinal) ? Pair34 : Pair12;
+        var mode = pair.Get(tone);
+        if (p.Label.StartsWith("RING", StringComparison.Ordinal)) return mode == Ring;
+        if (p.Label.StartsWith("XMOD 2 ", StringComparison.Ordinal)) return mode == XMod2;
+        if (p.Label.StartsWith("XMOD OSC", StringComparison.Ordinal)) return mode is XMod or XMod2;
+        if (p.Label.StartsWith("XMOD", StringComparison.Ordinal)) return mode == XMod;
+        return true;
+    }
+}
+
+/// <summary>
+/// A partial's key or velocity range with its fades, for the RANGE graph: the partial sounds fully between LOWER and
+/// UPPER and fades out over FADE LOWER / FADE UPPER values beyond them (0 = cut off).
+/// </summary>
+public sealed class PartialRange
+{
+    public string Name { get; }
+    public ToneParameter Lower { get; }
+    public ToneParameter Upper { get; }
+    public ToneParameter FadeLower { get; }
+    public ToneParameter FadeUpper { get; }
+    public int Min => Lower.Min;
+    public const int Max = 127;
+
+    private PartialRange(string name, string prefix, string fadePrefix)
+    {
+        Name = name;
+        ToneParameter P(string label) => ToneParameters.All.Single(p => p.Section == "KEYBOARD" && p.Label == label);
+        Lower = P($"{prefix} RANGE LOWER");
+        Upper = P($"{prefix} RANGE UPPER");
+        FadeLower = P($"{fadePrefix} FADE LOWER");
+        FadeUpper = P($"{fadePrefix} FADE UPPER");
+    }
+
+    public static PartialRange Key { get; } = new("KEY", "KEY", "KEY");
+    public static PartialRange Velocity { get; } = new("VELOCITY", "VEL", "VEL");
+
+    public (int Lower, int Upper, int FadeLower, int FadeUpper) Get(ToneData tone, int partial) =>
+        (Lower.Get(tone, partial), Upper.Get(tone, partial), FadeLower.Get(tone, partial), FadeUpper.Get(tone, partial));
+
+    /// <summary>How loud the partial is at key or velocity <paramref name="value"/>, 0–1.</summary>
+    public double Level(ToneData tone, int partial, double value)
+    {
+        var (lower, upper, fadeLower, fadeUpper) = Get(tone, partial);
+        if (value < lower) return fadeLower == 0 ? 0 : Math.Max(0, 1 - (lower - value) / fadeLower);
+        if (value > upper) return fadeUpper == 0 ? 0 : Math.Max(0, 1 - (value - upper) / fadeUpper);
+        return 1;
+    }
+
+    public enum Handle { Lower, Upper, FadeLower, FadeUpper }
+
+    /// <summary>Moves one edge to <paramref name="value"/>: LOWER stays at or below UPPER, a fade is the distance from its edge.</summary>
+    public void Move(ToneData tone, int partial, Handle handle, int value)
+    {
+        var (lower, upper, _, _) = Get(tone, partial);
+        value = Math.Clamp(value, Min, Max);
+        switch (handle)
+        {
+            case Handle.Lower: Lower.Set(tone, Math.Min(value, upper), partial); break;
+            case Handle.Upper: Upper.Set(tone, Math.Max(value, lower), partial); break;
+            case Handle.FadeLower: FadeLower.Set(tone, Math.Max(0, lower - value), partial); break;
+            case Handle.FadeUpper: FadeUpper.Set(tone, Math.Max(0, value - upper), partial); break;
+        }
+    }
+}

@@ -4,6 +4,7 @@
         xmlns:views="using:AxEdgeEditor.App.Views"
         xmlns:res="using:AxEdgeEditor.App.Resources"
         xmlns:controls="using:AxEdgeEditor.App.Controls"
+        xmlns:model="using:AxEdgeEditor.Core.Model"
         x:Class="AxEdgeEditor.App.Views.ToneEditorWindow"
         x:DataType="vm:ToneEditorViewModel"
         Icon="/Assets/app-icon.png"
@@ -43,36 +44,17 @@
 
         <!-- ===== Visual: one partial, panels with graphs ===== -->
         <DockPanel Grid.Row="1" Margin="16" IsVisible="{Binding IsVisual}">
-            <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*" Margin="0,0,0,12">
-                <ItemsControl ItemsSource="{Binding PartialTabs}">
-                    <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="4" /></ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="vm:PartialTab">
-                            <Button Classes="tab" Classes.selected="{Binding IsSelected}" Command="{Binding Select}" CommandParameter="{Binding Number}">
-                                <StackPanel Orientation="Horizontal" Spacing="6">
-                                    <Border Width="8" Height="8" CornerRadius="4" VerticalAlignment="Center"
-                                            Background="{Binding IsOn, Converter={x:Static views:ToneEditorWindow.OnBrush}}" />
-                                    <TextBlock Text="{Binding Label}" />
-                                </StackPanel>
-                            </Button>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-                <TextBlock Grid.Column="1" Classes="muted" Text="{x:Static res:Strings.TeVisualHint}" VerticalAlignment="Center"
-                           HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" Margin="16,0,0,0" />
-            </Grid>
-            <ScrollViewer HorizontalScrollBarVisibility="Disabled">
-                <ItemsControl ItemsSource="{Binding VisualPanels}">
-                    <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate><UniformGrid Columns="2" ColumnSpacing="14" RowSpacing="14" /></ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="vm:VisualPanel">
+            <DockPanel.Resources>
+                        <DataTemplate x:Key="VisualPanelTemplate" x:DataType="vm:VisualPanel">
                             <Border Classes="panel" Padding="14,12">
                                 <StackPanel Spacing="10">
                                     <TextBlock Classes="caption" Text="{Binding Title}" Foreground="{Binding Accent}" />
+                                    <controls:StructureControl IsVisible="{Binding HasStructure}" Tone="{Binding Tone}"
+                                                               SelectedPartial="{Binding SelectedPartial}" Version="{Binding Version}" />
+                                    <controls:RangeControl IsVisible="{Binding HasRanges}" Range="{x:Static model:PartialRange.Key}" Tone="{Binding Tone}"
+                                                           SelectedPartial="{Binding SelectedPartial}" Stroke="{Binding Accent}" Version="{Binding Version}" />
+                                    <controls:RangeControl IsVisible="{Binding HasRanges}" Range="{x:Static model:PartialRange.Velocity}" Tone="{Binding Tone}"
+                                                           SelectedPartial="{Binding SelectedPartial}" Stroke="{Binding Accent}" Version="{Binding Version}" />
                                     <controls:OscShapeControl IsVisible="{Binding HasOscShape}" Tone="{Binding Tone}"
                                                               Partial="{Binding Partial}" Stroke="{Binding Accent}" Version="{Binding Version}" Height="130" />
                                     <controls:EnvelopeGraphControl IsVisible="{Binding HasEnvelope}" Shape="{Binding Shape}" Tone="{Binding Tone}"
@@ -121,8 +103,50 @@
                                 </StackPanel>
                             </Border>
                         </DataTemplate>
+            </DockPanel.Resources>
+            <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*" Margin="0,0,0,12">
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                <ItemsControl ItemsSource="{Binding PartialTabs}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="4" /></ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:PartialTab">
+                            <Button Classes="tab" Classes.selected="{Binding IsSelected}" Command="{Binding Select}" CommandParameter="{Binding Number}">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <Border Width="8" Height="8" CornerRadius="4" VerticalAlignment="Center"
+                                            Background="{Binding IsOn, Converter={x:Static views:ToneEditorWindow.OnBrush}}" />
+                                    <TextBlock Text="{Binding Label}" />
+                                </StackPanel>
+                            </Button>
+                        </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
+                <Border Width="1" Margin="8,6" Background="#2A2F38" />
+                <Button Classes="tab" Classes.selected="{Binding IsStructure}" Command="{Binding ShowStructureCommand}"
+                        Content="{x:Static res:Strings.TeStructureTab}" ToolTip.Tip="{x:Static res:Strings.TeStructureTip}" />
+                </StackPanel>
+                <TextBlock Grid.Column="1" Classes="muted" Text="{x:Static res:Strings.TeVisualHint}" VerticalAlignment="Center"
+                           IsVisible="{Binding IsPartialView}" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" Margin="16,0,0,0" />
+                <TextBlock Grid.Column="1" Classes="muted" Text="{x:Static res:Strings.TeStructureHint}" VerticalAlignment="Center"
+                           IsVisible="{Binding IsStructure}" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" Margin="16,0,0,0" />
+            </Grid>
+            <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="14">
+                <!-- STRUCTURE tab: all four partials, how they are paired, their key and velocity ranges -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="14" IsVisible="{Binding IsStructure}">
+                    <ContentControl Content="{Binding StructurePanel}" ContentTemplate="{StaticResource VisualPanelTemplate}" />
+                    <ContentControl Grid.Column="1" Content="{Binding RangePanel}" ContentTemplate="{StaticResource VisualPanelTemplate}" />
+                </Grid>
+                <ItemsControl ItemsSource="{Binding VisualPanels}" IsVisible="{Binding IsPartialView}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate><UniformGrid Columns="2" ColumnSpacing="14" RowSpacing="14" /></ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <StaticResource ResourceKey="VisualPanelTemplate" />
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                </StackPanel>
             </ScrollViewer>
         </DockPanel>
 

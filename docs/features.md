@@ -137,7 +137,7 @@ Nalezené cestou, zatím se neřeší. Ověřovat jde vždy jen čtením přes `
 - [ ] **Poznámky a štítky k programům** v PC knihovnách (`.axlib`): píseň, tónina, „úvod / refrén“ – hodí se k setlistům.
 - [ ] **Porovnání se zálohou.** Co se v nástroji změnilo od poslední zálohy – po programech a sekcích (jména, zvuky partů, efekty …).
 - [ ] **Automatická záloha** před prvním zápisem daného dne (celá záloha dnes trvá ~11 min, šla by na pozadí).
-- [ ] **Import ze Zenology** – formát známý ([zenology-svz.md](zenology-svz.md)); zbývá upřesnit pozice nulových parametrů dalšími páry export + čtení z nástroje a udělat UI.
+- [x] **Import ze Zenology** – editor tónu → **Import from ZENOLOGY…**: banka `.bin` nebo export `.svz`, výběr tónu, uložení přes Save (se zálohou). Zbývá upřesnit pozice nulových parametrů dalšími páry export + čtení z nástroje.
 - [ ] **Distribuce:** winget manifest, podepsaný exe (SignPath Foundation).
 
 ## Otázky pro tebe

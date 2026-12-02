@@ -1,9 +1,11 @@
+using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Data.Converters;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
+using Avalonia.Platform.Storage;
 using AxEdgeEditor.App.Resources;
 using AxEdgeEditor.App.Services;
 using AxEdgeEditor.App.ViewModels;
@@ -41,6 +43,24 @@ public partial class ToneEditorWindow : Window
     {
         DataContext = vm;
         vm.ShowWaveBrowser = browser => new WaveBrowserWindow(browser).ShowDialog<WavePick?>(this);
+        vm.PickZenologyFile = PickZenologyFileAsync;
+        vm.ShowZenologyPicker = picker => new ZenologyPickerWindow(picker).ShowDialog<ZenologyToneRow?>(this);
+    }
+
+    private static readonly FilePickerFileType ZenologyType =
+        new(Strings.ZpFileType) { Patterns = [.. Core.Files.ZenologyFile.Extensions.Select(e => "*" + e)] };
+
+    /// <summary>Asks for a Zenology bank or export, starting in Zenology's own folder when it exists.</summary>
+    private async Task<string?> PickZenologyFileAsync()
+    {
+        var folder = System.IO.Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.ApplicationData),
+            "Roland Cloud", "ZENOLOGY");
+        var start = System.IO.Directory.Exists(folder) ? await StorageProvider.TryGetFolderFromPathAsync(folder) : null;
+        var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+        {
+            Title = Strings.TeImportZenology, AllowMultiple = false, FileTypeFilter = [ZenologyType], SuggestedStartLocation = start,
+        });
+        return files.Count > 0 ? files[0].TryGetLocalPath() : null;
     }
 
     private void OnClosing(object? sender, WindowClosingEventArgs e)

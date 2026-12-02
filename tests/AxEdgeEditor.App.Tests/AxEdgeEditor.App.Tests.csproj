@@ -21,6 +21,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- synthetic Zenology files, shared with the Core tests -->
+    <Compile Include="..\AxEdgeEditor.Core.Tests\ZenologyFiles.cs" Link="ZenologyFiles.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\src\AxEdgeEditor.App\AxEdgeEditor.App.csproj" />
   </ItemGroup>
 

@@ -36,9 +36,18 @@
   <data name="VelocityHint" xml:space="preserve"><value>Layering by velocity, 1–127</value></data>
   <data name="SectionNotReady" xml:space="preserve"><value>This section isn't finished yet. Its data is read and saved in full, there's just no editor for it yet.</value></data>
   <data name="CaptionTone" xml:space="preserve"><value>TONE</value></data>
-  <data name="ToneGroupAll" xml:space="preserve"><value>All tones ({0})</value></data>
-  <data name="ToneGroupUser" xml:space="preserve"><value>User tones ({0})</value></data>
-  <data name="ToneGroupTip" xml:space="preserve"><value>Which tones to list: your user tones or one category of the built-in presets</value></data>
+  <data name="TbTitle" xml:space="preserve"><value>Tone for {0}</value></data>
+  <data name="TbButtonTip" xml:space="preserve"><value>Choose the tone: user or preset tones, by category, with search</value></data>
+  <data name="TbLibraries" xml:space="preserve"><value>TONE LIBRARIES</value></data>
+  <data name="TbCategories" xml:space="preserve"><value>CATEGORIES</value></data>
+  <data name="TbUserTones" xml:space="preserve"><value>User tones</value></data>
+  <data name="TbPresetTones" xml:space="preserve"><value>Preset tones</value></data>
+  <data name="TbAll" xml:space="preserve"><value>All</value></data>
+  <data name="TbSearch" xml:space="preserve"><value>Search name, number or category…</value></data>
+  <data name="TbHint" xml:space="preserve"><value>Double-click a tone to use it</value></data>
+  <data name="TbUse" xml:space="preserve"><value>Use tone</value></data>
+  <data name="TbNoMatch" xml:space="preserve"><value>No tone matches.</value></data>
+  <data name="TbNoPresets" xml:space="preserve"><value>The names of the preset tones are not known yet. Read them from the unit first.</value></data>
   <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
   <data name="OpenProgramOverwritten" xml:space="preserve"><value>{0} was overwritten on the unit, but it has unsaved edits here. Saving them would overwrite it again.</value></data>
   <data name="BkSafetyTitle" xml:space="preserve"><value>Safety copies of slots</value></data>

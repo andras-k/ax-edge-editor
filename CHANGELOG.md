@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.0](https://github.com/andras-k/ax-edge-editor/compare/v0.9.0...v0.10.0) (2026-12-02)
+
+
+### Features
+
+* native macOS menu bar, About dialog and app icon ([#39](https://github.com/andras-k/ax-edge-editor/issues/39)) ([9354160](https://github.com/andras-k/ax-edge-editor/commit/9354160a6aa62a12affdfab92d92c7882ae21d61))
+
 ## [0.9.0](https://github.com/andras-k/ax-edge-editor/compare/v0.8.0...v0.9.0) (2026-12-01)
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.1](https://github.com/andras-k/ax-edge-editor/compare/v0.10.0...v0.10.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* macOS app icon missing from the release build ([#41](https://github.com/andras-k/ax-edge-editor/issues/41)) ([18237d9](https://github.com/andras-k/ax-edge-editor/commit/18237d98719027f36428839598ebe44178a146a1))
+
 ## [0.10.0](https://github.com/andras-k/ax-edge-editor/compare/v0.9.0...v0.10.0) (2026-12-02)
 
 

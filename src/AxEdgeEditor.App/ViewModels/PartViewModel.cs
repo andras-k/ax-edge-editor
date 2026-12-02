@@ -8,38 +8,15 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace AxEdgeEditor.App.ViewModels;
 
-/// <summary>One tone in the part's tone picker; <see cref="Group"/> is "user" or "cat:NN" (preset category).</summary>
-public sealed record ToneOption(ToneRef Ref, string Label, string Group)
-{
-    public override string ToString() => Label;
-}
-
-/// <summary>Filter of the tone picker: all tones, user tones, or one preset category.</summary>
-public sealed record ToneGroup(string Key, int Count, int Category = -1)
-{
-    /// <summary>Computed on read, so it follows the UI language.</summary>
-    public string Label => Key switch
-    {
-        "all" => Localization.Format(Strings.ToneGroupAll, Count),
-        "user" => Localization.Format(Strings.ToneGroupUser, Count),
-        _ => $"Preset · {ToneCategories.Name(Category)} ({Count})",
-    };
-
-    public override string ToString() => Label;
-}
-
 /// <summary>One of the 4 parts of the edited program: [Program Tone n] + [Program Zone n].</summary>
 public sealed partial class PartViewModel : ViewModelBase
 {
     private readonly Library _library;
 
-    public PartViewModel(ProgramPart part, Library library, IReadOnlyList<ToneOption> toneOptions, IReadOnlyList<ToneGroup> toneGroups)
+    public PartViewModel(ProgramPart part, Library library)
     {
         Part = part;
         _library = library;
-        ToneOptions = toneOptions;
-        ToneGroups = toneGroups;
-        SelectedToneGroup = GroupOfCurrentTone();
         Color = PartColors.For(part.Number);
         Brush = new SolidColorBrush(Color);
     }
@@ -51,43 +28,6 @@ public sealed partial class PartViewModel : ViewModelBase
     public string Title => IsCarrier ? Strings.VocCarrierTitle : $"Part {Number}";
     public Color Color { get; }
     public IBrush Brush { get; }
-    /// <summary>Every selectable tone (user + preset); the picker shows <see cref="FilteredToneOptions"/>.</summary>
-    public IReadOnlyList<ToneOption> ToneOptions { get; }
-    public IReadOnlyList<ToneGroup> ToneGroups { get; }
-
-    [ObservableProperty]
-    public partial ToneGroup? SelectedToneGroup { get; set; }
-
-    partial void OnSelectedToneGroupChanged(ToneGroup? value)
-    {
-        _filteredToneOptions = null;
-        OnPropertyChanged(nameof(FilteredToneOptions));
-        OnPropertyChanged(nameof(SelectedTone));
-    }
-
-    private IReadOnlyList<ToneOption>? _filteredToneOptions;
-
-    /// <summary>
-    /// Tones of the chosen group; the current tone stays in the list so the picker never shows it empty.
-    /// The list is kept while it still holds the current tone: every edit refreshes all bindings, and a new list
-    /// instance would reset the tone ComboBox in the middle of its own selection, so the chosen tone did not take.
-    /// </summary>
-    public IReadOnlyList<ToneOption> FilteredToneOptions
-    {
-        get
-        {
-            if (SelectedToneGroup is not { Key: not "all" } group) return ToneOptions;
-            if (_filteredToneOptions is null || _filteredToneOptions.All(o => o.Ref != Part.Tone))
-                _filteredToneOptions = ToneOptions.Where(o => o.Group == group.Key || o.Ref == Part.Tone).ToList();
-            return _filteredToneOptions;
-        }
-    }
-
-    private ToneGroup? GroupOfCurrentTone()
-    {
-        var key = ToneOptions.FirstOrDefault(o => o.Ref == Part.Tone)?.Group;
-        return ToneGroups.FirstOrDefault(g => g.Key == key) ?? ToneGroups.FirstOrDefault();
-    }
 
     [ObservableProperty]
     public partial bool IsSelected { get; set; }
@@ -113,16 +53,21 @@ public sealed partial class PartViewModel : ViewModelBase
             ? _library.PresetTone(p) is { } preset ? $"Preset · {ToneCategories.Name(preset.Category)}" : "Preset"
             : "Tone";
 
-    public ToneOption? SelectedTone
+    /// <summary>The part's tone; the tone browser assigns its pick here (one edit for undo and live edit).</summary>
+    public ToneRef Tone
     {
-        get => ToneOptions.FirstOrDefault(o => o.Ref == Part.Tone);
+        get => Part.Tone;
         set
         {
-            if (value is null || value.Ref == Part.Tone) return;
-            Part.Tone = value.Ref;
+            if (value == Part.Tone) return;
+            Part.Tone = value;
             Refresh();
         }
     }
+
+    /// <summary>The tone browser for this part, opened on its current tone.</summary>
+    public ToneBrowserViewModel CreateToneBrowser() =>
+        new(_library, Part.Tone, Localization.Format(Strings.TbTitle, Title));
 
     // ---- zone ----
     public bool IsOn

@@ -92,17 +92,49 @@ Shot("01-program-parts");
 vm.Editor!.SelectedPart = vm.Editor.Parts[1];
 Shot("02-program-part2");
 
-// part 4 plays a preset: its name, category and the preset tone picker
+// part 4 plays a preset: its name and category on the tone button, then the tone browser on that preset
 vm.Editor.SelectedPart = vm.Editor.Parts[3];
-var toneCombos = window.GetVisualDescendants().OfType<Avalonia.Controls.ComboBox>()
-    .Where(c => c.ItemsSource == vm.Editor.Parts[3].FilteredToneOptions).ToList();
-Dispatcher.UIThread.RunJobs();
-toneCombos = window.GetVisualDescendants().OfType<Avalonia.Controls.ComboBox>()
-    .Where(c => c.ItemsSource is IEnumerable<ToneOption>).ToList();
-if (toneCombos.FirstOrDefault() is { } toneCombo) toneCombo.IsDropDownOpen = true;
+Shot("13-part-tone-button");
+void ShotWindow(Avalonia.Controls.Window w, string name)
+{
+    for (var i = 0; i < 5; i++)
+    {
+        Dispatcher.UIThread.RunJobs();
+        AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+    }
+    var frame = w.CaptureRenderedFrame();
+    var path = Path.Combine(outDir, name + ".png");
+    frame?.Save(path);
+    Console.WriteLine(frame is null ? $"{name}: no frame" : $"saved {Path.GetFullPath(path)}");
+}
+var browserVm = vm.Editor.Parts[3].CreateToneBrowser();
+var browser = new ToneBrowserWindow(browserVm);
+_ = browser.ShowDialog<AxEdgeEditor.Core.Model.ToneRef?>(window);
 Pump(Task.Delay(300));
-Shot("13-part-preset-picker");
-if (toneCombos.FirstOrDefault() is { } open) open.IsDropDownOpen = false;
+ShotWindow(browser, "41-tone-browser-preset");
+// user tones, one category, a search
+browserVm.SelectedLibrary = browserVm.Libraries[0];
+browserVm.SelectedCategory = browserVm.Categories.FirstOrDefault(c => c.Count > 0 && c.Category is not null and not 0) ?? browserVm.Categories[0];
+Pump(Task.Delay(100));
+ShotWindow(browser, "42-tone-browser-user-category");
+browserVm.SelectedCategory = browserVm.Categories[0];
+browserVm.Search = "lead";
+browserVm.SelectedTone = browserVm.Tones.FirstOrDefault();
+Pump(Task.Delay(100));
+ShotWindow(browser, "43-tone-browser-search");
+// "Use tone": the pick goes through the part's setter (one undo step, live edit)
+var before = vm.Editor.Parts[3].Part.Tone;
+if (browserVm.SelectedTone is { } pick)
+{
+    browser.Close(pick.Ref);
+    Pump(Task.Delay(100));
+    vm.Editor.Parts[3].Tone = pick.Ref;
+}
+else browser.Close(null);
+Console.WriteLine($"tone browser: part 4 {before} -> {vm.Editor.Parts[3].Part.Tone}, can undo {vm.Editor.CanUndo}");
+Shot("44-part-tone-picked");
+vm.Editor.UndoCommand.Execute(null);
+Console.WriteLine($"after undo: part 4 {vm.Editor.Parts[3].Part.Tone}");
 vm.Editor.SelectedPart = vm.Editor.Parts[1];
 
 vm.Editor.ShowTabCommand.Execute("controllers");

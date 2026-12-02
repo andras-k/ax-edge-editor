@@ -174,9 +174,14 @@
 
                     <StackPanel Spacing="6">
                         <TextBlock Classes="caption" Text="{x:Static res:Strings.CaptionTone}" />
-                        <ComboBox ItemsSource="{Binding ToneGroups}" SelectedItem="{Binding SelectedToneGroup}" HorizontalAlignment="Stretch" MaxDropDownHeight="420"
-                                  ToolTip.Tip="{x:Static res:Strings.ToneGroupTip}" />
-                        <ComboBox ItemsSource="{Binding FilteredToneOptions}" SelectedItem="{Binding SelectedTone}" HorizontalAlignment="Stretch" MaxDropDownHeight="420" />
+                        <Button Classes="ghost" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="10,7"
+                                Click="OnChooseTone" ToolTip.Tip="{x:Static res:Strings.TbButtonTip}">
+                            <Grid ColumnDefinitions="Auto,*,Auto">
+                                <TextBlock Classes="mono" Text="{Binding ToneId}" Foreground="{StaticResource FaintBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                <TextBlock Grid.Column="1" Text="{Binding ToneName}" FontWeight="Medium" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="2" Text="…" Foreground="{StaticResource FaintBrush}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                            </Grid>
+                        </Button>
                         <TextBlock Classes="mono" FontSize="11" Foreground="{StaticResource FaintBrush}">
                             <Run Text="{Binding ToneId}" /><Run Text=" · " /><Run Text="{Binding ToneKind}" />
                         </TextBlock>

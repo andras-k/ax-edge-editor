@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="Model\ToneParameters.json" LogicalName="AxEdgeEditor.Core.ToneParameters.json" />
+  </ItemGroup>
+
 </Project>

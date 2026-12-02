@@ -131,10 +131,25 @@ void ToneShots()
         var before = t1.Get(te.Tone, 2);
         ampGraph.Drag(1, new Point(14 + (ampGraph.Bounds.Width - 28) * AxEdgeEditor.Core.Model.EnvelopeShape.SlotWidth * 0.6, 40));
         Console.WriteLine($"visual: {graphs.Count} graphs, amp T1 of partial 2 {before} -> {t1.Get(te.Tone, 2)}, dirty {te.IsDirty}");
+        Avalonia.Controls.ControlExtensions.BringIntoView(ampGraph);
         ToneShot("42c-tone-visual-dragged");
         te.RevertCommand.Execute(null);
     }
     else Console.WriteLine($"visual: amp graph not found ({graphs.Count} graphs)");
+    // filter curve: drag the cutoff point (cutoff sideways, resonance up)
+    var filterCurve = editor.GetVisualDescendants().OfType<AxEdgeEditor.App.Controls.FilterCurveControl>().FirstOrDefault(c => c.IsEffectivelyVisible);
+    if (filterCurve is not null)
+    {
+        filterCurve.DragTo(new Point(filterCurve.Bounds.Width * 0.45, 40));
+        Console.WriteLine($"visual: filter of partial 2 cutoff {AxEdgeEditor.Core.Model.FilterResponse.Cutoff.Get(te.Tone, 2)}, resonance {AxEdgeEditor.Core.Model.FilterResponse.Resonance.Get(te.Tone, 2)}");
+        Avalonia.Controls.ControlExtensions.BringIntoView(filterCurve);
+        ToneShot("42d-tone-visual-filter");
+        te.RevertCommand.Execute(null);
+        for (var i = 0; i < 5; i++) { Dispatcher.UIThread.RunJobs(); AvaloniaHeadlessPlatform.ForceRenderTimerTick(); }
+        var eqCurve = editor.GetVisualDescendants().OfType<AxEdgeEditor.App.Controls.EqCurveControl>().FirstOrDefault(c => c.IsEffectivelyVisible);
+        eqCurve?.GetVisualAncestors().OfType<Avalonia.Controls.ScrollViewer>().FirstOrDefault()?.ScrollToEnd();
+        ToneShot("42e-tone-visual-eq");
+    }
     te.IsVisual = false;
     ToneShot("42-tone-common");
     foreach (var (key, name) in new[] { ("OSC", "43-tone-osc"), ("FILTER", "44-tone-filter"), ("STEP LFO", "45-tone-step-lfo"),

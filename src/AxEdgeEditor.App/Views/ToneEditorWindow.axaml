@@ -73,9 +73,19 @@
                             <Border Classes="panel" Padding="14,12">
                                 <StackPanel Spacing="10">
                                     <TextBlock Classes="caption" Text="{Binding Title}" Foreground="{Binding Accent}" />
-                                    <controls:EnvelopeGraphControl IsVisible="{Binding HasGraph}" Shape="{Binding Shape}" Tone="{Binding Tone}"
+                                    <controls:EnvelopeGraphControl IsVisible="{Binding HasEnvelope}" Shape="{Binding Shape}" Tone="{Binding Tone}"
                                                                    Partial="{Binding Partial}" Stroke="{Binding Accent}" Version="{Binding Version}" Height="170" />
+                                    <controls:FilterCurveControl IsVisible="{Binding HasFilterCurve}" Tone="{Binding Tone}"
+                                                                 Partial="{Binding Partial}" Stroke="{Binding Accent}" Version="{Binding Version}" Height="170" />
+                                    <controls:EqCurveControl IsVisible="{Binding HasEqCurve}" Eq="{Binding Eq}" Stroke="{Binding Accent}"
+                                                             Version="{Binding Version}" Height="170" />
                                     <ItemsControl ItemsSource="{Binding Values}">
+                                        <ItemsControl.Styles>
+                                            <!-- hide the whole cell, so the grid closes up -->
+                                            <Style Selector="ContentPresenter" x:DataType="vm:ToneValueViewModel">
+                                                <Setter Property="IsVisible" Value="{Binding IsApplicable}" />
+                                            </Style>
+                                        </ItemsControl.Styles>
                                         <ItemsControl.ItemsPanel>
                                             <ItemsPanelTemplate><UniformGrid Columns="2" ColumnSpacing="14" RowSpacing="6" /></ItemsPanelTemplate>
                                         </ItemsControl.ItemsPanel>
@@ -83,6 +93,13 @@
                                             <DataTemplate x:DataType="vm:ToneValueViewModel">
                                                 <StackPanel Spacing="2" ToolTip.Tip="{Binding Tip}">
                                                     <TextBlock Text="{Binding Label}" Classes="muted" FontSize="11" TextTrimming="CharacterEllipsis" />
+                                                    <Button IsVisible="{Binding IsWave}" Command="{Binding PickWaveCommand}" Classes="ghost"
+                                                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" MinHeight="0" Height="28" Padding="10,0">
+                                                        <Grid ColumnDefinitions="*,Auto">
+                                                            <TextBlock Text="{Binding WaveName}" FontSize="12" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                                            <TextBlock Grid.Column="1" Text="…" FontSize="12" Foreground="{StaticResource FaintBrush}" Margin="6,0,0,0" VerticalAlignment="Center" />
+                                                        </Grid>
+                                                    </Button>
                                                     <ComboBox IsVisible="{Binding IsList}" ItemsSource="{Binding Options}" SelectedIndex="{Binding SelectedIndex}"
                                                               HorizontalAlignment="Stretch" MaxDropDownHeight="360" FontSize="12" MinHeight="0" Height="28" Padding="10,0" />
                                                     <Grid IsVisible="{Binding IsNumber}" ColumnDefinitions="*,70">
@@ -150,7 +167,7 @@
                                                     </ItemsControl.ItemsPanel>
                                                     <ItemsControl.ItemTemplate>
                                                         <DataTemplate x:DataType="vm:ToneValueViewModel">
-                                                            <Panel ToolTip.Tip="{Binding Tip}">
+                                                            <Panel ToolTip.Tip="{Binding Tip}" Opacity="{Binding Opacity}">
                                                                 <ComboBox IsVisible="{Binding IsList}" ItemsSource="{Binding Options}" SelectedIndex="{Binding SelectedIndex}"
                                                                           HorizontalAlignment="Stretch" MaxDropDownHeight="360" FontSize="12" MinHeight="0" Height="30" Padding="10,0" />
                                                                 <Button IsVisible="{Binding IsWave}" Command="{Binding PickWaveCommand}" Classes="ghost"

@@ -643,6 +643,15 @@ backups.SelectedEntry = backups.Entries.Skip(4).FirstOrDefault();
 backups.TargetSlot = 7;
 backups.RestoreCommand.Execute(null);
 Shot("14-backups");
+// the backup's user tones: same restore bar, slots T001–T256 (asked, not confirmed)
+backups.ShowTonesCommand.Execute(null);
+backups.SelectedEntry = backups.Entries.Skip(2).FirstOrDefault();
+backups.TargetSlot = 9;
+backups.RestoreCommand.Execute(null);
+Console.WriteLine($"backups: tones tab {backups.TonesTab}, {backups.RestoreLabel}, confirming {backups.IsConfirming}");
+Shot("14b-backups-tones");
+backups.CancelRestoreCommand.Execute(null);
+backups.ShowProgramsCommand.Execute(null);
 
 // background library refresh: make one name in the library stale, the refresh must bring back the unit's name
 var staleSlot = vm.Library!.Programs[2];

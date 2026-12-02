@@ -68,7 +68,6 @@
   <data name="BkOpenFolder" xml:space="preserve"><value>Otevřít složku</value></data>
   <data name="BkRefresh" xml:space="preserve"><value>Obnovit seznam</value></data>
   <data name="BkNone" xml:space="preserve"><value>Zatím žádné zálohy. Vytvoř první tlačítkem nahoře.</value></data>
-  <data name="BkProgramsInBackup" xml:space="preserve"><value>Programy v záloze</value></data>
   <data name="BkSearch" xml:space="preserve"><value>Hledat…</value></data>
   <data name="BkTargetSlot" xml:space="preserve"><value>Obnovit do slotu</value></data>
   <data name="BkWrite" xml:space="preserve"><value>Zapsat</value></data>
@@ -521,4 +520,8 @@
   <data name="ZpImported" xml:space="preserve"><value>Importován „{0}“ z {1} – kliknutím na Uložit ho uložíš do {2}.</value></data>
   <data name="TeEditPartToneTip" xml:space="preserve"><value>Otevře tento uživatelský zvuk v editoru zvuku. Uložení změní každý program, který ho používá.</value></data>
   <data name="TePresetNotEditable" xml:space="preserve"><value>Preset zvuky nejde upravovat. Pro jiný zvuk vyber uživatelský zvuk (třeba importovaný ze ZENOLOGY).</value></data>
+  <data name="BkTabPrograms" xml:space="preserve"><value>Programy ({0})</value></data>
+  <data name="BkTabTones" xml:space="preserve"><value>Zvuky ({0})</value></data>
+  <data name="BkConfirmRestoreTone" xml:space="preserve"><value>{0} {1} ze zálohy přepíše uživatelský zvuk {2} ({3}) v nástroji. Každý program, který {2} používá, bude znít jinak. Zvuk se nejdřív zazálohuje.</value></data>
+  <data name="BkToneMissing" xml:space="preserve"><value>Záloha neobsahuje soubor pro {0}.</value></data>
 </root>

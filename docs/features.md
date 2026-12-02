@@ -12,7 +12,7 @@ Značky priority: **[1]** první verze · **[2]** brzy potom · **[3]** někdy /
 | **[2]** | Ovladače a jejich mapování, efekty, EQ partů, arpeggio, přeskládání slotů a přesun zvuků s opravou odkazů, porovnání záloh, **import zvuku ze souboru Zenology**, Bluetooth MIDI |
 | **[3]** | Vocoder, scale tune, voice reserve, systémová nastavení, setlisty, **editor zvuků** |
 
-Zvuky vznikají v Zenology → export do souboru → flash disk → import v nástroji. Editor by měl umět tenhle soubor nahrát rovnou přes MIDI (potřebujeme ukázkový exportovaný soubor, formát zatím neznáme).
+Zvuky vznikají v Zenology → export do souboru → flash disk → import v nástroji. Editor by měl umět tenhle soubor nahrát rovnou přes MIDI Formát exportu (`.svz`) i banky Zenology (`.bin`) je rozluštěný, viz [zenology-svz.md](zenology-svz.md).
 
 Pojmy: **Program** = to, co se vybírá na nástroji; skládá se ze **4 partů**, každý part hraje jeden **Tone** (zvuk). Zvuky jsou User Tones (256 slotů) nebo presety.
 
@@ -81,7 +81,7 @@ AX-Edge má: 7 Assignable buttonů, Modulation bar, Ribbon (pozice + tlak), Assi
 
 ### 2.1b Import zvuku z Zenology [2]
 - přetáhnout exportovaný soubor z Zenology do knihovny → vybrat cílový User Tone slot → nahrát přes MIDI (bez flash disku)
-- ⚠️ formát exportu zatím neznámý – potřebujeme ukázkový soubor
+- formát exportu `.svz` i banky `.bin` je známý ([zenology-svz.md](zenology-svz.md)); u části parametrů s nulovou hodnotou ještě není jistá přesná pozice
 
 ### 2.2 Zvuky (User Tones)
 - seznam 256 slotů: jméno, kategorie, **ve kterých programech je použitý**
@@ -137,7 +137,7 @@ Nalezené cestou, zatím se neřeší. Ověřovat jde vždy jen čtením přes `
 - [ ] **Poznámky a štítky k programům** v PC knihovnách (`.axlib`): píseň, tónina, „úvod / refrén“ – hodí se k setlistům.
 - [ ] **Porovnání se zálohou.** Co se v nástroji změnilo od poslední zálohy – po programech a sekcích (jména, zvuky partů, efekty …).
 - [ ] **Automatická záloha** před prvním zápisem daného dne (celá záloha dnes trvá ~11 min, šla by na pozadí).
-- [ ] **Import ze Zenology** – potřebuju ukázkový exportovaný soubor.
+- [ ] **Import ze Zenology** – formát známý ([zenology-svz.md](zenology-svz.md)); zbývá upřesnit pozice nulových parametrů dalšími páry export + čtení z nástroje a udělat UI.
 - [ ] **Distribuce:** winget manifest, podepsaný exe (SignPath Foundation).
 
 ## Otázky pro tebe

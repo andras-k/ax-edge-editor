@@ -51,11 +51,13 @@ public sealed partial class PartViewModel : ViewModelBase
 
     // ---- tone ----
     public string ToneName => _library.ToneDisplayName(Part.Tone);
-    public string ToneId => Part.Tone.ToString();
+    public string ToneId => _library.ExpansionTones.Find(Part.Tone) is { } exp ? $"{exp.Bank.Id} {exp.Tone.Number:000}" : Part.Tone.ToString();
     public string ToneKind => Part.Tone.UserToneNumber is not null ? "User Tone"
         : Part.Tone.PresetToneNumber is { } p
             ? _library.PresetTone(p) is { } preset ? $"Preset · {ToneCategories.Name(preset.Category)}" : "Preset"
-            : "Tone";
+            : _library.ExpansionTones.Find(Part.Tone) is { } e
+                ? e.Tone.Category >= 0 ? $"{e.Bank.Title} · {ToneCategories.Name(e.Tone.Category)}" : e.Bank.Title
+                : "Tone";
 
     /// <summary>The part's tone; the tone browser assigns its pick here (one edit for undo and live edit).</summary>
     public ToneRef Tone

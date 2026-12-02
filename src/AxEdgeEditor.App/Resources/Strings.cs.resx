@@ -42,6 +42,10 @@
   <data name="TbCategories" xml:space="preserve"><value>KATEGORIE</value></data>
   <data name="TbUserTones" xml:space="preserve"><value>Uživatelské zvuky</value></data>
   <data name="TbPresetTones" xml:space="preserve"><value>Presetové zvuky</value></data>
+  <data name="TbExpansionRange" xml:space="preserve"><value>{0} · rozšíření</value></data>
+  <data name="StReadingExpansionTones" xml:space="preserve"><value>Načítám zvuky rozšíření z AX-Edge…</value></data>
+  <data name="StExpansionTonesRead" xml:space="preserve"><value>Zvuky rozšíření načteny: {0} zvuků v {1} rozšířeních ({2})</value></data>
+  <data name="StExpansionTonesFailed" xml:space="preserve"><value>Načtení zvuků rozšíření selhalo: {0}</value></data>
   <data name="TbAll" xml:space="preserve"><value>Vše</value></data>
   <data name="TbSearch" xml:space="preserve"><value>Hledat název, číslo nebo kategorii…</value></data>
   <data name="TbHint" xml:space="preserve"><value>Dvojklikem zvuk použiješ</value></data>
@@ -519,7 +523,7 @@
   <data name="ZpNoTones" xml:space="preserve"><value>{0} neobsahuje žádné tóny (prázdné pozice banky se přeskakují).</value></data>
   <data name="ZpImported" xml:space="preserve"><value>Importován „{0}“ z {1} – kliknutím na Uložit ho uložíš do {2}.</value></data>
   <data name="TeEditPartToneTip" xml:space="preserve"><value>Otevře tento uživatelský zvuk v editoru zvuku. Uložení změní každý program, který ho používá.</value></data>
-  <data name="TePresetNotEditable" xml:space="preserve"><value>Preset zvuky nejde upravovat. Pro jiný zvuk vyber uživatelský zvuk (třeba importovaný ze ZENOLOGY).</value></data>
+  <data name="TePresetNotEditable" xml:space="preserve"><value>Preset zvuky a zvuky z rozšíření nejde upravovat. Pro jiný zvuk vyber uživatelský zvuk (třeba importovaný ze ZENOLOGY).</value></data>
   <data name="BkTabPrograms" xml:space="preserve"><value>Programy ({0})</value></data>
   <data name="BkTabTones" xml:space="preserve"><value>Zvuky ({0})</value></data>
   <data name="BkConfirmRestoreTone" xml:space="preserve"><value>{0} {1} ze zálohy přepíše uživatelský zvuk {2} ({3}) v nástroji. Každý program, který {2} používá, bude znít jinak. Zvuk se nejdřív zazálohuje.</value></data>

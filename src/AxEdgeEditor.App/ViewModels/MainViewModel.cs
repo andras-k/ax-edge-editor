@@ -260,6 +260,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
             return;
         }
         if (Editor is not null) await OpenProgramAsync(Editor.Number, confirmed: true);
+        StartExpansionTones();
         if (_session is { IsVirtual: false }) StartLibrarySync();
     }
 
@@ -388,7 +389,11 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         }
         if (_library is null && _session is not null) _library = EmptyLibrary(); // the sync fills it in
 
-        if (_library is not null) _library.PresetTones = DataFiles.PresetTones();
+        if (_library is not null)
+        {
+            _library.PresetTones = DataFiles.PresetTones();
+            _library.ExpansionTones = _session is { IsVirtual: true } ? ExpansionToneList.Empty : ExpansionToneLibrary.Cached;
+        }
 
         if (_library is null)
         {
@@ -401,7 +406,39 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         foreach (var slot in _library.Programs)
             ProgramList.Add(new ProgramListItem(slot.Number, slot.Name.Length > 0 ? slot.Name : "…"));
         await OpenProgramAsync(1);
+        StartExpansionTones();
         if (real) StartLibrarySync();
+    }
+
+    /// <summary>
+    /// Reads the tones of the installed expansions in the background (only a quick check when the cached list still
+    /// matches), so the parts show their names and the tone browser offers them.
+    /// </summary>
+    private void StartExpansionTones()
+    {
+        if (_session is not { } session || _library is not { } library) return;
+        _ = Task.Run(async () =>
+        {
+            var cached = !session.IsVirtual && ExpansionToneLibrary.Cached.Count > 0;
+            using var op = cached ? null : StatusBar.Begin(Strings.StReadingExpansionTones);
+            try
+            {
+                var list = await ExpansionToneLibrary.EnsureAsync(session, progress: op is null ? null : (done, total) => op.Report(done, total));
+                op?.Complete(Localization.Format(Strings.StExpansionTonesRead, list.Count, list.Banks.Count, op.Seconds));
+                Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+                {
+                    if (_library != library || ReferenceEquals(library.ExpansionTones, list)) return;
+                    library.ExpansionTones = list;
+                    Editor?.RefreshToneNames();
+                    RefreshLibraryPage();
+                });
+            }
+            catch (Exception ex)
+            {
+                Log.Warn("App", $"reading the expansion tones failed: {ex.Message}");
+                op?.Fail(Localization.Format(Strings.StExpansionTonesFailed, ex.Message));
+            }
+        });
     }
 
     private static string FormatFirmware(byte[] rev) => rev.Length == 4 ? $"{rev[1]}.{rev[3]:00}" : Convert.ToHexString(rev);
@@ -562,6 +599,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         {
             var library = await Task.Run(() => BackupReader.LoadLibrary(folder));
             library.PresetTones = _library?.PresetTones ?? [];
+            library.ExpansionTones = _library?.ExpansionTones ?? ExpansionToneList.Empty;
             _library = library;
             _backupFolder = folder;
             for (var i = 0; i < ProgramList.Count && i < library.Programs.Count; i++) ProgramList[i].Name = library.Programs[i].Name;

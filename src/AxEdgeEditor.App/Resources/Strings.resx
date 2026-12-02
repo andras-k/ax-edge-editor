@@ -42,6 +42,10 @@
   <data name="TbCategories" xml:space="preserve"><value>CATEGORIES</value></data>
   <data name="TbUserTones" xml:space="preserve"><value>User tones</value></data>
   <data name="TbPresetTones" xml:space="preserve"><value>Preset tones</value></data>
+  <data name="TbExpansionRange" xml:space="preserve"><value>{0} · expansion</value></data>
+  <data name="StReadingExpansionTones" xml:space="preserve"><value>Reading the expansion tones from the AX-Edge…</value></data>
+  <data name="StExpansionTonesRead" xml:space="preserve"><value>Expansion tones read: {0} tones in {1} expansion(s) ({2})</value></data>
+  <data name="StExpansionTonesFailed" xml:space="preserve"><value>Reading the expansion tones failed: {0}</value></data>
   <data name="TbAll" xml:space="preserve"><value>All</value></data>
   <data name="TbSearch" xml:space="preserve"><value>Search name, number or category…</value></data>
   <data name="TbHint" xml:space="preserve"><value>Double-click a tone to use it</value></data>
@@ -519,7 +523,7 @@
   <data name="ZpNoTones" xml:space="preserve"><value>{0} contains no tones (empty bank slots are skipped).</value></data>
   <data name="ZpImported" xml:space="preserve"><value>Imported “{0}” from {1} – click Save to store it in {2}.</value></data>
   <data name="TeEditPartToneTip" xml:space="preserve"><value>Open this user tone in the tone editor. Saving it changes every program that uses it.</value></data>
-  <data name="TePresetNotEditable" xml:space="preserve"><value>Preset tones can’t be edited. To change the sound, choose a user tone (e.g. one imported from ZENOLOGY).</value></data>
+  <data name="TePresetNotEditable" xml:space="preserve"><value>Preset and expansion tones can’t be edited. To change the sound, choose a user tone (e.g. one imported from ZENOLOGY).</value></data>
   <data name="BkTabPrograms" xml:space="preserve"><value>Programs ({0})</value></data>
   <data name="BkTabTones" xml:space="preserve"><value>Tones ({0})</value></data>
   <data name="BkConfirmRestoreTone" xml:space="preserve"><value>{0} {1} from the backup will overwrite user tone {2} ({3}) on the unit. Every program that uses {2} will sound different. The tone is backed up first.</value></data>

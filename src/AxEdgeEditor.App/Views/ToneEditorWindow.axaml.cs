@@ -37,7 +37,11 @@ public partial class ToneEditorWindow : Window
         Closed += (_, _) => (DataContext as ToneEditorViewModel)?.Dispose();
     }
 
-    public ToneEditorWindow(ToneEditorViewModel vm) : this() => DataContext = vm;
+    public ToneEditorWindow(ToneEditorViewModel vm) : this()
+    {
+        DataContext = vm;
+        vm.ShowWaveBrowser = browser => new WaveBrowserWindow(browser).ShowDialog<WavePick?>(this);
+    }
 
     private void OnClosing(object? sender, WindowClosingEventArgs e)
     {

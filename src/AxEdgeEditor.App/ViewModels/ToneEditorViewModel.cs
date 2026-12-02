@@ -38,6 +38,8 @@ public sealed partial class ToneEditorViewModel : ViewModelBase, IDisposable
         foreach (var block in tone.Blocks) block.Changed += _ => OnToneChanged();
         Mfx = EffectEditorViewModel.ForMfx("MFX", new MfxBlock(tone.Block("Tone MFX")), catalog,
             new SolidColorBrush(Color.Parse("#FFB86B")));
+        WaveLibrary.Changed += OnWaveListChanged;
+        if (session is not null) _ = LoadWaveNamesAsync(session);
         Sections = ToneParameters.Sections.Select(s => new ToneSectionItem(s, s == "AX-EDGE" ? Strings.TeSectionAxEdge : s)).ToList();
         SelectedSection = Sections[0];
     }
@@ -102,7 +104,7 @@ public sealed partial class ToneEditorViewModel : ViewModelBase, IDisposable
             if (SelectedSection is not { } section || section.Key == "MFX") return [];
             if (!_rows.TryGetValue(section.Key, out var rows))
                 _rows[section.Key] = rows = ToneParameters.InSection(section.Key)
-                    .Select(p => new ToneRowViewModel(p, Tone, _catalog)).ToList();
+                    .Select(p => new ToneRowViewModel(p, Tone, _catalog, PickWaveAsync)).ToList();
             return rows;
         }
     }
@@ -115,6 +117,60 @@ public sealed partial class ToneEditorViewModel : ViewModelBase, IDisposable
     public IReadOnlyList<PartialHeader> PartialHeaders =>
         Enumerable.Range(1, 4).Select(n => new PartialHeader(Localization.Format(Strings.TePartialN, n),
             PartialSwitches[n - 1].Get(Tone) != 0)).ToList();
+
+    // ---------------- PCM waves ----------------
+
+    /// <summary>Shows the wave browser and returns the pick (set by the window).</summary>
+    public Func<WaveBrowserViewModel, Task<WavePick?>>? ShowWaveBrowser { get; set; }
+
+    /// <summary>
+    /// Makes sure the wave names are known: reads them from the unit the first time (once per computer) or when the
+    /// installed expansions changed; otherwise only a quick check.
+    /// </summary>
+    private async Task LoadWaveNamesAsync(AxEdgeSession session)
+    {
+        var first = WaveLibrary.Current.Count == 0;
+        using var op = first ? _statusBar.Begin(Strings.StLoadingWaves) : null;
+        try
+        {
+            await WaveLibrary.EnsureAsync(session, progress: op is null ? null : (done, total) => op.Report(done, total));
+            op?.Complete();
+        }
+        catch (Exception ex)
+        {
+            Core.Diagnostics.Log.Warn("App", $"reading the wave names failed: {ex.Message}");
+            op?.Fail(Localization.Format(Strings.WbReadFailed, ex.Message));
+        }
+    }
+
+    private void OnWaveListChanged(WaveList _) => Avalonia.Threading.Dispatcher.UIThread.Post(RefreshRows);
+
+    private void RefreshRows()
+    {
+        foreach (var rows in _rows.Values)
+            foreach (var row in rows) row.Refresh();
+    }
+
+    /// <summary>
+    /// Opens the wave browser for WAVE L or WAVE R of a partial. A wave L from the browser also sets WAVE GROUP and
+    /// GROUP ID and puts its stereo partner ("… L" → "… R") into WAVE R, or OFF when it has none; a wave R comes from
+    /// the same bank as wave L.
+    /// </summary>
+    private async Task PickWaveAsync(ToneValueViewModel cell)
+    {
+        if (ShowWaveBrowser is null) return;
+        var isRight = cell.Parameter == WaveFields.Right;
+        var partial = cell.Partial;
+        var (type, id, number) = WaveFields.Of(Tone, partial, isRight);
+        var list = WaveLibrary.Current;
+        var session = _session;
+        var browser = new WaveBrowserViewModel(list, WaveBank.KeyOf(type, id), number, list.Describe(type, id, number),
+            Localization.Format(isRight ? Strings.WbTitleR : Strings.WbTitleL, partial), isRight,
+            session is null ? null : (force, progress) => WaveLibrary.EnsureAsync(session, force, progress));
+        if (await ShowWaveBrowser(browser) is not { } pick) return;
+        WaveFields.Apply(Tone, partial, pick, isRight);
+        RefreshRows();
+    }
 
     // ---------------- changes ----------------
 
@@ -135,6 +191,8 @@ public sealed partial class ToneEditorViewModel : ViewModelBase, IDisposable
         Avalonia.Threading.Dispatcher.UIThread.Post(() =>
         {
             _refreshQueued = false;
+            foreach (var rows in _rows.Values)
+                foreach (var row in rows.Where(r => WaveFields.IsWave(r.Parameter))) row.Refresh();
             OnPropertyChanged(nameof(PartialHeaders));
             OnPropertyChanged(nameof(Name));
             OnPropertyChanged(nameof(Category));
@@ -230,6 +288,7 @@ public sealed partial class ToneEditorViewModel : ViewModelBase, IDisposable
 
     public void Dispose()
     {
+        WaveLibrary.Changed -= OnWaveListChanged;
         var audition = _audition;
         _audition = null;
         if (audition is not null) Task.Run(audition.Dispose);
@@ -241,13 +300,14 @@ public sealed record ToneSectionItem(string Key, string Label);
 public sealed record PartialHeader(string Label, bool IsOn);
 
 /// <summary>One parameter: a label and one value (common) or four (one per partial).</summary>
-public sealed class ToneRowViewModel(ToneParameter parameter, ToneData tone, EffectCatalog catalog)
+public sealed class ToneRowViewModel(ToneParameter parameter, ToneData tone, EffectCatalog catalog,
+    Func<ToneValueViewModel, Task>? pickWave = null)
 {
     public ToneParameter Parameter { get; } = parameter;
     public string Label => Parameter.Label;
 
     public IReadOnlyList<ToneValueViewModel> Cells { get; } = Enumerable.Range(1, parameter.PerPartial ? 4 : 1)
-        .Select(n => new ToneValueViewModel(parameter, tone, n, catalog)).ToList();
+        .Select(n => new ToneValueViewModel(parameter, tone, n, catalog, pickWave)).ToList();
 
     public void Refresh()
     {
@@ -256,9 +316,31 @@ public sealed class ToneRowViewModel(ToneParameter parameter, ToneData tone, Eff
 }
 
 /// <summary>One value of a parameter: a combo box for lists, otherwise a slider plus a text field ("+12", "C4", "-6.5 dB").</summary>
-public sealed class ToneValueViewModel(ToneParameter parameter, ToneData tone, int partial, EffectCatalog catalog) : ViewModelBase
+public sealed partial class ToneValueViewModel(ToneParameter parameter, ToneData tone, int partial, EffectCatalog catalog,
+    Func<ToneValueViewModel, Task>? pickWave = null) : ViewModelBase
 {
     private IReadOnlyList<string>? _options;
+
+    public ToneParameter Parameter => parameter;
+    public int Partial => partial;
+
+    /// <summary>WAVE L / WAVE R: shown as the wave's name with a button that opens the wave browser.</summary>
+    public bool IsWave => pickWave is not null && WaveFields.IsWave(parameter);
+
+    /// <summary>The partial plays a PCM wave (OSC TYPE PCM); otherwise WAVE L/R are not used.</summary>
+    public bool IsPcm => WaveFields.IsPcm(tone, partial);
+
+    public string WaveName
+    {
+        get
+        {
+            var (type, id, number) = WaveFields.Of(tone, partial, parameter == WaveFields.Right);
+            return WaveLibrary.Current.Describe(type, id, number);
+        }
+    }
+
+    [RelayCommand]
+    private Task PickWave() => pickWave?.Invoke(this) ?? Task.CompletedTask;
 
     public int Raw
     {
@@ -272,7 +354,7 @@ public sealed class ToneValueViewModel(ToneParameter parameter, ToneData tone, i
     }
 
     public bool IsList => parameter.Kind is "list" or "cat" or "mfx";
-    public bool IsNumber => !IsList;
+    public bool IsNumber => !IsList && !IsWave;
 
     public IReadOnlyList<string> Options => _options ??= parameter.Options(catalog) ?? [];
 
@@ -302,7 +384,57 @@ public sealed class ToneValueViewModel(ToneParameter parameter, ToneData tone, i
         }
     }
 
-    public string Tip => $"{parameter.Label} · {parameter.Format(parameter.Min, catalog)} … {parameter.Format(parameter.Max, catalog)}";
+    public string Tip => IsWave ? $"{parameter.Label} · {Raw} · {Strings.WbButtonTip}" : $"{parameter.Label} · {parameter.Format(parameter.Min, catalog)} … {parameter.Format(parameter.Max, catalog)}";
 
     public void Refresh() => OnPropertyChanged(string.Empty);
+}
+
+/// <summary>The OSC fields that say which PCM wave a partial plays.</summary>
+public static class WaveFields
+{
+    private static ToneParameter Osc(string label) => ToneParameters.All.Single(p => p.Section == "OSC" && p.Label == label);
+
+    public static readonly ToneParameter Type = Osc("OSC TYPE");
+    public static readonly ToneParameter Group = Osc("WAVE GROUP");
+    public static readonly ToneParameter GroupId = Osc("WAVE GROUP ID");
+    public static readonly ToneParameter Left = Osc("WAVE L");
+    public static readonly ToneParameter Right = Osc("WAVE R");
+
+    public static bool IsWave(ToneParameter p) => p == Left || p == Right;
+
+    public static bool IsPcm(ToneData tone, int partial) => Type.Get(tone, partial) == 0;
+
+    public static (int Type, int Id, int Number) Of(ToneData tone, int partial, bool right) =>
+        (Group.Get(tone, partial), GroupId.Get(tone, partial), (right ? Right : Left).Get(tone, partial));
+
+    public static void Apply(ToneData tone, int partial, WavePick pick, bool right)
+    {
+        if (right)
+        {
+            Right.Set(tone, pick.Wave.Number, partial);
+            return;
+        }
+        Group.Set(tone, pick.Bank.GroupType, partial);
+        GroupId.Set(tone, pick.Bank.GroupId, partial);
+        Left.Set(tone, pick.Wave.Number, partial);
+        Right.Set(tone, StereoPartner(pick.Bank, pick.Wave)?.Number ?? 0, partial);
+    }
+
+    /// <summary>The R wave of an L wave: the same name with one "L" turned into "R" ("Piano 1 L", "Grand1 L p A", "pL").</summary>
+    public static WaveEntry? StereoPartner(WaveBank bank, WaveEntry left)
+    {
+        static bool Pair(string l, string r)
+        {
+            if (l.Length != r.Length) return false;
+            var diff = 0;
+            for (var i = 0; i < l.Length; i++)
+            {
+                if (l[i] == r[i]) continue;
+                if (l[i] != 'L' || r[i] != 'R' || ++diff > 1) return false;
+            }
+            return diff == 1;
+        }
+        return bank.Find(left.Number + 1) is { } next && Pair(left.Name, next.Name) ? next
+            : bank.Waves.FirstOrDefault(w => Pair(left.Name, w.Name));
+    }
 }

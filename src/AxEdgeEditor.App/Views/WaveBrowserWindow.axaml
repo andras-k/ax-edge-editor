@@ -1,0 +1,103 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AxEdgeEditor.App.ViewModels"
+        xmlns:model="using:AxEdgeEditor.Core.Model"
+        xmlns:res="using:AxEdgeEditor.App.Resources"
+        x:Class="AxEdgeEditor.App.Views.WaveBrowserWindow"
+        x:DataType="vm:WaveBrowserViewModel"
+        Title="{Binding Title}" Width="1000" Height="640" MinWidth="760" MinHeight="420"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+
+    <!-- Like the wave browser of Zenology: banks | categories | waves, search on top, OK / Cancel below. -->
+    <DockPanel Margin="18,16">
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="*,320" Margin="0,0,0,14">
+            <TextBlock Classes="h2" Text="{Binding Title}" VerticalAlignment="Center" />
+            <TextBox Grid.Column="1" x:Name="SearchBox" Text="{Binding Search}" PlaceholderText="{x:Static res:Strings.WbSearch}" />
+        </Grid>
+
+        <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto" Margin="0,14,0,0">
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                <TextBlock Classes="mono" Text="{Binding SelectionLabel}" VerticalAlignment="Center" />
+                <TextBlock Classes="muted" Text="{x:Static res:Strings.WbHint}" VerticalAlignment="Center" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                <Button Classes="ghost" Content="{x:Static res:Strings.WbReload}" ToolTip.Tip="{x:Static res:Strings.WbReloadTip}"
+                        Command="{Binding ReloadCommand}" IsEnabled="{Binding CanReload}" />
+                <Button x:Name="CancelButton" Classes="ghost" Content="{x:Static res:Strings.Cancel}" IsCancel="True" />
+                <Button x:Name="OkButton" Classes="primary" Content="{x:Static res:Strings.WbUse}" IsDefault="True" IsEnabled="{Binding CanAccept}" />
+            </StackPanel>
+        </Grid>
+
+        <Grid ColumnDefinitions="210,12,220,12,*">
+            <!-- wave banks -->
+            <Border Classes="panel" Padding="0">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Classes="caption" Text="{x:Static res:Strings.WbBanks}" Margin="14,12,14,8" />
+                    <ListBox ItemsSource="{Binding Banks}" SelectedItem="{Binding SelectedBank}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:WaveBankRow">
+                                <Grid ColumnDefinitions="*,Auto" Margin="14,7">
+                                    <StackPanel Spacing="1">
+                                        <TextBlock Text="{Binding Label}" FontWeight="Medium" />
+                                        <TextBlock Text="{Binding Description}" FontSize="11" Foreground="{StaticResource FaintBrush}" TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="1" Text="{Binding Count}" Classes="mono" FontSize="11" Foreground="{StaticResource FaintBrush}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+
+            <!-- categories (guessed from the names: the unit sends none) -->
+            <Border Grid.Column="2" Classes="panel" Padding="0">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Classes="caption" Text="{x:Static res:Strings.TbCategories}" Margin="14,12,14,8"
+                               ToolTip.Tip="{x:Static res:Strings.WbCategoriesTip}" />
+                    <ListBox ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:WaveCategoryRow">
+                                <Grid ColumnDefinitions="*,Auto" Margin="14,4" Opacity="{Binding Opacity}">
+                                    <TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Count}" Classes="mono" FontSize="11" Foreground="{StaticResource FaintBrush}" Margin="8,0,0,0" VerticalAlignment="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+
+            <!-- waves -->
+            <Border Grid.Column="4" Classes="panel" Padding="0">
+                <DockPanel>
+                    <Border DockPanel.Dock="Top" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" Padding="14,12,14,8">
+                        <Grid ColumnDefinitions="70,*,150">
+                            <TextBlock Classes="caption" Text="#" />
+                            <TextBlock Grid.Column="1" Classes="caption" Text="{x:Static res:Strings.LibName}" />
+                            <TextBlock Grid.Column="2" Classes="caption" Text="{x:Static res:Strings.LbCategory}" />
+                        </Grid>
+                    </Border>
+                    <Panel>
+                        <ListBox x:Name="WaveList" ItemsSource="{Binding Waves}" SelectedItem="{Binding SelectedWave}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate x:DataType="model:WaveEntry">
+                                    <Grid ColumnDefinitions="70,*,150" Margin="14,5">
+                                        <TextBlock Classes="mono" Foreground="{StaticResource FaintBrush}" Text="{Binding NumberLabel}" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Name}" FontWeight="Medium" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="2" Text="{Binding Category}" Classes="muted" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <TextBlock Text="{Binding EmptyMessage}" IsVisible="{Binding IsEmpty}" Classes="muted" TextWrapping="Wrap"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24" TextAlignment="Center" />
+                        <StackPanel IsVisible="{Binding IsReading}" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10" Width="320">
+                            <TextBlock Text="{Binding ReadStatus}" Classes="muted" TextAlignment="Center" TextWrapping="Wrap" />
+                            <ProgressBar Value="{Binding ReadProgress}" Maximum="100" />
+                        </StackPanel>
+                    </Panel>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </DockPanel>
+</Window>

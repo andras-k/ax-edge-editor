@@ -525,17 +525,26 @@ potřeba převzít (z MIDI Implementation, sloupec Hodnoty v kap. 4, a `ScriptRe
 
 ## 8. Co zatím nemáme / nevíme
 
-- **Jména PCM vln** (Wave Number L/R, 1–16383 podle Wave Group). Nejsou v MIDI Implementation, Parameter Guide ani
-  v XML Zenology; Zenology je má v binárním `Script/PX00_DATA.BIN` (141 MB, nečitelné jako text). Kategorie vln
-  (`waveMainCategory`: Piano, E.Piano, Keyboard, Organ, Melo Perc, Pluck, Guitar, Bass, String, Brass, Woodwind,
-  Choir, Single Osc, Synth, Effect, Loop, Drum, Percussion) známe. Možnosti: najít seznam vln AX-Edge od Rolandu
-  (Sound List?), rozluštit PX00_DATA.BIN, nebo zatím ukazovat číslo vlny (a jméno jen tam, kde ho známe z tónů).
+- **Jména PCM vln** – vyřešeno: AX-Edge je pošle sám, stejně jako je čte Rolandova aplikace AX-Edge Editor
+  (Android). Jde o DT1 na příkazové adresy v `0F 00 xx xx`; paměť se tím nemění a jednotka odpoví proudem DT1
+  záznamů. Hodnoty jsou po nibblech (1 bajt = 4 bity):
+  - expanze: `0F 00 60 00` data `0 0 0 0` → počet na `0F 00 60 20`; `0F 00 61 00` data `0 0` + počet (2 nibbly) →
+    záznamy na `0F 00 61 28` (53 B: slot +0, ID „EXZ009“ +7, krátké jméno +13, dlouhé jméno +21).
+  - vlny: `0F 00 01 00` data skupina (0 interní, 1 expanze), slot (2 nibbly), 4× 0, počet (4 nibbly; 0 = jen zjistit
+    počet → odpověď `0F 00 01 20`, počet na +3). Se zadaným počtem přijdou záznamy na `0F 00 01 28` (24 B: skupina +0,
+    slot +1, Wave Group ID +4, číslo vlny od 0 +8, jméno 12 znaků +12), nakonec záznam samých nul. Jednotka odpovídá
+    za banku, na jejíž počet se ptal poslední dotaz – před jmény se tedy ptát na počet té banky.
+  - interní sloty: 0 INT-A (ID 10, 257 vln), 1 INT-B (ID 8, 963), 2 INT-C (ID 11, 620), 3 PCM-Sync (48, totéž co
+    PCM Sync Wave Name). V tónu je číslo vlny o 1 větší (0 = OFF).
+  - kategorie jednotka neposílá; editor je odhaduje ze jména (`WaveCategories`). Načtení všech ~2100 jmen přes
+    Bluetooth trvá ~30 s, editor je proto drží v cache (`wave-list.json`).
 - **Tvary Step Curve 0–36 a Velocity Curve 1–7**: jen ikony v Zenology (`Script/*.png`); pro grafy je případně
   překreslit podle ikon.
 - **Převod hodnot na čas/Hz** (Time 0–1023 → ms, Cutoff 0–1023 → Hz): Roland ho nedokumentuje. Grafy obálek a filtru
   budou v jednotkách MIDI (stejně to dělá Zenology), ne v sekundách/Hz.
-- **Wave Group EXP/SAMP/MSAMP**: AX-Edge má jen interní vlny (INT); jiné skupiny ze Zenology (expanze) na AX-Edge
-  nezazní – při importu je potřeba upozornit.
+- **Wave Group EXP**: AX-Edge umí expanze (EXZ, Wave Group EXP, ID 1000 + číslo expanze, např. EXZ009 = 1009), ale
+  jen ty, které jsou v něm nainstalované. Tón s expanzí, která v jednotce není, nezazní – při importu ze Zenology je
+  potřeba upozornit. SAMP/MSAMP (samply) AX-Edge nemá.
 
 ## 9. Co z toho plyne pro editor v AX-Edge Editoru
 

@@ -13,10 +13,14 @@ public sealed partial class PartViewModel : ViewModelBase
 {
     private readonly Library _library;
 
-    public PartViewModel(ProgramPart part, Library library)
+    private readonly System.Action<int>? _editTone;
+
+    /// <param name="editTone">Opens the tone editor for a user tone number (none: no Edit tone button).</param>
+    public PartViewModel(ProgramPart part, Library library, System.Action<int>? editTone = null)
     {
         Part = part;
         _library = library;
+        _editTone = editTone;
         Color = PartColors.For(part.Number);
         Brush = new SolidColorBrush(Color);
     }
@@ -63,6 +67,20 @@ public sealed partial class PartViewModel : ViewModelBase
             Part.Tone = value;
             Refresh();
         }
+    }
+
+    /// <summary>The part plays a user tone, which the tone editor can open (preset tones are fixed).</summary>
+    public bool IsUserTone => Part.Tone.UserToneNumber is not null;
+
+    public bool CanEditTone => _editTone is not null;
+    public bool ShowEditTone => CanEditTone && IsUserTone;
+    public bool ShowPresetHint => CanEditTone && !IsUserTone;
+
+    /// <summary>Opens the tone editor for the part's user tone.</summary>
+    [CommunityToolkit.Mvvm.Input.RelayCommand]
+    private void EditTone()
+    {
+        if (Part.Tone.UserToneNumber is { } n) _editTone?.Invoke(n);
     }
 
     /// <summary>The tone browser for this part, opened on its current tone.</summary>

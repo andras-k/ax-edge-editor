@@ -532,6 +532,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         {
             Tab = tab,
             IsVerifying = verifying,
+            EditTone = n => _ = OpenToneEditorAsync(n),
         };
         editor.Saved += OnProgramSaved;
         Editor?.Close();
@@ -623,6 +624,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         tones[number - 1] = tones[number - 1] with { Name = tone.Name, Category = tone.Category };
         _library.Tones = tones;
         _libraryPage?.Tones.Rebuild();
+        Editor?.RefreshToneNames();
         if (_session is { IsVirtual: false }) LibraryCache.Save(_library);
     }
 

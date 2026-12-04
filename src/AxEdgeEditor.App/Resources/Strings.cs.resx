@@ -104,6 +104,8 @@
   <data name="StBackup" xml:space="preserve"><value>Zálohuji nástroj</value></data>
   <data name="StArranging" xml:space="preserve"><value>Zapisuji nové pořadí programů</value></data>
   <data name="StHistory" xml:space="preserve"><value>Historie</value></data>
+  <data name="StReportProblem" xml:space="preserve"><value>Nahlásit problém</value></data>
+  <data name="StReportProblemTip" xml:space="preserve"><value>Otevře nové hlášení (issue) na GitHubu s vyplněnou verzí editoru, systémem a firmwarem jednotky. Je potřeba účet na GitHubu.</value></data>
   <data name="LbLibraryMeta" xml:space="preserve"><value>{0} programů · upraveno {1}</value></data>
   <data name="LbNewName" xml:space="preserve"><value>Nová knihovna {0}</value></data>
   <data name="LbImport" xml:space="preserve"><value>Import knihovny</value></data>

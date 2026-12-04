@@ -27,7 +27,7 @@ public class LiveEditSenderTests
         }
         program.Parts[1].KeyboardSwitch = false; // a different block in the same burst
         var dragMs = sw.ElapsedMilliseconds;
-        await Task.Delay(300);
+        await Eventually.True(() => session.ReadTemporaryProgram() is var t && t.Parts[0].Level == 60 && !t.Parts[1].KeyboardSwitch);
 
         var writes = unit.Writes.ToList();
         // at most one batch per 40 ms interval (+ a final one), each batch ≤ 2 blocks – far fewer than 62
@@ -69,7 +69,7 @@ public class LiveEditSenderTests
         live.EnqueueAll();
         program.Parts[0].Level = saved.Parts[0].Level == 10 ? 11 : 10;
         program.Name = "Edited";
-        await Task.Delay(200);
+        await Eventually.True(() => session.ReadTemporaryProgram() is var t && t.Name == "Edited" && t.Parts[0].Level == program.Parts[0].Level);
         Assert.Equal("Edited", session.ReadTemporaryProgram().Name);
 
         // B: the saved bytes go into the program the way the editor puts them there (no Changed, no undo step)
@@ -84,7 +84,7 @@ public class LiveEditSenderTests
         var edits = program.Clone();
         unit.Writes.Clear();
         Show(saved);
-        await Task.Delay(200);
+        await Eventually.True(() => session.ReadTemporaryProgram() is var t && t.Name == saved.Name && t.Parts[0].Level == saved.Parts[0].Level);
         var temp = session.ReadTemporaryProgram();
         Assert.Equal(saved.Name, temp.Name);
         Assert.Equal(saved.Parts[0].Level, temp.Parts[0].Level);
@@ -93,7 +93,7 @@ public class LiveEditSenderTests
         Assert.InRange(unit.Writes.Sum(w => w.Data.Length), 2, 16 + 1);
 
         Show(edits); // A: the edits again
-        await Task.Delay(200);
+        await Eventually.True(() => session.ReadTemporaryProgram() is var t && t.Name == "Edited" && t.Parts[0].Level == edits.Parts[0].Level);
         temp = session.ReadTemporaryProgram();
         Assert.Equal("Edited", temp.Name);
         Assert.Equal(edits.Parts[0].Level, temp.Parts[0].Level);

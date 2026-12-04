@@ -65,7 +65,7 @@ public class ToneWriteTests
         {
             Assert.Equal(ToneRef.User(3), session.ReadTemporaryProgram().Parts[0].Tone);
             Cutoff.Set(tone, 555, partial: 1);
-            await Task.Delay(200);
+            await Eventually.True(() => Cutoff.Get(session.ReadTemporaryTone(1), 1) == 555);
             Assert.Equal(555, Cutoff.Get(session.ReadTemporaryTone(1), 1));
             Assert.Equal("Tone 3", session.ReadTemporaryTone(1).Name);
         }

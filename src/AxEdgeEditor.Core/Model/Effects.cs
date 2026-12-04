@@ -1,7 +1,7 @@
 namespace AxEdgeEditor.Core.Model;
 
 /// <summary>
-/// [MFX] block (Program MFX 1–4, Program IFX, Tone MFX). 144 bytes:
+/// [MFX] block (Program MFX 1–5, Program IFX, Tone MFX). 144 bytes:
 /// 00 Type (0–90), 01 Switch, 02 Chorus send, 03 Reverb send, 04–0B CtrlSrc/CtrlSens 1–4,
 /// 0C–0F CtrlAsgn 1–4, 10… Parameter 1–32 as 4 nibbles each (12768–52768 = −20000…+20000).
 /// </summary>
@@ -31,6 +31,18 @@ public sealed class MfxBlock(BlockData block)
     public int Parameter(int n) => Block.GetNibbles(0x10 + 4 * (n - 1), 4) - ParameterOffset;
     public void SetParameter(int n, int v) =>
         Block.SetNibbles(0x10 + 4 * (n - 1), 4, v + ParameterOffset, ParameterOffset - 20000, ParameterOffset + 20000);
+
+    /// <summary>A neutral MFX block: THRU, switched on, full sends, controls centred and every parameter 0.</summary>
+    public static byte[] InitData()
+    {
+        var data = new byte[0x10 + 4 * ParameterCount];
+        data[0x01] = 1;
+        data[0x02] = 127;
+        data[0x03] = 127;
+        for (var n = 0; n < 4; n++) data[0x05 + 2 * n] = 64;
+        for (var n = 0; n < ParameterCount; n++) data[0x10 + 4 * n] = ParameterOffset >> 12;
+        return data;
+    }
 }
 
 /// <summary>[Chorus] block: 00 Switch, 01 Type (0–9), 02 Level, 03 Reverb send, 04… Parameter 1–20 (4 nibbles).</summary>

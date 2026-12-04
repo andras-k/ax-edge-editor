@@ -5,6 +5,37 @@
              x:Class="AxEdgeEditor.App.Views.EffectsView"
              x:DataType="vm:EffectsViewModel">
 
+    <UserControl.Resources>
+        <DataTemplate x:Key="FlowRow" x:DataType="vm:EffectFlowRow">
+            <Grid ColumnDefinitions="150,20,*,8,Auto,20,Auto" Margin="0,0,0,8">
+                <Border Classes="tile" Padding="10,8">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Border Width="10" Height="10" CornerRadius="3" Background="{Binding Part.Brush}" VerticalAlignment="Center" />
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Caption}" Classes="caption"
+                                       IsVisible="{Binding Caption, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                            <TextBlock Text="{Binding Part.ToneName}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" MaxWidth="110" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <TextBlock Grid.Column="1" Text="→" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource FaintBrush}" />
+                <Button Grid.Column="2" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="10,6" CornerRadius="6"
+                        Background="{Binding Mfx.BoxBackground}" BorderBrush="{Binding Mfx.BoxBorder}" BorderThickness="1"
+                        Command="{Binding $parent[UserControl].((vm:EffectsViewModel)DataContext).SelectCommand}" CommandParameter="{Binding Mfx}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding Mfx.Title}" Classes="caption" />
+                        <TextBlock Text="{Binding Mfx.Summary}" FontWeight="Medium" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Button>
+                <CheckBox Grid.Column="4" IsChecked="{Binding FollowToneMfx}" Content="{x:Static res:Strings.EffToneMfx}" FontSize="11"
+                          ToolTip.Tip="{x:Static res:Strings.EffToneMfxTip}" />
+                <TextBlock Grid.Column="5" Text="→" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource FaintBrush}" />
+                <ToggleButton Grid.Column="6" Classes="source" IsChecked="{Binding ToIfx}" Content="{Binding OutputLabel}"
+                              ToolTip.Tip="{x:Static res:Strings.EffOutputTip}" />
+            </Grid>
+        </DataTemplate>
+    </UserControl.Resources>
+
     <ScrollViewer HorizontalScrollBarVisibility="Disabled">
         <StackPanel Spacing="16">
 
@@ -22,34 +53,12 @@
                     </DockPanel>
                     <Grid ColumnDefinitions="*,16,200">
                         <!-- per part -->
-                        <ItemsControl ItemsSource="{Binding Rows}">
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate x:DataType="vm:EffectFlowRow">
-                                    <Grid ColumnDefinitions="150,20,*,8,Auto,20,Auto" Margin="0,0,0,8">
-                                        <Border Classes="tile" Padding="10,8">
-                                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                                <Border Width="10" Height="10" CornerRadius="3" Background="{Binding Part.Brush}" VerticalAlignment="Center" />
-                                                <TextBlock Text="{Binding Part.ToneName}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" MaxWidth="110" VerticalAlignment="Center" />
-                                            </StackPanel>
-                                        </Border>
-                                        <TextBlock Grid.Column="1" Text="→" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource FaintBrush}" />
-                                        <Button Grid.Column="2" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="10,6" CornerRadius="6"
-                                                Background="{Binding Mfx.BoxBackground}" BorderBrush="{Binding Mfx.BoxBorder}" BorderThickness="1"
-                                                Command="{Binding $parent[UserControl].((vm:EffectsViewModel)DataContext).SelectCommand}" CommandParameter="{Binding Mfx}">
-                                            <StackPanel>
-                                                <TextBlock Text="{Binding Mfx.Title}" Classes="caption" />
-                                                <TextBlock Text="{Binding Mfx.Summary}" FontWeight="Medium" TextTrimming="CharacterEllipsis" />
-                                            </StackPanel>
-                                        </Button>
-                                        <CheckBox Grid.Column="4" IsChecked="{Binding FollowToneMfx}" Content="{x:Static res:Strings.EffToneMfx}" FontSize="11"
-                                                  ToolTip.Tip="{x:Static res:Strings.EffToneMfxTip}" />
-                                        <TextBlock Grid.Column="5" Text="→" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource FaintBrush}" />
-                                        <ToggleButton Grid.Column="6" Classes="source" IsChecked="{Binding ToIfx}" Content="{Binding OutputLabel}"
-                                                      ToolTip.Tip="{x:Static res:Strings.EffOutputTip}" />
-                                    </Grid>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
+                        <StackPanel>
+                            <ItemsControl ItemsSource="{Binding Rows}" ItemTemplate="{StaticResource FlowRow}" />
+                            <!-- part 5: the vocoder carrier (sounds only while the vocoder is on) -->
+                            <ContentControl Content="{Binding CarrierRow}" ContentTemplate="{StaticResource FlowRow}"
+                                            IsVisible="{Binding CarrierRow, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                        </StackPanel>
 
                         <!-- shared effects -->
                         <StackPanel Grid.Column="2" Spacing="8">

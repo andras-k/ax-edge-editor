@@ -45,13 +45,14 @@ public class BackupTests
     [Fact]
     public void Layout_has_expected_block_counts_and_sizes()
     {
-        Assert.Equal(25, AxEdgeLayout.Program.Count);
+        Assert.Equal(26, AxEdgeLayout.Program.Count);
         Assert.Equal(33, AxEdgeLayout.Tone.Count);
         Assert.Equal(158, AxEdgeLayout.Tone.Single(b => b.Name == "Partial LFO 1").Length);
         Assert.Equal(144, AxEdgeLayout.Program.Single(b => b.Name == "Program IFX").Length);
         Assert.Equal(0x2D, AxEdgeLayout.Tone.Single(b => b.Name == "Partial Pitch Env 1").Length);
         Assert.Equal(0x2C, AxEdgeLayout.Tone.Single(b => b.Name == "Partial Filter Env 1").Length);
         Assert.Equal("00 00 36 00", AxEdgeLayout.Program.Single(b => b.Name == "Program MFX 4").Offset.ToString());
+        Assert.Equal("00 00 38 00", AxEdgeLayout.Program.Single(b => b.Name == "Program MFX 5").Offset.ToString());
     }
 
     [Fact]

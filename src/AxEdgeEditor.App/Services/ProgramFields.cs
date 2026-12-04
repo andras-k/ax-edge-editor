@@ -4,6 +4,7 @@ using System.Globalization;
 using AxEdgeEditor.App.Resources;
 using AxEdgeEditor.App.ViewModels;
 using AxEdgeEditor.Core.Model;
+using AxEdgeEditor.Core.Protocol;
 
 namespace AxEdgeEditor.App.Services;
 
@@ -34,6 +35,7 @@ public static class ProgramFields
         AddArpeggio(list);
         AddVocoder(list);
         AddTone(list, "Program Tone 5", Strings.VocCarrierTitle, library);
+        AddMfx(list, AxEdgeLayout.CarrierMfx, Strings.EffCarrierMfx, catalog);
         AddZone(list, "Program Zone 5", Strings.VocCarrierTitle);
         AddEq(list, "Program EQ 5", Strings.ChgCarrierEq);
         return list;

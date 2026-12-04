@@ -3,7 +3,7 @@ using AxEdgeEditor.Core.Protocol;
 namespace AxEdgeEditor.Core.Model;
 
 /// <summary>
-/// One program: all 25 blocks from the address map (part 5 included and kept untouched),
+/// One program: all 26 blocks from the address map (part 5, the vocoder carrier, included),
 /// with typed views for what the editor shows.
 /// </summary>
 public sealed class ProgramData
@@ -14,15 +14,32 @@ public sealed class ProgramData
 
     private readonly Dictionary<string, BlockData> _blocks;
 
+    /// <summary>
+    /// Blocks the editor didn't read in older versions (<see cref="AxEdgeLayout.CarrierMfx"/>): a program from an older
+    /// backup or library has a neutral stand-in for them, which is never written to the unit (the slot keeps its own)
+    /// until the block is edited.
+    /// </summary>
+    public static readonly IReadOnlySet<string> LaterBlocks = new HashSet<string> { AxEdgeLayout.CarrierMfx };
+
+    private readonly HashSet<string> _standIns;
+
     public event Action<ByteChange>? Changed;
 
-    public ProgramData(IEnumerable<BlockData> blocks)
+    public ProgramData(IEnumerable<BlockData> blocks) : this(blocks, []) { }
+
+    private ProgramData(IEnumerable<BlockData> blocks, IEnumerable<string> standIns)
     {
         _blocks = blocks.ToDictionary(b => b.Def.Name);
+        _standIns = [.. standIns];
         foreach (var def in AxEdgeLayout.Program)
             if (!_blocks.ContainsKey(def.Name))
                 throw new ArgumentException($"Program is missing block '{def.Name}'.");
-        foreach (var b in _blocks.Values) b.Changed += c => Changed?.Invoke(c);
+        foreach (var b in _blocks.Values)
+            b.Changed += c =>
+            {
+                _standIns.Remove(c.Block);
+                Changed?.Invoke(c);
+            };
 
         Common = new ProgramCommon(_blocks["Program Common"]);
         Parts = Enumerable.Range(1, PartCount)
@@ -30,6 +47,7 @@ public sealed class ProgramData
             .ToList();
         // Program MFX 1–4: one per part (part n → MFX n), unless the part follows its tone's own MFX.
         Mfx = Enumerable.Range(1, 4).Select(i => new MfxBlock(_blocks[$"Program MFX {i}"])).ToList();
+        CarrierMfx = new MfxBlock(_blocks[AxEdgeLayout.CarrierMfx]);
         Ifx = new MfxBlock(_blocks["Program IFX"]);
         Chorus = new ChorusBlock(_blocks["Program Chorus"]);
         Reverb = new ReverbBlock(_blocks["Program Reverb"]);
@@ -51,6 +69,8 @@ public sealed class ProgramData
     /// <summary>Part 5: the instrument sound the vocoder shapes with the mic.</summary>
     public ProgramPart Carrier { get; }
     public PartEq CarrierEq { get; }
+    /// <summary>Program MFX 5: the carrier's effect, unless the carrier follows its tone's own MFX.</summary>
+    public MfxBlock CarrierMfx { get; }
     public VocoderBlock Vocoder { get; }
     /// <summary>Parts 1–4 and the carrier – everything that refers to a tone.</summary>
     public IEnumerable<ProgramPart> AllParts => Parts.Append(Carrier);
@@ -64,19 +84,46 @@ public sealed class ProgramData
         set => Common.Name = value;
     }
 
+    /// <summary>
+    /// True when <paramref name="name"/> came from an older file without it and holds a stand-in (see <see cref="LaterBlocks"/>).
+    /// </summary>
+    public bool IsStandIn(string name) => _standIns.Contains(name);
+
+    /// <summary>After saving: a stand-in takes what the unit kept in that slot (no change event – nothing was edited).</summary>
+    public void AdoptFromUnit(string name, ReadOnlySpan<byte> data)
+    {
+        if (!_standIns.Remove(name)) return;
+        data.CopyTo(_blocks[name].Data);
+    }
+
     /// <summary>Builds from (address, data) pairs read from the unit or a .syx file. Addresses are relative to <paramref name="baseAddress"/>.</summary>
     public static ProgramData FromMessages(RolandAddress baseAddress, IEnumerable<(RolandAddress Address, byte[] Data)> messages)
     {
         var byOffset = messages.ToDictionary(m => m.Address.Value - baseAddress.Value, m => m.Data);
-        var blocks = AxEdgeLayout.Program.Select(def =>
-            byOffset.TryGetValue(def.Offset.Value, out var data)
-                ? new BlockData(def, (byte[])data.Clone())
-                : throw new InvalidDataException($"Missing block {def.Name} at offset {def.Offset}."));
-        return new ProgramData(blocks);
+        return FromBlocks(def => byOffset.GetValueOrDefault(def.Offset.Value));
     }
 
+    /// <summary>
+    /// Builds from the data of each block. <paramref name="data"/> may return null for <see cref="LaterBlocks"/>
+    /// (a file saved by an older version): they get a neutral stand-in that is not written to the unit.
+    /// </summary>
+    public static ProgramData FromBlocks(Func<BlockDef, byte[]?> data)
+    {
+        var standIns = new List<string>();
+        var blocks = AxEdgeLayout.Program.Select(def =>
+        {
+            if (data(def) is { } bytes) return new BlockData(def, (byte[])bytes.Clone());
+            if (!LaterBlocks.Contains(def.Name)) throw new InvalidDataException($"Missing block {def.Name} at offset {def.Offset}.");
+            standIns.Add(def.Name);
+            return new BlockData(def, MfxBlock.InitData());
+        }).ToList();
+        return new ProgramData(blocks, standIns);
+    }
+
+    /// <summary>The DT1 messages that store this program; stand-ins for blocks an older file lacked are left out.</summary>
     public IEnumerable<(RolandAddress Address, byte[] Data)> ToMessages(RolandAddress baseAddress) =>
-        AxEdgeLayout.Program.Select(def => (baseAddress + def.Offset, (byte[])_blocks[def.Name].Data.Clone()));
+        AxEdgeLayout.Program.Where(def => !_standIns.Contains(def.Name))
+            .Select(def => (baseAddress + def.Offset, (byte[])_blocks[def.Name].Data.Clone()));
 
     /// <summary>A program from only some of its blocks; the missing ones are zeros (see <see cref="ProgramSlot.IsComplete"/>).</summary>
     public static ProgramData Partial(IEnumerable<BlockData> blocks)
@@ -85,7 +132,7 @@ public sealed class ProgramData
         return new ProgramData(AxEdgeLayout.Program.Select(def => known.TryGetValue(def.Name, out var b) ? b : new BlockData(def, new byte[def.Length])));
     }
 
-    public ProgramData Clone() => new(_blocks.Values.Select(b => b.Clone()));
+    public ProgramData Clone() => new(_blocks.Values.Select(b => b.Clone()), _standIns);
 
     /// <summary>Absolute address of a changed byte range when this program lives at <paramref name="baseAddress"/>.</summary>
     public (RolandAddress Address, byte[] Data) Slice(RolandAddress baseAddress, ByteChange change)

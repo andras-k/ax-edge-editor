@@ -487,6 +487,9 @@ Shot("03-program-controllers");
 vm.Editor.ShowTabCommand.Execute("effects");
 Shot("06-program-effects");
 
+vm.Editor.Effects.Selected = vm.Editor.Effects.CarrierMfx;
+Shot("06b-program-effects-carrier");
+
 vm.Editor.Effects.Selected = vm.Editor.Effects.Reverb;
 Shot("07-program-effects-reverb");
 

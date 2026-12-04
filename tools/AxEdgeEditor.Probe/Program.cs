@@ -526,7 +526,7 @@ try
         }
         case "program-speed":
         {
-            // Read-only: opening a program in the editor – 25 blocks one by one (today) vs pipelined.
+            // Read-only: opening a program in the editor – all blocks one by one (today) vs pipelined.
             await Task.Run(() =>
             {
                 using var session = new AxEdgeSession(transport, writesEnabled: false);
@@ -900,8 +900,8 @@ static void SpeedTest(IMidiTransport transport, AxEdgeReader reader, int count)
         if (mismatch > 0) Console.WriteLine($"      {mismatch} replies had an unexpected length");
     }
 
-        // baseline for E: the 25 blocks one by one, as the app reads a program today
+        // baseline for E: all blocks one by one, as the app reads a program today
     t = clock.ElapsedMilliseconds;
     reader.ReadBlocks(p1, AxEdgeLayout.Program);
-    Report("G  sequential, whole P001 block by block (25 RQ1)", clock.ElapsedMilliseconds - t, AxEdgeLayout.Program.Count, AxEdgeLayout.Program.Count);
+    Report($"G  sequential, whole P001 block by block ({AxEdgeLayout.Program.Count} RQ1)", clock.ElapsedMilliseconds - t, AxEdgeLayout.Program.Count, AxEdgeLayout.Program.Count);
 }

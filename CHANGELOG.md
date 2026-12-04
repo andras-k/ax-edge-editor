@@ -1,5 +1,35 @@
 # Changelog
 
+## [1.0.0](https://github.com/andras-k/ax-edge-editor/compare/v0.10.1...v1.0.0) (2026-12-04)
+
+
+### Features
+
+* choose a part's tone in a tone browser window ([#51](https://github.com/andras-k/ax-edge-editor/issues/51)) ([b48fea0](https://github.com/andras-k/ax-edge-editor/commit/b48fea052b6fa39455a89fa474d9950b6bb40816))
+* choose PCM waves by name in a wave browser ([#52](https://github.com/andras-k/ax-edge-editor/issues/52)) ([38d6e6f](https://github.com/andras-k/ax-edge-editor/commit/38d6e6fff000b8e078e308371602d23d68404dbf))
+* edit user tones in their own window ([#45](https://github.com/andras-k/ax-edge-editor/issues/45)) ([648ba91](https://github.com/andras-k/ax-edge-editor/commit/648ba914309604952b6429d22732bd87e4c51316))
+* filter and EQ curves in the tone editor's Visual mode ([#54](https://github.com/andras-k/ax-edge-editor/issues/54)) ([930915a](https://github.com/andras-k/ax-edge-editor/commit/930915a0c80e6105793c4f0e51da4d5349dd87f5))
+* import a ZENOLOGY tone into the tone editor ([#59](https://github.com/andras-k/ax-edge-editor/issues/59)) ([cde4bd5](https://github.com/andras-k/ax-edge-editor/commit/cde4bd598cbd6472688c5cea3411e70331891ec1))
+* init a partial or the whole tone in the tone editor ([#66](https://github.com/andras-k/ax-edge-editor/issues/66)) ([2fff805](https://github.com/andras-k/ax-edge-editor/commit/2fff805a35f1571d0f6f29e4c51005d7ad652410))
+* LFO and step LFO graphs in the tone editor's Visual mode ([#55](https://github.com/andras-k/ax-edge-editor/issues/55)) ([cf63c7f](https://github.com/andras-k/ax-edge-editor/commit/cf63c7fa8c282d394392599105feb7b2d72795cf))
+* open a part's user tone in the tone editor ([#60](https://github.com/andras-k/ax-edge-editor/issues/60)) ([55b2652](https://github.com/andras-k/ax-edge-editor/commit/55b2652314af8a0fbaed5561c0a914ec47be0ee9))
+* oscillator picture in the tone editor's Visual mode ([#56](https://github.com/andras-k/ax-edge-editor/issues/56)) ([e215bbf](https://github.com/andras-k/ax-edge-editor/commit/e215bbf665d462d759a2eeffa98377334c975ecb))
+* read tones from Zenology .svz exports and .bin banks ([#44](https://github.com/andras-k/ax-edge-editor/issues/44)) ([cb43b60](https://github.com/andras-k/ax-edge-editor/commit/cb43b60c4c0eed07976befbde6cc7034b8409ce1))
+* report a problem from the status bar with version and unit filled in ([#68](https://github.com/andras-k/ax-edge-editor/issues/68)) ([b2df100](https://github.com/andras-k/ax-edge-editor/commit/b2df10003f3183a2aba3b953b9fe76740e15526e))
+* restore user tones on the Backups screen ([#61](https://github.com/andras-k/ax-edge-editor/issues/61)) ([64a9d26](https://github.com/andras-k/ax-edge-editor/commit/64a9d26fdca9084627836bd77e7c183b7cf5a3e4))
+* routing in the tone editor's STRUCTURE tab ([#58](https://github.com/andras-k/ax-edge-editor/issues/58)) ([6c3b551](https://github.com/andras-k/ax-edge-editor/commit/6c3b5514d8d105ccca53bb6806d7297f6db9c50a))
+* save a copy of the edited tone into another slot ([#63](https://github.com/andras-k/ax-edge-editor/issues/63)) ([28db938](https://github.com/andras-k/ax-edge-editor/commit/28db938bf9bde613134d016f0a89b46f3f0e533e))
+* structure diagram and key/velocity ranges in the tone editor's Visual mode ([#57](https://github.com/andras-k/ax-edge-editor/issues/57)) ([62557ab](https://github.com/andras-k/ax-edge-editor/commit/62557ab453c97922752db043e7e665a14598eded))
+* tones of installed expansions in the tone browser ([#64](https://github.com/andras-k/ax-edge-editor/issues/64)) ([d8b2116](https://github.com/andras-k/ax-edge-editor/commit/d8b211634681356102eaea63803bc14a1d65520e))
+* undo/redo and partial copy/swap in the tone editor ([#62](https://github.com/andras-k/ax-edge-editor/issues/62)) ([6bf55a4](https://github.com/andras-k/ax-edge-editor/commit/6bf55a4af3ac860a80ec2a0af823ea741aaee83d))
+* Visual mode in the tone editor with draggable envelopes ([#53](https://github.com/andras-k/ax-edge-editor/issues/53)) ([65da544](https://github.com/andras-k/ax-edge-editor/commit/65da5445f8e5bc7e19d5c12a6f4df92e517ca930))
+
+
+### Bug Fixes
+
+* part tone picker ignores the pick when filtered to a group ([#46](https://github.com/andras-k/ax-edge-editor/issues/46)) ([a193978](https://github.com/andras-k/ax-edge-editor/commit/a1939786051e76dd0da664a42e2ecf009932193f))
+* read, save and edit the vocoder carrier's MFX (Program MFX 5) ([#67](https://github.com/andras-k/ax-edge-editor/issues/67)) ([ff37433](https://github.com/andras-k/ax-edge-editor/commit/ff374331b1d318d9889fb4bc939f44fd89ca0a19))
+
 ## [0.10.1](https://github.com/andras-k/ax-edge-editor/compare/v0.10.0...v0.10.1) (2026-12-02)
 
 

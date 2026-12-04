@@ -36,11 +36,11 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
         _catalog = catalog ?? EffectCatalog.Empty;
 
         Parts = new ObservableCollection<PartViewModel>(program.Parts.Select(p => new PartViewModel(p, library, OpenToneEditor)));
+        Carrier = new PartViewModel(program.Carrier, library, OpenToneEditor);
         Controllers = new ControllersViewModel(program, Parts);
-        Effects = new EffectsViewModel(program, Parts, _catalog);
+        Effects = new EffectsViewModel(program, Parts, _catalog, Carrier);
         Eq = new EqViewModel(program, Parts);
         Arpeggio = new ArpeggioViewModel(program, Parts);
-        Carrier = new PartViewModel(program.Carrier, library, OpenToneEditor);
         Vocoder = new VocoderViewModel(program, Carrier);
         SelectedPart = Parts[0];
 
@@ -86,7 +86,7 @@ public sealed partial class ProgramEditorViewModel : ViewModelBase
     {
         var selectedEffect = Effects.Selected;
         Controllers = new ControllersViewModel(Program, Parts);
-        var effects = new EffectsViewModel(Program, Parts, _catalog);
+        var effects = new EffectsViewModel(Program, Parts, _catalog, Carrier);
         var index = Effects.All.IndexOf(selectedEffect);
         if (index >= 0) effects.Selected = effects.All[index];
         Effects = effects;

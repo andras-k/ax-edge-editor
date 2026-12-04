@@ -39,6 +39,7 @@ public sealed class VirtualAxEdge : IMidiTransport, IMidiNoteSource
     {
         Name = name;
         foreach (var m in image) Store(m.Address, m.Data);
+        AddLaterBlocks();
         InitialiseTemporaryArea();
         _sender = new Thread(SendLoop) { IsBackground = true, Name = "VirtualAxEdge" };
         _sender.Start();
@@ -210,6 +211,23 @@ public sealed class VirtualAxEdge : IMidiTransport, IMidiNoteSource
     private void Store(RolandAddress address, byte[] data)
     {
         for (var i = 0; i < data.Length; i++) _memory[address.Value + i] = data[i];
+    }
+
+    /// <summary>
+    /// A backup made by an older version has no carrier MFX (<see cref="ProgramData.LaterBlocks"/>); the real unit always
+    /// has one, so every stored program gets a neutral one.
+    /// </summary>
+    private void AddLaterBlocks()
+    {
+        var common = AxEdgeLayout.Program[0];
+        for (var n = 1; n <= AxEdgeMap.UserProgramCount; n++)
+        {
+            var program = AxEdgeMap.UserProgram(n);
+            if (Peek(program + common.Offset, 1) is null) continue;
+            foreach (var def in AxEdgeLayout.Program.Where(d => ProgramData.LaterBlocks.Contains(d.Name)))
+                if (Peek(program + def.Offset, def.Length) is null)
+                    Store(program + def.Offset, MfxBlock.InitData());
+        }
     }
 
     /// <summary>The backup has no Temporary/Setup area; start as if User Program 001 were selected.</summary>

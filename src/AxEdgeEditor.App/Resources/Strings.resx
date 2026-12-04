@@ -223,6 +223,7 @@
   <data name="EffSensTip" xml:space="preserve"><value>Sensitivity −63…+63</value></data>
   <data name="EffAssignTip" xml:space="preserve"><value>Target parameter (depends on the effect type)</value></data>
   <data name="EffPartMfx" xml:space="preserve"><value>Part {0} MFX</value></data>
+  <data name="EffCarrierMfx" xml:space="preserve"><value>Carrier MFX</value></data>
   <data name="EffIfxTitle" xml:space="preserve"><value>IFX (shared insert)</value></data>
   <data name="EffOffSuffix" xml:space="preserve"><value>{0} (off)</value></data>
   <data name="EffControlN" xml:space="preserve"><value>Control {0}</value></data>

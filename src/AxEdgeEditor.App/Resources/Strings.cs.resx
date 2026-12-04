@@ -223,6 +223,7 @@
   <data name="EffSensTip" xml:space="preserve"><value>Citlivost −63…+63</value></data>
   <data name="EffAssignTip" xml:space="preserve"><value>Cílový parametr (závisí na typu efektu)</value></data>
   <data name="EffPartMfx" xml:space="preserve"><value>MFX partu {0}</value></data>
+  <data name="EffCarrierMfx" xml:space="preserve"><value>MFX nosného zvuku</value></data>
   <data name="EffIfxTitle" xml:space="preserve"><value>IFX (společný insert)</value></data>
   <data name="EffOffSuffix" xml:space="preserve"><value>{0} (vyp.)</value></data>
   <data name="EffControlN" xml:space="preserve"><value>Ovládání {0}</value></data>

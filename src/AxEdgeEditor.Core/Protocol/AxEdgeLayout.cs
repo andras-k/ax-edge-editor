@@ -51,9 +51,12 @@ public static class AxEdgeLayout
 
     public static readonly IReadOnlyList<BlockDef> Program = BuildProgram();
 
+    /// <summary>The vocoder carrier's MFX. Backups, safety copies and libraries saved by older versions of the editor don't have it.</summary>
+    public const string CarrierMfx = "Program MFX 5";
+
     /// <summary>
     /// What the library shows about a program: name (Common), for the 4 parts which tone plays and whether the
-    /// part is on (Tone 1–4, Zone 1–4), and the vocoder carrier's tone (Tone 5) – 10 of the 25 blocks.
+    /// part is on (Tone 1–4, Zone 1–4), and the vocoder carrier's tone (Tone 5) – 10 of the 26 blocks.
     /// </summary>
     public static readonly IReadOnlyList<string> ProgramSummaryBlocks =
         ["Program Common", .. Enumerable.Range(1, 5).Select(i => $"Program Tone {i}"), .. Enumerable.Range(1, 4).Select(i => $"Program Zone {i}")];
@@ -67,6 +70,9 @@ public static class AxEdgeLayout
         // MFX blocks are 144 bytes, so they take two 128-byte slots: 30, 32, 34, 36.
         // The PDF lists MFX (04) at 00 37 00; the unit answers at 00 36 00 and not at 37 (verified on hardware).
         for (var i = 0; i < 4; i++) list.Add(new($"Program MFX {i + 1}", Off(0x30 + 2 * i), MfxSize));
+        // MFX 5 is the vocoder carrier's (part 5). The PDF doesn't list it; the unit answers at 00 38 00 and Roland's
+        // own editor reads and writes it with every program.
+        list.Add(new(CarrierMfx, Off(0x38), MfxSize));
         for (var i = 0; i < 5; i++) list.Add(new($"Program Zone {i + 1}", Off(0x40 + i), ProgramZoneSize));
         list.Add(new("Program IFX", Off(0x50), MfxSize));
         list.Add(new("Program Chorus", Off(0x52), ChorusSize));

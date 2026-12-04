@@ -80,7 +80,8 @@ public static class LibraryCache
                 ProgramData.Partial(AxEdgeLayout.Program
                     .Where(def => p.Blocks.ContainsKey(def.Name))
                     .Select(def => new BlockData(def, Convert.FromHexString(p.Blocks[def.Name])))),
-                p.Complete)).ToList();
+                // a cache from an older version lacks blocks added since (the carrier MFX): read the program again
+                p.Complete && AxEdgeLayout.Program.All(def => p.Blocks.ContainsKey(def.Name)))).ToList();
             var tones = dto.Tones.OrderBy(t => t.N).Select(t => new ToneInfo(t.N, t.Name, t.Cat)).ToList();
             Log.Info("App", $"library from cache ({dto.SavedAt:g})");
             return new Library { Programs = programs, Tones = tones, Source = dto.Source ?? "cache" };

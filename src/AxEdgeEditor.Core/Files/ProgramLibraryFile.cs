@@ -51,7 +51,9 @@ public sealed class ProgramLibraryFile
             Name = Name,
             Programs = Programs.Select(p => new ProgramDto
             {
-                Blocks = p.Data.Blocks.ToDictionary(b => b.Def.Name, b => Convert.ToHexString(b.Data)),
+                // a stand-in stays missing, so the program never brings a made-up carrier MFX to the unit
+                Blocks = p.Data.Blocks.Where(b => !p.Data.IsStandIn(b.Def.Name))
+                    .ToDictionary(b => b.Def.Name, b => Convert.ToHexString(b.Data)),
                 Tones = p.Tones.ToDictionary(t => t.Key.ToString(), t =>
                 {
                     var blocks = t.Value.Blocks.ToDictionary(b => b.Def.Name, b => Convert.ToHexString(b.Data));
@@ -77,7 +79,8 @@ public sealed class ProgramLibraryFile
         var file = new ProgramLibraryFile { Name = dto.Name ?? Path.GetFileNameWithoutExtension(path) };
         foreach (var p in dto.Programs ?? [])
         {
-            var data = new ProgramData(AxEdgeLayout.Program.Select(def => new BlockData(def, Convert.FromHexString(p.Blocks[def.Name]))));
+            // libraries saved by older versions have no carrier MFX: it gets a stand-in that is never written
+            var data = ProgramData.FromBlocks(def => p.Blocks.TryGetValue(def.Name, out var hex) ? Convert.FromHexString(hex) : null);
             var programTones = (p.Tones ?? []).ToDictionary(t => int.Parse(t.Key), t => tones[t.Value]);
             file.Programs.Add(new LibraryProgram(data, programTones));
         }

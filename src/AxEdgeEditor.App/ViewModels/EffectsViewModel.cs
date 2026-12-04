@@ -17,27 +17,33 @@ public sealed partial class EffectsViewModel : ViewModelBase
     private readonly ProgramData _program;
     private readonly EffectCatalog _catalog;
 
-    public EffectsViewModel(ProgramData program, IReadOnlyList<PartViewModel> parts, EffectCatalog catalog)
+    /// <param name="carrier">Part 5, the vocoder carrier: its own row with Program MFX 5 below the four parts.</param>
+    public EffectsViewModel(ProgramData program, IReadOnlyList<PartViewModel> parts, EffectCatalog catalog, PartViewModel? carrier = null)
     {
         _program = program;
         _catalog = catalog;
 
         Mfx = program.Mfx.Select((m, i) => EffectEditorViewModel.ForMfx(Localization.Format(Strings.EffPartMfx, i + 1), m, catalog, parts[i].Brush)).ToList();
+        CarrierMfx = EffectEditorViewModel.ForMfx(Strings.EffCarrierMfx, program.CarrierMfx, catalog, carrier?.Brush);
         Ifx = EffectEditorViewModel.ForMfx(Strings.EffIfxTitle, program.Ifx, catalog, null);
         Chorus = EffectEditorViewModel.ForChorus(program.Chorus, catalog);
         Reverb = EffectEditorViewModel.ForReverb(program.Reverb, catalog);
         Rows = parts.Select((p, i) => new EffectFlowRow(p, Mfx[i], Ifx)).ToList();
+        CarrierRow = carrier is null ? null : new EffectFlowRow(carrier, CarrierMfx, Ifx, Strings.VocCarrierTitle);
         Selected = Mfx[0];
     }
 
     public IReadOnlyList<EffectFlowRow> Rows { get; }
+    /// <summary>The vocoder carrier's path (it only sounds while the vocoder is on).</summary>
+    public EffectFlowRow? CarrierRow { get; }
     public IReadOnlyList<EffectEditorViewModel> Mfx { get; }
+    public EffectEditorViewModel CarrierMfx { get; }
     public EffectEditorViewModel Ifx { get; }
     public EffectEditorViewModel Chorus { get; }
     public EffectEditorViewModel Reverb { get; }
 
-    /// <summary>Every editor in a fixed order (MFX 1–4, IFX, Chorus, Reverb).</summary>
-    public List<EffectEditorViewModel> All => [.. Mfx, Ifx, Chorus, Reverb];
+    /// <summary>Every editor in a fixed order (MFX 1–4, carrier MFX, IFX, Chorus, Reverb).</summary>
+    public List<EffectEditorViewModel> All => [.. Mfx, CarrierMfx, Ifx, Chorus, Reverb];
 
     public bool HasCatalog => _catalog.Mfx.Count > 0;
 
@@ -56,15 +62,18 @@ public sealed partial class EffectsViewModel : ViewModelBase
 
     public void Refresh()
     {
-        foreach (var e in Mfx.Append(Ifx).Append(Chorus).Append(Reverb)) e.Refresh();
+        foreach (var e in All) e.Refresh();
         foreach (var r in Rows) r.Refresh();
+        CarrierRow?.Refresh();
     }
 }
 
 /// <summary>One part's path through the effects: part → MFX → DRY / IFX → sends.</summary>
-public sealed partial class EffectFlowRow(PartViewModel part, EffectEditorViewModel mfx, EffectEditorViewModel ifx) : ViewModelBase
+public sealed partial class EffectFlowRow(PartViewModel part, EffectEditorViewModel mfx, EffectEditorViewModel ifx, string? caption = null) : ViewModelBase
 {
     public PartViewModel Part { get; } = part;
+    /// <summary>Small label above the tone name ("Carrier"); null for the four parts.</summary>
+    public string? Caption { get; } = caption;
     public EffectEditorViewModel Mfx { get; } = mfx;
     public EffectEditorViewModel Ifx { get; } = ifx;
 

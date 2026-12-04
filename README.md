@@ -122,7 +122,7 @@ dotnet run --project tools/AxEdgeEditor.Probe -- preset-tones --file docs/preset
 
 `backup` saves into `backups/AX-Edge <date>/`:
 - `system.syx` – system settings
-- `programs/P001 <name>.syx` – all 25 blocks of a program (Common, Tone 1–5, EQ, MFX, Zones, IFX, Chorus, Reverb, Arpeggio, Vocoder)
+- `programs/P001 <name>.syx` – all 26 blocks of a program (Common, Tone 1–5, EQ, MFX 1–5, Zones, IFX, Chorus, Reverb, Arpeggio, Vocoder)
 - `tones/T0001 <name>.syx` – all 33 blocks of a tone (Common, MFX, PMT, 4× Partial, envelopes, LFO, EQ, Synth)
 - `manifest.json` – names, categories, which tones each program uses, errors
 

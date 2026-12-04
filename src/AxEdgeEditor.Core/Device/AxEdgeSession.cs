@@ -74,7 +74,7 @@ public sealed class AxEdgeSession : IDisposable
         return new SystemData(blocks);
     }
 
-    /// <summary>All 25 blocks, pipelined (~1.0 s over Bluetooth instead of ~2.4 s one by one).</summary>
+    /// <summary>All 26 blocks, pipelined (~1.0 s over Bluetooth instead of ~2.4 s one by one).</summary>
     private ProgramData ReadProgramAt(RolandAddress baseAddress, Action<int, int>? progress) =>
         new(ReadLayout(baseAddress, AxEdgeLayout.Program, progress));
 
@@ -430,17 +430,24 @@ public sealed class AxEdgeSession : IDisposable
     /// <param name="progress">(done, total) over writing and reading back all blocks.</param>
     public void SaveProgramVerified(int number, ProgramData program, Action<int, int>? progress = null)
     {
-        var count = program.Blocks.Count();
+        var messages = program.ToMessages(AxEdgeMap.UserProgram(number)).ToList();
+        var count = messages.Count;
+        var total = count + program.Blocks.Count;
         var written = 0;
-        foreach (var (address, data) in program.ToMessages(AxEdgeMap.UserProgram(number)))
+        foreach (var (address, data) in messages)
         {
             Write(address, data);
-            progress?.Invoke(++written, count * 2);
+            progress?.Invoke(++written, total);
         }
-        var check = ReadProgram(number, (done, _) => progress?.Invoke(count + done, count * 2));
-        foreach (var block in program.Blocks)
-            if (!block.Data.AsSpan().SequenceEqual(check.Block(block.Def.Name).Data))
+        var check = ReadProgram(number, (done, _) => progress?.Invoke(count + done, total));
+        foreach (var block in program.Blocks.ToList())
+        {
+            var unit = check.Block(block.Def.Name).Data;
+            if (program.IsStandIn(block.Def.Name))
+                program.AdoptFromUnit(block.Def.Name, unit); // not written: the slot kept its own
+            else if (!block.Data.AsSpan().SequenceEqual(unit))
                 throw new IOException($"P{number:000}: verification after writing failed in block {block.Def.Name}");
+        }
     }
 
     /// <summary>
@@ -480,7 +487,7 @@ public sealed class AxEdgeSession : IDisposable
         }
     }
 
-    /// <summary>Stores a whole program into User Program <paramref name="number"/> (every block).</summary>
+    /// <summary>Stores a whole program into User Program <paramref name="number"/> (every block but stand-ins, see <see cref="ProgramData.LaterBlocks"/>).</summary>
     public void SaveProgram(int number, ProgramData program)
     {
         foreach (var (address, data) in program.ToMessages(AxEdgeMap.UserProgram(number)))

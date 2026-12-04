@@ -58,7 +58,7 @@ public static class MacMenu
 
         var help = Menu(Strings.MenuHelp,
             Item(Strings.MenuGuide, () => Links.Open(Links.Guide)),
-            Item(Strings.MenuReportProblem, () => Links.Open(Links.Issues)));
+            Item(Strings.MenuReportProblem, vm.ReportProblemCommand));
 
         NativeMenu.SetMenu(window, [program, edit, view, windowMenu, help]);
     }

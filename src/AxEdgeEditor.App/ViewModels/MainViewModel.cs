@@ -60,6 +60,9 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
     /// <summary>Builds <see cref="ConnectionLabel"/> in the current language (re-run when the language changes).</summary>
     private Func<string> _connectionText = () => Strings.NotConnected;
 
+    /// <summary>The connection in plain English for a bug report (the label above is translated).</summary>
+    private string _unitInfo = "not connected";
+
     private void SetConnectionText(Func<string> text)
     {
         _connectionText = text;
@@ -151,6 +154,14 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
     {
         Update = release;
         UpdateFound?.Invoke(release);
+    }
+
+    /// <summary>Opens a new GitHub issue with the version, system and unit filled in (status bar, Help menu).</summary>
+    [RelayCommand]
+    private void ReportProblem()
+    {
+        var url = BugReport.NewIssueUrl(_unitInfo);
+        if (!Links.Open(url)) Message = Links.Issues;
     }
 
     [RelayCommand]
@@ -275,6 +286,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
             _session?.Dispose();
             _session = null;
             IsConnected = false;
+            _unitInfo = "not connected";
             _systemPage = null; // read again from the new connection
 
             if (option.Device is { } device)
@@ -296,6 +308,8 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
                 SetConnectionText(() => id is null
                     ? $"{device.Name} · {kind} · {Strings.ConnNoResponse}"
                     : $"{device.Name} · {kind} · fw {FormatFirmware(id.SoftwareRevision)}");
+                _unitInfo = id is null ? $"AX-Edge (no identity reply) via {device.Kind}"
+                    : $"AX-Edge fw {FormatFirmware(id.SoftwareRevision)} via {device.Kind}";
                 if (id is null)
                     Message = Localization.Format(Strings.ConnNoIdentity, device.Name);
             }
@@ -303,6 +317,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
             {
                 _session = new AxEdgeSession(VirtualAxEdge.FromBackup(folder), writesEnabled: true);
                 SetConnectionText(() => Localization.Format(Strings.ConnVirtualLabel, Path.GetFileName(folder)));
+                _unitInfo = "virtual unit (from a backup)";
             }
 
             IsConnected = _session is not null;
@@ -317,6 +332,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         {
             op.Fail(Localization.Format(Strings.ConnFailed, option.Name, ex.Message));
             SetConnectionText(() => Strings.NotConnected);
+            _unitInfo = "not connected";
             Message = Localization.Format(Strings.ConnFailed, option.Name, ex.Message);
             Log.Error("App", $"connect to {option.Name} failed", ex);
         }

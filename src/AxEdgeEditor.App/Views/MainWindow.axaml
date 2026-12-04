@@ -206,7 +206,7 @@
         <!-- ===== Status bar: what is happening right now ===== -->
         <Border Grid.Row="2" Background="{StaticResource TopBarBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0"
                 Padding="16,0" Height="30" DataContext="{Binding StatusBar}" x:DataType="vm:StatusBarViewModel">
-            <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+            <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto">
                 <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
                     <Ellipse Width="7" Height="7" VerticalAlignment="Center" Fill="{StaticResource AccentBrush}" IsVisible="{Binding IsBusy}" />
                     <Ellipse Width="7" Height="7" VerticalAlignment="Center" Fill="{StaticResource WarnTextBrush}" IsVisible="{Binding IsError}" />
@@ -241,6 +241,9 @@
                         </Flyout>
                     </Button.Flyout>
                 </Button>
+                <Button Grid.Column="4" Classes="ghost" Padding="8,2" Margin="4,0,0,0" FontSize="11" VerticalAlignment="Center"
+                        Content="{x:Static res:Strings.StReportProblem}" ToolTip.Tip="{x:Static res:Strings.StReportProblemTip}"
+                        Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).ReportProblemCommand}" />
             </Grid>
         </Border>
     </Grid>

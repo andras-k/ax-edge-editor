@@ -104,6 +104,8 @@
   <data name="StBackup" xml:space="preserve"><value>Backing up the unit</value></data>
   <data name="StArranging" xml:space="preserve"><value>Writing the new program order</value></data>
   <data name="StHistory" xml:space="preserve"><value>History</value></data>
+  <data name="StReportProblem" xml:space="preserve"><value>Report a problem</value></data>
+  <data name="StReportProblemTip" xml:space="preserve"><value>Opens a new issue on GitHub with the editor version, your system and the unit's firmware filled in. You need a GitHub account.</value></data>
   <data name="LbLibraryMeta" xml:space="preserve"><value>{0} programs · edited {1}</value></data>
   <data name="LbNewName" xml:space="preserve"><value>New library {0}</value></data>
   <data name="LbImport" xml:space="preserve"><value>Importing a library</value></data>

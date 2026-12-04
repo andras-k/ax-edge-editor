@@ -541,6 +541,13 @@
   <data name="TeTools" xml:space="preserve"><value>Nástroje…</value></data>
   <data name="TeToolsTip" xml:space="preserve"><value>Import tónu ze ZENOLOGY, kopírování a prohození partialů</value></data>
   <data name="TePartialsCaption" xml:space="preserve"><value>KOPÍROVAT / PROHODIT PARTIALY</value></data>
+  <data name="TeInitCaption" xml:space="preserve"><value>INICIALIZACE</value></data>
+  <data name="TeInitPartial" xml:space="preserve"><value>Inicializovat partial</value></data>
+  <data name="TeInitPartialTip" xml:space="preserve"><value>Vrátí partial na výchozí hodnoty (INITIAL TONE ze ZENOLOGY). Jeho vypínač zůstane, jak je. Zpět to vrátí.</value></data>
+  <data name="TeInitTone" xml:space="preserve"><value>Inicializovat celý zvuk</value></data>
+  <data name="TeInitToneTip" xml:space="preserve"><value>Začne zvuk od nuly: výchozí zvuk ze ZENOLOGY s názvem INIT TONE, zapnutý partial 1. Nic se neuloží, dokud neuložíš; Zpět to vrátí.</value></data>
+  <data name="TePartialInitialized" xml:space="preserve"><value>Partial {0} inicializován.</value></data>
+  <data name="TeToneInitialized" xml:space="preserve"><value>Zvuk inicializován (INIT TONE). Zpět to vrátí.</value></data>
   <data name="TeSaveCopyCaption" xml:space="preserve"><value>ULOŽIT KOPII DO SLOTU</value></data>
   <data name="TeSaveCopyTo" xml:space="preserve"><value>Uložit kopii do {0}…</value></data>
   <data name="TeSaveCopyTip" xml:space="preserve"><value>Zapíše tón v současné podobě do jiného slotu uživatelského zvuku (nejdřív ho zazálohuje). Toto okno zůstane u svého tónu a jeho úpravy zůstanou neuložené.</value></data>

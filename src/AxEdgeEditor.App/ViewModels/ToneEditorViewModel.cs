@@ -407,6 +407,7 @@ public sealed partial class ToneEditorViewModel : ViewModelBase, IDisposable
     /// <summary>Opens the partial tools on the partial shown (Visual) and the next one.</summary>
     public void PreparePartialTools()
     {
+        InitPartialNumber = VisualPartial;
         PartialSource = VisualPartial;
         if (PartialTarget == PartialSource) PartialTarget = PartialSource % 4 + 1;
     }
@@ -429,6 +430,30 @@ public sealed partial class ToneEditorViewModel : ViewModelBase, IDisposable
         TonePartials.Swap(Tone, PartialSource, PartialTarget);
         RefreshAll();
         Status = Localization.Format(Strings.TePartialsSwapped, PartialSource, PartialTarget);
+    }
+
+    // ---------------- initializing ----------------
+
+    /// <summary>The partial <see cref="InitPartialCommand"/> resets (the partial shown when the tools open).</summary>
+    [ObservableProperty]
+    public partial int InitPartialNumber { get; set; } = 1;
+
+    /// <summary>Puts one partial back to the initial values (<see cref="ToneInit"/>), its switch stays; one undo step.</summary>
+    [RelayCommand]
+    private void InitPartial()
+    {
+        ToneInit.InitPartial(Tone, InitPartialNumber);
+        RefreshAll();
+        Status = Localization.Format(Strings.TePartialInitialized, InitPartialNumber);
+    }
+
+    /// <summary>Starts the tone from scratch (the initial tone, named INIT TONE); one undo step.</summary>
+    [RelayCommand]
+    private void InitTone()
+    {
+        ToneInit.InitTone(Tone);
+        RefreshAll();
+        Status = Strings.TeToneInitialized;
     }
 
     /// <summary>Puts every value of <paramref name="source"/> into the edited tone and shows it.</summary>

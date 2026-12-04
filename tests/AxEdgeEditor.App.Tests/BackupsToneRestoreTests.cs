@@ -20,6 +20,13 @@ public sealed class BackupsToneRestoreTests : IDisposable
         SlotBackups.Folder = _previous;
     }
 
+    /// <summary>The safety copies, whatever full backups this computer has (the screen opens on the newest source).</summary>
+    private static BackupsViewModel OnSafetyCopies(BackupsViewModel vm)
+    {
+        vm.SelectedSource = vm.Sources.Single(s => s.IsSafety);
+        return vm;
+    }
+
     private static ToneData Tone(string name, int cutoff)
     {
         var tone = new ToneData(AxEdgeLayout.Tone.Select(d => new BlockData(d, new byte[d.Length])));
@@ -33,7 +40,7 @@ public sealed class BackupsToneRestoreTests : IDisposable
     {
         SlotBackups.SaveTone(12, Tone("Glass Pad", 700));
         SlotBackups.Save(3, ProgramData.Partial([]));
-        var vm = new BackupsViewModel(() => null, _ => null, (_, _) => { }, _ => { });
+        var vm = OnSafetyCopies(new BackupsViewModel(() => null, _ => null, (_, _) => { }, _ => { }));
 
         Assert.True(vm.SelectedSource?.IsSafety);
         Assert.Equal(2, vm.SelectedSource!.SafetyCount);
@@ -60,7 +67,7 @@ public sealed class BackupsToneRestoreTests : IDisposable
     public void Only_tone_copies_open_on_the_tones_tab()
     {
         SlotBackups.SaveTone(7, Tone("Keys", 500));
-        var vm = new BackupsViewModel(() => null, _ => null, (_, _) => { }, _ => { });
+        var vm = OnSafetyCopies(new BackupsViewModel(() => null, _ => null, (_, _) => { }, _ => { }));
         Assert.True(vm.ShowingTones);
         Assert.Equal(["T007"], vm.Entries.Select(e => e.NumberLabel));
     }
@@ -72,8 +79,8 @@ public sealed class BackupsToneRestoreTests : IDisposable
         SlotBackups.SaveTone(5, saved);
         using var session = new AxEdgeSession(new VirtualAxEdge([]) { Latency = TimeSpan.Zero }, writesEnabled: true);
         var written = new List<(int, string)>();
-        var vm = new BackupsViewModel(() => session, _ => null, (_, _) => { }, _ => { },
-            currentToneName: n => $"Old {n}", toneWritten: (n, t) => written.Add((n, t.Name.Trim())));
+        var vm = OnSafetyCopies(new BackupsViewModel(() => session, _ => null, (_, _) => { }, _ => { },
+            currentToneName: n => $"Old {n}", toneWritten: (n, t) => written.Add((n, t.Name.Trim()))));
 
         vm.ShowTonesCommand.Execute(null);
         vm.SelectedEntry = vm.Entries.Single();

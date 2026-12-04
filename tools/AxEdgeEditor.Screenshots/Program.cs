@@ -342,6 +342,19 @@ void ToneShots()
     te.CancelSaveCopyCommand.Execute(null);
     toolsButton.Flyout?.Hide();
     te.RevertCommand.Execute(null);
+    // INITIALIZE: partial 2 back to the initial values, then the whole tone (both undoable, nothing written)
+    te.IsVisual = true;
+    te.VisualPartial = 2;
+    te.PreparePartialTools();
+    te.InitPartialCommand.Execute(null);
+    Console.WriteLine($"init: {te.Status} dirty {te.IsDirty}");
+    ToneShot("43k-tone-partial-initialized");
+    te.RevertCommand.Execute(null);
+    te.InitToneCommand.Execute(null);
+    te.VisualPartial = 1;
+    Console.WriteLine($"init: {te.Status} name '{te.Tone.Name.Trim()}'");
+    ToneShot("43l-tone-initialized");
+    te.RevertCommand.Execute(null);
 
     // live edit: cutoff of partial 1 goes to Temporary Tone 1, the user tone stays as it was until Save
     var cutoff = AxEdgeEditor.Core.Model.ToneParameters.All.Single(p => p.Section == "FILTER" && p.Label == "CUTOFF");

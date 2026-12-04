@@ -165,9 +165,16 @@ public static class TonePartials
     public static void Copy(ToneData tone, int from, int to)
     {
         if (from == to) return;
+        Copy(tone, from, tone, to);
+    }
+
+    /// <summary>Partial <paramref name="from"/> of <paramref name="source"/> into partial <paramref name="to"/> of
+    /// <paramref name="target"/>; the target's switch is left alone, as in <see cref="Copy(ToneData, int, int)"/>.</summary>
+    public static void Copy(ToneData source, int from, ToneData target, int to)
+    {
         foreach (var name in BlockNames)
-            tone.Block($"{name} {to}").CopyFrom(tone.Block($"{name} {from}").Data);
-        foreach (var p in PmtValues) p.Set(tone, p.Get(tone, from), to);
+            target.Block($"{name} {to}").CopyFrom(source.Block($"{name} {from}").Data);
+        foreach (var p in PmtValues) p.Set(target, p.Get(source, from), to);
     }
 
     /// <summary>Exchanges two partials, their switches included, so the tone sounds the same with the partials renumbered

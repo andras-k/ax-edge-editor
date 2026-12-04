@@ -541,6 +541,13 @@
   <data name="TeTools" xml:space="preserve"><value>Tools…</value></data>
   <data name="TeToolsTip" xml:space="preserve"><value>Import a tone from ZENOLOGY, copy or swap partials</value></data>
   <data name="TePartialsCaption" xml:space="preserve"><value>COPY / SWAP PARTIALS</value></data>
+  <data name="TeInitCaption" xml:space="preserve"><value>INITIALIZE</value></data>
+  <data name="TeInitPartial" xml:space="preserve"><value>Init partial</value></data>
+  <data name="TeInitPartialTip" xml:space="preserve"><value>Puts the partial back to the initial values (ZENOLOGY's INITIAL TONE). Its switch stays as it is. Undo takes it back.</value></data>
+  <data name="TeInitTone" xml:space="preserve"><value>Init whole tone</value></data>
+  <data name="TeInitToneTip" xml:space="preserve"><value>Starts the tone from scratch: ZENOLOGY's initial tone, named INIT TONE, partial 1 on. Nothing is stored until you save; Undo takes it back.</value></data>
+  <data name="TePartialInitialized" xml:space="preserve"><value>Partial {0} initialized.</value></data>
+  <data name="TeToneInitialized" xml:space="preserve"><value>Tone initialized (INIT TONE). Undo takes it back.</value></data>
   <data name="TeSaveCopyCaption" xml:space="preserve"><value>SAVE A COPY INTO SLOT</value></data>
   <data name="TeSaveCopyTo" xml:space="preserve"><value>Save copy to {0}…</value></data>
   <data name="TeSaveCopyTip" xml:space="preserve"><value>Writes the tone as it is now into another user tone slot (backed up first). This window stays on its own tone, and its edits stay unsaved.</value></data>

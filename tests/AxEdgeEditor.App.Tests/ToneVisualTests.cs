@@ -221,4 +221,31 @@ public class ToneVisualTests
         Assert.False(vm.IsDirty);
         Assert.False(vm.CanUndo); // revert starts afresh
     }
+
+    [Fact]
+    public void Init_partial_and_init_tone_are_undoable_edits()
+    {
+        var vm = Editor();
+        var level = ToneParameters.All.Single(p => p.Section == "AMP" && p.Label == "LEVEL");
+        var init = ToneInit.Tone();
+        vm.VisualPartial = 2;
+        vm.PreparePartialTools();
+        Assert.Equal(2, vm.InitPartialNumber);
+
+        vm.InitPartialCommand.Execute(null);
+        Assert.Equal(level.Get(init, 1), level.Get(vm.Tone, 2));
+        Assert.Equal(0, level.Get(vm.Tone, 1));
+        Assert.Contains("2", vm.Status);
+        Assert.True(vm.IsDirty);
+
+        vm.UndoCommand.Execute(null);
+        Assert.Equal(0, level.Get(vm.Tone, 2));
+
+        Thread.Sleep(EditHistory.SameAction + TimeSpan.FromMilliseconds(30)); // a separate action
+        vm.InitToneCommand.Execute(null);
+        Assert.True(vm.Tone.SameContent(init));
+        Assert.Equal("INIT TONE", vm.Tone.Name.Trim());
+        vm.UndoCommand.Execute(null);
+        Assert.False(vm.IsDirty);
+    }
 }
